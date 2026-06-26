@@ -4,6 +4,10 @@ import {
   type InternalLedgerSearchParams,
 } from "../../../../lib/internal-ledger-access";
 import { readVerifiedDonationsForCampaign } from "../../../../lib/donation-ledger";
+import {
+  filterLedgerRecords,
+  filtersFromSearchParams,
+} from "../../../../lib/internal-ledger-filters";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,19 +21,14 @@ function paramsObject(request: NextRequest): InternalLedgerSearchParams {
   return entries;
 }
 
-function clampLimit(value: string | null) {
-  const parsed = Number(value || "500");
-  if (!Number.isFinite(parsed)) return 500;
-  return Math.max(1, Math.min(1000, Math.floor(parsed)));
-}
-
 function csvCell(value: unknown) {
   const text = String(value ?? "");
   return `"${text.replace(/"/g, '""')}"`;
 }
 
 export async function GET(request: NextRequest) {
-  const access = getInternalLedgerAccess(paramsObject(request));
+  const params = paramsObject(request);
+  const access = getInternalLedgerAccess(params);
 
   if (!access.allowed) {
     return new Response(access.reason, {
@@ -41,13 +40,9 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  const campaignSlug =
-    request.nextUrl.searchParams.get("slug") ||
-    request.nextUrl.searchParams.get("campaign") ||
-    "connect-atx-elite";
-
-  const limit = clampLimit(request.nextUrl.searchParams.get("limit"));
-  const records = await readVerifiedDonationsForCampaign(campaignSlug, limit);
+  const filters = filtersFromSearchParams(params);
+  const records = await readVerifiedDonationsForCampaign(filters.campaignSlug, 1000);
+  const filteredRecords = filterLedgerRecords(records, filters).slice(0, filters.limit);
 
   const header = [
     "id",
@@ -66,7 +61,7 @@ export async function GET(request: NextRequest) {
     "stripeEventIds",
   ];
 
-  const rows = records.map((record) => [
+  const rows = filteredRecords.map((record) => [
     record.id,
     record.createdAt,
     record.updatedAt,
@@ -87,7 +82,7 @@ export async function GET(request: NextRequest) {
     .map((row) => row.map(csvCell).join(","))
     .join("\n");
 
-  const filename = `futurefunded-${campaignSlug}-verified-ledger.csv`;
+  const filename = `futurefunded-${filters.campaignSlug}-verified-ledger.csv`;
 
   return new Response(csv + "\n", {
     status: 200,

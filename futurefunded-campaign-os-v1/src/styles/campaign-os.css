@@ -4075,3 +4075,179 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3I
+   Admin Ledger Polish + Filters
+============================================================================ */
+
+.ffInternalLedger__filters,
+.ffInternalLedger__impactTotals {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+}
+
+.ffInternalLedger__filters {
+  padding: clamp(16px, 3vw, 24px);
+}
+
+.ffInternalLedger__filters form {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(140px, .7fr)) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.ffInternalLedger__filters label {
+  display: grid;
+  gap: 7px;
+}
+
+.ffInternalLedger__filters label span {
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalLedger__filters input,
+.ffInternalLedger__filters select {
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid rgba(15, 23, 42, .12);
+  border-radius: 14px;
+  background: rgba(248, 250, 252, .86);
+  color: var(--ff-ink);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  outline: none;
+}
+
+.ffInternalLedger__filters input:focus,
+.ffInternalLedger__filters select:focus {
+  border-color: rgba(14, 165, 233, .45);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, .1);
+}
+
+.ffInternalLedger__filterActions {
+  display: flex;
+  gap: 8px;
+}
+
+.ffInternalLedger__filterActions button,
+.ffInternalLedger__filterActions a,
+.ffInternalLedger__emptyActions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--ff-pill);
+  background: var(--ff-ink);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 950;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ffInternalLedger__filterActions a,
+.ffInternalLedger__emptyActions a + a {
+  border: 1px solid rgba(15, 23, 42, .1);
+  background: rgba(255,255,255,.8);
+  color: var(--ff-ink);
+}
+
+.ffInternalLedger__impactGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 clamp(18px, 3vw, 28px) clamp(18px, 3vw, 28px);
+}
+
+.ffInternalLedger__impactGrid article {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .55), transparent 9rem),
+    rgba(248, 250, 252, .86);
+  padding: 15px;
+}
+
+.ffInternalLedger__impactGrid span,
+.ffInternalLedger__impactGrid em {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalLedger__impactGrid strong {
+  display: block;
+  margin-top: 10px;
+  color: var(--ff-ink);
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: .95;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+}
+
+.ffInternalLedger__impactGrid em {
+  margin-top: 8px;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ffInternalLedger__empty.is-compact {
+  padding-top: 18px;
+}
+
+.ffInternalLedger__emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+  .ffInternalLedger__filters form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffInternalLedger__filterActions {
+    grid-column: 1 / -1;
+  }
+
+  .ffInternalLedger__impactGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalLedger__filters form,
+  .ffInternalLedger__impactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalLedger__filterActions,
+  .ffInternalLedger__emptyActions {
+    flex-direction: column;
+  }
+
+  .ffInternalLedger__filterActions button,
+  .ffInternalLedger__filterActions a,
+  .ffInternalLedger__emptyActions a {
+    width: 100%;
+  }
+}

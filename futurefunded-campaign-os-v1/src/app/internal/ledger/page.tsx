@@ -10,6 +10,14 @@ import {
   internalLedgerTokenQuery,
   type InternalLedgerSearchParams,
 } from "../../../lib/internal-ledger-access";
+import {
+  filteredQueryString,
+  filterLedgerRecords,
+  filtersFromSearchParams,
+  impactTotals,
+  uniqueEventTypes,
+  uniqueImpactIds,
+} from "../../../lib/internal-ledger-filters";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,6 +36,11 @@ type LedgerSearchParams = InternalLedgerSearchParams & {
   campaign?: string;
   limit?: string;
   token?: string;
+  q?: string;
+  impactId?: string;
+  impact?: string;
+  eventType?: string;
+  event?: string;
 };
 
 type LedgerPageProps = {
@@ -58,22 +71,13 @@ function maskStripeId(value?: string) {
   return `${value.slice(0, 10)}…${value.slice(-6)}`;
 }
 
-function clampLimit(value?: string | string[]) {
-  const raw = Array.isArray(value) ? value[0] : value;
-  const parsed = Number(raw || "25");
-  if (!Number.isFinite(parsed)) return 25;
-  return Math.max(1, Math.min(50, Math.floor(parsed)));
-}
-
 export default async function InternalLedgerPage({
   searchParams,
 }: LedgerPageProps) {
   const query = (await searchParams) ?? {};
-  const campaignSlug =
-    (Array.isArray(query.slug) ? query.slug[0] : query.slug) ||
-    (Array.isArray(query.campaign) ? query.campaign[0] : query.campaign) ||
-    "connect-atx-elite";
-  const limit = clampLimit(query.limit);
+  const filters = filtersFromSearchParams(query);
+  const campaignSlug = filters.campaignSlug;
+  const limit = Math.min(filters.limit, 50);
   const tokenQuery = internalLedgerTokenQuery(query);
   const access = getInternalLedgerAccess(query);
   const storage = getDonationLedgerStorageStatus();
@@ -108,15 +112,26 @@ export default async function InternalLedgerPage({
     );
   }
 
-  const [summary, records] = await Promise.all([
+  const [summary, allRecords] = await Promise.all([
     readDonationLedgerSummary(campaignSlug),
-    readVerifiedDonationsForCampaign(campaignSlug, limit),
+    readVerifiedDonationsForCampaign(campaignSlug, 1000),
   ]);
 
+  const filteredRecords = filterLedgerRecords(allRecords, filters);
+  const records = filteredRecords.slice(0, limit);
+  const impacts = uniqueImpactIds(allRecords);
+  const events = uniqueEventTypes(allRecords);
+  const totalsByImpact = impactTotals(filteredRecords);
+  const filteredTotalCents = filteredRecords.reduce(
+    (sum, record) => sum + record.amountCents,
+    0,
+  );
+
   const jsonHref = `/api/campaign/${campaignSlug}/ledger`;
-  const csvHref = `/internal/ledger/export?slug=${encodeURIComponent(
-    campaignSlug,
-  )}&limit=1000${tokenQuery}`;
+  const csvHref = `/internal/ledger/export?${filteredQueryString(filters, tokenQuery, {
+    limit: 1000,
+  })}`;
+  const resetHref = `/internal/ledger?slug=${encodeURIComponent(campaignSlug)}${tokenQuery}`;
 
   return (
     <main className="ffInternalLedger">
@@ -139,23 +154,107 @@ export default async function InternalLedgerPage({
         </div>
       </section>
 
+      <section className="ffInternalLedger__filters" aria-label="Ledger filters">
+        <form action="/internal/ledger">
+          <input type="hidden" name="slug" value={campaignSlug} />
+          {tokenQuery ? (
+            <input type="hidden" name="token" value={tokenQuery.replace("&token=", "")} />
+          ) : null}
+
+          <label>
+            <span>Search</span>
+            <input
+              name="q"
+              type="search"
+              placeholder="Donor, Stripe ID, campaign..."
+              defaultValue={filters.q}
+            />
+          </label>
+
+          <label>
+            <span>Impact</span>
+            <select name="impactId" defaultValue={filters.impactId || "all"}>
+              <option value="all">All impacts</option>
+              {impacts.map((impact) => (
+                <option key={impact} value={impact}>
+                  {impact}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            <span>Event</span>
+            <select name="eventType" defaultValue={filters.eventType || "all"}>
+              <option value="all">All events</option>
+              {events.map((event) => (
+                <option key={event} value={event}>
+                  {event}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            <span>Limit</span>
+            <select name="limit" defaultValue={String(limit)}>
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </label>
+
+          <div className="ffInternalLedger__filterActions">
+            <button type="submit">Apply filters</button>
+            <Link href={resetHref}>Reset</Link>
+          </div>
+        </form>
+      </section>
+
       <section className="ffInternalLedger__stats" aria-label="Verified ledger stats">
         <article>
           <span>Verified total</span>
           <strong>{formatCurrency(summary.verifiedTotalCents)}</strong>
         </article>
         <article>
-          <span>Verified gifts</span>
-          <strong>{summary.verifiedDonationCount}</strong>
+          <span>Filtered total</span>
+          <strong>{formatCurrency(filteredTotalCents)}</strong>
         </article>
         <article>
-          <span>Campaign</span>
-          <strong>{campaignSlug}</strong>
+          <span>Filtered gifts</span>
+          <strong>{filteredRecords.length}</strong>
         </article>
         <article>
           <span>Active driver</span>
           <strong>{storage.activeDriver}</strong>
         </article>
+      </section>
+
+      <section className="ffInternalLedger__impactTotals" aria-label="Totals by impact">
+        <div className="ffInternalLedger__tableHead">
+          <div>
+            <p className="ffKicker">Impact totals</p>
+            <h2>Filtered support by impact</h2>
+          </div>
+          <p>{totalsByImpact.length || 0} impact groups.</p>
+        </div>
+
+        {totalsByImpact.length ? (
+          <div className="ffInternalLedger__impactGrid">
+            {totalsByImpact.map((item) => (
+              <article key={item.impactId}>
+                <span>{item.impactId}</span>
+                <strong>{formatCurrency(item.amountCents)}</strong>
+                <em>{item.count} gift{item.count === 1 ? "" : "s"}</em>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="ffInternalLedger__empty is-compact">
+            <h3>No matching impact totals.</h3>
+            <p>Try clearing the search or selecting all impacts.</p>
+          </div>
+        )}
       </section>
 
       <section className="ffInternalLedger__storage" aria-label="Ledger storage status">
@@ -220,7 +319,9 @@ export default async function InternalLedgerPage({
             <p className="ffKicker">Records</p>
             <h2>Latest verified donations</h2>
           </div>
-          <p>Showing up to {limit} records.</p>
+          <p>
+            Showing {records.length} of {filteredRecords.length} matching records.
+          </p>
         </div>
 
         {records.length ? (
@@ -264,11 +365,17 @@ export default async function InternalLedgerPage({
           </div>
         ) : (
           <div className="ffInternalLedger__empty">
-            <h3>No verified donations yet.</h3>
+            <h3>No verified donations match these filters.</h3>
             <p>
-              Complete a Stripe Checkout test donation and return here to inspect
-              the verified ledger record.
+              Clear filters, complete a Stripe Checkout test donation, or inspect
+              the raw ledger JSON.
             </p>
+            <div className="ffInternalLedger__emptyActions">
+              <Link href={resetHref}>Clear filters</Link>
+              <Link href={jsonHref} target="_blank">
+                View JSON
+              </Link>
+            </div>
           </div>
         )}
       </section>
