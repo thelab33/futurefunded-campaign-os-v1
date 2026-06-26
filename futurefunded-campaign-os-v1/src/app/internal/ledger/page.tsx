@@ -5,6 +5,11 @@ import {
   readDonationLedgerSummary,
   readVerifiedDonationsForCampaign,
 } from "../../../lib/donation-ledger";
+import {
+  getInternalLedgerAccess,
+  internalLedgerTokenQuery,
+  type InternalLedgerSearchParams,
+} from "../../../lib/internal-ledger-access";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,22 +23,16 @@ export const metadata: Metadata = {
   },
 };
 
-type LedgerSearchParams = {
+type LedgerSearchParams = InternalLedgerSearchParams & {
   slug?: string;
   campaign?: string;
   limit?: string;
+  token?: string;
 };
 
 type LedgerPageProps = {
   searchParams?: Promise<LedgerSearchParams>;
 };
-
-function internalLedgerEnabled() {
-  return (
-    process.env.NODE_ENV !== "production" ||
-    process.env.FUTUREFUNDED_INTERNAL_LEDGER_ENABLED === "1"
-  );
-}
 
 function formatCurrency(amountCents: number) {
   return new Intl.NumberFormat("en-US", {
@@ -59,30 +58,50 @@ function maskStripeId(value?: string) {
   return `${value.slice(0, 10)}…${value.slice(-6)}`;
 }
 
-function clampLimit(value?: string) {
-  const parsed = Number(value || "25");
+function clampLimit(value?: string | string[]) {
+  const raw = Array.isArray(value) ? value[0] : value;
+  const parsed = Number(raw || "25");
   if (!Number.isFinite(parsed)) return 25;
   return Math.max(1, Math.min(50, Math.floor(parsed)));
 }
 
-export default async function InternalLedgerPage({ searchParams }: LedgerPageProps) {
+export default async function InternalLedgerPage({
+  searchParams,
+}: LedgerPageProps) {
   const query = (await searchParams) ?? {};
-  const campaignSlug = query.slug || query.campaign || "connect-atx-elite";
+  const campaignSlug =
+    (Array.isArray(query.slug) ? query.slug[0] : query.slug) ||
+    (Array.isArray(query.campaign) ? query.campaign[0] : query.campaign) ||
+    "connect-atx-elite";
   const limit = clampLimit(query.limit);
-
+  const tokenQuery = internalLedgerTokenQuery(query);
+  const access = getInternalLedgerAccess(query);
   const storage = getDonationLedgerStorageStatus();
 
-  if (!internalLedgerEnabled()) {
+  if (!access.allowed) {
     return (
       <main className="ffInternalLedger">
         <section className="ffInternalLedger__locked">
           <p className="ffKicker">Internal ledger locked</p>
-          <h1>Production access is disabled.</h1>
-          <p>
-            This internal view is available automatically in local development. For
-            production, enable it only after access is protected.
-          </p>
-          <code>FUTUREFUNDED_INTERNAL_LEDGER_ENABLED=1</code>
+          <h1>Access is protected.</h1>
+          <p>{access.reason}</p>
+
+          <div className="ffInternalLedger__lockGrid">
+            <article>
+              <span>Production</span>
+              <strong>{access.isProduction ? "Yes" : "No"}</strong>
+            </article>
+            <article>
+              <span>Enabled flag</span>
+              <strong>{access.enabledInProduction ? "On" : "Off"}</strong>
+            </article>
+            <article>
+              <span>Token configured</span>
+              <strong>{access.tokenConfigured ? "Yes" : "No"}</strong>
+            </article>
+          </div>
+
+          <code>FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=&lt;long-random-token&gt;</code>
           <Link href={`/c/${campaignSlug}`}>Back to campaign</Link>
         </section>
       </main>
@@ -93,6 +112,11 @@ export default async function InternalLedgerPage({ searchParams }: LedgerPagePro
     readDonationLedgerSummary(campaignSlug),
     readVerifiedDonationsForCampaign(campaignSlug, limit),
   ]);
+
+  const jsonHref = `/api/campaign/${campaignSlug}/ledger`;
+  const csvHref = `/internal/ledger/export?slug=${encodeURIComponent(
+    campaignSlug,
+  )}&limit=1000${tokenQuery}`;
 
   return (
     <main className="ffInternalLedger">
@@ -108,9 +132,10 @@ export default async function InternalLedgerPage({ searchParams }: LedgerPagePro
 
         <div className="ffInternalLedger__actions">
           <Link href={`/c/${campaignSlug}`}>Open campaign</Link>
-          <Link href={`/api/campaign/${campaignSlug}/ledger`} target="_blank">
+          <Link href={jsonHref} target="_blank">
             View JSON
           </Link>
+          <Link href={csvHref}>Export CSV</Link>
         </div>
       </section>
 
@@ -161,6 +186,32 @@ export default async function InternalLedgerPage({ searchParams }: LedgerPagePro
         {storage.fallbackReason ? (
           <p className="ffInternalLedger__warning">{storage.fallbackReason}</p>
         ) : null}
+      </section>
+
+      <section className="ffInternalLedger__storage" aria-label="Internal access status">
+        <div>
+          <p className="ffKicker">Access status</p>
+          <h2>{access.tokenRequired ? "Token protected" : "Local dev open"}</h2>
+        </div>
+
+        <dl>
+          <div>
+            <dt>Allowed</dt>
+            <dd>{access.allowed ? "Yes" : "No"}</dd>
+          </div>
+          <div>
+            <dt>Production</dt>
+            <dd>{access.isProduction ? "Yes" : "No"}</dd>
+          </div>
+          <div>
+            <dt>Token required</dt>
+            <dd>{access.tokenRequired ? "Yes" : "No"}</dd>
+          </div>
+          <div>
+            <dt>Token configured</dt>
+            <dd>{access.tokenConfigured ? "Yes" : "No"}</dd>
+          </div>
+        </dl>
       </section>
 
       <section className="ffInternalLedger__tableWrap" aria-label="Verified donations">
