@@ -3,3 +3,9 @@ node_modules
 .env*.local
 .vercel
 .DS_Store
+
+# FutureFunded local/generated
+tsconfig.tsbuildinfo
+.next/
+_futurefunded-os-backups/
+../_futurefunded-os-backups/
