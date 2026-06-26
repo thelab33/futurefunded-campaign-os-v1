@@ -4251,3 +4251,123 @@ img {
     width: 100%;
   }
 }
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3J
+   Internal Admin Navigation Shell
+============================================================================ */
+
+.ffInternalHome .ffInternalLedger__hero {
+  margin-top: clamp(28px, 5vw, 64px);
+}
+
+.ffInternalAdminRail {
+  position: sticky;
+  top: 14px;
+  z-index: 20;
+  width: min(1180px, 100%);
+  margin: 0 auto 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: var(--ff-pill);
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .08);
+  padding: 8px;
+  backdrop-filter: blur(18px);
+}
+
+.ffInternalAdminRail a {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border-radius: var(--ff-pill);
+  color: var(--ff-ink);
+  background: rgba(248, 250, 252, .88);
+  border: 1px solid rgba(15, 23, 42, .06);
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 950;
+  text-decoration: none;
+}
+
+.ffInternalAdminRail a:first-child {
+  background: var(--ff-ink);
+  color: #fff;
+}
+
+.ffInternalAdminCards {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffInternalAdminCards a {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .7), transparent 10rem),
+    rgba(255,255,255,.9);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  color: var(--ff-ink);
+  padding: 18px;
+  text-decoration: none;
+}
+
+.ffInternalAdminCards span,
+.ffInternalAdminCards em {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalAdminCards strong {
+  display: block;
+  margin-top: auto;
+  color: var(--ff-ink);
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+}
+
+.ffInternalAdminCards em {
+  margin-top: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+@media (max-width: 900px) {
+  .ffInternalAdminCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalAdminRail {
+    top: 8px;
+    border-radius: 18px;
+  }
+
+  .ffInternalAdminCards {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalAdminCards a {
+    min-height: 150px;
+  }
+}

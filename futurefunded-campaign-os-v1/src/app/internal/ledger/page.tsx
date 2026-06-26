@@ -128,6 +128,8 @@ export default async function InternalLedgerPage({
   );
 
   const jsonHref = `/api/campaign/${campaignSlug}/ledger`;
+  const healthHref = `/api/stripe/webhook/health`;
+  const adminHref = `/internal${tokenQuery ? `?${tokenQuery.slice(1)}` : ""}`;
   const csvHref = `/internal/ledger/export?${filteredQueryString(filters, tokenQuery, {
     limit: 1000,
   })}`;
@@ -135,6 +137,21 @@ export default async function InternalLedgerPage({
 
   return (
     <main className="ffInternalLedger">
+      <aside className="ffInternalAdminRail" aria-label="Internal admin navigation">
+        <Link href={adminHref}>Control room</Link>
+        <Link href={`/internal/ledger?slug=${encodeURIComponent(campaignSlug)}${tokenQuery}`}>
+          Ledger
+        </Link>
+        <Link href={healthHref} target="_blank">
+          Health
+        </Link>
+        <Link href={jsonHref} target="_blank">
+          JSON
+        </Link>
+        <Link href={csvHref}>CSV</Link>
+        <Link href={`/c/${campaignSlug}`}>Campaign</Link>
+      </aside>
+
       <section className="ffInternalLedger__hero">
         <div>
           <p className="ffKicker">FutureFunded internal</p>
