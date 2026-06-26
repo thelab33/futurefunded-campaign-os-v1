@@ -40,6 +40,16 @@ export type CampaignPulseItem = {
   action: string;
 };
 
+export type CampaignRecentSupportItem = {
+  id: string;
+  displayName: string;
+  amountCents: MoneyCents;
+  focus: string;
+  when: string;
+  note: string;
+  anonymous?: boolean;
+};
+
 export type Campaign = {
   slug: string;
   orgName: string;
@@ -59,6 +69,7 @@ export type Campaign = {
   media: CampaignMediaItem[];
   impact: CampaignImpactItem[];
   pulse: CampaignPulseItem[];
+  recentSupport: CampaignRecentSupportItem[];
   sponsorTiers: CampaignSponsorTier[];
   faq: CampaignFAQ[];
 };
@@ -203,6 +214,33 @@ const connectAtxElite: Campaign = {
       description:
         "Sponsors choose a package, submit details, and receive reviewed public recognition when approved.",
       action: "Reviewed sponsor path",
+    },
+  ],
+  recentSupport: [
+    {
+      id: "support-001",
+      displayName: "ATX family",
+      amountCents: 5_000,
+      focus: "Gear gap",
+      when: "Recently",
+      note: "Helping keep athletes equipped for the season.",
+      anonymous: true,
+    },
+    {
+      id: "support-002",
+      displayName: "Community sponsor",
+      amountCents: 25_000,
+      focus: "Travel boost",
+      when: "Recently",
+      note: "Supporting road weekends, meals, and tournament logistics.",
+    },
+    {
+      id: "support-003",
+      displayName: "Program supporter",
+      amountCents: 10_000,
+      focus: "Gym time",
+      when: "Recently",
+      note: "Backing practice access and court time.",
     },
   ],
   sponsorTiers: [

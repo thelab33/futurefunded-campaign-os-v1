@@ -6,6 +6,8 @@ type CheckoutRequestBody = {
   campaignSlug?: string;
   amountCents?: number;
   donorEmail?: string;
+  donorName?: string;
+  anonymous?: boolean;
   supportFocus?: string;
 };
 
@@ -41,6 +43,11 @@ function normalizeEmail(value: unknown) {
 
   const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   return emailLooksValid ? email : undefined;
+}
+
+function normalizeName(value: unknown) {
+  if (typeof value !== "string") return "";
+  return value.trim().replace(/\s+/g, " ").slice(0, 80);
 }
 
 export async function POST(request: Request) {
@@ -79,6 +86,11 @@ export async function POST(request: Request) {
   const supportFocus = String(body.supportFocus || "season");
   const supportFocusLabel = SUPPORT_FOCUS_LABELS[supportFocus] || SUPPORT_FOCUS_LABELS.season;
   const donorEmail = normalizeEmail(body.donorEmail);
+  const donorName = normalizeName(body.donorName);
+  const anonymous = body.anonymous === true;
+  const donorDisplayName = anonymous
+    ? "Anonymous supporter"
+    : donorName || "Campaign supporter";
   const baseUrl = getBaseUrl(request);
   const stripe = new Stripe(stripeSecretKey);
 
@@ -117,6 +129,9 @@ export async function POST(request: Request) {
         amountCents: String(amountCents),
         supportFocus,
         impactId: impact?.id || "custom",
+        donorName,
+        donorDisplayName,
+        anonymous: String(anonymous),
       },
       payment_intent_data: {
         metadata: {
@@ -126,6 +141,9 @@ export async function POST(request: Request) {
           amountCents: String(amountCents),
           supportFocus,
           impactId: impact?.id || "custom",
+          donorName,
+          donorDisplayName,
+          anonymous: String(anonymous),
         },
       },
     });

@@ -24,15 +24,16 @@ export default async function CampaignSuccessPage({
   return (
     <main className="ffSuccessPage">
       <section className="ffSuccessCard">
-        <p className="ffKicker">Secure checkout complete</p>
+        <p className="ffKicker">Stripe checkout complete</p>
         <h1>Thank you for backing the season.</h1>
         <p>
           Your support helps {campaign.teamName} cover real season needs like gym
-          time, tournament fees, meals, gear, and travel.
+          time, tournament fees, meals, gear, and travel. Verified donation totals
+          will be updated after Stripe confirms payment through the webhook ledger.
         </p>
 
         {sessionId ? (
-          <span className="ffSuccessMeta">Stripe session received.</span>
+          <span className="ffSuccessMeta">Stripe session received. Webhook ledger comes next.</span>
         ) : null}
 
         <div className="ffSuccessActions">

@@ -176,6 +176,8 @@ function GivingDrawer() {
   const { campaign, gift, closeGift, setGiftAmount } = useCampaignUI();
   const amounts = campaign.impact.map((item) => item.amountCents);
   const [email, setEmail] = useState("");
+  const [donorName, setDonorName] = useState("");
+  const [anonymous, setAnonymous] = useState(false);
   const [focus, setFocus] = useState("season");
   const [checkoutError, setCheckoutError] = useState("");
   const [checkoutLoading, setCheckoutLoading] = useState(false);
@@ -248,8 +250,8 @@ function GivingDrawer() {
             <p className="ffKicker">FutureFunded giving system</p>
             <h2 id="giving-title">Choose an amount to support the season.</h2>
             <p>
-              Your gift opens Stripe-hosted secure checkout. FutureFunded does not
-              store card details.
+              Your gift opens secure Stripe Checkout. FutureFunded does not store card
+              details, and supporter recognition can stay anonymous.
             </p>
           </div>
 
@@ -278,6 +280,27 @@ function GivingDrawer() {
           </label>
 
           <label className="ffField">
+            <span>Donor name</span>
+            <input
+              placeholder="Family, business, or supporter name"
+              value={donorName}
+              onChange={(event) => setDonorName(event.target.value)}
+            />
+          </label>
+
+          <label className="ffCheck">
+            <input
+              type="checkbox"
+              checked={anonymous}
+              onChange={(event) => setAnonymous(event.target.checked)}
+            />
+            <span>
+              Keep my public recognition anonymous
+              <small>Receipts still use the checkout email.</small>
+            </span>
+          </label>
+
+          <label className="ffField">
             <span>Support focus</span>
             <select value={focus} onChange={(event) => setFocus(event.target.value)}>
               <option value="season">Full season fund</option>
@@ -290,7 +313,7 @@ function GivingDrawer() {
           <div className="ffGivingSummary">
             <span>Selected amount</span>
             <strong>{formatMoney(gift.amountCents)}</strong>
-            <small>Stripe-hosted checkout opens next.</small>
+            <small>Secure Stripe Checkout opens next.</small>
           </div>
 
           {checkoutError ? (

@@ -77,10 +77,10 @@ export function CampaignOS({ campaign }: { campaign: Campaign }) {
           </section>
 
           <section className="ffTrustStrip ffShell" aria-label="Campaign trust summary">
-            <span>Secure giving preview</span>
-            <span>No live Stripe yet</span>
-            <span>Reviewed sponsor path</span>
-            <span>Campaign OS V1.1</span>
+            <span>Secure Stripe checkout</span>
+            <span>Test checkout wired</span>
+            <span>Sponsor requests next</span>
+            <span>Campaign OS V1.2</span>
           </section>
 
           <section className="ffGiving ffShell" id="give" aria-labelledby="giving-title">
@@ -146,6 +146,30 @@ export function CampaignOS({ campaign }: { campaign: Campaign }) {
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                   <strong>{item.action}</strong>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="ffLedger ffShell" aria-labelledby="ledger-title">
+            <div className="ffSectionHead">
+              <p className="ffKicker">Verified support ledger</p>
+              <h2 id="ledger-title">Recent support, ready for verified webhooks.</h2>
+              <p>
+                V1.3 will only count gifts after Stripe confirms payment through a verified webhook.
+                This keeps campaign totals honest and donor trust protected.
+              </p>
+            </div>
+
+            <div className="ffLedgerGrid">
+              {campaign.recentSupport.map((item) => (
+                <article key={item.id}>
+                  <div>
+                    <strong>{item.anonymous ? "Anonymous supporter" : item.displayName}</strong>
+                    <span>{item.when} · {item.focus}</span>
+                  </div>
+                  <b>{formatMoney(item.amountCents)}</b>
+                  <p>{item.note}</p>
                 </article>
               ))}
             </div>
