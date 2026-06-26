@@ -40,6 +40,14 @@ const LEDGER_PATH = path.join(
   "futurefunded-donation-ledger.local.json",
 );
 
+let ledgerWriteQueue: Promise<unknown> = Promise.resolve();
+
+function withLedgerWriteLock<T>(operation: () => Promise<T>): Promise<T> {
+  const run = ledgerWriteQueue.then(operation, operation);
+  ledgerWriteQueue = run.catch(() => undefined);
+  return run;
+}
+
 function safeId(value: string) {
   return value.replace(/[^a-zA-Z0-9_-]/g, "_");
 }
@@ -52,6 +60,30 @@ function recordIdFromPreview(preview: FutureFundedWebhookDonationPreview) {
 
 async function ensureLedgerDir() {
   await fs.mkdir(path.dirname(LEDGER_PATH), { recursive: true });
+}
+
+async function quarantineCorruptLedger(error: unknown) {
+  try {
+    await ensureLedgerDir();
+
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+    const corruptPath = path.join(
+      path.dirname(LEDGER_PATH),
+      `futurefunded-donation-ledger.corrupt-${stamp}.local.json`,
+    );
+
+    await fs.rename(LEDGER_PATH, corruptPath);
+
+    console.warn("[FutureFunded ledger] corrupt local ledger quarantined", {
+      corruptPath,
+      error,
+    });
+  } catch (quarantineError) {
+    console.warn("[FutureFunded ledger] unable to quarantine corrupt ledger", {
+      error,
+      quarantineError,
+    });
+  }
 }
 
 async function readLedgerFile(): Promise<FutureFundedDonationLedgerFile> {
@@ -69,6 +101,7 @@ async function readLedgerFile(): Promise<FutureFundedDonationLedgerFile> {
 
     if (code !== "ENOENT") {
       console.warn("[FutureFunded ledger] unable to read local ledger", error);
+      await quarantineCorruptLedger(error);
     }
 
     return {
@@ -88,7 +121,12 @@ async function writeLedgerFile(file: FutureFundedDonationLedgerFile) {
     records: file.records,
   };
 
-  const tmpPath = `${LEDGER_PATH}.tmp`;
+  const uniquePart = `${process.pid}-${Date.now()}-${Math.random()
+    .toString(16)
+    .slice(2)}`;
+
+  const tmpPath = `${LEDGER_PATH}.${uniquePart}.tmp`;
+
   await fs.writeFile(tmpPath, JSON.stringify(nextFile, null, 2) + "\n", "utf-8");
   await fs.rename(tmpPath, LEDGER_PATH);
 }
@@ -119,71 +157,73 @@ function unique(values: Array<string | undefined>) {
 export async function upsertVerifiedDonationFromWebhook(
   preview: FutureFundedWebhookDonationPreview,
 ): Promise<VerifiedDonationUpsertResult> {
-  const file = await readLedgerFile();
-  const now = new Date().toISOString();
+  return withLedgerWriteLock(async () => {
+    const file = await readLedgerFile();
+    const now = new Date().toISOString();
 
-  const existingIndex = file.records.findIndex((record) =>
-    matchesPreview(record, preview),
-  );
+    const existingIndex = file.records.findIndex((record) =>
+      matchesPreview(record, preview),
+    );
 
-  if (existingIndex >= 0) {
-    const existing = file.records[existingIndex];
+    if (existingIndex >= 0) {
+      const existing = file.records[existingIndex];
 
-    const nextRecord: FutureFundedDonationLedgerRecord = {
-      ...existing,
-      campaignSlug: preview.campaignSlug || existing.campaignSlug,
-      campaignName: preview.campaignName || existing.campaignName,
-      amountCents: preview.amountCents || existing.amountCents,
-      donorDisplayName: preview.donorDisplayName || existing.donorDisplayName,
-      anonymous: preview.anonymous,
-      supportFocus: preview.supportFocus || existing.supportFocus,
-      impactId: preview.impactId || existing.impactId,
-      stripeSessionId: preview.stripeSessionId || existing.stripeSessionId,
-      paymentIntentId: preview.paymentIntentId || existing.paymentIntentId,
-      stripeEventIds: unique([...existing.stripeEventIds, preview.eventId]),
-      stripeEventTypes: unique([...existing.stripeEventTypes, preview.eventType]),
+      const nextRecord: FutureFundedDonationLedgerRecord = {
+        ...existing,
+        campaignSlug: preview.campaignSlug || existing.campaignSlug,
+        campaignName: preview.campaignName || existing.campaignName,
+        amountCents: preview.amountCents || existing.amountCents,
+        donorDisplayName: preview.donorDisplayName || existing.donorDisplayName,
+        anonymous: preview.anonymous,
+        supportFocus: preview.supportFocus || existing.supportFocus,
+        impactId: preview.impactId || existing.impactId,
+        stripeSessionId: preview.stripeSessionId || existing.stripeSessionId,
+        paymentIntentId: preview.paymentIntentId || existing.paymentIntentId,
+        stripeEventIds: unique([...existing.stripeEventIds, preview.eventId]),
+        stripeEventTypes: unique([...existing.stripeEventTypes, preview.eventType]),
+        updatedAt: now,
+      };
+
+      file.records[existingIndex] = nextRecord;
+      await writeLedgerFile(file);
+
+      return {
+        created: false,
+        duplicate: true,
+        record: nextRecord,
+        totalRecords: file.records.length,
+      };
+    }
+
+    const record: FutureFundedDonationLedgerRecord = {
+      id: recordIdFromPreview(preview),
+      status: "verified",
+      createdAt: now,
       updatedAt: now,
+      source: "stripe_webhook",
+      campaignSlug: preview.campaignSlug,
+      campaignName: preview.campaignName,
+      amountCents: preview.amountCents,
+      donorDisplayName: preview.donorDisplayName,
+      anonymous: preview.anonymous,
+      supportFocus: preview.supportFocus,
+      impactId: preview.impactId,
+      stripeSessionId: preview.stripeSessionId,
+      paymentIntentId: preview.paymentIntentId,
+      stripeEventIds: [preview.eventId],
+      stripeEventTypes: [preview.eventType],
     };
 
-    file.records[existingIndex] = nextRecord;
+    file.records.unshift(record);
     await writeLedgerFile(file);
 
     return {
-      created: false,
-      duplicate: true,
-      record: nextRecord,
+      created: true,
+      duplicate: false,
+      record,
       totalRecords: file.records.length,
     };
-  }
-
-  const record: FutureFundedDonationLedgerRecord = {
-    id: recordIdFromPreview(preview),
-    status: "verified",
-    createdAt: now,
-    updatedAt: now,
-    source: "stripe_webhook",
-    campaignSlug: preview.campaignSlug,
-    campaignName: preview.campaignName,
-    amountCents: preview.amountCents,
-    donorDisplayName: preview.donorDisplayName,
-    anonymous: preview.anonymous,
-    supportFocus: preview.supportFocus,
-    impactId: preview.impactId,
-    stripeSessionId: preview.stripeSessionId,
-    paymentIntentId: preview.paymentIntentId,
-    stripeEventIds: [preview.eventId],
-    stripeEventTypes: [preview.eventType],
-  };
-
-  file.records.unshift(record);
-  await writeLedgerFile(file);
-
-  return {
-    created: true,
-    duplicate: false,
-    record,
-    totalRecords: file.records.length,
-  };
+  });
 }
 
 export async function readVerifiedDonationsForCampaign(
