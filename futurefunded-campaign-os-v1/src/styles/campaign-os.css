@@ -4371,3 +4371,108 @@ img {
     min-height: 150px;
   }
 }
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3K
+   Internal Health Dashboard
+============================================================================ */
+
+.ffInternalHealthGrid,
+.ffInternalHealthLinks {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ffInternalHealthGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ffInternalHealthGrid article,
+.ffInternalHealthLinks a {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  color: var(--ff-ink);
+  padding: 18px;
+  text-decoration: none;
+}
+
+.ffInternalHealthGrid article {
+  min-height: 150px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .65), transparent 9rem),
+    rgba(255,255,255,.92);
+}
+
+.ffInternalHealthGrid article.is-warn {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(254, 243, 199, .85), transparent 9rem),
+    rgba(255,255,255,.92);
+}
+
+.ffInternalHealthGrid span,
+.ffInternalHealthGrid em,
+.ffInternalHealthLinks span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalHealthGrid strong,
+.ffInternalHealthLinks strong {
+  display: block;
+  margin-top: 16px;
+  color: var(--ff-ink);
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+  word-break: break-word;
+}
+
+.ffInternalHealthGrid em {
+  margin-top: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.ffInternalHealthLinks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ffInternalHealthLinks a {
+  min-height: 120px;
+}
+
+.ffInternalHealthLinks strong {
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .ffInternalHealthGrid,
+  .ffInternalHealthLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalHealthGrid,
+  .ffInternalHealthLinks {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalHealthGrid article,
+  .ffInternalHealthLinks a {
+    min-height: auto;
+  }
+}
+

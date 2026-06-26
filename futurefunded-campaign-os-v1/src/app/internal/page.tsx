@@ -71,10 +71,16 @@ export default async function InternalAdminPage({
           <em>Filters, impact totals, CSV export</em>
         </Link>
 
-        <Link href="/api/stripe/webhook/health" target="_blank">
+        <Link href={`/internal/health${token}`}>
           <span>Health</span>
-          <strong>Webhook status</strong>
-          <em>Stripe + storage diagnostics</em>
+          <strong>System dashboard</strong>
+          <em>Stripe, webhook, storage, access</em>
+        </Link>
+
+        <Link href="/api/stripe/webhook/health" target="_blank">
+          <span>JSON</span>
+          <strong>Webhook health</strong>
+          <em>Raw Stripe + storage diagnostics</em>
         </Link>
 
         <Link href="/api/campaign/connect-atx-elite/ledger" target="_blank">

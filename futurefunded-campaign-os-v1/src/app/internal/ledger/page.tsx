@@ -128,7 +128,7 @@ export default async function InternalLedgerPage({
   );
 
   const jsonHref = `/api/campaign/${campaignSlug}/ledger`;
-  const healthHref = `/api/stripe/webhook/health`;
+  const healthHref = `/internal/health${tokenQuery ? `?${tokenQuery.slice(1)}` : ""}`;
   const adminHref = `/internal${tokenQuery ? `?${tokenQuery.slice(1)}` : ""}`;
   const csvHref = `/internal/ledger/export?${filteredQueryString(filters, tokenQuery, {
     limit: 1000,
@@ -142,7 +142,7 @@ export default async function InternalLedgerPage({
         <Link href={`/internal/ledger?slug=${encodeURIComponent(campaignSlug)}${tokenQuery}`}>
           Ledger
         </Link>
-        <Link href={healthHref} target="_blank">
+        <Link href={healthHref}>
           Health
         </Link>
         <Link href={jsonHref} target="_blank">
