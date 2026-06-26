@@ -19,3 +19,8 @@ _futurefunded-os-backups/
 data/*.local.json
 data/*.tmp
 
+# FutureFunded local ledger snapshots
+data/_snapshots/
+data/*.corrupt-*.local.json
+data/*.corrupt-before-*.local.json
+
