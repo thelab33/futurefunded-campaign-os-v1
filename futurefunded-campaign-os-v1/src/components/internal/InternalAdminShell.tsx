@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type InternalAdminActivePage = "home" | "ledger" | "health";
+type InternalAdminActivePage = "home" | "ledger" | "health" | "readiness";
 
 type InternalStorageStatus = {
   activeDriver: string;
@@ -61,6 +61,12 @@ export function InternalAdminRail({
       </Link>
       <Link href={`/internal/health${tokenSuffix}`} className={activeClass(active, "health")}>
         Health
+      </Link>
+      <Link
+        href={`/internal/readiness${tokenSuffix}`}
+        className={activeClass(active, "readiness")}
+      >
+        Readiness
       </Link>
       <Link href="/api/stripe/webhook/health" target="_blank">
         Health JSON

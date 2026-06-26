@@ -80,6 +80,12 @@ export default async function InternalAdminPage({
           <em>Stripe, webhook, storage, access</em>
         </Link>
 
+        <Link href={`/internal/readiness${token}`}>
+          <span>Readiness</span>
+          <strong>Launch snapshot</strong>
+          <em>Safe-to-go-live checklist</em>
+        </Link>
+
         <Link href="/api/stripe/webhook/health" target="_blank">
           <span>JSON</span>
           <strong>Webhook health</strong>
