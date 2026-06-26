@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { CampaignOS } from "@/components/campaign/CampaignOS";
-import { getCampaign } from "@/lib/campaign";
+import { CampaignOS } from "../../../components/campaign/CampaignOS";
+import { getCampaign } from "../../../lib/campaign";
 
 type PageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }> | { slug: string };
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -11,12 +11,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const campaign = getCampaign(slug);
 
   return {
-    title: `${campaign.orgName} — ${campaign.title} ${campaign.accent}`,
-    description: campaign.subtitle,
-    alternates: { canonical: campaign.publicUrl },
+    title: `${campaign.teamName} — FutureFunded Campaign OS`,
+    description: campaign.description,
     openGraph: {
-      title: `${campaign.orgName} — ${campaign.title} ${campaign.accent}`,
-      description: campaign.subtitle,
+      title: `${campaign.teamName} — FutureFunded Campaign OS`,
+      description: campaign.description,
       url: campaign.publicUrl,
       siteName: "FutureFunded",
       type: "website",
@@ -27,5 +26,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function CampaignPage({ params }: PageProps) {
   const { slug } = await params;
   const campaign = getCampaign(slug);
+
   return <CampaignOS campaign={campaign} />;
 }

@@ -1,104 +1,346 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import {
+  createContext,
+  type FormEvent,
+  type ReactNode,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
+import type { Campaign, CampaignSponsorTier } from "../../lib/campaign";
+import { formatMoney } from "../../lib/campaign";
 
-type CampaignActionsProps = {
-  campaignUrl: string;
-  orgName: string;
+type GiftState = {
+  open: boolean;
+  amountCents: number;
 };
 
-const presetAmounts = [25, 50, 100, 250];
+type SponsorState = {
+  open: boolean;
+  tier?: CampaignSponsorTier;
+};
 
-export function CampaignActions({ campaignUrl, orgName }: CampaignActionsProps) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [amount, setAmount] = useState(50);
-  const [copied, setCopied] = useState(false);
+type CampaignUIContextValue = {
+  campaign: Campaign;
+  gift: GiftState;
+  sponsor: SponsorState;
+  notice: string;
+  openGift: (amountCents?: number) => void;
+  closeGift: () => void;
+  setGiftAmount: (amountCents: number) => void;
+  openSponsor: (tier?: CampaignSponsorTier) => void;
+  closeSponsor: () => void;
+  shareCampaign: () => Promise<void>;
+};
 
-  const donateUrl = useMemo(() => {
-    const configured = process.env.NEXT_PUBLIC_DEMO_DONATE_URL;
-    if (configured) return configured;
-    return `#checkout-${amount}`;
-  }, [amount]);
+const CampaignUIContext = createContext<CampaignUIContextValue | null>(null);
 
-  async function copyCampaignLink() {
-    try {
-      await navigator.clipboard.writeText(campaignUrl);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      setCopied(false);
-    }
+function useCampaignUI(): CampaignUIContextValue {
+  const ctx = useContext(CampaignUIContext);
+
+  if (!ctx) {
+    throw new Error("Campaign action used outside CampaignUIProvider");
+  }
+
+  return ctx;
+}
+
+export function CampaignUIProvider({
+  campaign,
+  children,
+}: {
+  campaign: Campaign;
+  children: ReactNode;
+}) {
+  const [gift, setGift] = useState<GiftState>({
+    open: false,
+    amountCents: 5_000,
+  });
+
+  const [sponsor, setSponsor] = useState<SponsorState>({
+    open: false,
+  });
+
+  const [notice, setNotice] = useState("");
+
+  const value = useMemo<CampaignUIContextValue>(() => {
+    return {
+      campaign,
+      gift,
+      sponsor,
+      notice,
+      openGift(amountCents = gift.amountCents) {
+        setGift({ open: true, amountCents });
+        setNotice("");
+      },
+      closeGift() {
+        setGift((current) => ({ ...current, open: false }));
+      },
+      setGiftAmount(amountCents: number) {
+        setGift((current) => ({ ...current, amountCents }));
+      },
+      openSponsor(tier) {
+        setSponsor({ open: true, tier });
+        setNotice("");
+      },
+      closeSponsor() {
+        setSponsor({ open: false });
+      },
+      async shareCampaign() {
+        const shareData = {
+          title: `${campaign.teamName} — FutureFunded`,
+          text: `Support ${campaign.teamName} this season.`,
+          url: campaign.publicUrl,
+        };
+
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+            setNotice("Campaign shared. Thank you for moving it forward.");
+            return;
+          }
+
+          await navigator.clipboard.writeText(campaign.publicUrl);
+          setNotice("Campaign link copied.");
+        } catch {
+          setNotice("Share was canceled. The campaign link is still available in the share station.");
+        }
+      },
+    };
+  }, [campaign, gift, sponsor, notice]);
+
+  return (
+    <CampaignUIContext.Provider value={value}>
+      {children}
+      <GivingDrawer />
+      <SponsorModal />
+      <LiveNotice message={notice} />
+    </CampaignUIContext.Provider>
+  );
+}
+
+export function GiveButton({
+  label = "Give securely",
+  amountCents,
+  className = "ffBtn ffBtn--primary",
+}: {
+  label?: string;
+  amountCents?: number;
+  className?: string;
+}) {
+  const { openGift } = useCampaignUI();
+
+  return (
+    <button className={className} type="button" onClick={() => openGift(amountCents)}>
+      {label}
+    </button>
+  );
+}
+
+export function SponsorButton({
+  tier,
+  label = "Select tier",
+  className = "ffBtn ffBtn--dark",
+}: {
+  tier?: CampaignSponsorTier;
+  label?: string;
+  className?: string;
+}) {
+  const { openSponsor } = useCampaignUI();
+
+  return (
+    <button className={className} type="button" onClick={() => openSponsor(tier)}>
+      {label}
+    </button>
+  );
+}
+
+export function ShareCampaignButton({
+  label = "Share campaign",
+  className = "ffBtn ffBtn--light",
+}: {
+  label?: string;
+  className?: string;
+}) {
+  const { shareCampaign } = useCampaignUI();
+
+  return (
+    <button className={className} type="button" onClick={() => void shareCampaign()}>
+      {label}
+    </button>
+  );
+}
+
+function GivingDrawer() {
+  const { campaign, gift, closeGift, setGiftAmount } = useCampaignUI();
+  const amounts = campaign.impact.map((item) => item.amountCents);
+  const [email, setEmail] = useState("");
+  const [focus, setFocus] = useState("season");
+
+  function submitPreview(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
   }
 
   return (
-    <>
-      <div className="ffos-actions" aria-label="Campaign actions">
-        <button className="ffos-button ffos-button--primary" type="button" onClick={() => setDrawerOpen(true)}>
-          Give securely
-        </button>
-        <button className="ffos-button ffos-button--ghost" type="button" onClick={copyCampaignLink}>
-          {copied ? "Link copied" : "Share campaign"}
-        </button>
-      </div>
+    <div
+      className="ffDrawer"
+      data-state={gift.open ? "open" : "closed"}
+      aria-hidden={!gift.open}
+    >
+      <button className="ffDrawer__shade" type="button" onClick={closeGift} aria-label="Close giving panel" />
 
-      <div className="ffos-mobile-dock" aria-label="Mobile campaign actions">
-        <span>
-          <strong>59%</strong>
-          <small>funded</small>
-        </span>
-        <button className="ffos-button ffos-button--primary" type="button" onClick={() => setDrawerOpen(true)}>
-          Give now
-        </button>
-      </div>
-
-      {drawerOpen ? (
-        <div className="ffos-drawer" role="dialog" aria-modal="true" aria-labelledby="ffos-drawer-title">
-          <button className="ffos-drawer__scrim" type="button" aria-label="Close checkout" onClick={() => setDrawerOpen(false)} />
-          <section className="ffos-drawer__panel">
-            <div className="ffos-drawer__top">
-              <div>
-                <p className="ffos-eyebrow">Secure giving console</p>
-                <h2 id="ffos-drawer-title">Choose support for {orgName}.</h2>
-              </div>
-              <button className="ffos-icon-button" type="button" onClick={() => setDrawerOpen(false)} aria-label="Close checkout">
-                ×
-              </button>
-            </div>
-
-            <div className="ffos-amount-grid" aria-label="Donation amount">
-              {presetAmounts.map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={value === amount ? "is-active" : ""}
-                  onClick={() => setAmount(value)}
-                  aria-pressed={value === amount}
-                >
-                  <strong>${value}</strong>
-                  <span>{value === 250 ? "Travel boost" : value === 100 ? "Gym time" : value === 50 ? "Gear gap" : "Meals"}</span>
-                </button>
-              ))}
-            </div>
-
-            <label className="ffos-field">
-              <span>Receipt email</span>
-              <input type="email" placeholder="name@example.com" />
-            </label>
-
-            <div className="ffos-drawer__summary">
-              <span>Today’s gift</span>
-              <strong>${amount}</strong>
-            </div>
-
-            <a className="ffos-button ffos-button--primary ffos-button--full" href={donateUrl}>
-              Continue securely
-            </a>
-            <p className="ffos-disclaimer">
-              Prototype checkout shell. Wire this button to Stripe Checkout Sessions or Payment Element before taking live donations.
-            </p>
-          </section>
+      <aside
+        className="ffDrawer__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="giving-title"
+      >
+        <div className="ffDrawer__head">
+          <span>Secure giving preview</span>
+          <button type="button" onClick={closeGift} aria-label="Close giving panel">
+            ×
+          </button>
         </div>
-      ) : null}
-    </>
+
+        <form className="ffGivingForm" onSubmit={submitPreview}>
+          <div>
+            <p className="ffKicker">FutureFunded giving system</p>
+            <h2 id="giving-title">Choose an amount to support the season.</h2>
+            <p>
+              This V1.1 drawer is the production UX shell. Stripe gets wired after the flow,
+              copy, and data model are approved.
+            </p>
+          </div>
+
+          <div className="ffAmountGrid" aria-label="Donation amounts">
+            {amounts.map((amount) => (
+              <button
+                key={amount}
+                type="button"
+                className={amount === gift.amountCents ? "is-active" : ""}
+                onClick={() => setGiftAmount(amount)}
+              >
+                <strong>{formatMoney(amount)}</strong>
+                <span>{campaign.impact.find((item) => item.amountCents === amount)?.title}</span>
+              </button>
+            ))}
+          </div>
+
+          <label className="ffField">
+            <span>Email for receipt</span>
+            <input
+              type="email"
+              placeholder="name@example.com"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </label>
+
+          <label className="ffField">
+            <span>Support focus</span>
+            <select value={focus} onChange={(event) => setFocus(event.target.value)}>
+              <option value="season">Full season fund</option>
+              <option value="travel">Travel and meals</option>
+              <option value="gym">Gym time and practice</option>
+              <option value="gear">Gear and essentials</option>
+            </select>
+          </label>
+
+          <div className="ffGivingSummary">
+            <span>Selected amount</span>
+            <strong>{formatMoney(gift.amountCents)}</strong>
+            <small>No payment is processed in V1.1.</small>
+          </div>
+
+          <button className="ffBtn ffBtn--primary ffBtn--wide" type="submit">
+            Continue to payment wire-up
+          </button>
+        </form>
+      </aside>
+    </div>
+  );
+}
+
+function SponsorModal() {
+  const { sponsor, closeSponsor, campaign } = useCampaignUI();
+  const tier = sponsor.tier ?? campaign.sponsorTiers[1];
+
+  return (
+    <div
+      className="ffModal"
+      data-state={sponsor.open ? "open" : "closed"}
+      aria-hidden={!sponsor.open}
+    >
+      <button className="ffModal__shade" type="button" onClick={closeSponsor} aria-label="Close sponsor request" />
+
+      <section
+        className="ffModal__card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sponsor-title"
+      >
+        <div className="ffModal__head">
+          <span>Sponsor request preview</span>
+          <button type="button" onClick={closeSponsor} aria-label="Close sponsor request">
+            ×
+          </button>
+        </div>
+
+        <p className="ffKicker">{tier.eyebrow}</p>
+        <h2 id="sponsor-title">{tier.name}</h2>
+        <p>{tier.description}</p>
+
+        <div className="ffSponsorPreview">
+          <strong>{formatMoney(tier.amountCents)}</strong>
+          <span>Reviewed sponsor recognition</span>
+        </div>
+
+        <form className="ffSponsorForm">
+          <label className="ffField">
+            <span>Business or family name</span>
+            <input placeholder="Example: River City Dental" />
+          </label>
+
+          <label className="ffField">
+            <span>Contact email</span>
+            <input type="email" placeholder="sponsor@example.com" />
+          </label>
+
+          <label className="ffField">
+            <span>Recognition note</span>
+            <textarea placeholder="Tell the organizer how you want to be recognized." />
+          </label>
+
+          <button className="ffBtn ffBtn--primary ffBtn--wide" type="button">
+            Save sponsor request flow
+          </button>
+        </form>
+      </section>
+    </div>
+  );
+}
+
+function LiveNotice({ message }: { message: string }) {
+  if (!message) return null;
+
+  return (
+    <div className="ffToast" role="status">
+      {message}
+    </div>
+  );
+}
+
+export function MobileDonateDock() {
+  const { campaign } = useCampaignUI();
+
+  return (
+    <div className="ffMobileDock">
+      <div>
+        <strong>{formatMoney(campaign.raisedCents, true)}</strong>
+        <span>{campaign.progress}% funded</span>
+      </div>
+      <GiveButton label="Give now" amountCents={5_000} className="ffBtn ffBtn--primary" />
+    </div>
   );
 }
