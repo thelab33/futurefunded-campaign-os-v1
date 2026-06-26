@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  getDonationLedgerStorageStatus,
   readDonationLedgerSummary,
   readVerifiedDonationsForCampaign,
 } from "../../../../../lib/donation-ledger";
@@ -30,5 +31,6 @@ export async function GET(request: Request, context: LedgerRouteContext) {
       notAppliedToCampaignTotals: summary.notAppliedToCampaignTotals,
     },
     notAppliedToCampaignTotals: summary.notAppliedToCampaignTotals,
+    storage: getDonationLedgerStorageStatus(),
   });
 }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getDonationLedgerStorageStatus } from "../../../../../lib/donation-ledger";
 
 export const runtime = "nodejs";
 
@@ -16,5 +17,6 @@ export async function GET() {
       : stripeKey.startsWith("sk_test_")
         ? "test"
         : "missing",
+    ledgerStorage: getDonationLedgerStorageStatus(),
   });
 }
