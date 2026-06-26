@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDonationLedgerStorageStatus } from "../../../lib/donation-ledger";
+import { InternalAdminRail, InternalProductionBanner } from "../../../components/internal/InternalAdminShell";
 import {
   getInternalLedgerAccess,
   internalLedgerTokenQuery,
@@ -108,18 +109,8 @@ export default async function InternalHealthPage({
 
   return (
     <main className="ffInternalLedger">
-      <aside className="ffInternalAdminRail" aria-label="Internal admin navigation">
-        <Link href={`/internal${tokenSuffix}`}>Control room</Link>
-        <Link href={`/internal/ledger${tokenSuffix}`}>Ledger</Link>
-        <Link href={`/internal/health${tokenSuffix}`}>Health</Link>
-        <Link href="/api/stripe/webhook/health" target="_blank">
-          Health JSON
-        </Link>
-        <Link href="/api/checkout/health" target="_blank">
-          Checkout JSON
-        </Link>
-        <Link href="/c/connect-atx-elite">Campaign</Link>
-      </aside>
+      <InternalAdminRail active="health" tokenSuffix={tokenSuffix} campaignSlug="connect-atx-elite" />
+      <InternalProductionBanner access={access} storage={storage} />
 
       <section className="ffInternalLedger__hero">
         <div>

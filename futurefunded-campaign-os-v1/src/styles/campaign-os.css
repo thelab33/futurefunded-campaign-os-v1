@@ -4476,3 +4476,74 @@ img {
   }
 }
 
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3L
+   Internal Admin Production Polish
+============================================================================ */
+
+.ffInternalAdminRail a:first-child {
+  background: rgba(248, 250, 252, .88);
+  color: var(--ff-ink);
+}
+
+.ffInternalAdminRail a.is-active,
+.ffInternalAdminRail a.is-active:first-child {
+  background: var(--ff-ink);
+  color: #fff;
+  border-color: rgba(15, 23, 42, .18);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .12);
+}
+
+.ffInternalProductionBanner {
+  width: min(1180px, 100%);
+  margin: 0 auto 16px;
+  display: grid;
+  grid-template-columns: minmax(180px, .45fr) minmax(0, 1fr);
+  gap: 14px;
+  border: 1px solid rgba(245, 158, 11, .22);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(254, 243, 199, .9), transparent 16rem),
+    rgba(255,255,255,.94);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  padding: clamp(16px, 3vw, 22px);
+}
+
+.ffInternalProductionBanner span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalProductionBanner strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--ff-ink);
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: .95;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+}
+
+.ffInternalProductionBanner ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ff-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 800;
+}
+
+.ffInternalProductionBanner li + li {
+  margin-top: 5px;
+}
+
+@media (max-width: 760px) {
+  .ffInternalProductionBanner {
+    grid-template-columns: 1fr;
+  }
+}

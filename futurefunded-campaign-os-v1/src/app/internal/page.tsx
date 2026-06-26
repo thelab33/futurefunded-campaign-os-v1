@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDonationLedgerStorageStatus } from "../../lib/donation-ledger";
+import { InternalAdminRail, InternalProductionBanner } from "../../components/internal/InternalAdminShell";
 import {
   getInternalLedgerAccess,
   type InternalLedgerSearchParams,
@@ -49,6 +50,8 @@ export default async function InternalAdminPage({
 
   return (
     <main className="ffInternalLedger ffInternalHome">
+      <InternalAdminRail active="home" tokenSuffix={token} campaignSlug="connect-atx-elite" />
+      <InternalProductionBanner access={access} storage={storage} />
       <section className="ffInternalLedger__hero">
         <div>
           <p className="ffKicker">FutureFunded internal</p>
