@@ -3495,3 +3495,11 @@ img {
     font-size: 10.5px;
   }
 }
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3B
+   Webhook Signature Verification
+   Purpose:
+   - Adds verified Stripe webhook readiness without changing campaign visuals.
+   - Donation ledger persistence comes in V1.3C.
+============================================================================ */
