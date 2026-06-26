@@ -3549,3 +3549,168 @@ img {
     font-size: 10.5px;
   }
 }
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3D
+   Verified Totals Layer
+   Purpose:
+   - Combines campaign baseline totals with verified local Stripe webhook ledger.
+   - Production database mutation still comes later.
+============================================================================ */
+
+.ffVerifiedTotals {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 18px;
+  align-items: center;
+  margin-top: clamp(34px, 4.8vw, 62px);
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 4% 0%, rgba(204, 251, 241, .9), transparent 18rem),
+    radial-gradient(circle at 98% 0%, rgba(255, 237, 213, .72), transparent 18rem),
+    rgba(255,255,255,.9);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, .08);
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.ffVerifiedTotals__copy h2 {
+  margin: 4px 0 0;
+  max-width: 560px;
+  color: var(--ff-ink);
+  font-size: clamp(27px, 4vw, 48px);
+  line-height: .88;
+  letter-spacing: -.07em;
+  font-weight: 1000;
+}
+
+.ffVerifiedTotals__copy p {
+  margin: 12px 0 0;
+  max-width: 560px;
+  color: var(--ff-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+.ffVerifiedTotals__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ffVerifiedTotals__grid article {
+  min-height: 92px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 18px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  padding: 14px;
+}
+
+.ffVerifiedTotals__grid span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffVerifiedTotals__grid strong {
+  display: block;
+  margin-top: 10px;
+  color: var(--ff-ink);
+  font-size: clamp(20px, 2.8vw, 30px);
+  line-height: .92;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+}
+
+.ffVerifiedTotals__grid .is-accent {
+  border-color: rgba(4, 120, 87, .17);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(16, 185, 129, .14), transparent 9rem),
+    rgba(236, 253, 245, .88);
+}
+
+.ffVerifiedTotals__grid .is-accent strong {
+  color: #047857;
+}
+
+.ffVerifiedTotals__note {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.ffVerifiedTotals__note span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: var(--ff-pill);
+  background: rgba(255,255,255,.72);
+  color: var(--ff-muted);
+  padding: 7px 10px;
+  font-size: 10.5px;
+  font-weight: 950;
+}
+
+.ffVerifiedTotals.is-live .ffVerifiedTotals__note span:first-child {
+  border-color: rgba(4, 120, 87, .16);
+  background: rgba(236, 253, 245, .84);
+  color: #047857;
+}
+
+@media (max-width: 980px) {
+  .ffVerifiedTotals {
+    grid-template-columns: 1fr;
+  }
+
+  .ffVerifiedTotals__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ffVerifiedTotals {
+    margin-top: 28px;
+    border-radius: 22px;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .ffVerifiedTotals__copy h2 {
+    font-size: clamp(26px, 9.5vw, 38px);
+  }
+
+  .ffVerifiedTotals__copy p {
+    font-size: 11.5px;
+  }
+
+  .ffVerifiedTotals__grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .ffVerifiedTotals__grid article {
+    min-height: auto;
+    padding: 13px;
+  }
+
+  .ffVerifiedTotals__grid strong {
+    font-size: 24px;
+  }
+
+  .ffVerifiedTotals__note {
+    gap: 6px;
+  }
+
+  .ffVerifiedTotals__note span {
+    min-height: 26px;
+    font-size: 10px;
+  }
+}

@@ -10,6 +10,7 @@ import {
 } from "./CampaignActions";
 import { CampaignMediaConsole } from "./CampaignMedia";
 import { CampaignLedger } from "./CampaignLedger";
+import { CampaignVerifiedTotalsBadge } from "./CampaignVerifiedTotalsBadge";
 
 export function CampaignOS({ campaign }: { campaign: Campaign }) {
   const progressStyle = {
@@ -151,6 +152,8 @@ export function CampaignOS({ campaign }: { campaign: Campaign }) {
               ))}
             </div>
           </section>
+
+          <CampaignVerifiedTotalsBadge campaign={campaign} />
 
           <CampaignLedger campaign={campaign} />
 

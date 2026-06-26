@@ -33,7 +33,7 @@ export default async function CampaignSuccessPage({
         </p>
 
         {sessionId ? (
-          <span className="ffSuccessMeta">Stripe session received. Webhook ledger comes next.</span>
+          <span className="ffSuccessMeta">Stripe session received. Verified ledger is active.</span>
         ) : null}
 
         <div className="ffSuccessActions">
