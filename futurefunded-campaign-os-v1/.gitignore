@@ -9,3 +9,8 @@ tsconfig.tsbuildinfo
 .next/
 _futurefunded-os-backups/
 ../_futurefunded-os-backups/
+
+# Local secrets / local Next cache
+.env.local
+.env*.local
+.next-broken-*

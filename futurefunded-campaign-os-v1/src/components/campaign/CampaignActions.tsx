@@ -177,9 +177,49 @@ function GivingDrawer() {
   const amounts = campaign.impact.map((item) => item.amountCents);
   const [email, setEmail] = useState("");
   const [focus, setFocus] = useState("season");
+  const [checkoutError, setCheckoutError] = useState("");
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
 
-  function submitPreview(event: FormEvent<HTMLFormElement>) {
+  async function submitCheckout(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setCheckoutError("");
+    setCheckoutLoading(true);
+
+    try {
+      const response = await fetch("/api/checkout/session", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          campaignSlug: campaign.slug,
+          amountCents: gift.amountCents,
+          donorEmail: email,
+          supportFocus: focus,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        checkoutUrl?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !data.ok || !data.checkoutUrl) {
+        throw new Error(data.error || "Unable to start secure checkout.");
+      }
+
+      window.location.assign(data.checkoutUrl);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Unable to start secure checkout.";
+
+      setCheckoutError(message);
+    } finally {
+      setCheckoutLoading(false);
+    }
   }
 
   return (
@@ -203,13 +243,13 @@ function GivingDrawer() {
           </button>
         </div>
 
-        <form className="ffGivingForm" onSubmit={submitPreview}>
+        <form className="ffGivingForm" onSubmit={submitCheckout}>
           <div>
             <p className="ffKicker">FutureFunded giving system</p>
             <h2 id="giving-title">Choose an amount to support the season.</h2>
             <p>
-              This V1.1 drawer is the production UX shell. Stripe gets wired after the flow,
-              copy, and data model are approved.
+              Your gift opens Stripe-hosted secure checkout. FutureFunded does not
+              store card details.
             </p>
           </div>
 
@@ -250,11 +290,21 @@ function GivingDrawer() {
           <div className="ffGivingSummary">
             <span>Selected amount</span>
             <strong>{formatMoney(gift.amountCents)}</strong>
-            <small>No payment is processed in V1.1.</small>
+            <small>Stripe-hosted checkout opens next.</small>
           </div>
 
-          <button className="ffBtn ffBtn--primary ffBtn--wide" type="submit">
-            Continue to payment wire-up
+          {checkoutError ? (
+            <p className="ffPaymentError" role="alert">
+              {checkoutError}
+            </p>
+          ) : null}
+
+          <button
+            className="ffBtn ffBtn--primary ffBtn--wide"
+            type="submit"
+            disabled={checkoutLoading}
+          >
+            {checkoutLoading ? "Opening secure checkout..." : "Continue to secure checkout"}
           </button>
         </form>
       </aside>
