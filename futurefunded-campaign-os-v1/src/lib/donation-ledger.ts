@@ -154,6 +154,49 @@ function unique(values: Array<string | undefined>) {
   return [...new Set(values.filter((value): value is string => Boolean(value)))];
 }
 
+function donorDisplayNameScore(value: string) {
+  const normalized = value.trim();
+
+  if (!normalized || normalized === "Campaign supporter" || normalized === "Supporter") {
+    return 0;
+  }
+
+  if (normalized === "Anonymous supporter") {
+    return 1;
+  }
+
+  let score = 2;
+
+  if (/\s/.test(normalized)) {
+    score += 3;
+  }
+
+  if (/[A-Z]{2,}/.test(normalized)) {
+    score += 2;
+  }
+
+  if (/family|sponsor|foundation|alumni|booster|business/i.test(normalized)) {
+    score += 1;
+  }
+
+  return score;
+}
+
+function shouldUseIncomingDisplayName(existing: string, incoming: string) {
+  const existingScore = donorDisplayNameScore(existing);
+  const incomingScore = donorDisplayNameScore(incoming);
+
+  if (incomingScore === 0) {
+    return false;
+  }
+
+  if (existingScore === 0) {
+    return true;
+  }
+
+  return incomingScore > existingScore;
+}
+
 export async function upsertVerifiedDonationFromWebhook(
   preview: FutureFundedWebhookDonationPreview,
 ): Promise<VerifiedDonationUpsertResult> {
@@ -168,13 +211,20 @@ export async function upsertVerifiedDonationFromWebhook(
     if (existingIndex >= 0) {
       const existing = file.records[existingIndex];
 
+      const nextAnonymous = existing.anonymous || preview.anonymous;
+      const nextDonorDisplayName = nextAnonymous
+        ? "Anonymous supporter"
+        : shouldUseIncomingDisplayName(existing.donorDisplayName, preview.donorDisplayName)
+          ? preview.donorDisplayName
+          : existing.donorDisplayName;
+
       const nextRecord: FutureFundedDonationLedgerRecord = {
         ...existing,
         campaignSlug: preview.campaignSlug || existing.campaignSlug,
         campaignName: preview.campaignName || existing.campaignName,
         amountCents: preview.amountCents || existing.amountCents,
-        donorDisplayName: preview.donorDisplayName || existing.donorDisplayName,
-        anonymous: preview.anonymous,
+        donorDisplayName: nextDonorDisplayName,
+        anonymous: nextAnonymous,
         supportFocus: preview.supportFocus || existing.supportFocus,
         impactId: preview.impactId || existing.impactId,
         stripeSessionId: preview.stripeSessionId || existing.stripeSessionId,
