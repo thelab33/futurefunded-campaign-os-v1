@@ -14,3 +14,8 @@ _futurefunded-os-backups/
 .env.local
 .env*.local
 .next-broken-*
+
+# FutureFunded local donation ledger
+data/*.local.json
+data/*.tmp
+

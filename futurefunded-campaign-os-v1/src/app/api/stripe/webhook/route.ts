@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { upsertVerifiedDonationFromWebhook } from "../../../../lib/donation-ledger";
 import {
   donationPreviewFromCheckoutSession,
   donationPreviewFromPaymentIntent,
@@ -74,8 +75,12 @@ export async function POST(request: Request) {
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;
         const preview = donationPreviewFromCheckoutSession(event, session);
+        const ledger = await upsertVerifiedDonationFromWebhook(preview);
 
-        console.info("[FutureFunded webhook] checkout.session.completed", preview);
+        console.info("[FutureFunded webhook] checkout.session.completed", {
+          preview,
+          ledger,
+        });
 
         return json(200, {
           ok: true,
@@ -83,14 +88,19 @@ export async function POST(request: Request) {
           eventId: event.id,
           eventType: event.type,
           preview,
+          ledger,
         });
       }
 
       case "payment_intent.succeeded": {
         const paymentIntent = event.data.object as Stripe.PaymentIntent;
         const preview = donationPreviewFromPaymentIntent(event, paymentIntent);
+        const ledger = await upsertVerifiedDonationFromWebhook(preview);
 
-        console.info("[FutureFunded webhook] payment_intent.succeeded", preview);
+        console.info("[FutureFunded webhook] payment_intent.succeeded", {
+          preview,
+          ledger,
+        });
 
         return json(200, {
           ok: true,
@@ -98,6 +108,7 @@ export async function POST(request: Request) {
           eventId: event.id,
           eventType: event.type,
           preview,
+          ledger,
         });
       }
 

@@ -3503,3 +3503,49 @@ img {
    - Adds verified Stripe webhook readiness without changing campaign visuals.
    - Donation ledger persistence comes in V1.3C.
 ============================================================================ */
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3C
+   Local Donation Ledger
+   Purpose:
+   - Displays locally stored verified webhook donations.
+   - Campaign totals remain unchanged until V1.3D.
+============================================================================ */
+
+.ffLedgerStatus {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 16px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: var(--ff-pill);
+  background: rgba(255,255,255,.78);
+  color: var(--ff-muted);
+  padding: 8px 11px;
+  font-size: 11px;
+  font-weight: 950;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .055);
+}
+
+.ffLedgerStatus.is-live {
+  border-color: rgba(4, 120, 87, .16);
+  background: rgba(236, 253, 245, .88);
+  color: #047857;
+}
+
+.ffLedgerGrid article.is-verified {
+  border-color: rgba(4, 120, 87, .16);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(16, 185, 129, .12), transparent 10rem),
+    rgba(255,255,255,.9);
+}
+
+.ffLedgerGrid article.is-verified b {
+  color: #047857;
+}
+
+@media (max-width: 760px) {
+  .ffLedgerStatus {
+    margin-top: 12px;
+    font-size: 10.5px;
+  }
+}

@@ -9,6 +9,7 @@ import {
   SponsorButton,
 } from "./CampaignActions";
 import { CampaignMediaConsole } from "./CampaignMedia";
+import { CampaignLedger } from "./CampaignLedger";
 
 export function CampaignOS({ campaign }: { campaign: Campaign }) {
   const progressStyle = {
@@ -151,29 +152,7 @@ export function CampaignOS({ campaign }: { campaign: Campaign }) {
             </div>
           </section>
 
-          <section className="ffLedger ffShell" aria-labelledby="ledger-title">
-            <div className="ffSectionHead">
-              <p className="ffKicker">Verified support ledger</p>
-              <h2 id="ledger-title">Recent support, ready for verified webhooks.</h2>
-              <p>
-                V1.3 will only count gifts after Stripe confirms payment through a verified webhook.
-                This keeps campaign totals honest and donor trust protected.
-              </p>
-            </div>
-
-            <div className="ffLedgerGrid">
-              {campaign.recentSupport.map((item) => (
-                <article key={item.id}>
-                  <div>
-                    <strong>{item.anonymous ? "Anonymous supporter" : item.displayName}</strong>
-                    <span>{item.when} · {item.focus}</span>
-                  </div>
-                  <b>{formatMoney(item.amountCents)}</b>
-                  <p>{item.note}</p>
-                </article>
-              ))}
-            </div>
-          </section>
+          <CampaignLedger campaign={campaign} />
 
           <section className="ffStory ffShell" id="story" aria-labelledby="story-title">
             <article className="ffStory__copy">

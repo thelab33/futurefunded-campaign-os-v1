@@ -1,0 +1,210 @@
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import type { FutureFundedWebhookDonationPreview } from "./stripe-webhook-events";
+
+export type FutureFundedDonationLedgerRecord = {
+  id: string;
+  status: "verified";
+  createdAt: string;
+  updatedAt: string;
+  source: "stripe_webhook";
+  campaignSlug: string;
+  campaignName: string;
+  amountCents: number;
+  donorDisplayName: string;
+  anonymous: boolean;
+  supportFocus: string;
+  impactId: string;
+  stripeSessionId?: string;
+  paymentIntentId?: string;
+  stripeEventIds: string[];
+  stripeEventTypes: string[];
+};
+
+type FutureFundedDonationLedgerFile = {
+  version: 1;
+  updatedAt: string;
+  records: FutureFundedDonationLedgerRecord[];
+};
+
+export type VerifiedDonationUpsertResult = {
+  created: boolean;
+  duplicate: boolean;
+  record: FutureFundedDonationLedgerRecord;
+  totalRecords: number;
+};
+
+const LEDGER_PATH = path.join(
+  process.cwd(),
+  "data",
+  "futurefunded-donation-ledger.local.json",
+);
+
+function safeId(value: string) {
+  return value.replace(/[^a-zA-Z0-9_-]/g, "_");
+}
+
+function recordIdFromPreview(preview: FutureFundedWebhookDonationPreview) {
+  return safeId(
+    `don_${preview.paymentIntentId || preview.stripeSessionId || preview.eventId}`,
+  );
+}
+
+async function ensureLedgerDir() {
+  await fs.mkdir(path.dirname(LEDGER_PATH), { recursive: true });
+}
+
+async function readLedgerFile(): Promise<FutureFundedDonationLedgerFile> {
+  try {
+    const raw = await fs.readFile(LEDGER_PATH, "utf-8");
+    const parsed = JSON.parse(raw) as FutureFundedDonationLedgerFile;
+
+    return {
+      version: 1,
+      updatedAt: parsed.updatedAt || new Date(0).toISOString(),
+      records: Array.isArray(parsed.records) ? parsed.records : [],
+    };
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+
+    if (code !== "ENOENT") {
+      console.warn("[FutureFunded ledger] unable to read local ledger", error);
+    }
+
+    return {
+      version: 1,
+      updatedAt: new Date(0).toISOString(),
+      records: [],
+    };
+  }
+}
+
+async function writeLedgerFile(file: FutureFundedDonationLedgerFile) {
+  await ensureLedgerDir();
+
+  const nextFile: FutureFundedDonationLedgerFile = {
+    version: 1,
+    updatedAt: new Date().toISOString(),
+    records: file.records,
+  };
+
+  const tmpPath = `${LEDGER_PATH}.tmp`;
+  await fs.writeFile(tmpPath, JSON.stringify(nextFile, null, 2) + "\n", "utf-8");
+  await fs.rename(tmpPath, LEDGER_PATH);
+}
+
+function matchesPreview(
+  record: FutureFundedDonationLedgerRecord,
+  preview: FutureFundedWebhookDonationPreview,
+) {
+  const eventAlreadySeen = record.stripeEventIds.includes(preview.eventId);
+
+  const samePaymentIntent =
+    Boolean(record.paymentIntentId) &&
+    Boolean(preview.paymentIntentId) &&
+    record.paymentIntentId === preview.paymentIntentId;
+
+  const sameSession =
+    Boolean(record.stripeSessionId) &&
+    Boolean(preview.stripeSessionId) &&
+    record.stripeSessionId === preview.stripeSessionId;
+
+  return eventAlreadySeen || samePaymentIntent || sameSession;
+}
+
+function unique(values: Array<string | undefined>) {
+  return [...new Set(values.filter((value): value is string => Boolean(value)))];
+}
+
+export async function upsertVerifiedDonationFromWebhook(
+  preview: FutureFundedWebhookDonationPreview,
+): Promise<VerifiedDonationUpsertResult> {
+  const file = await readLedgerFile();
+  const now = new Date().toISOString();
+
+  const existingIndex = file.records.findIndex((record) =>
+    matchesPreview(record, preview),
+  );
+
+  if (existingIndex >= 0) {
+    const existing = file.records[existingIndex];
+
+    const nextRecord: FutureFundedDonationLedgerRecord = {
+      ...existing,
+      campaignSlug: preview.campaignSlug || existing.campaignSlug,
+      campaignName: preview.campaignName || existing.campaignName,
+      amountCents: preview.amountCents || existing.amountCents,
+      donorDisplayName: preview.donorDisplayName || existing.donorDisplayName,
+      anonymous: preview.anonymous,
+      supportFocus: preview.supportFocus || existing.supportFocus,
+      impactId: preview.impactId || existing.impactId,
+      stripeSessionId: preview.stripeSessionId || existing.stripeSessionId,
+      paymentIntentId: preview.paymentIntentId || existing.paymentIntentId,
+      stripeEventIds: unique([...existing.stripeEventIds, preview.eventId]),
+      stripeEventTypes: unique([...existing.stripeEventTypes, preview.eventType]),
+      updatedAt: now,
+    };
+
+    file.records[existingIndex] = nextRecord;
+    await writeLedgerFile(file);
+
+    return {
+      created: false,
+      duplicate: true,
+      record: nextRecord,
+      totalRecords: file.records.length,
+    };
+  }
+
+  const record: FutureFundedDonationLedgerRecord = {
+    id: recordIdFromPreview(preview),
+    status: "verified",
+    createdAt: now,
+    updatedAt: now,
+    source: "stripe_webhook",
+    campaignSlug: preview.campaignSlug,
+    campaignName: preview.campaignName,
+    amountCents: preview.amountCents,
+    donorDisplayName: preview.donorDisplayName,
+    anonymous: preview.anonymous,
+    supportFocus: preview.supportFocus,
+    impactId: preview.impactId,
+    stripeSessionId: preview.stripeSessionId,
+    paymentIntentId: preview.paymentIntentId,
+    stripeEventIds: [preview.eventId],
+    stripeEventTypes: [preview.eventType],
+  };
+
+  file.records.unshift(record);
+  await writeLedgerFile(file);
+
+  return {
+    created: true,
+    duplicate: false,
+    record,
+    totalRecords: file.records.length,
+  };
+}
+
+export async function readVerifiedDonationsForCampaign(
+  campaignSlug: string,
+  limit = 20,
+) {
+  const file = await readLedgerFile();
+
+  return file.records
+    .filter((record) => record.campaignSlug === campaignSlug)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, limit);
+}
+
+export async function readDonationLedgerSummary(campaignSlug: string) {
+  const records = await readVerifiedDonationsForCampaign(campaignSlug, 500);
+
+  return {
+    campaignSlug,
+    verifiedDonationCount: records.length,
+    verifiedTotalCents: records.reduce((sum, record) => sum + record.amountCents, 0),
+    notAppliedToCampaignTotals: true,
+  };
+}
