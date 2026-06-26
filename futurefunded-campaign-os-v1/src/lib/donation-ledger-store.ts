@@ -1,5 +1,6 @@
 import type { DonationLedgerStorageStatus, DonationLedgerStore } from "./donation-ledger";
 import { createLocalJsonDonationLedgerStore } from "./donation-ledger-local-store";
+import { createPostgresDonationLedgerStore } from "./donation-ledger-postgres-store";
 
 let cachedStore: DonationLedgerStore | null = null;
 
@@ -35,11 +36,16 @@ export function getDonationLedgerStore(): DonationLedgerStore {
   }
 
   if (isPostgresDriver(driver)) {
-    console.warn(
-      "[FutureFunded ledger] Postgres driver requested but adapter is not installed yet. Falling back to local_json.",
-    );
+    if (!databaseUrlConfigured()) {
+      console.warn(
+        "[FutureFunded ledger] Postgres driver requested but no database URL is configured. Falling back to local_json.",
+      );
 
-    cachedStore = createLocalJsonDonationLedgerStore();
+      cachedStore = createLocalJsonDonationLedgerStore();
+      return cachedStore;
+    }
+
+    cachedStore = createPostgresDonationLedgerStore();
     return cachedStore;
   }
 
@@ -54,11 +60,12 @@ export function getDonationLedgerStore(): DonationLedgerStore {
 export function getDonationLedgerStorageStatus(): DonationLedgerStorageStatus {
   const configured = configuredDriver();
   const store = getDonationLedgerStore();
+  const hasDatabaseUrl = databaseUrlConfigured();
 
   const fallbackReason =
     store.driver !== configured && !isSupportedLocalDriver(configured)
       ? isPostgresDriver(configured)
-        ? "Postgres-compatible driver requested, but the database adapter has not been installed yet."
+        ? "Postgres-compatible driver requested, but no FUTUREFUNDED_DATABASE_URL or DATABASE_URL is configured."
         : `Unsupported driver "${configured}" requested.`
       : undefined;
 
@@ -67,12 +74,14 @@ export function getDonationLedgerStorageStatus(): DonationLedgerStorageStatus {
     activeDriver: store.driver,
     storageKind: store.storageKind,
     productionReady: store.productionReady,
-    databaseUrlConfigured: databaseUrlConfigured(),
+    databaseUrlConfigured: hasDatabaseUrl,
     fallbackReason,
     notes: [
       store.description,
       "Webhook, ledger API, and verified totals use this storage seam.",
-      "Production database adapter can replace local_json without changing Stripe webhook flow.",
+      store.driver === "postgres"
+        ? "Postgres adapter is active. Local JSON is no longer the write target for this process."
+        : "Set FUTUREFUNDED_LEDGER_DRIVER=postgres with FUTUREFUNDED_DATABASE_URL to activate the database adapter.",
     ],
   };
 }
