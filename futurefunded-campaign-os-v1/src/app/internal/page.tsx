@@ -92,6 +92,12 @@ export default async function InternalAdminPage({
           <em>Identity, totals, ledger summary</em>
         </Link>
 
+        <Link href={`/internal/activity?slug=connect-atx-elite${token ? `&${token.slice(1)}` : ""}`}>
+          <span>Activity</span>
+          <strong>Timeline</strong>
+          <em>Newest verified ledger events</em>
+        </Link>
+
         <Link href="/api/stripe/webhook/health" target="_blank">
           <span>JSON</span>
           <strong>Webhook health</strong>
