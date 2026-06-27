@@ -5228,3 +5228,233 @@ img {
   }
 }
 
+/* ============================================================================
+   FutureFunded Campaign OS V1.3Q
+   Internal Admin Executive Overview
+============================================================================ */
+
+.ffInternalExecutiveHero,
+.ffInternalExecutiveGrid,
+.ffInternalExecutivePanel {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+}
+
+.ffInternalExecutiveHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .42fr);
+  gap: 16px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .72), transparent 18rem),
+    radial-gradient(circle at 0% 100%, rgba(224, 242, 254, .8), transparent 18rem),
+    rgba(255,255,255,.95);
+  box-shadow: 0 18px 54px rgba(15, 23, 42, .07);
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.ffInternalExecutiveHero h1 {
+  margin: 10px 0 12px;
+  color: var(--ff-ink);
+  font-size: clamp(48px, 8vw, 98px);
+  line-height: .84;
+  letter-spacing: -.085em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutiveHero p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.55;
+  font-weight: 760;
+}
+
+.ffInternalExecutiveHero__status {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: 220px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, .96), rgba(15, 23, 42, .82)),
+    rgba(15, 23, 42, .92);
+  color: #fff;
+  padding: 20px;
+}
+
+.ffInternalExecutiveHero__status span,
+.ffInternalExecutiveHero__status em,
+.ffInternalExecutiveGrid span,
+.ffInternalExecutiveGrid em,
+.ffInternalExecutiveLinks span,
+.ffInternalExecutiveLinks em {
+  display: block;
+  color: rgba(255,255,255,.68);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalExecutiveHero__status strong {
+  display: block;
+  margin-top: 14px;
+  color: #fff;
+  font-size: clamp(34px, 5vw, 62px);
+  line-height: .9;
+  letter-spacing: -.07em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutiveHero__status em {
+  margin-top: 12px;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.ffInternalExecutiveGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffInternalExecutiveGrid article {
+  min-height: 166px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .68), transparent 9rem),
+    rgba(255,255,255,.92);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  color: var(--ff-ink);
+  padding: 18px;
+}
+
+.ffInternalExecutiveGrid article.is-review {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(254, 243, 199, .82), transparent 9rem),
+    rgba(255,255,255,.92);
+}
+
+.ffInternalExecutiveGrid span,
+.ffInternalExecutiveGrid em,
+.ffInternalExecutiveLinks span,
+.ffInternalExecutiveLinks em {
+  color: var(--ff-muted);
+}
+
+.ffInternalExecutiveGrid strong {
+  display: block;
+  margin-top: 16px;
+  color: var(--ff-ink);
+  font-size: clamp(25px, 3vw, 40px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutiveGrid em {
+  margin-top: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.ffInternalExecutivePanel {
+  display: grid;
+  grid-template-columns: minmax(260px, .42fr) minmax(0, 1fr);
+  gap: 16px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 242, 254, .82), transparent 18rem),
+    rgba(255,255,255,.94);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.ffInternalExecutivePanel h2 {
+  margin: 8px 0 10px;
+  color: var(--ff-ink);
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: .88;
+  letter-spacing: -.075em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutivePanel p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 760;
+}
+
+.ffInternalExecutiveLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffInternalExecutiveLinks a {
+  min-height: 132px;
+  border: 1px solid rgba(15, 23, 42, .06);
+  border-radius: 22px;
+  background: rgba(248, 250, 252, .78);
+  color: var(--ff-ink);
+  padding: 16px;
+  text-decoration: none;
+}
+
+.ffInternalExecutiveLinks strong {
+  display: block;
+  margin-top: 13px;
+  color: var(--ff-ink);
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutiveLinks em {
+  margin-top: 9px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+@media (max-width: 1080px) {
+  .ffInternalExecutiveGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffInternalExecutiveHero,
+  .ffInternalExecutivePanel {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalExecutiveHero__status {
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 680px) {
+  .ffInternalExecutiveGrid,
+  .ffInternalExecutiveLinks {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalExecutiveGrid article,
+  .ffInternalExecutiveLinks a {
+    min-height: auto;
+  }
+}
+
