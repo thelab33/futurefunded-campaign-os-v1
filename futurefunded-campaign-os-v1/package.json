@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs"
+    "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
+    "launch:gate": "node scripts/release/production-launch-gate.mjs"
   },
   "dependencies": {
     "next": "latest",
