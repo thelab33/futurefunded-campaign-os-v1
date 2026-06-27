@@ -86,6 +86,12 @@ export default async function InternalAdminPage({
           <em>Safe-to-go-live checklist</em>
         </Link>
 
+        <Link href={`/internal/campaign?slug=connect-atx-elite${token ? `&${token.slice(1)}` : ""}`}>
+          <span>Campaign</span>
+          <strong>Live snapshot</strong>
+          <em>Identity, totals, ledger summary</em>
+        </Link>
+
         <Link href="/api/stripe/webhook/health" target="_blank">
           <span>JSON</span>
           <strong>Webhook health</strong>

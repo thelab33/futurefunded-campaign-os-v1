@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type InternalAdminActivePage = "home" | "ledger" | "health" | "readiness";
+type InternalAdminActivePage = "home" | "campaign" | "ledger" | "health" | "readiness";
 
 type InternalStorageStatus = {
   activeDriver: string;
@@ -55,6 +55,12 @@ export function InternalAdminRail({
     <aside className="ffInternalAdminRail" aria-label="Internal admin navigation">
       <Link href={`/internal${tokenSuffix}`} className={activeClass(active, "home")}>
         Control room
+      </Link>
+      <Link
+        href={`/internal/campaign?slug=${encodedSlug}${tokenJoin(tokenSuffix)}`}
+        className={activeClass(active, "campaign")}
+      >
+        Campaign
       </Link>
       <Link href={ledgerHref} className={activeClass(active, "ledger")}>
         Ledger
