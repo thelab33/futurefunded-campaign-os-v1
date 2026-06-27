@@ -24,3 +24,4 @@ data/_snapshots/
 data/*.corrupt-*.local.json
 data/*.corrupt-before-*.local.json
 
+.env*
