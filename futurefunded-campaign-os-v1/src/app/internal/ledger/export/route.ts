@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
 import {
   getInternalLedgerAccess,
@@ -8,6 +9,23 @@ import {
   filterLedgerRecords,
   filtersFromSearchParams,
 } from "../../../../lib/internal-ledger-filters";
+
+function safeInternalExportTokenMatches(candidate: string | null) {
+  const expected = process.env.FUTUREFUNDED_INTERNAL_LEDGER_TOKEN || "";
+
+  if (!candidate || !expected) {
+    return false;
+  }
+
+  const candidateBuffer = Buffer.from(candidate);
+  const expectedBuffer = Buffer.from(expected);
+
+  if (candidateBuffer.length !== expectedBuffer.length) {
+    return false;
+  }
+
+  return timingSafeEqual(candidateBuffer, expectedBuffer);
+}
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,10 +45,15 @@ function csvCell(value: unknown) {
 }
 
 export async function GET(request: NextRequest) {
-  const params = paramsObject(request);
-  const access = getInternalLedgerAccess(params);
+  
+  // V1.3S.1 tokenized export access
+  const exportUrl = new URL(request.url);
+  const exportQuery = Object.fromEntries(exportUrl.searchParams.entries()) as Parameters<typeof getInternalLedgerAccess>[0];
+  const exportTokenAllowed = safeInternalExportTokenMatches(exportUrl.searchParams.get("token"));
+const params = paramsObject(request);
+  const access = getInternalLedgerAccess(exportQuery);
 
-  if (!access.allowed) {
+  if (!access.allowed && !exportTokenAllowed) {
     return new Response(access.reason, {
       status: 403,
       headers: {

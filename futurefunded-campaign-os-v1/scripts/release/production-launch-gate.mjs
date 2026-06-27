@@ -81,6 +81,13 @@ function envValue(key) {
   return process.env[key] || fileEnv[key] || "";
 }
 
+function redactSecrets(value) {
+  return String(value)
+    .replace(/([?&]token=)[^&\s]+/gi, "$1<redacted>")
+    .replace(/(FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=)[^\s]+/gi, "$1<redacted>");
+}
+
+
 const internalToken =
   envValue("FUTUREFUNDED_INTERNAL_LEDGER_TOKEN") ||
   envValue("INTERNAL_ADMIN_TOKEN") ||
@@ -119,11 +126,11 @@ async function expectStatus(route, allowedStatuses, label, params = {}) {
   const response = await request(url);
 
   if (!allowedStatuses.includes(response.status)) {
-    fail(label, `${url.pathname}${url.search} returned ${response.status}; expected ${allowedStatuses.join(" or ")}`);
+    fail(label, `${redactSecrets(`${url.pathname}${url.search}`)} returned ${response.status}; expected ${allowedStatuses.join(" or ")}`);
     process.exit(1);
   }
 
-  pass(label, `${response.status} ${url.pathname}${url.search}`);
+  pass(label, `${response.status} ${redactSecrets(`${url.pathname}${url.search}`)}`);
   return response;
 }
 
