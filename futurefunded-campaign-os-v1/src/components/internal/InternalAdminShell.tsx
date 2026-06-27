@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type InternalAdminActivePage = "home" | "campaign" | "activity" | "ledger" | "health" | "readiness";
+type InternalAdminActivePage = "home" | "campaign" | "activity" | "insights" | "ledger" | "health" | "readiness";
 
 type InternalStorageStatus = {
   activeDriver: string;
@@ -67,6 +67,12 @@ export function InternalAdminRail({
         className={activeClass(active, "activity")}
       >
         Activity
+      </Link>
+      <Link
+        href={`/internal/insights?slug=${encodedSlug}${tokenJoin(tokenSuffix)}`}
+        className={activeClass(active, "insights")}
+      >
+        Insights
       </Link>
       <Link href={ledgerHref} className={activeClass(active, "ledger")}>
         Ledger
