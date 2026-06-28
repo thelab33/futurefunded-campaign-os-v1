@@ -1,0 +1,1846 @@
+{
+  "generatedAt": "2026-06-28T04:27:50.792Z",
+  "campaignUrl": "https://getfuturefunded.com/c/connect-atx-elite",
+  "successUrl": "https://getfuturefunded.com/c/connect-atx-elite/success",
+  "checks": [
+    {
+      "viewport": "mobile-390",
+      "route": "campaign",
+      "wallClockMs": 2049,
+      "performance": {
+        "domContentLoadedMs": 1266,
+        "loadEventMs": 1326,
+        "responseStartMs": 183,
+        "responseEndMs": 940,
+        "transferSize": 11048,
+        "encodedBodySize": 10748,
+        "firstContentfulPaintMs": 1316,
+        "resourceCount": 14,
+        "resourceTransferSize": 561927,
+        "resourceEncodedBodySize": 557727,
+        "largestResources": [
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "initiatorType": "img",
+            "transferSize": 387640,
+            "encodedBodySize": 387340,
+            "duration": 275
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0sazpgq0_8ya5.js",
+            "initiatorType": "script",
+            "transferSize": 72602,
+            "encodedBodySize": 72302,
+            "duration": 191
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0bbyo927_u17u.js",
+            "initiatorType": "script",
+            "transferSize": 41710,
+            "encodedBodySize": 41410,
+            "duration": 202
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0swrmpdptmke1.css",
+            "initiatorType": "link",
+            "transferSize": 14179,
+            "encodedBodySize": 13879,
+            "duration": 165
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0i5c7_i5dnxim.js",
+            "initiatorType": "script",
+            "transferSize": 13695,
+            "encodedBodySize": 13395,
+            "duration": 163
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/2myt8cij_cx8w.js",
+            "initiatorType": "script",
+            "transferSize": 11293,
+            "encodedBodySize": 10993,
+            "duration": 224
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0x9j-8_e15qw_.js",
+            "initiatorType": "link",
+            "transferSize": 6707,
+            "encodedBodySize": 6407,
+            "duration": 107
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/turbopack-0gavu7b2kh859.js",
+            "initiatorType": "script",
+            "transferSize": 4848,
+            "encodedBodySize": 4548,
+            "duration": 121
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0va668mmfzpc8.js",
+            "initiatorType": "script",
+            "transferSize": 4212,
+            "encodedBodySize": 3912,
+            "duration": 129
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0ojlfoy9liq2k.js",
+            "initiatorType": "script",
+            "transferSize": 1791,
+            "encodedBodySize": 1491,
+            "duration": 170
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "initiatorType": "img",
+            "transferSize": 947,
+            "encodedBodySize": 647,
+            "duration": 147
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "initiatorType": "img",
+            "transferSize": 869,
+            "encodedBodySize": 569,
+            "duration": 113
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "initiatorType": "img",
+            "transferSize": 746,
+            "encodedBodySize": 446,
+            "duration": 98
+          },
+          {
+            "name": "https://getfuturefunded.com/api/campaign/connect-atx-elite/ledger?limit=6",
+            "initiatorType": "fetch",
+            "transferSize": 688,
+            "encodedBodySize": 388,
+            "duration": 184
+          }
+        ]
+      },
+      "bodyMetrics": {
+        "htmlBytesApprox": 52762,
+        "bodyTextLength": 5670,
+        "domNodeCount": 491,
+        "imageCount": 10,
+        "images": [
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 336,
+            "renderedHeight": 231,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 78,
+            "renderedHeight": 54,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 78,
+            "renderedHeight": 54,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Court preparation graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 78,
+            "renderedHeight": 54,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Travel support graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 78,
+            "renderedHeight": 54,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Sponsor recognition graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 326,
+            "renderedHeight": 224,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 76,
+            "renderedHeight": 52,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 76,
+            "renderedHeight": 52,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Court preparation graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 76,
+            "renderedHeight": 52,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Travel support graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 76,
+            "renderedHeight": 52,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Sponsor recognition graphic"
+          }
+        ],
+        "scriptCount": 25,
+        "scripts": [
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/2myt8cij_cx8w.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0sazpgq0_8ya5.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0bbyo927_u17u.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/turbopack-0gavu7b2kh859.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0ojlfoy9liq2k.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0i5c7_i5dnxim.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0va668mmfzpc8.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0x9j-8_e15qw_.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          }
+        ],
+        "fontLinkCount": 2,
+        "fontLinks": [
+          {
+            "rel": "stylesheet",
+            "href": "/_next/static/chunks/0swrmpdptmke1.css",
+            "as": "",
+            "crossOrigin": ""
+          },
+          {
+            "rel": "preload",
+            "href": "/_next/static/chunks/0x9j-8_e15qw_.js",
+            "as": "script",
+            "crossOrigin": ""
+          }
+        ],
+        "scrollWidth": 390,
+        "viewportWidth": 390,
+        "horizontalOverflow": false
+      },
+      "grouped": {
+        "totalResponses": 15,
+        "totalTransferBytesByHeader": 389002,
+        "byType": {
+          "document": {
+            "count": 1,
+            "bytes": 0
+          },
+          "script": {
+            "count": 8,
+            "bytes": 0
+          },
+          "stylesheet": {
+            "count": 1,
+            "bytes": 0
+          },
+          "image": {
+            "count": 4,
+            "bytes": 389002
+          },
+          "fetch": {
+            "count": 1,
+            "bytes": 0
+          }
+        },
+        "statusCounts": {
+          "200": 15
+        }
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "hydrationErrorCount": 0,
+      "failedRequestCount": 0,
+      "badStatusResponseCount": 0,
+      "totalTransferEstimate": 572975,
+      "scriptTransferEstimate": 156858,
+      "imageTransferEstimate": 390202
+    },
+    {
+      "viewport": "mobile-390",
+      "route": "success",
+      "performance": {
+        "domContentLoadedMs": 191,
+        "loadEventMs": 237,
+        "responseStartMs": 46,
+        "firstContentfulPaintMs": 184,
+        "resourceCount": 11
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "hydrationErrorCount": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "mobile-430",
+      "route": "campaign",
+      "wallClockMs": 1176,
+      "performance": {
+        "domContentLoadedMs": 446,
+        "loadEventMs": 546,
+        "responseStartMs": 170,
+        "responseEndMs": 244,
+        "transferSize": 11048,
+        "encodedBodySize": 10748,
+        "firstContentfulPaintMs": 484,
+        "resourceCount": 14,
+        "resourceTransferSize": 561927,
+        "resourceEncodedBodySize": 557727,
+        "largestResources": [
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "initiatorType": "img",
+            "transferSize": 387640,
+            "encodedBodySize": 387340,
+            "duration": 85
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0sazpgq0_8ya5.js",
+            "initiatorType": "script",
+            "transferSize": 72602,
+            "encodedBodySize": 72302,
+            "duration": 85
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0bbyo927_u17u.js",
+            "initiatorType": "script",
+            "transferSize": 41710,
+            "encodedBodySize": 41410,
+            "duration": 86
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0swrmpdptmke1.css",
+            "initiatorType": "link",
+            "transferSize": 14179,
+            "encodedBodySize": 13879,
+            "duration": 55
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0i5c7_i5dnxim.js",
+            "initiatorType": "script",
+            "transferSize": 13695,
+            "encodedBodySize": 13395,
+            "duration": 88
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/2myt8cij_cx8w.js",
+            "initiatorType": "script",
+            "transferSize": 11293,
+            "encodedBodySize": 10993,
+            "duration": 61
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0x9j-8_e15qw_.js",
+            "initiatorType": "link",
+            "transferSize": 6707,
+            "encodedBodySize": 6407,
+            "duration": 57
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/turbopack-0gavu7b2kh859.js",
+            "initiatorType": "script",
+            "transferSize": 4848,
+            "encodedBodySize": 4548,
+            "duration": 68
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0va668mmfzpc8.js",
+            "initiatorType": "script",
+            "transferSize": 4212,
+            "encodedBodySize": 3912,
+            "duration": 63
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0ojlfoy9liq2k.js",
+            "initiatorType": "script",
+            "transferSize": 1791,
+            "encodedBodySize": 1491,
+            "duration": 70
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "initiatorType": "img",
+            "transferSize": 947,
+            "encodedBodySize": 647,
+            "duration": 54
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "initiatorType": "img",
+            "transferSize": 869,
+            "encodedBodySize": 569,
+            "duration": 57
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "initiatorType": "img",
+            "transferSize": 746,
+            "encodedBodySize": 446,
+            "duration": 56
+          },
+          {
+            "name": "https://getfuturefunded.com/api/campaign/connect-atx-elite/ledger?limit=6",
+            "initiatorType": "fetch",
+            "transferSize": 688,
+            "encodedBodySize": 388,
+            "duration": 89
+          }
+        ]
+      },
+      "bodyMetrics": {
+        "htmlBytesApprox": 52762,
+        "bodyTextLength": 5670,
+        "domNodeCount": 491,
+        "imageCount": 10,
+        "images": [
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 376,
+            "renderedHeight": 259,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 88,
+            "renderedHeight": 61,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 88,
+            "renderedHeight": 61,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Court preparation graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 88,
+            "renderedHeight": 61,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Travel support graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 88,
+            "renderedHeight": 61,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Sponsor recognition graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 366,
+            "renderedHeight": 252,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 86,
+            "renderedHeight": 59,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 86,
+            "renderedHeight": 59,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Court preparation graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 86,
+            "renderedHeight": 59,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Travel support graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 86,
+            "renderedHeight": 59,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Sponsor recognition graphic"
+          }
+        ],
+        "scriptCount": 25,
+        "scripts": [
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/2myt8cij_cx8w.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0sazpgq0_8ya5.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0bbyo927_u17u.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/turbopack-0gavu7b2kh859.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0ojlfoy9liq2k.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0i5c7_i5dnxim.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0va668mmfzpc8.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0x9j-8_e15qw_.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          }
+        ],
+        "fontLinkCount": 2,
+        "fontLinks": [
+          {
+            "rel": "stylesheet",
+            "href": "/_next/static/chunks/0swrmpdptmke1.css",
+            "as": "",
+            "crossOrigin": ""
+          },
+          {
+            "rel": "preload",
+            "href": "/_next/static/chunks/0x9j-8_e15qw_.js",
+            "as": "script",
+            "crossOrigin": ""
+          }
+        ],
+        "scrollWidth": 430,
+        "viewportWidth": 430,
+        "horizontalOverflow": false
+      },
+      "grouped": {
+        "totalResponses": 15,
+        "totalTransferBytesByHeader": 389002,
+        "byType": {
+          "document": {
+            "count": 1,
+            "bytes": 0
+          },
+          "stylesheet": {
+            "count": 1,
+            "bytes": 0
+          },
+          "script": {
+            "count": 8,
+            "bytes": 0
+          },
+          "image": {
+            "count": 4,
+            "bytes": 389002
+          },
+          "fetch": {
+            "count": 1,
+            "bytes": 0
+          }
+        },
+        "statusCounts": {
+          "200": 15
+        }
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "hydrationErrorCount": 0,
+      "failedRequestCount": 0,
+      "badStatusResponseCount": 0,
+      "totalTransferEstimate": 572975,
+      "scriptTransferEstimate": 156858,
+      "imageTransferEstimate": 390202
+    },
+    {
+      "viewport": "mobile-430",
+      "route": "success",
+      "performance": {
+        "domContentLoadedMs": 149,
+        "loadEventMs": 169,
+        "responseStartMs": 46,
+        "firstContentfulPaintMs": 144,
+        "resourceCount": 11
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "hydrationErrorCount": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "tablet-768",
+      "route": "campaign",
+      "wallClockMs": 1191,
+      "performance": {
+        "domContentLoadedMs": 482,
+        "loadEventMs": 590,
+        "responseStartMs": 175,
+        "responseEndMs": 258,
+        "transferSize": 11048,
+        "encodedBodySize": 10748,
+        "firstContentfulPaintMs": 560,
+        "resourceCount": 14,
+        "resourceTransferSize": 561927,
+        "resourceEncodedBodySize": 557727,
+        "largestResources": [
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "initiatorType": "img",
+            "transferSize": 387640,
+            "encodedBodySize": 387340,
+            "duration": 83
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0sazpgq0_8ya5.js",
+            "initiatorType": "script",
+            "transferSize": 72602,
+            "encodedBodySize": 72302,
+            "duration": 94
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0bbyo927_u17u.js",
+            "initiatorType": "script",
+            "transferSize": 41710,
+            "encodedBodySize": 41410,
+            "duration": 102
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0swrmpdptmke1.css",
+            "initiatorType": "link",
+            "transferSize": 14179,
+            "encodedBodySize": 13879,
+            "duration": 64
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0i5c7_i5dnxim.js",
+            "initiatorType": "script",
+            "transferSize": 13695,
+            "encodedBodySize": 13395,
+            "duration": 71
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/2myt8cij_cx8w.js",
+            "initiatorType": "script",
+            "transferSize": 11293,
+            "encodedBodySize": 10993,
+            "duration": 94
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0x9j-8_e15qw_.js",
+            "initiatorType": "link",
+            "transferSize": 6707,
+            "encodedBodySize": 6407,
+            "duration": 58
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/turbopack-0gavu7b2kh859.js",
+            "initiatorType": "script",
+            "transferSize": 4848,
+            "encodedBodySize": 4548,
+            "duration": 78
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0va668mmfzpc8.js",
+            "initiatorType": "script",
+            "transferSize": 4212,
+            "encodedBodySize": 3912,
+            "duration": 76
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0ojlfoy9liq2k.js",
+            "initiatorType": "script",
+            "transferSize": 1791,
+            "encodedBodySize": 1491,
+            "duration": 91
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "initiatorType": "img",
+            "transferSize": 947,
+            "encodedBodySize": 647,
+            "duration": 52
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "initiatorType": "img",
+            "transferSize": 869,
+            "encodedBodySize": 569,
+            "duration": 83
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "initiatorType": "img",
+            "transferSize": 746,
+            "encodedBodySize": 446,
+            "duration": 85
+          },
+          {
+            "name": "https://getfuturefunded.com/api/campaign/connect-atx-elite/ledger?limit=6",
+            "initiatorType": "fetch",
+            "transferSize": 688,
+            "encodedBodySize": 388,
+            "duration": 87
+          }
+        ]
+      },
+      "bodyMetrics": {
+        "htmlBytesApprox": 52762,
+        "bodyTextLength": 5658,
+        "domNodeCount": 491,
+        "imageCount": 10,
+        "images": [
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 680,
+            "renderedHeight": 467,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 163,
+            "renderedHeight": 112,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 163,
+            "renderedHeight": 112,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Court preparation graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 163,
+            "renderedHeight": 112,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Travel support graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 163,
+            "renderedHeight": 112,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Sponsor recognition graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 682,
+            "renderedHeight": 469,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 164,
+            "renderedHeight": 113,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 164,
+            "renderedHeight": 113,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Court preparation graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 164,
+            "renderedHeight": 113,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Travel support graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 164,
+            "renderedHeight": 113,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Sponsor recognition graphic"
+          }
+        ],
+        "scriptCount": 25,
+        "scripts": [
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/2myt8cij_cx8w.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0sazpgq0_8ya5.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0bbyo927_u17u.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/turbopack-0gavu7b2kh859.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0ojlfoy9liq2k.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0i5c7_i5dnxim.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0va668mmfzpc8.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0x9j-8_e15qw_.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          }
+        ],
+        "fontLinkCount": 2,
+        "fontLinks": [
+          {
+            "rel": "stylesheet",
+            "href": "/_next/static/chunks/0swrmpdptmke1.css",
+            "as": "",
+            "crossOrigin": ""
+          },
+          {
+            "rel": "preload",
+            "href": "/_next/static/chunks/0x9j-8_e15qw_.js",
+            "as": "script",
+            "crossOrigin": ""
+          }
+        ],
+        "scrollWidth": 768,
+        "viewportWidth": 768,
+        "horizontalOverflow": false
+      },
+      "grouped": {
+        "totalResponses": 15,
+        "totalTransferBytesByHeader": 389002,
+        "byType": {
+          "document": {
+            "count": 1,
+            "bytes": 0
+          },
+          "stylesheet": {
+            "count": 1,
+            "bytes": 0
+          },
+          "script": {
+            "count": 8,
+            "bytes": 0
+          },
+          "image": {
+            "count": 4,
+            "bytes": 389002
+          },
+          "fetch": {
+            "count": 1,
+            "bytes": 0
+          }
+        },
+        "statusCounts": {
+          "200": 15
+        }
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "hydrationErrorCount": 0,
+      "failedRequestCount": 0,
+      "badStatusResponseCount": 0,
+      "totalTransferEstimate": 572975,
+      "scriptTransferEstimate": 156858,
+      "imageTransferEstimate": 390202
+    },
+    {
+      "viewport": "tablet-768",
+      "route": "success",
+      "performance": {
+        "domContentLoadedMs": 179,
+        "loadEventMs": 197,
+        "responseStartMs": 48,
+        "firstContentfulPaintMs": 176,
+        "resourceCount": 11
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "hydrationErrorCount": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "campaign",
+      "wallClockMs": 1158,
+      "performance": {
+        "domContentLoadedMs": 455,
+        "loadEventMs": 558,
+        "responseStartMs": 165,
+        "responseEndMs": 222,
+        "transferSize": 11048,
+        "encodedBodySize": 10748,
+        "firstContentfulPaintMs": 552,
+        "resourceCount": 14,
+        "resourceTransferSize": 561927,
+        "resourceEncodedBodySize": 557727,
+        "largestResources": [
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "initiatorType": "img",
+            "transferSize": 387640,
+            "encodedBodySize": 387340,
+            "duration": 86
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0sazpgq0_8ya5.js",
+            "initiatorType": "script",
+            "transferSize": 72602,
+            "encodedBodySize": 72302,
+            "duration": 97
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0bbyo927_u17u.js",
+            "initiatorType": "script",
+            "transferSize": 41710,
+            "encodedBodySize": 41410,
+            "duration": 77
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0swrmpdptmke1.css",
+            "initiatorType": "link",
+            "transferSize": 14179,
+            "encodedBodySize": 13879,
+            "duration": 56
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0i5c7_i5dnxim.js",
+            "initiatorType": "script",
+            "transferSize": 13695,
+            "encodedBodySize": 13395,
+            "duration": 91
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/2myt8cij_cx8w.js",
+            "initiatorType": "script",
+            "transferSize": 11293,
+            "encodedBodySize": 10993,
+            "duration": 84
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0x9j-8_e15qw_.js",
+            "initiatorType": "link",
+            "transferSize": 6707,
+            "encodedBodySize": 6407,
+            "duration": 55
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/turbopack-0gavu7b2kh859.js",
+            "initiatorType": "script",
+            "transferSize": 4848,
+            "encodedBodySize": 4548,
+            "duration": 86
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0va668mmfzpc8.js",
+            "initiatorType": "script",
+            "transferSize": 4212,
+            "encodedBodySize": 3912,
+            "duration": 73
+          },
+          {
+            "name": "https://getfuturefunded.com/_next/static/chunks/0ojlfoy9liq2k.js",
+            "initiatorType": "script",
+            "transferSize": 1791,
+            "encodedBodySize": 1491,
+            "duration": 67
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "initiatorType": "img",
+            "transferSize": 947,
+            "encodedBodySize": 647,
+            "duration": 59
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "initiatorType": "img",
+            "transferSize": 869,
+            "encodedBodySize": 569,
+            "duration": 58
+          },
+          {
+            "name": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "initiatorType": "img",
+            "transferSize": 746,
+            "encodedBodySize": 446,
+            "duration": 56
+          },
+          {
+            "name": "https://getfuturefunded.com/api/campaign/connect-atx-elite/ledger?limit=6",
+            "initiatorType": "fetch",
+            "transferSize": 688,
+            "encodedBodySize": 388,
+            "duration": 86
+          }
+        ]
+      },
+      "bodyMetrics": {
+        "htmlBytesApprox": 52762,
+        "bodyTextLength": 5693,
+        "domNodeCount": 491,
+        "imageCount": 10,
+        "images": [
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 646,
+            "renderedHeight": 523,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 155,
+            "renderedHeight": 107,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 155,
+            "renderedHeight": 107,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Court preparation graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 155,
+            "renderedHeight": 107,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Travel support graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 155,
+            "renderedHeight": 107,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Sponsor recognition graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 669,
+            "renderedHeight": 460,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+            "width": 1600,
+            "height": 1100,
+            "renderedWidth": 160,
+            "renderedHeight": 111,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "7th Grade Gold team photo"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-prep.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 160,
+            "renderedHeight": 111,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Court preparation graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-travel.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 160,
+            "renderedHeight": 111,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Travel support graphic"
+          },
+          {
+            "src": "https://getfuturefunded.com/images/campaign/connect-atx-elite/media-sponsors.svg",
+            "width": 900,
+            "height": 620,
+            "renderedWidth": 160,
+            "renderedHeight": 111,
+            "loading": "lazy",
+            "decoding": "",
+            "alt": "Sponsor recognition graphic"
+          }
+        ],
+        "scriptCount": 25,
+        "scripts": [
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/2myt8cij_cx8w.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0sazpgq0_8ya5.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0bbyo927_u17u.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/turbopack-0gavu7b2kh859.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0ojlfoy9liq2k.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0i5c7_i5dnxim.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0va668mmfzpc8.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "https://getfuturefunded.com/_next/static/chunks/0x9j-8_e15qw_.js",
+            "async": true,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          },
+          {
+            "src": "inline",
+            "async": false,
+            "defer": false,
+            "type": ""
+          }
+        ],
+        "fontLinkCount": 2,
+        "fontLinks": [
+          {
+            "rel": "stylesheet",
+            "href": "/_next/static/chunks/0swrmpdptmke1.css",
+            "as": "",
+            "crossOrigin": ""
+          },
+          {
+            "rel": "preload",
+            "href": "/_next/static/chunks/0x9j-8_e15qw_.js",
+            "as": "script",
+            "crossOrigin": ""
+          }
+        ],
+        "scrollWidth": 1440,
+        "viewportWidth": 1440,
+        "horizontalOverflow": false
+      },
+      "grouped": {
+        "totalResponses": 15,
+        "totalTransferBytesByHeader": 389002,
+        "byType": {
+          "document": {
+            "count": 1,
+            "bytes": 0
+          },
+          "stylesheet": {
+            "count": 1,
+            "bytes": 0
+          },
+          "script": {
+            "count": 8,
+            "bytes": 0
+          },
+          "image": {
+            "count": 4,
+            "bytes": 389002
+          },
+          "fetch": {
+            "count": 1,
+            "bytes": 0
+          }
+        },
+        "statusCounts": {
+          "200": 15
+        }
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "hydrationErrorCount": 0,
+      "failedRequestCount": 0,
+      "badStatusResponseCount": 0,
+      "totalTransferEstimate": 572975,
+      "scriptTransferEstimate": 156858,
+      "imageTransferEstimate": 390202
+    },
+    {
+      "viewport": "desktop-1440",
+      "route": "success",
+      "performance": {
+        "domContentLoadedMs": 141,
+        "loadEventMs": 171,
+        "responseStartMs": 47,
+        "firstContentfulPaintMs": 144,
+        "resourceCount": 11
+      },
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "hydrationErrorCount": 0,
+      "horizontalOverflow": false
+    }
+  ],
+  "budgets": {
+    "maxTotalTransferBytes": 2500000,
+    "maxRequestCount": 120,
+    "maxScriptTransferBytes": 1250000,
+    "maxImageTransferBytes": 1200000,
+    "maxConsoleErrors": 0,
+    "maxFailedRequests": 0,
+    "maxDomContentLoadedMs": 4500,
+    "maxLoadEventMs": 7000
+  },
+  "assetChecks": [
+    {
+      "url": "https://getfuturefunded.com/og/connect-atx-elite.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "contentLength": ""
+    },
+    {
+      "url": "https://getfuturefunded.com/icon.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "contentLength": "388"
+    },
+    {
+      "url": "https://getfuturefunded.com/apple-touch-icon.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "contentLength": "402"
+    },
+    {
+      "url": "https://getfuturefunded.com/robots.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "contentLength": "93"
+    },
+    {
+      "url": "https://getfuturefunded.com/sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "contentLength": "615"
+    }
+  ]
+}
