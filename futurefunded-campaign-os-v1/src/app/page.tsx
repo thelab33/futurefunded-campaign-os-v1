@@ -2,59 +2,81 @@ import Link from "next/link";
 import styles from "./page.module.css";
 
 const campaignUrl = "/c/connect-atx-elite";
-const contactMail = "mailto:hello@getfuturefunded.com?subject=FutureFunded%20launch%20walkthrough";
+const contactMail =
+  "mailto:hello@getfuturefunded.com?subject=FutureFunded%20launch%20walkthrough";
 
-const readiness = [
-  { label: "Campaign page", detail: "Story, goal, giving path", score: "100%" },
-  { label: "Sponsor path", detail: "Packages and recognition", score: "98%" },
-  { label: "Donor confidence", detail: "Trust, proof, checkout route", score: "100%" },
-  { label: "Organizer visibility", detail: "Ledger, activity, readiness", score: "99%" },
+const commandSignals = [
+  ["Campaign story", "Ready", "100%"],
+  ["Sponsor package", "Pricing + recognition", "98%"],
+  ["Donor path", "Trust + checkout route", "100%"],
+  ["Launch follow-up", "Ledger + activity visibility", "99%"],
 ];
 
-const productCards = [
+const proofStats = [
   {
-    eyebrow: "Public campaign hub",
-    title: "A premium page families are proud to share.",
-    copy: "Replace scattered links with one campaign surface built around story, credibility, giving, sponsors, and follow-up.",
+    value: "1",
+    label: "Campaign hub",
+    copy: "One polished page instead of scattered payment links, texts, PDFs, and screenshots.",
   },
   {
-    eyebrow: "Sponsor operating layer",
-    title: "Turn vague sponsorship into clear packages.",
-    copy: "Give businesses simple tiers, recognition language, and a credible reason to support the program locally.",
+    value: "4",
+    label: "Core paths",
+    copy: "Donate, sponsor, share, and follow up from one organized fundraising surface.",
+  },
+  {
+    value: "24/7",
+    label: "Mobile access",
+    copy: "Families, donors, and sponsors can understand the ask from any device.",
+  },
+  {
+    value: "OS",
+    label: "Operational layer",
+    copy: "A front door, sponsor system, donor journey, and readiness workflow in one product.",
+  },
+];
+
+const problems = [
+  {
+    title: "Fundraisers look improvised.",
+    copy: "Most community campaigns rely on disconnected links, unclear asks, and screenshots that make sponsors hesitate.",
+  },
+  {
+    title: "Sponsors need a real package.",
+    copy: "Businesses want to know what they are supporting, how they will be recognized, and why it matters locally.",
+  },
+  {
+    title: "Families need language that works.",
+    copy: "A campaign has to be easy to explain before it gets shared in texts, group chats, emails, and QR codes.",
+  },
+];
+
+const platformModules = [
+  {
+    eyebrow: "Public campaign hub",
+    title: "A premium campaign page donors can trust.",
+    copy: "Show the story, goal, impact, proof, sponsor path, and giving flow in one clean mobile-first experience.",
+  },
+  {
+    eyebrow: "Sponsor marketplace",
+    title: "Packages with pricing, fit, and outcome.",
+    copy: "Turn vague sponsorship asks into clear tiers with recognition language and approval-friendly positioning.",
   },
   {
     eyebrow: "Organizer command center",
-    title: "Know what is ready before launch day.",
-    copy: "Track launch posture, donation activity, sponsor movement, and campaign readiness without digging through disconnected tools.",
+    title: "Launch posture without scattered tools.",
+    copy: "Give campaign owners the confidence to understand readiness, activity, ledger movement, and follow-up.",
   },
   {
-    eyebrow: "Donor trust system",
-    title: "Make the next step obvious.",
-    copy: "Use strong hierarchy, transparent impact language, mobile-first CTAs, and checkout-ready flows to reduce donor hesitation.",
+    eyebrow: "Share system",
+    title: "One link families can confidently send.",
+    copy: "Give supporters a polished page, clear language, and a credible reason to share the campaign.",
   },
 ];
 
-const launchSteps = [
-  {
-    step: "01",
-    title: "Package the campaign",
-    copy: "Shape the goal, story, team context, sponsor ask, and launch message into one polished system.",
-  },
-  {
-    step: "02",
-    title: "Publish the trust layer",
-    copy: "Show proof, impact, recognition, secure giving language, and share-ready content in one place.",
-  },
-  {
-    step: "03",
-    title: "Route donors and sponsors",
-    copy: "Give families a simple donor path and businesses a clear sponsorship path without confusing the ask.",
-  },
-  {
-    step: "04",
-    title: "Track launch momentum",
-    copy: "Keep organizers close to activity, receipts, sponsor follow-up, and readiness signals after launch.",
-  },
+const liveMetrics = [
+  ["Raised", "$11,850"],
+  ["Funded", "59%"],
+  ["Still needed", "$8,150"],
 ];
 
 const sponsorTiers = [
@@ -63,17 +85,16 @@ const sponsorTiers = [
     title: "Local Partner",
     price: "$250+",
     fit: "Families, small businesses, and neighborhood supporters",
-    copy: "Entry-level recognition for supporters who want to help the campaign look active, local, and community-backed.",
     outcome: "Public thank-you placement with simple follow-up language.",
     items: ["Campaign recognition", "Supporter-facing thank you", "Simple sponsor follow-up"],
     cta: "Review option",
+    featured: false,
   },
   {
     label: "Featured",
     title: "Featured Sponsor",
     price: "$500+",
-    fit: "Local brands that want a visible community tie-in",
-    copy: "Higher-visibility placement for businesses that want a stronger connection to the program and a clearer sponsor story.",
+    fit: "Local brands that want visible community connection",
     outcome: "Featured placement, stronger recognition, and sponsor-ready positioning.",
     items: ["Featured sponsor card", "Campaign-page recognition", "Local sponsor CTA"],
     cta: "Explore package",
@@ -84,25 +105,60 @@ const sponsorTiers = [
     title: "Season Partner",
     price: "$1,000+",
     fit: "Larger partners, annual programs, or multi-team campaigns",
-    copy: "Premium support path for organizations that want season-level visibility and a more formal approval-friendly summary.",
     outcome: "Season-level positioning with custom recognition language.",
     items: ["Season-level positioning", "Custom recognition language", "Approval-friendly summary"],
     cta: "Discuss fit",
+    featured: false,
   },
 ];
 
-const audiencePaths = [
-  ["Teams", "Launch a credible fundraiser for team fees, travel, tournaments, uniforms, meals, and season needs."],
-  ["Schools", "Give administrators and families a polished way to support clubs, activities, athletics, and student groups."],
+const workflowSteps = [
+  {
+    step: "01",
+    title: "Package the campaign",
+    copy: "Shape the goal, story, audience, sponsor ask, and urgency into a clear public-ready campaign.",
+  },
+  {
+    step: "02",
+    title: "Publish the trust layer",
+    copy: "Give donors and sponsors the proof, impact language, recognition path, and secure next step.",
+  },
+  {
+    step: "03",
+    title: "Route every supporter",
+    copy: "Move families, sponsors, donors, and organizers into the right action without confusing the ask.",
+  },
+  {
+    step: "04",
+    title: "Track launch momentum",
+    copy: "Keep activity, receipts, sponsor follow-up, and readiness signals organized after the link goes out.",
+  },
+];
+
+const audiences = [
+  ["Teams", "Fund travel, tournaments, uniforms, gym time, meals, and season needs with a credible public page."],
+  ["Schools", "Give administrators and families a polished way to support clubs, athletics, activities, and student groups."],
   ["Nonprofits", "Turn mission, proof, giving, and sponsor support into one organized campaign experience."],
-  ["Sponsors", "Show businesses exactly how support is recognized and why the campaign matters locally."],
+  ["Sponsors", "Show businesses how support is recognized and why the campaign matters locally."],
 ];
 
 const faqs = [
-  ["Is FutureFunded only for sports teams?", "No. It is built for teams, schools, clubs, nonprofits, youth programs, and community campaigns."],
-  ["Can sponsors support through the platform?", "Yes. Campaigns can present sponsor tiers, recognition language, and clear sponsor paths."],
-  ["Does it replace a donation link?", "It replaces a lonely payment link with a full campaign experience: story, trust, sponsor paths, share tools, and operational follow-up."],
-  ["Is the public page appropriate for families and sponsors?", "Yes. The page is designed to feel credible, mobile-first, and easy to understand before someone gives or shares."],
+  [
+    "Is FutureFunded only for sports teams?",
+    "No. FutureFunded is designed for youth teams, schools, clubs, nonprofits, community programs, and local campaigns.",
+  ],
+  [
+    "Can sponsors support through the platform?",
+    "Yes. Campaigns can present sponsor tiers, pricing, recognition language, and a clear path for businesses to participate.",
+  ],
+  [
+    "Does this replace a donation link?",
+    "It replaces a lonely payment link with a full campaign experience: story, trust, sponsor paths, share tools, and follow-up.",
+  ],
+  [
+    "Is the page appropriate for families and sponsors?",
+    "Yes. The homepage and campaign experience are designed to feel credible, mobile-first, and easy to understand before someone gives or shares.",
+  ],
 ];
 
 export default function Home() {
@@ -120,66 +176,78 @@ export default function Home() {
 
           <nav aria-label="Primary navigation" className={styles.navLinks}>
             <a href="#platform">Platform</a>
+            <a href="#campaigns">Campaigns</a>
             <a href="#sponsors">Sponsors</a>
             <a href="#workflow">Workflow</a>
             <Link href={campaignUrl}>Demo</Link>
           </nav>
 
           <div className={styles.navActions}>
-            <a className={styles.navGhost} href="#handoff">Contact</a>
-            <Link className={styles.navCta} href={campaignUrl}>Live demo</Link>
+            <a className={styles.navGhost} href="#walkthrough">
+              Contact
+            </a>
+            <Link className={styles.navCta} href={campaignUrl}>
+              Live demo
+            </Link>
           </div>
         </header>
 
-        <div className={styles.heroGrid}>
+        <div className={styles.heroShell}>
           <div className={styles.heroCopy}>
-            <p className={styles.kicker}>Premium fundraising platform</p>
-            <h1>Launch fundraising campaigns people trust.</h1>
-            <p className={styles.lede}>
-              FutureFunded helps teams, schools, clubs, and nonprofits turn fundraising into a polished campaign system with sponsor pathways, donor confidence, and operational clarity.
+            <p className={styles.kicker}>Premium fundraising operating system</p>
+            <h1>Turn community fundraising into a launch-ready campaign.</h1>
+            <p className={styles.heroLead}>
+              FutureFunded helps teams, schools, clubs, and nonprofits replace scattered donation links with polished campaign pages, sponsor packages, donor trust, and organizer visibility.
             </p>
 
             <div className={styles.heroActions}>
-              <Link className={styles.primaryButton} href={campaignUrl}>View live campaign</Link>
-              <a className={styles.secondaryButton} href="#platform">See platform</a>
-              <a className={styles.textButton} href="#handoff">Book walkthrough</a>
+              <Link className={styles.primaryButton} href={campaignUrl}>
+                View live campaign
+              </Link>
+              <a className={styles.secondaryButton} href="#platform">
+                See platform system
+              </a>
+              <a className={styles.textButton} href="#walkthrough">
+                Book walkthrough
+              </a>
             </div>
 
-            <div className={styles.trustRail} aria-label="Platform trust signals">
+            <div className={styles.trustChips} aria-label="FutureFunded trust signals">
               <span>Secure checkout path</span>
-              <span>Sponsor-ready pages</span>
+              <span>Sponsor-ready packages</span>
               <span>Mobile-first donor UX</span>
             </div>
           </div>
 
-          <aside className={styles.commandCard} aria-label="FutureFunded campaign operating system preview">
+          <aside className={styles.commandPanel} aria-label="Campaign OS product preview">
+            <div className={styles.commandGlow} />
             <div className={styles.commandTop}>
               <span>Campaign OS</span>
-              <strong>One operating layer for launch, giving, sponsors, and follow-up.</strong>
+              <strong>One system for launch, giving, sponsorship, and follow-up.</strong>
             </div>
 
-            <div className={styles.scoreCard}>
+            <div className={styles.commandStatus}>
               <div>
                 <span>Launch readiness</span>
                 <strong>99%</strong>
               </div>
-              <p>Public page, sponsor path, donor journey, and organizer visibility are aligned before the link goes out.</p>
+              <p>Story, sponsor path, donor journey, and organizer visibility are aligned before the link goes out.</p>
             </div>
 
-            <div className={styles.progressStack}>
-              {readiness.map((item) => (
-                <div className={styles.progressItem} key={item.label}>
+            <div className={styles.commandMeters}>
+              {commandSignals.map(([label, detail, value]) => (
+                <div className={styles.meterItem} key={label}>
                   <div>
-                    <strong>{item.label}</strong>
-                    <small>{item.detail}</small>
+                    <strong>{label}</strong>
+                    <small>{detail}</small>
                   </div>
-                  <span>{item.score}</span>
-                  <i style={{ inlineSize: item.score }} />
+                  <span>{value}</span>
+                  <i style={{ inlineSize: value }} />
                 </div>
               ))}
             </div>
 
-            <div className={styles.commandGrid}>
+            <div className={styles.commandBoard}>
               <div>
                 <span>Donor</span>
                 <strong>Clear next step</strong>
@@ -204,52 +272,55 @@ export default function Home() {
           </aside>
         </div>
 
-        <div className={styles.proofStrip} aria-label="FutureFunded positioning">
-          <div className={styles.proofLead}>
-            <strong>Built for organizers who need fundraising to look credible.</strong>
-            <span>Families, directors, sponsors, and administrators need clarity before they commit.</span>
-          </div>
-          <div>
-            <strong>1</strong>
-            <span>Campaign hub instead of scattered links.</span>
-          </div>
-          <div>
-            <strong>24/7</strong>
-            <span>Mobile-ready access for supporters.</span>
-          </div>
-          <div>
-            <strong>4</strong>
-            <span>Core flows: donate, sponsor, share, follow up.</span>
-          </div>
+        <div className={styles.proofBar}>
+          {proofStats.map((item, index) => (
+            <article className={index === 0 ? styles.proofLead : ""} key={item.label}>
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+              <p>{item.copy}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className={styles.section} id="platform">
+      <section className={`${styles.section} ${styles.problemSection}`}>
         <div className={styles.sectionHeader}>
-          <p className={styles.kicker}>Platform architecture</p>
-          <h2>A fundraising operating system, not another donation button.</h2>
+          <p className={styles.kicker}>Why this exists</p>
+          <h2>Most fundraisers lose trust before the first click.</h2>
           <p>
-            FutureFunded turns grassroots fundraising into a coherent product surface: campaign page, sponsor marketplace, donor path, share system, and organizer workflow.
+            FutureFunded gives organizers a product-quality way to explain the need, present the ask, route supporters, and make sponsors feel confident.
           </p>
         </div>
 
+        <div className={styles.problemGrid}>
+          {problems.map((item) => (
+            <article className={styles.problemCard} key={item.title}>
+              <span />
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.platformSection}`} id="platform">
         <div className={styles.platformGrid}>
-          <article className={styles.darkPanel}>
-            <span>System of record</span>
-            <h3>Every campaign starts with operational clarity.</h3>
+          <article className={styles.darkFeature}>
+            <p className={styles.kickerDark}>Platform architecture</p>
+            <h2>A fundraising operating system, not another donation button.</h2>
             <p>
-              A strong campaign should explain the need, show the goal, guide supporters, and give sponsors a credible path to participate.
+              The platform brings the public campaign, sponsor ask, donor path, share motion, and organizer workflow into one coherent launch surface.
             </p>
-            <ul>
-              <li>Campaign story, goal, proof, and giving path</li>
-              <li>Sponsor tiers, recognition, and approval language</li>
-              <li>Share prompts, QR-ready messaging, and follow-up</li>
+            <ul className={styles.featureList}>
+              <li>Campaign page: story, goal, proof, media, giving path</li>
+              <li>Sponsor system: tiers, pricing, recognition, approval language</li>
+              <li>Organizer workflow: readiness, activity, ledger movement, follow-up</li>
             </ul>
           </article>
 
-          <div className={styles.productGrid}>
-            {productCards.map((item) => (
-              <article className={styles.productCard} key={item.title}>
+          <div className={styles.moduleGrid}>
+            {platformModules.map((item) => (
+              <article className={styles.moduleCard} key={item.title}>
                 <span>{item.eyebrow}</span>
                 <h3>{item.title}</h3>
                 <p>{item.copy}</p>
@@ -259,7 +330,52 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.workflow} id="workflow">
+      <section className={`${styles.section} ${styles.liveSection}`} id="campaigns">
+        <div className={styles.livePanel}>
+          <div className={styles.liveCopy}>
+            <p className={styles.kicker}>Live campaign surface</p>
+            <h2>Built around the page donors actually see.</h2>
+            <p>
+              The public campaign page is the flagship surface: it has to feel credible to families, clear to sponsors, and simple for donors on mobile.
+            </p>
+            <div className={styles.liveMetrics}>
+              {liveMetrics.map(([label, value]) => (
+                <div key={label}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.miniCampaign} aria-label="Campaign preview card">
+            <div className={styles.campaignHeader}>
+              <span>Live season pulse</span>
+              <strong>Families are helping close the gap.</strong>
+              <p>The next wave protects the schedule so athletes can show up prepared, supported, and focused.</p>
+            </div>
+            <div className={styles.campaignMeter}>
+              <i />
+            </div>
+            <div className={styles.campaignImpact}>
+              <div>
+                <strong>$11,850</strong>
+                <span>raised so far</span>
+              </div>
+              <div>
+                <strong>$8,150</strong>
+                <span>still needed</span>
+              </div>
+              <div>
+                <strong>59%</strong>
+                <span>funded</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.workflow}`} id="workflow">
         <div className={styles.workflowInner}>
           <p className={styles.kickerDark}>Launch workflow</p>
           <h2>From rough fundraiser to public-ready campaign.</h2>
@@ -267,9 +383,9 @@ export default function Home() {
             FutureFunded is designed around the real handoff between organizers, families, sponsors, and donors.
           </p>
 
-          <div className={styles.steps}>
-            {launchSteps.map((item) => (
-              <article key={item.step}>
+          <div className={styles.stepGrid}>
+            {workflowSteps.map((item) => (
+              <article className={styles.stepCard} key={item.step}>
                 <span>{item.step}</span>
                 <strong>{item.title}</strong>
                 <p>{item.copy}</p>
@@ -279,67 +395,70 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.section} id="sponsors">
-        <div className={styles.marketGrid}>
-          <div className={styles.marketIntro}>
-            <div>
-              <p className={styles.kicker}>Sponsor marketplace</p>
-              <h2>Make sponsorship easy to understand and approve.</h2>
-              <p>
-                Sponsorship should feel clear, respectful, and easy to support. FutureFunded turns partner asks into defined packages with value, recognition, and approval-friendly context.
-              </p>
-            </div>
-
-            <div className={styles.marketProof} aria-label="Sponsor marketplace proof points">
-              <span>Local-business friendly</span>
-              <span>Recognition-first packages</span>
-              <span>Approval-ready language</span>
-            </div>
+      <section className={`${styles.section} ${styles.sponsorSection}`} id="sponsors">
+        <div className={styles.sponsorIntro}>
+          <div>
+            <p className={styles.kicker}>Sponsor marketplace</p>
+            <h2>Make sponsorship easy to understand and approve.</h2>
+            <p>
+              FutureFunded turns sponsor asks into defined packages with pricing, best-fit context, recognition value, and approval-friendly language.
+            </p>
           </div>
 
-          <div className={styles.sponsorDeck}>
-            {sponsorTiers.map((tier) => (
-              <article
-                className={`${styles.sponsorCard} ${tier.featured ? styles.featuredSponsor : ""}`}
-                key={tier.title}
-              >
+          <div className={styles.sponsorPills} aria-label="Sponsor system proof points">
+            <span>Local-business friendly</span>
+            <span>Recognition-first packages</span>
+            <span>Approval-ready language</span>
+          </div>
+        </div>
+
+        <div className={styles.sponsorDeck}>
+          {sponsorTiers.map((tier) => (
+            <article
+              className={`${styles.sponsorCard} ${tier.featured ? styles.featuredSponsor : ""}`}
+              key={tier.title}
+            >
+              <div className={styles.tierHead}>
                 <span>{tier.label}</span>
                 <h3>{tier.title}</h3>
+              </div>
 
-                <div className={styles.sponsorPriceRow}>
-                  <strong>{tier.price}</strong>
-                  <small>{tier.fit}</small>
-                </div>
+              <div className={styles.tierPrice}>
+                <strong>{tier.price}</strong>
+                <small>{tier.fit}</small>
+              </div>
 
-                <p>{tier.copy}</p>
+              <div className={styles.tierOutcome}>
+                <span>Best outcome</span>
+                <strong>{tier.outcome}</strong>
+              </div>
 
-                <div className={styles.sponsorMeta}>
-                  <span>Best outcome</span>
-                  <strong>{tier.outcome}</strong>
-                </div>
+              <ul className={styles.tierList}>
+                {tier.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
 
-                <ul>
-                  {tier.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <a href="#handoff">{tier.cta}</a>
-              </article>
-            ))}
-          </div>
+              <a className={styles.tierCta} href="#walkthrough">
+                {tier.cta}
+              </a>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className={styles.section}>
-        <div className={styles.centerHeader}>
+      <section className={`${styles.section} ${styles.audienceSection}`}>
+        <div className={styles.sectionHeader}>
           <p className={styles.kicker}>Built for the fundraising ecosystem</p>
           <h2>Every stakeholder gets a clearer path.</h2>
-          <p>The platform is structured for the people who decide, give, approve, share, and manage the campaign.</p>
+          <p>
+            The platform is structured for the people who decide, give, approve, share, and manage the campaign.
+          </p>
         </div>
 
-        <div className={styles.pathGrid}>
-          {audiencePaths.map(([title, copy]) => (
-            <article key={title}>
+        <div className={styles.audienceGrid}>
+          {audiences.map(([title, copy]) => (
+            <article className={styles.audienceCard} key={title}>
               <span>{title.slice(0, 2).toUpperCase()}</span>
               <h3>{title}</h3>
               <p>{copy}</p>
@@ -348,66 +467,86 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.walkthrough} id="handoff">
+      <section className={styles.walkthrough} id="walkthrough">
         <div className={styles.walkthroughPanel}>
           <p className={styles.kickerDark}>Private walkthrough</p>
           <h2>See how FutureFunded turns fundraising into a launch-ready system.</h2>
           <p>
-            Bring a campaign goal, team or organization name, and the type of support you need. We will walk through the public campaign page, sponsor flow, donor path, and launch plan.
+            Bring a campaign goal, team or organization name, and the type of support you need. We will walk through the public page, sponsor flow, donor path, and launch plan.
           </p>
 
-          <div className={styles.handoffPills} aria-label="Walkthrough agenda">
+          <div className={styles.agendaPills} aria-label="Walkthrough agenda">
             <span>Campaign story</span>
-            <span>Sponsor path</span>
+            <span>Sponsor package</span>
             <span>Donor trust</span>
             <span>Launch checklist</span>
           </div>
 
           <div className={styles.heroActions}>
-            <Link className={styles.primaryButton} href={campaignUrl}>View live campaign</Link>
-            <a className={styles.darkButton} href={contactMail}>Ask about sponsorship</a>
+            <Link className={styles.primaryButton} href={campaignUrl}>
+              View live campaign
+            </Link>
+            <a className={styles.darkButton} href={contactMail}>
+              Ask about sponsorship
+            </a>
           </div>
         </div>
 
-        <form className={styles.contactCard}>
+        <form className={styles.intakeCard}>
           <div className={styles.contactHeader}>
             <span>Launch intake</span>
             <h3>Tell us what you are raising for.</h3>
             <p>Use this as the first step toward a polished public campaign and sponsor-ready launch plan.</p>
           </div>
 
-          <div>
+          <div className={styles.field}>
             <label htmlFor="name">Name</label>
             <input id="name" name="name" placeholder="Your name" />
           </div>
-          <div>
+
+          <div className={styles.field}>
             <label htmlFor="email">Email</label>
             <input id="email" name="email" type="email" placeholder="you@example.com" />
           </div>
-          <div>
+
+          <div className={styles.field}>
             <label htmlFor="org">Organization</label>
             <input id="org" name="org" placeholder="Team, school, club, nonprofit" />
           </div>
-          <div>
+
+          <div className={styles.field}>
             <label htmlFor="timeline">Launch timeline</label>
             <select id="timeline" name="timeline" defaultValue="">
-              <option value="" disabled>Select one</option>
+              <option value="" disabled>
+                Select one
+              </option>
               <option>This week</option>
               <option>This month</option>
               <option>Planning ahead</option>
             </select>
           </div>
-          <label className={styles.fullField} htmlFor="details">
-            What are you trying to fund?
-            <textarea id="details" name="details" placeholder="Tell us about the campaign, sponsor needs, launch date, or platform goals." />
-          </label>
-          <a className={styles.formButton} href={contactMail}>Get launch support</a>
-          <p>Sponsor-safe language, public campaign credibility, and secure payment flow are handled as one launch experience.</p>
+
+          <div className={`${styles.field} ${styles.fullField}`}>
+            <label htmlFor="details">What are you trying to fund?</label>
+            <textarea
+              id="details"
+              name="details"
+              placeholder="Tell us about the campaign, sponsor needs, launch date, or platform goals."
+            />
+          </div>
+
+          <a className={styles.formButton} href={contactMail}>
+            Get launch support
+          </a>
+
+          <p>
+            Sponsor-safe language, public campaign credibility, and secure payment flow are handled as one launch experience.
+          </p>
         </form>
       </section>
 
-      <section className={styles.section}>
-        <div className={styles.centerHeader}>
+      <section className={`${styles.section} ${styles.faqSection}`}>
+        <div className={styles.sectionHeader}>
           <p className={styles.kicker}>Buyer confidence</p>
           <h2>Questions teams, schools, sponsors, and organizers ask before launch.</h2>
         </div>
@@ -429,15 +568,21 @@ export default function Home() {
           <p>
             FutureFunded helps organizers replace scattered links with polished fundraising experiences families, donors, sponsors, and administrators can understand quickly.
           </p>
+
           <div className={styles.ctaProof} aria-label="Launch package includes">
             <span>Campaign page</span>
             <span>Sponsor package</span>
             <span>Donor path</span>
           </div>
         </div>
-        <div>
-          <Link className={styles.primaryButton} href={campaignUrl}>View live campaign</Link>
-          <a className={styles.darkButton} href="#handoff">Book walkthrough</a>
+
+        <div className={styles.finalActions}>
+          <Link className={styles.primaryButton} href={campaignUrl}>
+            View live campaign
+          </Link>
+          <a className={styles.darkButton} href="#walkthrough">
+            Book walkthrough
+          </a>
         </div>
       </section>
 
@@ -449,10 +594,11 @@ export default function Home() {
             <small>Premium fundraising infrastructure for teams, schools, clubs, nonprofits, and community programs.</small>
           </span>
         </Link>
+
         <nav aria-label="Footer navigation">
           <a href="#platform">Platform</a>
           <Link href={campaignUrl}>Live example</Link>
-          <a href="#handoff">Contact</a>
+          <a href="#walkthrough">Contact</a>
           <a href="#">Privacy</a>
           <a href="#">Terms</a>
           <a href="#">Refund policy</a>
