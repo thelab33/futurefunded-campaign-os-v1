@@ -61,14 +61,20 @@ const sponsorTiers = [
   {
     label: "Community",
     title: "Local Partner",
-    copy: "Entry-level recognition for families, small businesses, and community supporters.",
+    price: "$250+",
+    fit: "Families, small businesses, and neighborhood supporters",
+    copy: "Entry-level recognition for supporters who want to help the campaign look active, local, and community-backed.",
+    outcome: "Public thank-you placement with simple follow-up language.",
     items: ["Campaign recognition", "Supporter-facing thank you", "Simple sponsor follow-up"],
     cta: "Review option",
   },
   {
     label: "Featured",
     title: "Featured Sponsor",
-    copy: "High-visibility placement for businesses that want a stronger connection to the program.",
+    price: "$500+",
+    fit: "Local brands that want a visible community tie-in",
+    copy: "Higher-visibility placement for businesses that want a stronger connection to the program and a clearer sponsor story.",
+    outcome: "Featured placement, stronger recognition, and sponsor-ready positioning.",
     items: ["Featured sponsor card", "Campaign-page recognition", "Local sponsor CTA"],
     cta: "Explore package",
     featured: true,
@@ -76,7 +82,10 @@ const sponsorTiers = [
   {
     label: "Season",
     title: "Season Partner",
-    copy: "Premium support path for larger partners, annual programs, or multi-team campaigns.",
+    price: "$1,000+",
+    fit: "Larger partners, annual programs, or multi-team campaigns",
+    copy: "Premium support path for organizations that want season-level visibility and a more formal approval-friendly summary.",
+    outcome: "Season-level positioning with custom recognition language.",
     items: ["Season-level positioning", "Custom recognition language", "Approval-friendly summary"],
     cta: "Discuss fit",
   },
@@ -272,30 +281,52 @@ export default function Home() {
 
       <section className={styles.section} id="sponsors">
         <div className={styles.marketGrid}>
-          <div className={styles.sectionHeaderLeft}>
-            <p className={styles.kicker}>Sponsor marketplace</p>
-            <h2>Make sponsorship easy to understand and approve.</h2>
-            <p>
-              Sponsorship should feel clear, respectful, and easy to support. FutureFunded helps organizations present partner opportunities with defined value and clean recognition expectations.
-            </p>
+          <div className={styles.marketIntro}>
+            <div>
+              <p className={styles.kicker}>Sponsor marketplace</p>
+              <h2>Make sponsorship easy to understand and approve.</h2>
+              <p>
+                Sponsorship should feel clear, respectful, and easy to support. FutureFunded turns partner asks into defined packages with value, recognition, and approval-friendly context.
+              </p>
+            </div>
+
+            <div className={styles.marketProof} aria-label="Sponsor marketplace proof points">
+              <span>Local-business friendly</span>
+              <span>Recognition-first packages</span>
+              <span>Approval-ready language</span>
+            </div>
           </div>
 
-          {sponsorTiers.map((tier) => (
-            <article
-              className={`${styles.sponsorCard} ${tier.featured ? styles.featuredSponsor : ""}`}
-              key={tier.title}
-            >
-              <span>{tier.label}</span>
-              <h3>{tier.title}</h3>
-              <p>{tier.copy}</p>
-              <ul>
-                {tier.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <a href="#handoff">{tier.cta}</a>
-            </article>
-          ))}
+          <div className={styles.sponsorDeck}>
+            {sponsorTiers.map((tier) => (
+              <article
+                className={`${styles.sponsorCard} ${tier.featured ? styles.featuredSponsor : ""}`}
+                key={tier.title}
+              >
+                <span>{tier.label}</span>
+                <h3>{tier.title}</h3>
+
+                <div className={styles.sponsorPriceRow}>
+                  <strong>{tier.price}</strong>
+                  <small>{tier.fit}</small>
+                </div>
+
+                <p>{tier.copy}</p>
+
+                <div className={styles.sponsorMeta}>
+                  <span>Best outcome</span>
+                  <strong>{tier.outcome}</strong>
+                </div>
+
+                <ul>
+                  {tier.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <a href="#handoff">{tier.cta}</a>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -324,6 +355,14 @@ export default function Home() {
           <p>
             Bring a campaign goal, team or organization name, and the type of support you need. We will walk through the public campaign page, sponsor flow, donor path, and launch plan.
           </p>
+
+          <div className={styles.handoffPills} aria-label="Walkthrough agenda">
+            <span>Campaign story</span>
+            <span>Sponsor path</span>
+            <span>Donor trust</span>
+            <span>Launch checklist</span>
+          </div>
+
           <div className={styles.heroActions}>
             <Link className={styles.primaryButton} href={campaignUrl}>View live campaign</Link>
             <a className={styles.darkButton} href={contactMail}>Ask about sponsorship</a>
@@ -331,6 +370,12 @@ export default function Home() {
         </div>
 
         <form className={styles.contactCard}>
+          <div className={styles.contactHeader}>
+            <span>Launch intake</span>
+            <h3>Tell us what you are raising for.</h3>
+            <p>Use this as the first step toward a polished public campaign and sponsor-ready launch plan.</p>
+          </div>
+
           <div>
             <label htmlFor="name">Name</label>
             <input id="name" name="name" placeholder="Your name" />
@@ -384,6 +429,11 @@ export default function Home() {
           <p>
             FutureFunded helps organizers replace scattered links with polished fundraising experiences families, donors, sponsors, and administrators can understand quickly.
           </p>
+          <div className={styles.ctaProof} aria-label="Launch package includes">
+            <span>Campaign page</span>
+            <span>Sponsor package</span>
+            <span>Donor path</span>
+          </div>
         </div>
         <div>
           <Link className={styles.primaryButton} href={campaignUrl}>View live campaign</Link>
