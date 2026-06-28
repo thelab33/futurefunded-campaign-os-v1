@@ -1,0 +1,255 @@
+{
+  "generatedAt": "2026-06-28T04:04:31.117Z",
+  "campaignUrl": "https://getfuturefunded.com/c/connect-atx-elite",
+  "successUrl": "https://getfuturefunded.com/c/connect-atx-elite/success",
+  "checks": [
+    {
+      "viewport": "mobile-390",
+      "width": 390,
+      "height": 844,
+      "route": "campaign",
+      "status": 200,
+      "title": "Connect ATX Elite — FutureFunded Campaign OS",
+      "h1Count": 1,
+      "forms": 2,
+      "buttons": 36,
+      "links": 6,
+      "donorHits": [
+        "donation",
+        "secure",
+        "support",
+        "checkout",
+        "stripe"
+      ],
+      "trustHits": [
+        "secure",
+        "verified",
+        "futurefunded",
+        "stripe",
+        "thank",
+        "support",
+        "donation",
+        "sponsor"
+      ],
+      "conversionHits": [
+        "support",
+        "secure",
+        "checkout",
+        "gym",
+        "travel",
+        "gear",
+        "tournament"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "canonical": "https://getfuturefunded.com/c/connect-atx-elite",
+      "ogImage": "https://getfuturefunded.com/og/connect-atx-elite.svg",
+      "twitterImage": "https://getfuturefunded.com/og/connect-atx-elite.svg",
+      "iconLinks": 3,
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/mobile-390-campaign-full.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "width": 390,
+      "height": 844,
+      "route": "success",
+      "status": 200,
+      "successHits": [
+        "thank",
+        "donation",
+        "support",
+        "connect atx",
+        "stripe",
+        "share"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/mobile-390-success-full.png"
+    },
+    {
+      "viewport": "mobile-430",
+      "width": 430,
+      "height": 932,
+      "route": "campaign",
+      "status": 200,
+      "title": "Connect ATX Elite — FutureFunded Campaign OS",
+      "h1Count": 1,
+      "forms": 2,
+      "buttons": 36,
+      "links": 6,
+      "donorHits": [
+        "donation",
+        "secure",
+        "support",
+        "checkout",
+        "stripe"
+      ],
+      "trustHits": [
+        "secure",
+        "verified",
+        "futurefunded",
+        "stripe",
+        "thank",
+        "support",
+        "donation",
+        "sponsor"
+      ],
+      "conversionHits": [
+        "support",
+        "secure",
+        "checkout",
+        "gym",
+        "travel",
+        "gear",
+        "tournament"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "canonical": "https://getfuturefunded.com/c/connect-atx-elite",
+      "ogImage": "https://getfuturefunded.com/og/connect-atx-elite.svg",
+      "twitterImage": "https://getfuturefunded.com/og/connect-atx-elite.svg",
+      "iconLinks": 3,
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/mobile-430-campaign-full.png"
+    },
+    {
+      "viewport": "mobile-430",
+      "width": 430,
+      "height": 932,
+      "route": "success",
+      "status": 200,
+      "successHits": [
+        "thank",
+        "donation",
+        "support",
+        "connect atx",
+        "stripe",
+        "share"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/mobile-430-success-full.png"
+    },
+    {
+      "viewport": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "route": "campaign",
+      "status": 200,
+      "title": "Connect ATX Elite — FutureFunded Campaign OS",
+      "h1Count": 1,
+      "forms": 2,
+      "buttons": 36,
+      "links": 6,
+      "donorHits": [
+        "donation",
+        "secure",
+        "support",
+        "checkout",
+        "stripe"
+      ],
+      "trustHits": [
+        "secure",
+        "verified",
+        "futurefunded",
+        "stripe",
+        "thank",
+        "support",
+        "donation",
+        "sponsor"
+      ],
+      "conversionHits": [
+        "support",
+        "secure",
+        "checkout",
+        "gym",
+        "travel",
+        "gear",
+        "tournament"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "canonical": "https://getfuturefunded.com/c/connect-atx-elite",
+      "ogImage": "https://getfuturefunded.com/og/connect-atx-elite.svg",
+      "twitterImage": "https://getfuturefunded.com/og/connect-atx-elite.svg",
+      "iconLinks": 3,
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/tablet-768-campaign-full.png"
+    },
+    {
+      "viewport": "tablet-768",
+      "width": 768,
+      "height": 1024,
+      "route": "success",
+      "status": 200,
+      "successHits": [
+        "thank",
+        "donation",
+        "support",
+        "connect atx",
+        "stripe",
+        "share"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/tablet-768-success-full.png"
+    },
+    {
+      "viewport": "desktop-1440",
+      "width": 1440,
+      "height": 1000,
+      "route": "campaign",
+      "status": 200,
+      "title": "Connect ATX Elite — FutureFunded Campaign OS",
+      "h1Count": 1,
+      "forms": 2,
+      "buttons": 36,
+      "links": 6,
+      "donorHits": [
+        "donation",
+        "secure",
+        "support",
+        "checkout",
+        "stripe"
+      ],
+      "trustHits": [
+        "secure",
+        "verified",
+        "futurefunded",
+        "stripe",
+        "thank",
+        "support",
+        "donation",
+        "sponsor"
+      ],
+      "conversionHits": [
+        "support",
+        "secure",
+        "checkout",
+        "gym",
+        "travel",
+        "gear",
+        "tournament"
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "canonical": "https://getfuturefunded.com/c/connect-atx-elite",
+      "ogImage": "https://getfuturefunded.com/og/connect-atx-elite.svg",
+      "twitterImage": "https://getfuturefunded.com/og/connect-atx-elite.svg",
+      "iconLinks": 3,
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/desktop-1440-campaign-full.png"
+    },
+    {
+      "viewport": "desktop-1440",
+      "width": 1440,
+      "height": 1000,
+      "route": "success",
+      "status": 200,
+      "successHits": [
+        "thank",
+        "donation",
+        "support",
+        "connect atx",
+        "stripe",
+        "share"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/desktop-1440-success-full.png"
+    }
+  ]
+}
