@@ -1,0 +1,370 @@
+/*
+  FutureFunded V1.6L.1 — Series B Flagship Skin
+  Premium fundraising SaaS visual system layer.
+  Mobile-first. White-label ready. Restrained. Trustworthy. Accessible.
+*/
+
+:root {
+  color-scheme: light;
+
+  --ffb-bg: #f7f3ec;
+  --ffb-bg-soft: #fffaf3;
+  --ffb-surface: rgba(255, 255, 255, 0.88);
+  --ffb-surface-solid: #ffffff;
+  --ffb-surface-raised: #fffdf8;
+
+  --ffb-ink: #11100e;
+  --ffb-ink-soft: #2f2924;
+  --ffb-muted: #6a5f55;
+  --ffb-faint: #91867b;
+
+  --ffb-line: rgba(28, 20, 13, 0.11);
+  --ffb-line-strong: rgba(28, 20, 13, 0.18);
+
+  --ffb-brand: #ff6b2c;
+  --ffb-brand-strong: #e94f16;
+  --ffb-brand-soft: rgba(255, 107, 44, 0.12);
+  --ffb-brand-glass: rgba(255, 107, 44, 0.18);
+
+  --ffb-navy: #111c2b;
+  --ffb-navy-2: #172638;
+  --ffb-mint: #dffbf4;
+  --ffb-success: #1f8f58;
+  --ffb-danger: #b42318;
+
+  --ffb-radius-sm: 14px;
+  --ffb-radius-md: 20px;
+  --ffb-radius-lg: 28px;
+  --ffb-radius-xl: 36px;
+  --ffb-radius-pill: 999px;
+
+  --ffb-shell: min(100% - 32px, 1180px);
+  --ffb-shell-wide: min(100% - 32px, 1320px);
+  --ffb-section-y: clamp(42px, 7vw, 92px);
+  --ffb-card-pad: clamp(18px, 2.8vw, 34px);
+
+  --ffb-shadow-sm: 0 10px 30px rgba(18, 16, 14, 0.08);
+  --ffb-shadow-md: 0 20px 60px rgba(18, 16, 14, 0.11);
+  --ffb-shadow-lg: 0 34px 100px rgba(18, 16, 14, 0.16);
+
+  --ffb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ffb-fast: 160ms;
+  --ffb-med: 260ms;
+  --ffb-focus: 0 0 0 4px rgba(255, 107, 44, 0.24);
+}
+
+:where(html[data-theme="dark"], body[data-theme="dark"], .dark) {
+  color-scheme: dark;
+
+  --ffb-bg: #090908;
+  --ffb-bg-soft: #0e0d0b;
+  --ffb-surface: rgba(24, 22, 19, 0.84);
+  --ffb-surface-solid: #15130f;
+  --ffb-surface-raised: #1d1914;
+
+  --ffb-ink: #fff8ee;
+  --ffb-ink-soft: #f1e6d8;
+  --ffb-muted: #b9ac9d;
+  --ffb-faint: #897c6e;
+
+  --ffb-line: rgba(255, 248, 238, 0.12);
+  --ffb-line-strong: rgba(255, 248, 238, 0.2);
+
+  --ffb-shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --ffb-shadow-md: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --ffb-shadow-lg: 0 34px 100px rgba(0, 0, 0, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background: var(--ffb-bg);
+}
+
+body {
+  color: var(--ffb-ink);
+  background:
+    radial-gradient(circle at 18% -6%, rgba(255, 107, 44, 0.10), transparent 34rem),
+    linear-gradient(180deg, var(--ffb-bg-soft), var(--ffb-bg) 42%, var(--ffb-bg));
+}
+
+::selection {
+  color: #fff;
+  background: var(--ffb-brand);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 0;
+  box-shadow: var(--ffb-focus);
+}
+
+:where(button, a, input, select, textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a[href], input, select, textarea, [role="button"]) {
+  min-height: 44px;
+}
+
+:where(img, video, svg) {
+  max-width: 100%;
+}
+
+:where(section, header, main, footer, article, aside, form) {
+  overflow-wrap: anywhere;
+}
+
+:where(main, .page, .homepage, .campaign, [data-page], [data-ff-page]) {
+  isolation: isolate;
+}
+
+:where(section) {
+  scroll-margin-top: 96px;
+}
+
+:where(.container, .shell, .wrapper, [class*="container"], [class*="shell"], [class*="Wrapper"]) {
+  max-width: var(--ffb-shell);
+}
+
+/* Premium typography: strong but no longer cartoon/poster oversized. */
+:where(h1, .h1, [class*="hero"] h1, [class*="Hero"] h1) {
+  max-width: 11.1ch;
+  letter-spacing: -0.062em;
+  line-height: 0.93;
+  text-wrap: balance;
+  font-size: clamp(3rem, 9.2vw, 6.65rem);
+}
+
+:where(h2, .h2, [class*="section"] h2, [class*="Section"] h2) {
+  letter-spacing: -0.052em;
+  line-height: 1;
+  text-wrap: balance;
+  font-size: clamp(2rem, 5vw, 4.45rem);
+}
+
+:where(h3, .h3) {
+  letter-spacing: -0.038em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+:where(p, li, dd, label, input, select, textarea) {
+  line-height: 1.55;
+}
+
+:where(p, .lede, [class*="lead"], [class*="Lead"]) {
+  color: var(--ffb-muted);
+  text-wrap: pretty;
+}
+
+:where(small, .small, [class*="eyebrow"], [class*="Eyebrow"]) {
+  letter-spacing: 0.12em;
+  font-weight: 850;
+}
+
+/* CTA and trust system. */
+:where(
+  button,
+  .button,
+  .btn,
+  [class*="button"],
+  [class*="Button"],
+  [class*="cta"],
+  [class*="Cta"],
+  a[href]
+) {
+  transition:
+    transform var(--ffb-fast) var(--ffb-ease),
+    box-shadow var(--ffb-fast) var(--ffb-ease),
+    border-color var(--ffb-fast) var(--ffb-ease),
+    background-color var(--ffb-fast) var(--ffb-ease);
+}
+
+:where(
+  button:hover,
+  .button:hover,
+  .btn:hover,
+  [class*="button"]:hover,
+  [class*="Button"]:hover,
+  [class*="cta"]:hover,
+  [class*="Cta"]:hover
+) {
+  transform: translateY(-1px);
+}
+
+:where(
+  button:active,
+  .button:active,
+  .btn:active,
+  [class*="button"]:active,
+  [class*="Button"]:active,
+  [class*="cta"]:active,
+  [class*="Cta"]:active
+) {
+  transform: translateY(0);
+}
+
+/* Cards: restrained Series B maturity. */
+:where(
+  .card,
+  [class*="card"],
+  [class*="Card"],
+  [class*="panel"],
+  [class*="Panel"],
+  [class*="tile"],
+  [class*="Tile"]
+) {
+  border-color: var(--ffb-line);
+}
+
+:where(
+  [class*="card"],
+  [class*="Card"],
+  [class*="panel"],
+  [class*="Panel"]
+) {
+  backdrop-filter: saturate(1.06) blur(10px);
+}
+
+/* Checkout trust and form clarity. */
+:where(input, select, textarea) {
+  border-color: var(--ffb-line-strong);
+  border-radius: var(--ffb-radius-sm);
+  background: var(--ffb-surface-solid);
+  color: var(--ffb-ink);
+}
+
+:where(input::placeholder, textarea::placeholder) {
+  color: color-mix(in srgb, var(--ffb-muted) 78%, transparent);
+}
+
+:where(form, [class*="checkout"], [class*="Checkout"], [class*="donate"], [class*="Donate"]) {
+  accent-color: var(--ffb-brand);
+}
+
+:where(progress, meter) {
+  accent-color: var(--ffb-brand);
+}
+
+:where([class*="progress"], [class*="Progress"], [class*="meter"], [class*="Meter"]) {
+  overflow: hidden;
+}
+
+/* White-label rail */
+:where([data-brand], [data-org], [data-campaign]) {
+  --brand: var(--ffb-brand);
+  --brand-strong: var(--ffb-brand-strong);
+  --brand-soft: var(--ffb-brand-soft);
+}
+
+/* Campaign-specific restraint */
+:where([class*="campaign"], [class*="Campaign"], [data-campaign]) :where(h1) {
+  max-width: 10ch;
+}
+
+:where([class*="campaign"], [class*="Campaign"], [data-campaign]) :where([class*="hero"], [class*="Hero"]) {
+  overflow: clip;
+}
+
+/* Mobile fold lock */
+@media (max-width: 760px) {
+  :root {
+    --ffb-shell: min(100% - 24px, 100%);
+    --ffb-shell-wide: min(100% - 24px, 100%);
+    --ffb-section-y: 44px;
+    --ffb-card-pad: 18px;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 50% -12%, rgba(255, 107, 44, 0.12), transparent 23rem),
+      linear-gradient(180deg, var(--ffb-bg-soft), var(--ffb-bg) 42%, var(--ffb-bg));
+  }
+
+  :where(h1, .h1, [class*="hero"] h1, [class*="Hero"] h1) {
+    max-width: 9.45ch;
+    font-size: clamp(2.75rem, 12.6vw, 4.25rem);
+    letter-spacing: -0.068em;
+  }
+
+  :where(h2, .h2, [class*="section"] h2, [class*="Section"] h2) {
+    font-size: clamp(1.85rem, 8.4vw, 3rem);
+  }
+
+  :where(p, li, dd) {
+    font-size: clamp(0.94rem, 3.6vw, 1.02rem);
+  }
+
+  :where(
+    button,
+    .button,
+    .btn,
+    [class*="button"],
+    [class*="Button"],
+    [class*="cta"],
+    [class*="Cta"],
+    a[href]
+  ) {
+    min-height: 46px;
+  }
+
+  :where([class*="hero"], [class*="Hero"]) {
+    padding-top: clamp(18px, 4vw, 28px);
+    min-height: auto;
+  }
+
+  :where([class*="card"], [class*="Card"], [class*="panel"], [class*="Panel"]) {
+    border-radius: clamp(18px, 6vw, 28px);
+    min-width: 0;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  :where(main, section, header, footer, article, aside, form) {
+    max-width: 100%;
+  }
+
+  :where([class*="grid"], [class*="Grid"]) {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  :where(h1, .h1, [class*="hero"] h1, [class*="Hero"] h1) {
+    max-width: 9.2ch;
+    font-size: clamp(2.65rem, 12.2vw, 3.95rem);
+  }
+
+  :where(h2, .h2, [class*="section"] h2, [class*="Section"] h2) {
+    font-size: clamp(1.8rem, 8.4vw, 2.85rem);
+  }
+}
+
+/* Tasteful motion only */
+@media (prefers-reduced-motion: no-preference) {
+  :where([class*="card"], [class*="Card"], [class*="panel"], [class*="Panel"]) {
+    transition:
+      transform var(--ffb-med) var(--ffb-ease),
+      box-shadow var(--ffb-med) var(--ffb-ease),
+      border-color var(--ffb-med) var(--ffb-ease);
+  }
+
+  :where([class*="card"]:hover, [class*="Card"]:hover, [class*="panel"]:hover, [class*="Panel"]:hover) {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -20,9 +20,11 @@
     "stripe": "^22.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "pngjs": "^7.0.0",
     "typescript": "latest"
   }
 }

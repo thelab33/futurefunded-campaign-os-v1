@@ -1,3 +1,4 @@
+import "./globals.css"
 import type { Metadata, Viewport } from "next";
 import "../styles/campaign-os.css";
 import "./v14f-polish.css";
