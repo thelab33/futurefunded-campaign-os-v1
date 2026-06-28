@@ -1,0 +1,138 @@
+/* FF_V14F_FINAL_UIUX_POLISH_START */
+/*
+ * V1.4F final production polish layer.
+ * UI/CSS only. No checkout, webhook, ledger, export, or payment logic changes.
+ */
+:root {
+  --ff-v14f-ring: 0 0 0 4px color-mix(in srgb, #2563eb 24%, transparent);
+  --ff-v14f-ease: cubic-bezier(.2, .8, .2, 1);
+  --ff-v14f-card-shadow-soft: 0 10px 34px rgba(15, 23, 42, .075);
+}
+
+html {
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+  overflow-x: clip;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  overflow-x: clip;
+}
+
+#__next,
+body > div {
+  min-width: 0;
+}
+
+::selection {
+  background: color-mix(in srgb, #2563eb 22%, transparent);
+}
+
+:where(h1, h2, h3, .hero, [class*="hero" i], [class*="headline" i], [class*="title" i]) {
+  text-wrap: balance;
+}
+
+:where(p, li, dd, dt, figcaption, blockquote, [class*="copy" i], [class*="body" i], [class*="description" i]) {
+  text-wrap: pretty;
+}
+
+:where(img, video, canvas, svg, table) {
+  max-width: 100%;
+}
+
+:where(pre, code, table) {
+  overflow-x: auto;
+}
+
+:where(button, a, input, select, textarea, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a[href], input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid color-mix(in srgb, #2563eb 72%, white);
+  outline-offset: 3px;
+  box-shadow: var(--ff-v14f-ring);
+}
+
+:where(button, a[href], [role="button"]) {
+  touch-action: manipulation;
+}
+
+:where(button, a[href], [role="button"], input, select, textarea) {
+  transition:
+    border-color .18s var(--ff-v14f-ease),
+    background-color .18s var(--ff-v14f-ease),
+    color .18s var(--ff-v14f-ease),
+    box-shadow .18s var(--ff-v14f-ease),
+    transform .18s var(--ff-v14f-ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(button:not(:disabled), a[href], [role="button"]):hover {
+    transform: translateY(-1px);
+  }
+}
+
+:where([class*="card" i], [class*="panel" i], [class*="tile" i], [class*="surface" i], [class*="stat" i], [class*="metric" i]) {
+  backface-visibility: hidden;
+  box-shadow: var(--ff-v14f-card-shadow-soft);
+}
+
+:where([class*="badge" i], [class*="pill" i], [class*="chip" i], [class*="tag" i]) {
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+:where([class*="trust" i], [class*="proof" i], [class*="secure" i], [class*="receipt" i]) {
+  text-wrap: balance;
+}
+
+:where(input, select, textarea) {
+  min-width: 0;
+}
+
+:where(input, select, textarea)::placeholder {
+  opacity: .72;
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  :where(main, section, article, aside, header, footer, nav, div) {
+    min-width: 0;
+  }
+
+  :where(button, a[href], [role="button"], input, select, textarea) {
+    min-height: 44px;
+  }
+
+  :where([class*="grid" i], [class*="row" i], [class*="cluster" i], [class*="toolbar" i], [class*="internal" i], [class*="ledger" i]) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :where([class*="card" i], [class*="panel" i], [class*="tile" i], [class*="surface" i]) {
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+  }
+
+  :where(h1, h2, h3, p, a, span, td, th) {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(*, *::before, *::after) {
+    scroll-behavior: auto !important;
+    transition-duration: .001ms !important;
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* FF_V14F_FINAL_UIUX_POLISH_END */
