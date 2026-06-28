@@ -747,3 +747,199 @@
     font-size: clamp(38px, 12vw, 56px);
   }
 }
+
+/* FF_V16F_HOMEPAGE_MODULE_POLISH_START */
+/*
+  V1.6F — Homepage Module Screenshot QA + Targeted Polish
+  Scope: src/app/page.tsx + src/app/page.module.css only.
+  This block is attached to the homepage root data hook and does not touch campaign/payment surfaces.
+*/
+
+:global([data-ff-homepage-v16f]) {
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+:global([data-ff-homepage-v16f]) *,
+:global([data-ff-homepage-v16f]) *::before,
+:global([data-ff-homepage-v16f]) *::after {
+  box-sizing: border-box;
+}
+
+:global([data-ff-homepage-v16f]) header {
+  max-width: min(100% - 24px, 1120px);
+  margin-inline: auto;
+}
+
+:global([data-ff-homepage-v16f]) header,
+:global([data-ff-homepage-v16f]) nav {
+  min-width: 0;
+}
+
+:global([data-ff-homepage-v16f]) nav {
+  overflow-x: clip;
+}
+
+:global([data-ff-homepage-v16f]) header a,
+:global([data-ff-homepage-v16f]) nav a {
+  text-underline-offset: 0.22em;
+}
+
+:global([data-ff-homepage-v16f]) h1 {
+  max-width: min(11.4ch, 100%);
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+
+:global([data-ff-homepage-v16f]) h1,
+:global([data-ff-homepage-v16f]) h2 {
+  letter-spacing: -0.072em;
+}
+
+:global([data-ff-homepage-v16f]) h1 + p,
+:global([data-ff-homepage-v16f]) h2 + p {
+  max-width: 68ch;
+  line-height: 1.58;
+}
+
+:global([data-ff-homepage-v16f]) section {
+  scroll-margin-top: 88px;
+}
+
+:global([data-ff-homepage-v16f]) article {
+  min-width: 0;
+}
+
+:global([data-ff-homepage-v16f]) form {
+  min-width: 0;
+}
+
+:global([data-ff-homepage-v16f]) input,
+:global([data-ff-homepage-v16f]) select,
+:global([data-ff-homepage-v16f]) textarea {
+  min-height: 44px;
+  line-height: 1.25;
+}
+
+:global([data-ff-homepage-v16f]) textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+
+:global([data-ff-homepage-v16f]) input::placeholder,
+:global([data-ff-homepage-v16f]) textarea::placeholder {
+  opacity: 0.68;
+}
+
+:global([data-ff-homepage-v16f]) a[href="/c/connect-atx-elite"],
+:global([data-ff-homepage-v16f]) a[href*="/c/connect-atx-elite"],
+:global([data-ff-homepage-v16f]) button {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+:global([data-ff-homepage-v16f]) a[href="/c/connect-atx-elite"],
+:global([data-ff-homepage-v16f]) a[href*="/c/connect-atx-elite"] {
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  :global([data-ff-homepage-v16f]) h1 {
+    font-size: clamp(5.35rem, 8.2vw, 8.65rem);
+    line-height: 0.83;
+  }
+
+  :global([data-ff-homepage-v16f]) h2 {
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 767px) {
+  :global([data-ff-homepage-v16f]) {
+    width: 100%;
+  }
+
+  :global([data-ff-homepage-v16f]) section {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  :global([data-ff-homepage-v16f]) header {
+    width: calc(100% - 20px);
+    max-width: calc(100% - 20px);
+  }
+
+  :global([data-ff-homepage-v16f]) h1 {
+    max-width: 9.35ch;
+    font-size: clamp(3.65rem, 16.25vw, 5.1rem);
+    line-height: 0.84;
+    letter-spacing: -0.072em;
+  }
+
+  :global([data-ff-homepage-v16f]) h2 {
+    font-size: clamp(2.55rem, 11.5vw, 4.05rem);
+    line-height: 0.9;
+    letter-spacing: -0.066em;
+    text-wrap: balance;
+  }
+
+  :global([data-ff-homepage-v16f]) h3 {
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  :global([data-ff-homepage-v16f]) p {
+    line-height: 1.56;
+  }
+
+  :global([data-ff-homepage-v16f]) a,
+  :global([data-ff-homepage-v16f]) button,
+  :global([data-ff-homepage-v16f]) input,
+  :global([data-ff-homepage-v16f]) select,
+  :global([data-ff-homepage-v16f]) textarea {
+    font-size: max(16px, 1rem);
+  }
+
+  :global([data-ff-homepage-v16f]) form,
+  :global([data-ff-homepage-v16f]) input,
+  :global([data-ff-homepage-v16f]) select,
+  :global([data-ff-homepage-v16f]) textarea {
+    width: 100%;
+  }
+}
+
+@media (max-width: 430px) {
+  :global([data-ff-homepage-v16f]) h1 {
+    max-width: 9.05ch;
+    font-size: clamp(3.35rem, 15.65vw, 4.7rem);
+    letter-spacing: -0.064em;
+  }
+
+  :global([data-ff-homepage-v16f]) h1 + p {
+    max-width: 31rem;
+  }
+}
+
+@media (max-width: 370px) {
+  :global([data-ff-homepage-v16f]) h1 {
+    max-width: 8.85ch;
+    font-size: clamp(3rem, 14.5vw, 4.05rem);
+    letter-spacing: -0.055em;
+  }
+
+  :global([data-ff-homepage-v16f]) h2 {
+    font-size: clamp(2.2rem, 10.65vw, 3.35rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-ff-homepage-v16f]) *,
+  :global([data-ff-homepage-v16f]) *::before,
+  :global([data-ff-homepage-v16f]) *::after {
+    scroll-behavior: auto !important;
+  }
+}
+/* FF_V16F_HOMEPAGE_MODULE_POLISH_END */

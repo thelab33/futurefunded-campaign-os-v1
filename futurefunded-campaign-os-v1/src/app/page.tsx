@@ -44,7 +44,7 @@ const faqs = [
 
 export default function Home() {
   return (
-    <main className={styles.page}>
+    <main data-ff-homepage-v16f="true" className={styles.page}>
       <header className={styles.nav}>
         <Link className={styles.brand} href="/">
           <span>F</span>
