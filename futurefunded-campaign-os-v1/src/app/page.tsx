@@ -202,13 +202,13 @@ export default function Home() {
 
             <div className={styles.heroActions}>
               <Link className={styles.primaryButton} href={campaignUrl}>
-                View live campaign
+                View campaign
               </Link>
               <a className={styles.secondaryButton} href="#platform">
                 See the system
               </a>
               <a className={styles.textButton} href="#walkthrough">
-                Book walkthrough
+                Plan launch
               </a>
             </div>
 
@@ -219,7 +219,7 @@ export default function Home() {
             </div>
 
             <p className={styles.heroMicrocopy}>
-              Built for real campaigns where families share the link, sponsors evaluate the ask, and organizers need launch confidence.
+              Built for campaigns where families share, sponsors evaluate, and organizers need confidence before launch.
             </p>
           </div>
 
@@ -227,7 +227,7 @@ export default function Home() {
             <div className={styles.commandGlow} />
             <div className={styles.commandTop}>
               <span>Campaign OS</span>
-              <strong>Launch, sponsor, donate, and follow up from one operating layer.</strong>
+              <strong>One operating layer for campaign launch, sponsors, donations, and follow-up.</strong>
             </div>
 
             <div className={styles.commandStatus}>
@@ -347,7 +347,7 @@ export default function Home() {
             <p className={styles.kicker}>Live campaign surface</p>
             <h2>The campaign page is the product.</h2>
             <p>
-              The public page is where trust is won. It has to feel credible to families, clear to sponsors, and effortless for donors on mobile.
+              The public page is where trust is won. It has to feel credible to families, clear to sponsors, and effortless for mobile donors.
             </p>
             <div className={styles.liveMetrics}>
               {liveMetrics.map(([label, value]) => (
@@ -502,7 +502,7 @@ export default function Home() {
 
           <div className={styles.heroActions}>
             <Link className={styles.primaryButton} href={campaignUrl}>
-              View live campaign
+              View campaign
             </Link>
             <a className={styles.darkButton} href={contactMail}>
               Ask about sponsorship
@@ -582,7 +582,7 @@ export default function Home() {
       <section className={styles.finalCta}>
         <div>
           <p className={styles.kickerDark}>Launch with trust</p>
-          <h2>Give every campaign a product-grade launch.</h2>
+          <h2>Launch every campaign like a real product.</h2>
           <p>
             FutureFunded helps organizers replace scattered links with polished fundraising experiences families, donors, sponsors, and administrators can understand quickly.
           </p>
@@ -596,13 +596,18 @@ export default function Home() {
 
         <div className={styles.finalActions}>
           <Link className={styles.primaryButton} href={campaignUrl}>
-            View live campaign
+            View campaign
           </Link>
           <a className={styles.darkButton} href="#walkthrough">
-            Book walkthrough
+            Plan launch
           </a>
         </div>
       </section>
+
+      <div className={styles.mobileDock} aria-label="Primary mobile actions">
+        <Link href={campaignUrl}>View campaign</Link>
+        <a href="#walkthrough">Plan launch</a>
+      </div>
 
       <footer className={styles.footer}>
         <Link className={styles.footerBrand} href="/">
