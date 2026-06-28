@@ -3,73 +3,73 @@ import styles from "./page.module.css";
 
 const campaignUrl = "/c/connect-atx-elite";
 const contactMail =
-  "mailto:hello@getfuturefunded.com?subject=FutureFunded%20launch%20walkthrough";
+  "mailto:hello@getfuturefunded.com?subject=FutureFunded%20campaign%20launch%20plan";
 
 const commandSignals = [
-  ["Campaign story", "Ready", "100%"],
-  ["Sponsor package", "Pricing + recognition", "98%"],
-  ["Donor path", "Trust + checkout route", "100%"],
-  ["Launch follow-up", "Ledger + activity visibility", "99%"],
+  ["Campaign page", "Story + proof", "100%"],
+  ["Sponsor path", "Pricing + recognition", "98%"],
+  ["Giving flow", "Impact + checkout route", "100%"],
+  ["Follow-up", "Ledger + activity visibility", "99%"],
 ];
 
 const proofStats = [
   {
     value: "1",
     label: "Campaign hub",
-    copy: "One polished page instead of scattered payment links, texts, PDFs, and screenshots.",
+    copy: "A polished campaign page that replaces payment links, PDFs, screenshots, and scattered texts.",
   },
   {
     value: "4",
     label: "Core paths",
-    copy: "Donate, sponsor, share, and follow up from one organized fundraising surface.",
+    copy: "Clear paths for donors, sponsors, families, and organizers from one campaign surface.",
   },
   {
     value: "24/7",
     label: "Mobile access",
-    copy: "Families, donors, and sponsors can understand the ask from any device.",
+    copy: "Supporters can understand the ask, share the page, and act from any device.",
   },
   {
     value: "OS",
     label: "Operational layer",
-    copy: "A front door, sponsor system, donor journey, and readiness workflow in one product.",
+    copy: "Public page, sponsor system, giving path, and follow-up workflow in one product.",
   },
 ];
 
 const problems = [
   {
-    title: "The ask feels scattered.",
-    copy: "Donation links, PDFs, group texts, screenshots, and sponsor asks usually live in different places.",
+    title: "The campaign feels scattered.",
+    copy: "Payment links, PDFs, screenshots, sponsor asks, and updates usually live in different places.",
   },
   {
-    title: "Sponsors need clarity.",
-    copy: "Businesses need a clear price, recognition path, local story, and reason to approve the support.",
+    title: "Sponsors need the ask packaged.",
+    copy: "Businesses need a clear price, recognition path, local story, and approval-ready reason to support.",
   },
   {
-    title: "Families need share-ready language.",
-    copy: "The campaign has to be easy to explain before it spreads through texts, group chats, emails, and QR codes.",
+    title: "Families need a link they can explain.",
+    copy: "The page has to explain the need quickly before it spreads through texts, group chats, email, and QR codes.",
   },
 ];
 
 const platformModules = [
   {
     eyebrow: "Public campaign hub",
-    title: "A premium campaign page donors can trust.",
-    copy: "Show the story, goal, impact, proof, sponsor path, and giving flow in one clean mobile-first experience.",
+    title: "A premium public page for the real ask.",
+    copy: "Present the story, goal, impact, proof, sponsor path, and giving flow in one mobile-first experience.",
   },
   {
     eyebrow: "Sponsor marketplace",
-    title: "Packages with pricing, fit, and outcome.",
-    copy: "Turn vague sponsorship asks into clear tiers with recognition language and approval-friendly positioning.",
+    title: "Sponsor packages that are easy to approve.",
+    copy: "Turn vague sponsorship asks into clear tiers with pricing, recognition, outcomes, and local context.",
   },
   {
     eyebrow: "Organizer command center",
-    title: "Launch posture without scattered tools.",
-    copy: "Give campaign owners the confidence to understand readiness, activity, ledger movement, and follow-up.",
+    title: "Organizer visibility after the link goes out.",
+    copy: "Help organizers understand readiness, activity, ledger movement, and follow-up without chasing updates.",
   },
   {
     eyebrow: "Share system",
-    title: "One link families can confidently send.",
-    copy: "Give supporters a polished page, clear language, and a credible reason to share the campaign.",
+    title: "Share language built for families.",
+    copy: "Give supporters a page that is simple to send, easy to explain, and credible enough to forward.",
   },
 ];
 
@@ -84,30 +84,30 @@ const sponsorTiers = [
     label: "Community",
     title: "Local Partner",
     price: "$250+",
-    fit: "Families, small businesses, and neighborhood supporters",
-    outcome: "Public thank-you placement with simple follow-up language.",
+    fit: "Families, alumni, small businesses, and neighborhood supporters",
+    outcome: "A visible thank-you and a simple way to show community support.",
     items: ["Campaign recognition", "Supporter-facing thank you", "Simple sponsor follow-up"],
-    cta: "Review option",
+    cta: "Review tier",
     featured: false,
   },
   {
     label: "Featured",
     title: "Featured Sponsor",
     price: "$500+",
-    fit: "Local brands that want visible community connection",
-    outcome: "Featured placement, stronger recognition, and sponsor-ready positioning.",
+    fit: "Local brands that want visible community recognition",
+    outcome: "Higher visibility, stronger recognition, and clearer sponsor value.",
     items: ["Featured sponsor card", "Campaign-page recognition", "Local sponsor CTA"],
-    cta: "Explore package",
+    cta: "View featured tier",
     featured: true,
   },
   {
     label: "Season",
     title: "Season Partner",
     price: "$1,000+",
-    fit: "Larger partners, annual programs, or multi-team campaigns",
-    outcome: "Season-level positioning with custom recognition language.",
+    fit: "Larger partners, season sponsors, and multi-team campaigns",
+    outcome: "Premium recognition with custom positioning for larger support.",
     items: ["Season-level positioning", "Custom recognition language", "Approval-friendly summary"],
-    cta: "Discuss fit",
+    cta: "Discuss season fit",
     featured: false,
   },
 ];
@@ -136,28 +136,28 @@ const workflowSteps = [
 ];
 
 const audiences = [
-  ["Teams", "Fund travel, tournaments, uniforms, gym time, meals, and season needs with a credible public page."],
-  ["Schools", "Give administrators and families a polished way to support clubs, athletics, activities, and student groups."],
-  ["Nonprofits", "Turn mission, proof, giving, and sponsor support into one organized campaign experience."],
-  ["Sponsors", "Show businesses how support is recognized and why the campaign matters locally."],
+  ["Teams", "Package travel, tournaments, uniforms, gym time, meals, and season needs into a credible public campaign."],
+  ["Schools", "Give administrators and families a cleaner way to support clubs, athletics, activities, and student groups."],
+  ["Nonprofits", "Turn mission, proof, giving, sponsor support, and follow-up into one organized campaign experience."],
+  ["Sponsors", "Show businesses what they are funding, how they are recognized, and why it matters locally."],
 ];
 
 const faqs = [
   [
-    "Is FutureFunded only for sports teams?",
-    "No. FutureFunded is designed for youth teams, schools, clubs, nonprofits, community programs, and local campaigns.",
+    "Who is FutureFunded built for?",
+    "FutureFunded is built for youth teams, schools, clubs, nonprofits, community programs, and local campaigns that need a polished fundraising page.",
   ],
   [
-    "Can sponsors support through the platform?",
-    "Yes. Campaigns can present sponsor tiers, pricing, recognition language, and a clear path for businesses to participate.",
+    "How do sponsor packages work?",
+    "Campaigns can show sponsor tiers, pricing, recognition language, and a clear path for businesses to choose the right level of support.",
   ],
   [
-    "Does this replace a donation link?",
-    "It replaces a lonely payment link with a full campaign experience: story, trust, sponsor paths, share tools, and follow-up.",
+    "How is this different from a donation link?",
+    "A donation link only collects payment. FutureFunded wraps the giving path with story, proof, sponsor options, share language, and follow-up context.",
   ],
   [
-    "Is the page appropriate for families and sponsors?",
-    "Yes. The homepage and campaign experience are designed to feel credible, mobile-first, and easy to understand before someone gives or shares.",
+    "Is the page sponsor- and family-ready?",
+    "Yes. The page is designed to feel credible, mobile-first, and easy to understand before someone gives, shares, or evaluates a sponsorship.",
   ],
 ];
 
@@ -197,7 +197,7 @@ export default function Home() {
             <p className={styles.kicker}>Fundraising OS for teams, schools, and nonprofits</p>
             <h1>Launch fundraising campaigns people trust.</h1>
             <p className={styles.heroLead}>
-              FutureFunded gives teams, schools, clubs, and nonprofits one polished system for campaign pages, sponsor packages, donor trust, and launch visibility.
+              FutureFunded gives teams, schools, clubs, and nonprofits one polished system for public campaign pages, sponsor packages, secure giving, and organizer follow-up.
             </p>
 
             <div className={styles.heroActions}>
@@ -208,7 +208,7 @@ export default function Home() {
                 See the system
               </a>
               <a className={styles.textButton} href="#walkthrough">
-                Plan launch
+                Plan your launch
               </a>
             </div>
 
@@ -219,7 +219,7 @@ export default function Home() {
             </div>
 
             <p className={styles.heroMicrocopy}>
-              Built for campaigns where families share, sponsors evaluate, and organizers need confidence before launch.
+              Built for campaigns where families share the link, businesses evaluate the ask, and organizers need confidence before launch.
             </p>
           </div>
 
@@ -227,7 +227,7 @@ export default function Home() {
             <div className={styles.commandGlow} />
             <div className={styles.commandTop}>
               <span>Campaign OS</span>
-              <strong>One operating layer for campaign launch, sponsors, donations, and follow-up.</strong>
+              <strong>One operating layer for campaign pages, sponsors, giving, and follow-up.</strong>
             </div>
 
             <div className={styles.commandStatus}>
@@ -299,7 +299,7 @@ export default function Home() {
           <p className={styles.kicker}>Why this exists</p>
           <h2>Trust breaks when the fundraiser feels improvised.</h2>
           <p>
-            FutureFunded helps organizers present the ask with the clarity, proof, and structure families and sponsors expect before they commit.
+            FutureFunded gives every campaign a clearer story, stronger proof, cleaner sponsor path, and a page supporters can understand fast.
           </p>
         </div>
 
@@ -347,7 +347,7 @@ export default function Home() {
             <p className={styles.kicker}>Live campaign surface</p>
             <h2>The campaign page is the product.</h2>
             <p>
-              The public page is where trust is won. It has to feel credible to families, clear to sponsors, and effortless for mobile donors.
+              The public page is where the campaign becomes real: clear enough for families, credible enough for sponsors, and simple enough for mobile donors.
             </p>
             <div className={styles.liveMetrics}>
               {liveMetrics.map(([label, value]) => (
@@ -419,7 +419,7 @@ export default function Home() {
             <p className={styles.kicker}>Sponsor marketplace</p>
             <h2>Turn sponsorship into a clear package.</h2>
             <p>
-              Give businesses a price, fit, outcome, recognition path, and reason to say yes.
+              Give businesses a clear price, defined recognition, local context, and an easy reason to say yes.
             </p>
           </div>
 
@@ -470,7 +470,7 @@ export default function Home() {
           <p className={styles.kicker}>Built for the fundraising ecosystem</p>
           <h2>One campaign, clear paths for everyone.</h2>
           <p>
-            The platform is structured for the people who decide, give, approve, share, and manage the campaign.
+            The platform gives each audience a clear next step without forcing organizers to explain the campaign from scratch.
           </p>
         </div>
 
@@ -490,7 +490,7 @@ export default function Home() {
           <p className={styles.kickerDark}>Private walkthrough</p>
           <h2>See how FutureFunded turns fundraising into a launch-ready system.</h2>
           <p>
-            Bring a campaign goal, team or organization name, and the type of support you need. We will walk through the public page, sponsor flow, donor path, and launch plan.
+            Bring the campaign goal, organization name, and support needs. We will map the public page, sponsor package, giving path, and launch plan.
           </p>
 
           <div className={styles.agendaPills} aria-label="Walkthrough agenda">
@@ -505,7 +505,7 @@ export default function Home() {
               View campaign
             </Link>
             <a className={styles.darkButton} href={contactMail}>
-              Ask about sponsorship
+              Discuss sponsors
             </a>
           </div>
         </div>
@@ -514,7 +514,7 @@ export default function Home() {
           <div className={styles.contactHeader}>
             <span>Launch intake</span>
             <h3>Tell us what you are raising for.</h3>
-            <p>Use this as the first step toward a polished public campaign and sponsor-ready launch plan.</p>
+            <p>Use this as the starting point for a polished public campaign and sponsor-ready rollout.</p>
           </div>
 
           <div className={styles.field}>
@@ -549,16 +549,16 @@ export default function Home() {
             <textarea
               id="details"
               name="details"
-              placeholder="Tell us about the campaign, sponsor needs, launch date, or platform goals."
+              placeholder="Share the campaign goal, sponsor needs, timeline, or launch questions."
             />
           </div>
 
           <a className={styles.formButton} href={contactMail}>
-            Get launch support
+            Start launch plan
           </a>
 
           <p>
-            Sponsor-safe language, public campaign credibility, and secure payment flow are handled as one launch experience.
+            Campaign story, sponsor language, public credibility, and secure giving are handled as one launch experience.
           </p>
         </form>
       </section>
@@ -566,7 +566,7 @@ export default function Home() {
       <section className={`${styles.section} ${styles.faqSection}`}>
         <div className={styles.sectionHeader}>
           <p className={styles.kicker}>Buyer confidence</p>
-          <h2>Questions teams, schools, sponsors, and organizers ask before launch.</h2>
+          <h2>Questions serious organizers ask before they publish.</h2>
         </div>
 
         <div className={styles.faqGrid}>
@@ -582,9 +582,9 @@ export default function Home() {
       <section className={styles.finalCta}>
         <div>
           <p className={styles.kickerDark}>Launch with trust</p>
-          <h2>Launch every campaign like a real product.</h2>
+          <h2>Launch the campaign with product-grade clarity.</h2>
           <p>
-            FutureFunded helps organizers replace scattered links with polished fundraising experiences families, donors, sponsors, and administrators can understand quickly.
+            FutureFunded helps organizers replace scattered links with a campaign experience families, sponsors, donors, and administrators can understand quickly.
           </p>
 
           <div className={styles.ctaProof} aria-label="Launch package includes">
@@ -592,6 +592,10 @@ export default function Home() {
             <span>Sponsor package</span>
             <span>Donor path</span>
           </div>
+
+          <p className={styles.finalNote}>
+            Built for campaigns that need to look credible before the first share.
+          </p>
         </div>
 
         <div className={styles.finalActions}>
@@ -599,14 +603,14 @@ export default function Home() {
             View campaign
           </Link>
           <a className={styles.darkButton} href="#walkthrough">
-            Plan launch
+            Plan your launch
           </a>
         </div>
       </section>
 
       <div className={styles.mobileDock} aria-label="Primary mobile actions">
         <Link href={campaignUrl}>View campaign</Link>
-        <a href="#walkthrough">Plan launch</a>
+        <a href="#walkthrough">Plan your launch</a>
       </div>
 
       <footer className={styles.footer}>

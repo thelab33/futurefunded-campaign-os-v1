@@ -2674,3 +2674,138 @@
     transform: none;
   }
 }
+
+/* =========================================================
+   V1.6D — Copy Sharpness + Final Conversion Polish
+   Homepage-only polish layer. No campaign/payment scope.
+   ========================================================= */
+
+.heroLead,
+.sectionHeader p,
+.liveCopy p,
+.sponsorIntro p,
+.workflowInner > p,
+.walkthroughPanel > p,
+.finalCta p {
+  text-wrap: pretty;
+}
+
+.heroCopy h1 {
+  max-width: 740px;
+}
+
+.heroMicrocopy {
+  max-width: 650px;
+}
+
+.commandTop strong {
+  max-width: 410px;
+}
+
+.problemCard h3,
+.moduleCard h3,
+.sponsorCard h3,
+.audienceCard h3 {
+  text-wrap: balance;
+}
+
+.problemCard p,
+.moduleCard p,
+.audienceCard p,
+.tierPrice small,
+.tierOutcome strong {
+  text-wrap: pretty;
+}
+
+.moduleCard,
+.problemCard,
+.audienceCard {
+  background:
+    radial-gradient(circle at 96% 0%, rgba(255, 107, 26, .055), transparent 13rem),
+    rgba(255, 253, 248, .92);
+}
+
+.sponsorCard {
+  border-color: rgba(31, 27, 22, .12);
+}
+
+.featuredSponsor {
+  border-color: rgba(255, 107, 26, .32);
+}
+
+.tierCta {
+  min-width: 124px;
+  justify-content: center;
+}
+
+.faqGrid summary {
+  letter-spacing: -.018em;
+}
+
+.faqGrid p {
+  max-width: 95%;
+}
+
+.finalNote {
+  margin-top: 12px !important;
+  color: rgba(255, 255, 255, .56) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+.finalActions .primaryButton,
+.finalActions .darkButton {
+  min-width: 152px;
+}
+
+@media (max-width: 720px) {
+  .heroCopy h1 {
+    max-width: 390px;
+  }
+
+  .heroLead {
+    max-width: 410px;
+  }
+
+  .heroMicrocopy {
+    max-width: 390px;
+  }
+
+  .sectionHeader p {
+    max-width: 420px;
+  }
+
+  .moduleCard,
+  .problemCard,
+  .audienceCard,
+  .sponsorCard {
+    box-shadow: 0 16px 38px rgba(32, 24, 16, .09);
+  }
+
+  .tierCta {
+    width: 100%;
+  }
+
+  .faqGrid details {
+    border-radius: 16px;
+  }
+
+  .faqGrid summary {
+    padding-inline: 16px;
+    line-height: 1.15;
+  }
+
+  .faqGrid p {
+    max-width: none;
+    padding-inline: 16px;
+  }
+
+  .finalNote {
+    font-size: 12px !important;
+  }
+
+  .finalActions .primaryButton,
+  .finalActions .darkButton {
+    min-width: 0;
+  }
+}
