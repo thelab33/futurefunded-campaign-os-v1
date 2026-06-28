@@ -11,22 +11,43 @@ type PageProps = {
   params: Promise<{ slug: string }> | { slug: string };
 };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const campaign = getCampaign(slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const campaignUrl = `https://getfuturefunded.com/c/${slug}`
+  const title = "Connect ATX Elite — FutureFunded Campaign OS"
+  const description =
+    "A verified youth basketball campaign operating system for families, sponsors, and supporters helping cover gym time, tournament fees, meals, gear, and travel."
+  const imageUrl = "https://getfuturefunded.com/og/connect-atx-elite.svg"
 
   return {
-    title: `${campaign.teamName} — FutureFunded Campaign OS`,
-    description: campaign.description,
-    openGraph: {
-      title: `${campaign.teamName} — FutureFunded Campaign OS`,
-      description: campaign.description,
-      url: campaign.publicUrl,
-      siteName: "FutureFunded",
-      type: "website",
+    title,
+    description,
+    alternates: {
+      canonical: campaignUrl,
     },
-  };
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: campaignUrl,
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: "Connect ATX Elite FutureFunded campaign preview",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
+  }
 }
+
 
 export default async function CampaignPage({ params }: PageProps) {
   const { slug } = await params;
