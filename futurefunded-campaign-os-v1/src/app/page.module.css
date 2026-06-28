@@ -1596,3 +1596,562 @@
     transform: none;
   }
 }
+
+/* =========================================================
+   V1.6B — Visual Density + Section Polish
+   Homepage-only polish layer. No campaign/payment scope.
+   ========================================================= */
+
+.hero {
+  padding-bottom: 38px;
+}
+
+.nav {
+  margin-bottom: clamp(40px, 5vw, 54px);
+}
+
+.heroShell {
+  grid-template-columns: minmax(0, 1.02fr) minmax(370px, .78fr);
+  gap: clamp(28px, 4.2vw, 62px);
+}
+
+.heroCopy h1 {
+  max-width: 760px;
+  font-size: clamp(54px, 7.25vw, 88px);
+  line-height: .91;
+  letter-spacing: -.069em;
+}
+
+.heroLead {
+  max-width: 650px;
+  margin-top: 20px;
+  font-size: clamp(16px, 1.28vw, 19px);
+  line-height: 1.5;
+}
+
+.heroActions {
+  margin-top: 26px;
+}
+
+.heroMicrocopy {
+  max-width: 610px;
+  margin: 14px 0 0;
+  color: #776b60;
+  font-size: 13px;
+  line-height: 1.42;
+  font-weight: 750;
+}
+
+.trustChips {
+  margin-top: 18px;
+}
+
+.trustChips span {
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+.commandPanel {
+  min-height: 590px;
+  padding: 18px;
+  border-radius: 36px;
+}
+
+.commandPanel::before {
+  inset: 12px;
+  border-radius: 27px;
+}
+
+.commandTop {
+  padding: 19px;
+  border-radius: 24px;
+}
+
+.commandTop strong {
+  max-width: 390px;
+  font-size: clamp(28px, 3.05vw, 40px);
+  line-height: .94;
+}
+
+.commandStatus {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 19px;
+}
+
+.commandStatus strong {
+  font-size: 30px;
+}
+
+.commandStatus p {
+  max-width: 390px;
+}
+
+.commandProductStrip {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.commandProductStrip span {
+  min-height: 34px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: rgba(255,255,255,.76);
+  background: rgba(255,255,255,.065);
+  font-size: 11px;
+  font-weight: 950;
+}
+
+.commandMeters {
+  margin: 12px 0;
+  gap: 8px;
+}
+
+.meterItem {
+  padding: 11px 12px;
+  border-radius: 16px;
+}
+
+.meterItem strong {
+  font-size: 12px;
+}
+
+.meterItem small,
+.commandStatus p,
+.commandBoard p {
+  font-size: 11.5px;
+}
+
+.meterItem span {
+  top: 11px;
+  right: 12px;
+}
+
+.meterItem i {
+  height: 6px;
+  margin-top: 11px;
+}
+
+.commandBoard {
+  gap: 8px;
+}
+
+.commandBoard div {
+  padding: 13px;
+  border-radius: 17px;
+}
+
+.commandBoard strong {
+  font-size: 13px;
+}
+
+.proofBar {
+  margin-top: 34px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.proofBar article {
+  min-height: 126px;
+  padding: 17px;
+}
+
+.proofLead strong {
+  font-size: 26px;
+}
+
+.section {
+  padding-top: clamp(58px, 7vw, 96px);
+  padding-bottom: clamp(58px, 7vw, 96px);
+}
+
+.problemSection {
+  padding-top: clamp(52px, 6.5vw, 88px);
+}
+
+.sectionHeader {
+  margin-bottom: 28px;
+}
+
+.sectionHeader h2 {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.sectionHeader p {
+  max-width: 700px;
+}
+
+.problemGrid {
+  gap: 14px;
+}
+
+.problemCard {
+  min-height: 190px;
+  padding: 22px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(255,107,26,.075), transparent 14rem),
+    rgba(255, 253, 248, .9);
+}
+
+.problemCard h3 {
+  max-width: 340px;
+}
+
+.platformSection {
+  padding-top: clamp(42px, 5vw, 70px);
+}
+
+.platformGrid {
+  gap: 14px;
+}
+
+.darkFeature {
+  padding: clamp(24px, 3vw, 32px);
+}
+
+.darkFeature h2 {
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: .92;
+}
+
+.moduleGrid {
+  gap: 14px;
+}
+
+.moduleCard {
+  min-height: 208px;
+  padding: 22px;
+}
+
+.moduleCard h3 {
+  max-width: 310px;
+}
+
+.liveSection {
+  padding-top: 10px;
+  padding-bottom: clamp(64px, 7vw, 104px);
+}
+
+.livePanel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 3.4vw, 40px);
+  grid-template-columns: minmax(0, .92fr) minmax(340px, .68fr);
+  border-radius: 38px;
+  background:
+    radial-gradient(circle at 84% 16%, rgba(255,107,26,.16), transparent 24rem),
+    radial-gradient(circle at 4% 90%, rgba(255,180,118,.16), transparent 22rem),
+    rgba(255,253,248,.82);
+}
+
+.livePanel::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(31, 27, 22, .075);
+  border-radius: 28px;
+  pointer-events: none;
+}
+
+.livePanel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.liveCopy h2 {
+  max-width: 620px;
+}
+
+.liveMetrics {
+  max-width: 520px;
+}
+
+.liveMetrics div {
+  padding: 14px;
+}
+
+.liveProofLine {
+  max-width: 620px;
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.liveProofLine span {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,.68);
+  color: #5e5249;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.miniCampaign {
+  border-radius: 28px;
+  transform: translateY(-2px);
+}
+
+.campaignHeader strong {
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+.workflow {
+  padding-top: clamp(70px, 7vw, 108px);
+  padding-bottom: clamp(70px, 7vw, 108px);
+}
+
+.workflow h2 {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.stepGrid {
+  margin-top: 30px;
+  gap: 12px;
+}
+
+.stepCard {
+  min-height: 176px;
+}
+
+.sponsorSection {
+  padding-top: clamp(64px, 7vw, 104px);
+}
+
+.sponsorIntro {
+  margin-bottom: 24px;
+}
+
+.sponsorIntro h2 {
+  max-width: 720px;
+  font-size: clamp(44px, 5.8vw, 70px);
+}
+
+.sponsorDeck {
+  gap: 16px;
+}
+
+.sponsorCard {
+  min-height: 462px;
+  border-radius: 26px;
+}
+
+.tierPrice {
+  padding: 14px;
+}
+
+.tierOutcome {
+  margin-top: 14px;
+}
+
+.audienceSection {
+  padding-top: clamp(62px, 7vw, 100px);
+}
+
+.audienceGrid {
+  gap: 12px;
+}
+
+.audienceCard {
+  min-height: 162px;
+  padding: 20px;
+}
+
+.walkthrough {
+  padding-top: 4px;
+}
+
+.walkthroughPanel {
+  border-radius: 32px;
+}
+
+.intakeCard {
+  border-radius: 28px;
+}
+
+.faqSection {
+  padding-top: clamp(34px, 5vw, 66px);
+}
+
+.faqGrid {
+  max-width: 1040px;
+}
+
+.finalCta {
+  border-radius: 34px;
+}
+
+.finalCta h2 {
+  max-width: 680px;
+}
+
+@media (max-width: 1100px) {
+  .heroShell {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCopy h1 {
+    max-width: 820px;
+    font-size: clamp(54px, 10vw, 88px);
+  }
+
+  .proofBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .livePanel {
+    grid-template-columns: 1fr;
+  }
+
+  .miniCampaign {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-bottom: 34px;
+  }
+
+  .nav {
+    margin-bottom: 32px;
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(42px, 13.7vw, 60px);
+    line-height: .92;
+    letter-spacing: -.07em;
+  }
+
+  .heroLead {
+    margin-top: 18px;
+  }
+
+  .heroMicrocopy {
+    font-size: 12.5px;
+  }
+
+  .commandPanel {
+    padding: 15px;
+    border-radius: 28px;
+  }
+
+  .commandTop strong {
+    font-size: 29px;
+  }
+
+  .commandProductStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proofBar,
+  .problemGrid,
+  .moduleGrid,
+  .stepGrid,
+  .sponsorDeck,
+  .audienceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .proofBar article {
+    min-height: auto;
+  }
+
+  .section {
+    padding-top: 54px;
+    padding-bottom: 54px;
+  }
+
+  .problemSection {
+    padding-top: 48px;
+  }
+
+  .sectionHeader h2,
+  .liveCopy h2,
+  .sponsorIntro h2,
+  .workflow h2,
+  .walkthrough h2,
+  .finalCta h2 {
+    font-size: clamp(36px, 10.8vw, 52px);
+    line-height: .92;
+  }
+
+  .livePanel {
+    padding: 18px;
+    border-radius: 28px;
+  }
+
+  .livePanel::before {
+    inset: 10px;
+    border-radius: 22px;
+  }
+
+  .liveMetrics,
+  .campaignImpact {
+    grid-template-columns: 1fr;
+  }
+
+  .miniCampaign {
+    padding: 18px;
+  }
+
+  .sponsorIntro {
+    gap: 16px;
+  }
+
+  .sponsorPills,
+  .liveProofLine {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .sponsorPills span,
+  .liveProofLine span {
+    justify-content: center;
+  }
+
+  .sponsorCard {
+    min-height: auto;
+  }
+
+  .featuredSponsor {
+    transform: none;
+  }
+
+  .walkthrough {
+    padding-bottom: 54px;
+  }
+
+  .finalCta {
+    margin-bottom: 34px;
+  }
+}
+
+@media (max-width: 420px) {
+  .heroCopy h1 {
+    font-size: clamp(40px, 13.2vw, 54px);
+  }
+
+  .commandTop,
+  .commandStatus,
+  .meterItem,
+  .commandBoard div {
+    padding: 12px;
+  }
+
+  .proofBar {
+    gap: 10px;
+  }
+}
