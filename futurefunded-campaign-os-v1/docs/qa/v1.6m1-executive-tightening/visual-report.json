@@ -1,0 +1,410 @@
+{
+  "baseUrl": "http://127.0.0.1:3000",
+  "createdAt": "2026-06-28T23:19:44.571Z",
+  "routeChecks": [
+    {
+      "name": "homepage",
+      "path": "/",
+      "status": 200,
+      "viewport": "desktop-1440"
+    },
+    {
+      "name": "campaign",
+      "path": "/c/connect-atx-elite",
+      "status": 200,
+      "viewport": "desktop-1440"
+    },
+    {
+      "name": "homepage",
+      "path": "/",
+      "status": 200,
+      "viewport": "tablet-768"
+    },
+    {
+      "name": "campaign",
+      "path": "/c/connect-atx-elite",
+      "status": 200,
+      "viewport": "tablet-768"
+    },
+    {
+      "name": "homepage",
+      "path": "/",
+      "status": 200,
+      "viewport": "mobile-430"
+    },
+    {
+      "name": "campaign",
+      "path": "/c/connect-atx-elite",
+      "status": 200,
+      "viewport": "mobile-430"
+    },
+    {
+      "name": "homepage",
+      "path": "/",
+      "status": 200,
+      "viewport": "mobile-390"
+    },
+    {
+      "name": "campaign",
+      "path": "/c/connect-atx-elite",
+      "status": 200,
+      "viewport": "mobile-390"
+    }
+  ],
+  "screenshots": [
+    {
+      "route": "homepage",
+      "viewport": "desktop-1440",
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.6m1-executive-tightening/screenshots/desktop-1440-homepage.png",
+      "dom": {
+        "ok": true,
+        "height": 6728,
+        "width": 1440,
+        "textLength": 4617,
+        "samples": [
+          {
+            "tag": "MAIN",
+            "className": "page-module___8aEwW__page",
+            "id": ""
+          },
+          {
+            "tag": "SECTION",
+            "className": "page-module___8aEwW__hero",
+            "id": "platform"
+          },
+          {
+            "tag": "H1",
+            "className": "",
+            "id": "homepage-hero-title"
+          },
+          {
+            "tag": "MAIN",
+            "className": "page-module___8aEwW__page",
+            "id": ""
+          }
+        ]
+      },
+      "pixels": {
+        "width": 1440,
+        "height": 6728,
+        "bytes": 2414968,
+        "sampled": 19320,
+        "avgLum": 184.15106811592622,
+        "nonDarkRatio": 0.764648033126294,
+        "varianceAvg": 16.47342655279513,
+        "nonTransparent": 19320,
+        "ok": true
+      }
+    },
+    {
+      "route": "campaign",
+      "viewport": "desktop-1440",
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.6m1-executive-tightening/screenshots/desktop-1440-campaign.png",
+      "dom": {
+        "ok": true,
+        "height": 5489,
+        "width": 1440,
+        "textLength": 5607,
+        "samples": [
+          {
+            "tag": "DIV",
+            "className": "ffPage",
+            "id": ""
+          },
+          {
+            "tag": "DIV",
+            "className": "ffPage",
+            "id": ""
+          },
+          {
+            "tag": "IMG",
+            "className": "",
+            "id": ""
+          },
+          {
+            "tag": "MAIN",
+            "className": "",
+            "id": ""
+          }
+        ]
+      },
+      "pixels": {
+        "width": 1440,
+        "height": 5489,
+        "bytes": 2619376,
+        "sampled": 19440,
+        "avgLum": 202.67193817899835,
+        "nonDarkRatio": 0.9026748971193416,
+        "varianceAvg": 12.707730504115373,
+        "nonTransparent": 19440,
+        "ok": true
+      }
+    },
+    {
+      "route": "homepage",
+      "viewport": "tablet-768",
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.6m1-executive-tightening/screenshots/tablet-768-homepage.png",
+      "dom": {
+        "ok": true,
+        "height": 7663,
+        "width": 768,
+        "textLength": 4580,
+        "samples": [
+          {
+            "tag": "MAIN",
+            "className": "page-module___8aEwW__page",
+            "id": ""
+          },
+          {
+            "tag": "SECTION",
+            "className": "page-module___8aEwW__hero",
+            "id": "platform"
+          },
+          {
+            "tag": "DIV",
+            "className": "",
+            "id": ""
+          },
+          {
+            "tag": "SECTION",
+            "className": "page-module___8aEwW__hero",
+            "id": "platform"
+          }
+        ]
+      },
+      "pixels": {
+        "width": 768,
+        "height": 7663,
+        "bytes": 2039021,
+        "sampled": 20992,
+        "avgLum": 164.20400593559572,
+        "nonDarkRatio": 0.6843559451219512,
+        "varianceAvg": 13.02802479992383,
+        "nonTransparent": 20992,
+        "ok": true
+      }
+    },
+    {
+      "route": "campaign",
+      "viewport": "tablet-768",
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.6m1-executive-tightening/screenshots/tablet-768-campaign.png",
+      "dom": {
+        "ok": true,
+        "height": 6578,
+        "width": 768,
+        "textLength": 5572,
+        "samples": [
+          {
+            "tag": "HEADER",
+            "className": "ffTopbar",
+            "id": ""
+          },
+          {
+            "tag": "SECTION",
+            "className": "ffHero ffShell",
+            "id": ""
+          },
+          {
+            "tag": "DIV",
+            "className": "ffMetrics",
+            "id": ""
+          },
+          {
+            "tag": "SECTION",
+            "className": "ffHero ffShell",
+            "id": ""
+          }
+        ]
+      },
+      "pixels": {
+        "width": 768,
+        "height": 6578,
+        "bytes": 2374651,
+        "sampled": 20608,
+        "avgLum": 180.88942861993232,
+        "nonDarkRatio": 0.8865974378881988,
+        "varianceAvg": 11.997078348214389,
+        "nonTransparent": 20608,
+        "ok": true
+      }
+    },
+    {
+      "route": "homepage",
+      "viewport": "mobile-430",
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.6m1-executive-tightening/screenshots/mobile-430-homepage.png",
+      "dom": {
+        "ok": true,
+        "height": 10501,
+        "width": 430,
+        "textLength": 4545,
+        "samples": [
+          {
+            "tag": "A",
+            "className": "page-module___8aEwW__brand",
+            "id": ""
+          },
+          {
+            "tag": "SECTION",
+            "className": "page-module___8aEwW__hero",
+            "id": "platform"
+          },
+          {
+            "tag": "P",
+            "className": "page-module___8aEwW__heroLead",
+            "id": ""
+          },
+          {
+            "tag": "ASIDE",
+            "className": "page-module___8aEwW__commandCenter",
+            "id": ""
+          }
+        ]
+      },
+      "pixels": {
+        "width": 860,
+        "height": 21002,
+        "bytes": 4495801,
+        "sampled": 19803,
+        "avgLum": 163.4485799222393,
+        "nonDarkRatio": 0.6802504671009443,
+        "varianceAvg": 13.566541322021871,
+        "nonTransparent": 19803,
+        "ok": true
+      }
+    },
+    {
+      "route": "campaign",
+      "viewport": "mobile-430",
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.6m1-executive-tightening/screenshots/mobile-430-campaign.png",
+      "dom": {
+        "ok": true,
+        "height": 7921,
+        "width": 430,
+        "textLength": 5584,
+        "samples": [
+          {
+            "tag": "SPAN",
+            "className": "",
+            "id": ""
+          },
+          {
+            "tag": "DIV",
+            "className": "ffHero__story",
+            "id": ""
+          },
+          {
+            "tag": "BUTTON",
+            "className": "ffBtn ffBtn--primary",
+            "id": ""
+          },
+          {
+            "tag": "DIV",
+            "className": "ffMobileDock",
+            "id": ""
+          }
+        ]
+      },
+      "pixels": {
+        "width": 860,
+        "height": 15842,
+        "bytes": 3906022,
+        "sampled": 19803,
+        "avgLum": 197.87161715901723,
+        "nonDarkRatio": 0.90829672271878,
+        "varianceAvg": 9.478524839670536,
+        "nonTransparent": 19803,
+        "ok": true
+      }
+    },
+    {
+      "route": "homepage",
+      "viewport": "mobile-390",
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.6m1-executive-tightening/screenshots/mobile-390-homepage.png",
+      "dom": {
+        "ok": true,
+        "height": 10357,
+        "width": 390,
+        "textLength": 4545,
+        "samples": [
+          {
+            "tag": "A",
+            "className": "page-module___8aEwW__brand",
+            "id": ""
+          },
+          {
+            "tag": "SECTION",
+            "className": "page-module___8aEwW__hero",
+            "id": "platform"
+          },
+          {
+            "tag": "P",
+            "className": "page-module___8aEwW__heroLead",
+            "id": ""
+          },
+          {
+            "tag": "ASIDE",
+            "className": "page-module___8aEwW__commandCenter",
+            "id": ""
+          }
+        ]
+      },
+      "pixels": {
+        "width": 780,
+        "height": 20714,
+        "bytes": 4205087,
+        "sampled": 20930,
+        "avgLum": 166.38246756809204,
+        "nonDarkRatio": 0.6990922121356904,
+        "varianceAvg": 13.283865714285662,
+        "nonTransparent": 20930,
+        "ok": true
+      }
+    },
+    {
+      "route": "campaign",
+      "viewport": "mobile-390",
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.6m1-executive-tightening/screenshots/mobile-390-campaign.png",
+      "dom": {
+        "ok": true,
+        "height": 7809,
+        "width": 390,
+        "textLength": 5584,
+        "samples": [
+          {
+            "tag": "SPAN",
+            "className": "",
+            "id": ""
+          },
+          {
+            "tag": "DIV",
+            "className": "ffHero__story",
+            "id": ""
+          },
+          {
+            "tag": "DIV",
+            "className": "ffHero__story",
+            "id": ""
+          },
+          {
+            "tag": "DIV",
+            "className": "ffMobileDock",
+            "id": ""
+          }
+        ]
+      },
+      "pixels": {
+        "width": 780,
+        "height": 15618,
+        "bytes": 3579480,
+        "sampled": 21060,
+        "avgLum": 197.98516218423418,
+        "nonDarkRatio": 0.9019468186134852,
+        "varianceAvg": 12.295275318138609,
+        "nonTransparent": 21060,
+        "ok": true
+      }
+    }
+  ],
+  "failures": [],
+  "pageErrors": []
+}
