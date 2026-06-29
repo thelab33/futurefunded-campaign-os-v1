@@ -1,0 +1,201 @@
+{
+  "qa": "v1.7c-homepage-dark-container-only",
+  "screenshots": [
+    {
+      "name": "mobile-390",
+      "file": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/screenshots/mobile-390-homepage.png",
+      "ok": true,
+      "metrics": {
+        "rootFound": true,
+        "hero": {
+          "text": "Campaign pages that make giving feel obvious.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "41.73px"
+        },
+        "why": {
+          "text": "Trust disappears when fundraising feels improvised.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "42.9px"
+        },
+        "sponsors": {
+          "text": "Turn sponsorship into a package businesses can approve.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "42.9px"
+        },
+        "faq": {
+          "text": "Questions serious organizers ask before they share the link.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "42.9px"
+        },
+        "command": {
+          "text": "One operating layer for pages, sponsors, giving, and follow-up.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "44.85px"
+        },
+        "architectureLead": {
+          "text": "A fundraising operating layer, not another donation button.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "39.2px"
+        },
+        "walkthrough": {
+          "text": "See how FutureFunded turns fundraising into a launch-ready system.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "39.2px"
+        },
+        "finalCta": {
+          "text": "Launch the campaign with product-level credibility.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "39.2px"
+        },
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "mobile-430",
+      "file": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/screenshots/mobile-430-homepage.png",
+      "ok": true,
+      "metrics": {
+        "rootFound": true,
+        "hero": {
+          "text": "Campaign pages that make giving feel obvious.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "46.01px"
+        },
+        "why": {
+          "text": "Trust disappears when fundraising feels improvised.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "47.3px"
+        },
+        "sponsors": {
+          "text": "Turn sponsorship into a package businesses can approve.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "47.3px"
+        },
+        "faq": {
+          "text": "Questions serious organizers ask before they share the link.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "47.3px"
+        },
+        "command": {
+          "text": "One operating layer for pages, sponsors, giving, and follow-up.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "49.45px"
+        },
+        "architectureLead": {
+          "text": "A fundraising operating layer, not another donation button.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "43px"
+        },
+        "walkthrough": {
+          "text": "See how FutureFunded turns fundraising into a launch-ready system.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "43px"
+        },
+        "finalCta": {
+          "text": "Launch the campaign with product-level credibility.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "43px"
+        },
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "tablet-768",
+      "file": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/screenshots/tablet-768-homepage.png",
+      "ok": true,
+      "metrics": {
+        "rootFound": true,
+        "hero": {
+          "text": "Campaign pages that make giving feel obvious.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "72.192px"
+        },
+        "why": {
+          "text": "Trust disappears when fundraising feels improvised.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "54.4px"
+        },
+        "sponsors": {
+          "text": "Turn sponsorship into a package businesses can approve.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "48px"
+        },
+        "faq": {
+          "text": "Questions serious organizers ask before they share the link.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "48px"
+        },
+        "command": {
+          "text": "One operating layer for pages, sponsors, giving, and follow-up.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "40px"
+        },
+        "architectureLead": {
+          "text": "A fundraising operating layer, not another donation button.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "43.2px"
+        },
+        "walkthrough": {
+          "text": "See how FutureFunded turns fundraising into a launch-ready system.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "42.4px"
+        },
+        "finalCta": {
+          "text": "Launch the campaign with product-level credibility.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "42.4px"
+        },
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "desktop-1440",
+      "file": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/screenshots/desktop-1440-homepage.png",
+      "ok": true,
+      "metrics": {
+        "rootFound": true,
+        "hero": {
+          "text": "Campaign pages that make giving feel obvious.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "92px"
+        },
+        "why": {
+          "text": "Trust disappears when fundraising feels improvised.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "86.4px"
+        },
+        "sponsors": {
+          "text": "Turn sponsorship into a package businesses can approve.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "76.32px"
+        },
+        "faq": {
+          "text": "Questions serious organizers ask before they share the link.",
+          "color": "rgb(7, 10, 18)",
+          "fontSize": "79.2px"
+        },
+        "command": {
+          "text": "One operating layer for pages, sponsors, giving, and follow-up.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "57.6px"
+        },
+        "architectureLead": {
+          "text": "A fundraising operating layer, not another donation button.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "64.8px"
+        },
+        "walkthrough": {
+          "text": "See how FutureFunded turns fundraising into a launch-ready system.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "63.36px"
+        },
+        "finalCta": {
+          "text": "Launch the campaign with product-level credibility.",
+          "color": "rgb(255, 247, 237)",
+          "fontSize": "66.24px"
+        },
+        "overflowX": 0
+      }
+    }
+  ]
+}

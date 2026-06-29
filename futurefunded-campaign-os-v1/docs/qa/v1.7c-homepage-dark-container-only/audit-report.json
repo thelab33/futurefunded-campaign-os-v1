@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "dark container patch exists",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "uses commandCenter container selector",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "uses architectureLead container selector",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "uses walkthrough container selector",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "uses finalCta container selector",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "does not create broad .page heading selector",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "does not include campaign selector",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "does not include payment terms",
+      "pass": true,
+      "details": ""
+    }
+  ]
+}

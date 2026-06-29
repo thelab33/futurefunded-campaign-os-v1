@@ -1120,3 +1120,12 @@
     font-size: 0.86rem;
   }
 }
+
+/* V1.7C-HOME — dark container heading contrast only */
+.commandCenter :where(h2),
+.architectureLead :where(h2),
+.walkthrough :where(h2),
+.finalCta :where(h2) {
+  color: #fff7ed;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
+}
