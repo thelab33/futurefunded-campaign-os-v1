@@ -289,14 +289,14 @@
 
   :where(main > section:first-of-type) :where(h1) {
     max-width: 9.2ch;
-    font-size: clamp(2.78rem, 12.4vw, 4.15rem);
+    font-size: clamp(2.35rem, 9.8vw, 3.5rem);
     line-height: 0.94;
     letter-spacing: -0.067em;
   }
 
   :where([class*="campaign" i], [data-campaign]) :where(h1) {
     max-width: 8.6ch;
-    font-size: clamp(2.75rem, 12.2vw, 4.05rem);
+    font-size: clamp(2.35rem, 9.6vw, 3.45rem);
   }
 
   :where(main > section:first-of-type) :where(p) {
@@ -327,18 +327,18 @@
 
   :where(section) :where(h2) {
     max-width: 10.6ch;
-    font-size: clamp(1.86rem, 8.1vw, 2.82rem);
+    font-size: clamp(1.78rem, 6.8vw, 2.48rem);
   }
 }
 
 @media (max-width: 430px) {
   :where(main > section:first-of-type) :where(h1) {
-    font-size: clamp(2.55rem, 11.9vw, 3.75rem);
+    font-size: clamp(2.2rem, 9.3vw, 3.3rem);
     max-width: 8.95ch;
   }
 
   :where([class*="campaign" i], [data-campaign]) :where(h1) {
-    font-size: clamp(2.58rem, 11.7vw, 3.72rem);
+    font-size: clamp(2.22rem, 9.2vw, 3.28rem);
     max-width: 8.45ch;
   }
 
@@ -386,10 +386,10 @@
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    scroll-behavior: auto;
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.001ms;
   }
 }
 
@@ -420,7 +420,7 @@
   max-width: 10.2ch;
   letter-spacing: -0.058em;
   line-height: 0.965;
-  font-size: clamp(3rem, 8.2vw, 6.05rem);
+  font-size: clamp(2.75rem, 6.2vw, 4.95rem);
   word-break: normal;
   overflow-wrap: normal;
   hyphens: manual;
@@ -517,14 +517,14 @@
 
   :where(main > section:first-of-type) :where(h1) {
     max-width: 8.85ch;
-    font-size: clamp(2.6rem, 11.3vw, 3.82rem);
+    font-size: clamp(2.24rem, 9.4vw, 3.34rem);
     line-height: 0.975;
     letter-spacing: -0.058em;
   }
 
   :where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type h1, [class*="hero" i] h1) {
     max-width: 8.2ch;
-    font-size: clamp(2.55rem, 11.1vw, 3.72rem);
+    font-size: clamp(2.2rem, 9vw, 3.25rem);
     line-height: 0.955;
   }
 
@@ -555,12 +555,12 @@
 @media (max-width: 430px) {
   :where(main > section:first-of-type) :where(h1) {
     max-width: 8.65ch;
-    font-size: clamp(2.48rem, 10.9vw, 3.5rem);
+    font-size: clamp(2.12rem, 8.8vw, 3.12rem);
   }
 
   :where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type h1, [class*="hero" i] h1) {
     max-width: 8.05ch;
-    font-size: clamp(2.46rem, 10.8vw, 3.45rem);
+    font-size: clamp(2.1rem, 8.7vw, 3.1rem);
   }
 
   :where(main > section:first-of-type) :where(p) {

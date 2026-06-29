@@ -1,0 +1,577 @@
+/*
+  FutureFunded V1.6M — Component Authority Polish
+  Purpose:
+  - Tighten the real homepage/campaign component surfaces
+  - Improve mobile fold, CTA hierarchy, cards, proof blocks, sponsor sections
+  - Keep motion tasteful and accessible
+  - Preserve white-label readiness
+*/
+
+/* --------------------------------------------------------------------------
+   1. Page shell and global rhythm
+-------------------------------------------------------------------------- */
+
+:root {
+  --ffm-shell: min(100% - 32px, 1180px);
+  --ffm-shell-wide: min(100% - 32px, 1320px);
+  --ffm-fold-gap: clamp(18px, 3.2vw, 42px);
+  --ffm-section-gap: clamp(42px, 7vw, 96px);
+  --ffm-card-gap: clamp(12px, 2vw, 22px);
+  --ffm-card-pad: clamp(16px, 2.4vw, 30px);
+  --ffm-tight-pad: clamp(12px, 1.8vw, 18px);
+  --ffm-radius-card: clamp(20px, 2.6vw, 32px);
+  --ffm-radius-shell: clamp(26px, 4vw, 44px);
+  --ffm-border: rgba(24, 18, 12, 0.12);
+  --ffm-border-strong: rgba(24, 18, 12, 0.2);
+  --ffm-raised: 0 22px 80px rgba(22, 18, 13, 0.12);
+  --ffm-raised-soft: 0 14px 44px rgba(22, 18, 13, 0.09);
+  --ffm-orange: #ff6b2c;
+  --ffm-orange-strong: #ed561c;
+  --ffm-ink: #11100e;
+  --ffm-muted: #665d53;
+  --ffm-cream: #fff8ed;
+  --ffm-paper: #fffdf8;
+  --ffm-navy: #101b2a;
+  --ffm-navy-2: #18283c;
+  --ffm-focus: 0 0 0 4px rgba(255, 107, 44, 0.24);
+}
+
+/* Keep pages calm and premium. */
+:where(body) {
+  letter-spacing: -0.01em;
+}
+
+/* Avoid hidden horizontal mistakes becoming visual debt. */
+:where(html, body) {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+:where(main) {
+  min-width: 0;
+}
+
+/* Section rhythm should feel authored, not stacked. */
+:where(main > section) {
+  position: relative;
+  margin-inline: auto;
+}
+
+:where(main > section + section) {
+  margin-top: clamp(18px, 4.8vw, 64px);
+}
+
+/* --------------------------------------------------------------------------
+   2. Header / nav authority
+-------------------------------------------------------------------------- */
+
+:where(header) {
+  z-index: 40;
+}
+
+:where(header, nav) :where(a, button) {
+  min-height: 44px;
+}
+
+:where(header) :where(nav, [class*="nav" i], [class*="Nav"]) {
+  align-items: center;
+}
+
+/* Premium glass without random glow clutter. */
+:where(header) :where([class*="bar" i], [class*="shell" i], [class*="inner" i], nav) {
+  border-color: color-mix(in srgb, var(--ffm-border) 80%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   3. Homepage hero authority
+-------------------------------------------------------------------------- */
+
+:where(main > section:first-of-type) {
+  isolation: isolate;
+}
+
+/* First fold headline: still bold, less poster-like, better SaaS trust. */
+:where(main > section:first-of-type) :where(h1) {
+  max-width: 10.6ch;
+  letter-spacing: -0.066em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+/* First fold copy: donor/sponsor comprehension at a glance. */
+:where(main > section:first-of-type) :where(p) {
+  max-width: 66ch;
+  color: color-mix(in srgb, var(--ffm-muted) 92%, #000);
+}
+
+/* First fold CTA cluster: clear hierarchy. */
+:where(main > section:first-of-type) :where(a, button) {
+  font-weight: 850;
+}
+
+:where(main > section:first-of-type) :where(a[href], button) {
+  border-radius: 999px;
+}
+
+/* Primary CTA: Stripe-like confidence. */
+:where(main > section:first-of-type) :where(a[href]:first-of-type, button:first-of-type) {
+  box-shadow: 0 12px 32px rgba(255, 107, 44, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   4. Campaign hero authority
+-------------------------------------------------------------------------- */
+
+:where([class*="campaign" i], [data-campaign]) :where(header) {
+  backdrop-filter: blur(18px) saturate(1.08);
+}
+
+/* Campaign hero must feel like an operating system card, not a poster. */
+:where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type, [class*="hero" i]) {
+  isolation: isolate;
+}
+
+:where([class*="campaign" i], [data-campaign]) :where(h1) {
+  max-width: 9.6ch;
+  line-height: 0.93;
+  letter-spacing: -0.064em;
+}
+
+/* Campaign lead copy: tighter, trustworthy, scannable. */
+:where([class*="campaign" i], [data-campaign]) :where(p) {
+  text-wrap: pretty;
+}
+
+/* Campaign CTAs: donate first, share second. */
+:where([class*="campaign" i], [data-campaign]) :where(a, button) {
+  min-height: 46px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Metric cards and proof blocks
+-------------------------------------------------------------------------- */
+
+:where(
+  [class*="metric" i],
+  [class*="stat" i],
+  [class*="proof" i],
+  [class*="kpi" i],
+  [class*="Kpi"],
+  [class*="Stat"],
+  [class*="Metric"],
+  [class*="Proof"]
+) {
+  min-width: 0;
+}
+
+/* Make proof feel like product UI, not decoration. */
+:where(
+  [class*="metric" i],
+  [class*="stat" i],
+  [class*="proof" i],
+  [class*="kpi" i]
+) :where(strong, b) {
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+/* Cards should have intentional density and consistent borders. */
+:where(
+  [class*="card" i],
+  [class*="panel" i],
+  [class*="tile" i],
+  [class*="metric" i],
+  [class*="stat" i],
+  [class*="proof" i]
+) {
+  border-color: var(--ffm-border);
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Impact cards / sponsor sections / conversion blocks
+-------------------------------------------------------------------------- */
+
+:where(section) :where(h2) {
+  max-width: 12ch;
+}
+
+:where(section) :where(h2 + p) {
+  max-width: 66ch;
+}
+
+/* Impact and sponsor sections need clean operating-system rhythm. */
+:where(
+  [class*="impact" i],
+  [class*="sponsor" i],
+  [class*="pricing" i],
+  [class*="tier" i],
+  [class*="proof" i],
+  [class*="ledger" i],
+  [class*="donor" i]
+) {
+  min-width: 0;
+}
+
+/* Sponsor/business surfaces: more trusted, less noisy. */
+:where([class*="sponsor" i], [class*="tier" i]) :where([class*="card" i], article, li) {
+  border-color: color-mix(in srgb, var(--ffm-border) 88%, transparent);
+}
+
+/* Donation / checkout cards get extra trust clarity. */
+:where(
+  [class*="checkout" i],
+  [class*="donate" i],
+  [class*="payment" i],
+  form
+) :where(input, select, textarea) {
+  min-height: 46px;
+}
+
+/* Inputs need clear, premium interaction. */
+:where(input, select, textarea):focus {
+  outline: 0;
+  box-shadow: var(--ffm-focus);
+  border-color: color-mix(in srgb, var(--ffm-orange) 42%, var(--ffm-border-strong));
+}
+
+/* --------------------------------------------------------------------------
+   7. Border, shadow, and depth discipline
+-------------------------------------------------------------------------- */
+
+:where(
+  [class*="card" i],
+  [class*="panel" i],
+  [class*="tile" i],
+  article
+) {
+  box-shadow: none;
+}
+
+@media (min-width: 900px) {
+  :where(main > section:first-of-type) :where([class*="card" i], [class*="panel" i]) {
+    box-shadow: var(--ffm-raised);
+  }
+
+  :where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article) {
+    box-shadow: var(--ffm-raised-soft);
+  }
+}
+
+/* Keep image cards crisp. */
+:where(img) {
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   8. Mobile fold polish
+-------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  :root {
+    --ffm-shell: min(100% - 24px, 100%);
+    --ffm-shell-wide: min(100% - 24px, 100%);
+    --ffm-section-gap: 42px;
+    --ffm-card-pad: 16px;
+  }
+
+  :where(main > section + section) {
+    margin-top: clamp(18px, 8vw, 44px);
+  }
+
+  :where(header) :where(a, button) {
+    min-height: 44px;
+  }
+
+  :where(main > section:first-of-type) {
+    padding-top: clamp(12px, 3vw, 22px);
+  }
+
+  :where(main > section:first-of-type) :where(h1) {
+    max-width: 9.2ch;
+    font-size: clamp(2.78rem, 12.4vw, 4.15rem);
+    line-height: 0.94;
+    letter-spacing: -0.067em;
+  }
+
+  :where([class*="campaign" i], [data-campaign]) :where(h1) {
+    max-width: 8.6ch;
+    font-size: clamp(2.75rem, 12.2vw, 4.05rem);
+  }
+
+  :where(main > section:first-of-type) :where(p) {
+    font-size: clamp(0.94rem, 3.65vw, 1.02rem);
+    line-height: 1.48;
+  }
+
+  :where(main > section:first-of-type) :where(a, button) {
+    min-height: 48px;
+  }
+
+  :where(
+    [class*="card" i],
+    [class*="panel" i],
+    [class*="tile" i],
+    article
+  ) {
+    border-radius: clamp(18px, 5.8vw, 28px);
+  }
+
+  :where(
+    [class*="grid" i],
+    [class*="cards" i],
+    [class*="list" i]
+  ) {
+    gap: clamp(10px, 3.4vw, 16px);
+  }
+
+  :where(section) :where(h2) {
+    max-width: 10.6ch;
+    font-size: clamp(1.86rem, 8.1vw, 2.82rem);
+  }
+}
+
+@media (max-width: 430px) {
+  :where(main > section:first-of-type) :where(h1) {
+    font-size: clamp(2.55rem, 11.9vw, 3.75rem);
+    max-width: 8.95ch;
+  }
+
+  :where([class*="campaign" i], [data-campaign]) :where(h1) {
+    font-size: clamp(2.58rem, 11.7vw, 3.72rem);
+    max-width: 8.45ch;
+  }
+
+  :where(main > section:first-of-type) :where(p) {
+    max-width: 34ch;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Motion and prestige effects
+-------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button) {
+    transition:
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :where(a:hover, button:hover) {
+    transform: translateY(-1px);
+  }
+
+  :where(a:active, button:active) {
+    transform: translateY(0);
+  }
+
+  :where([class*="card" i], [class*="panel" i], article) {
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article):hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   V1.6M.1 — Executive Tightening Pass
+   Purpose:
+   - Reduce poster-like headline pressure
+   - Improve mobile fold breathing
+   - Tighten CTA hierarchy
+   - Make cards feel designed, not just styled
+   - Keep white-label and accessibility discipline
+-------------------------------------------------------------------------- */
+
+:root {
+  --ffm1-ink: #100f0d;
+  --ffm1-muted: #62584f;
+  --ffm1-border: rgba(22, 17, 12, 0.12);
+  --ffm1-border-strong: rgba(22, 17, 12, 0.19);
+  --ffm1-orange: #ff6b2c;
+  --ffm1-orange-strong: #ec561c;
+  --ffm1-paper: #fffaf2;
+  --ffm1-shadow: 0 18px 55px rgba(19, 15, 10, 0.11);
+  --ffm1-shadow-soft: 0 10px 34px rgba(19, 15, 10, 0.075);
+}
+
+/* 1. Less poster, more premium SaaS */
+:where(main > section:first-of-type) :where(h1) {
+  max-width: 10.2ch;
+  letter-spacing: -0.058em;
+  line-height: 0.965;
+  font-size: clamp(3rem, 8.2vw, 6.05rem);
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+
+:where(main > section:first-of-type) :where(p) {
+  max-width: 60ch;
+  line-height: 1.5;
+  color: var(--ffm1-muted);
+}
+
+/* 2. Campaign hero: keep sports energy, reduce crowding */
+:where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type h1, [class*="hero" i] h1) {
+  max-width: 9.25ch;
+  letter-spacing: -0.061em;
+  line-height: 0.945;
+}
+
+:where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type p, [class*="hero" i] p) {
+  max-width: 58ch;
+}
+
+/* 3. CTA hierarchy: primary feels obvious, secondary feels calm */
+:where(main > section:first-of-type) :where(a[href], button) {
+  border-radius: 999px;
+  font-weight: 850;
+}
+
+:where(main > section:first-of-type) :where(a[href]:first-of-type, button:first-of-type) {
+  background-color: var(--ffm1-orange);
+  border-color: var(--ffm1-orange);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(255, 107, 44, 0.22);
+}
+
+:where(main > section:first-of-type) :where(a[href]:not(:first-of-type), button:not(:first-of-type)) {
+  box-shadow: none;
+}
+
+/* 4. Designed card rhythm */
+:where(section) :where([class*="card" i], [class*="panel" i], article) {
+  border-color: var(--ffm1-border);
+}
+
+:where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article) {
+  box-shadow: var(--ffm1-shadow-soft);
+}
+
+:where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article) :where(p) {
+  color: color-mix(in srgb, var(--ffm1-muted) 92%, #000);
+}
+
+/* 5. Section headings: stronger hierarchy, less blocky */
+:where(section:not(:first-of-type)) :where(h2) {
+  max-width: 11.2ch;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+:where(section:not(:first-of-type)) :where(h2 + p) {
+  max-width: 58ch;
+  margin-top: clamp(8px, 1.4vw, 14px);
+}
+
+/* 6. Proof, impact, sponsor cards get tighter product density */
+:where(
+  [class*="impact" i],
+  [class*="proof" i],
+  [class*="sponsor" i],
+  [class*="tier" i],
+  [class*="metric" i],
+  [class*="stat" i],
+  [class*="ledger" i]
+) :where([class*="card" i], [class*="panel" i], article, li) {
+  border-color: var(--ffm1-border);
+}
+
+/* 7. Form / launch intake trust */
+:where(form) :where(input, select, textarea) {
+  min-height: 48px;
+  border-color: var(--ffm1-border-strong);
+}
+
+:where(form) :where(button[type="submit"], button:not([type])) {
+  min-height: 48px;
+  font-weight: 900;
+}
+
+/* 8. Mobile fold precision */
+@media (max-width: 760px) {
+  :where(main > section:first-of-type) {
+    padding-top: clamp(10px, 2.8vw, 18px);
+  }
+
+  :where(main > section:first-of-type) :where(h1) {
+    max-width: 8.85ch;
+    font-size: clamp(2.6rem, 11.3vw, 3.82rem);
+    line-height: 0.975;
+    letter-spacing: -0.058em;
+  }
+
+  :where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type h1, [class*="hero" i] h1) {
+    max-width: 8.2ch;
+    font-size: clamp(2.55rem, 11.1vw, 3.72rem);
+    line-height: 0.955;
+  }
+
+  :where(main > section:first-of-type) :where(p) {
+    max-width: 33ch;
+    line-height: 1.48;
+  }
+
+  :where(main > section:first-of-type) :where(a[href], button) {
+    min-height: 48px;
+  }
+
+  :where(section:not(:first-of-type)) :where(h2) {
+    max-width: 10.4ch;
+    font-size: clamp(1.84rem, 7.8vw, 2.72rem);
+    line-height: 1.03;
+  }
+
+  :where(section:not(:first-of-type)) :where(h2 + p) {
+    max-width: 34ch;
+  }
+
+  :where(section) :where([class*="card" i], [class*="panel" i], article) {
+    border-radius: clamp(18px, 5.2vw, 26px);
+  }
+}
+
+@media (max-width: 430px) {
+  :where(main > section:first-of-type) :where(h1) {
+    max-width: 8.65ch;
+    font-size: clamp(2.48rem, 10.9vw, 3.5rem);
+  }
+
+  :where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type h1, [class*="hero" i] h1) {
+    max-width: 8.05ch;
+    font-size: clamp(2.46rem, 10.8vw, 3.45rem);
+  }
+
+  :where(main > section:first-of-type) :where(p) {
+    max-width: 32ch;
+  }
+}
+
+/* 9. Hover polish stays quiet */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article):hover {
+    transform: translateY(-1.5px);
+    border-color: color-mix(in srgb, var(--ffm1-orange) 24%, var(--ffm1-border));
+  }
+}

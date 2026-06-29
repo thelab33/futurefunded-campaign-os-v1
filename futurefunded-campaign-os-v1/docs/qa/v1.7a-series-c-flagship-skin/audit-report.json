@@ -134,33 +134,24 @@
     {
       "name": "Series C CSS is tracked or visible as untracked",
       "pass": true,
-      "details": " M futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-report.json\n M futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-report.json\n M futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs\n M futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-report.json\n M futurefunded-campaign-os-v1/package.json\n M futurefunded-campaign-os-v1/src/app/internal/ledger/export/route.ts\n M futurefunded-campaign-os-v1/src/app/page.module.css\n M futurefunded-campaign-os-v1/src/app/page.tsx\n?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-report.json\n?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs\n?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt\n?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/flagship-system-audit-report.json\n?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/flagship-system-audit.mjs.20260629T145032.before-v17d3.bak\n?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/route.ts.20260629T145032.before-v17d3.bak\n?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/v17d3-blocker-source-audit.txt\n?? futurefunded-campaign-os-v1/docs/release/v1.7d-homepage-source-contract.md\n?? futurefunded-campaign-os-v1/docs/release/v1.7d2-flagship-tooling-foundation.md\n?? futurefunded-campaign-os-v1/docs/release/v1.7d3-export-gate-and-audit-calibration.md\n?? futurefunded-campaign-os-v1/docs/release/v1.7d5-cwd-safe-audits-and-strict-export.md\n?? futurefunded-campaign-os-v1/docs/release/v1.7d6-modernize-dark-container-audit.md\n?? futurefunded-campaign-os-v1/scripts/qa/flagship-system-audit.mjs\n?? futurefunded-campaign-os-v1/scripts/qa/run-flagship-checks.mjs\n"
+      "details": " M futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/flagship-system-audit-report.json\n M futurefunded-campaign-os-v1/package.json\n M futurefunded-campaign-os-v1/src/app/ff-component-authority.css\n M futurefunded-campaign-os-v1/src/app/ff-hero-composition.css\n M futurefunded-campaign-os-v1/src/app/ff-series-c-skin.css\n M futurefunded-campaign-os-v1/src/app/page.module.css\n?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/audit-report.json\n?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/ff-component-authority.css.20260629T154206.before-v17e.bak\n?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/ff-hero-composition.css.20260629T154206.before-v17e.bak\n?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/ff-series-c-skin.css.20260629T154206.before-v17e.bak\n?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/page.module.css.20260629T154206.before-v17e.bak\n?? futurefunded-campaign-os-v1/docs/release/v1.7e-series-c-flagship-skin.md\n?? futurefunded-campaign-os-v1/scripts/qa/flagship-v17e-visual-audit.mjs\n"
     }
   ],
   "git": {
     "status_porcelain": [
-      "M futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-report.json",
-      " M futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-report.json",
-      " M futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs",
-      " M futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-report.json",
+      "M futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/flagship-system-audit-report.json",
       " M futurefunded-campaign-os-v1/package.json",
-      " M futurefunded-campaign-os-v1/src/app/internal/ledger/export/route.ts",
+      " M futurefunded-campaign-os-v1/src/app/ff-component-authority.css",
+      " M futurefunded-campaign-os-v1/src/app/ff-hero-composition.css",
+      " M futurefunded-campaign-os-v1/src/app/ff-series-c-skin.css",
       " M futurefunded-campaign-os-v1/src/app/page.module.css",
-      " M futurefunded-campaign-os-v1/src/app/page.tsx",
-      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-report.json",
-      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs",
-      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt",
-      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/flagship-system-audit-report.json",
-      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/flagship-system-audit.mjs.20260629T145032.before-v17d3.bak",
-      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/route.ts.20260629T145032.before-v17d3.bak",
-      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/v17d3-blocker-source-audit.txt",
-      "?? futurefunded-campaign-os-v1/docs/release/v1.7d-homepage-source-contract.md",
-      "?? futurefunded-campaign-os-v1/docs/release/v1.7d2-flagship-tooling-foundation.md",
-      "?? futurefunded-campaign-os-v1/docs/release/v1.7d3-export-gate-and-audit-calibration.md",
-      "?? futurefunded-campaign-os-v1/docs/release/v1.7d5-cwd-safe-audits-and-strict-export.md",
-      "?? futurefunded-campaign-os-v1/docs/release/v1.7d6-modernize-dark-container-audit.md",
-      "?? futurefunded-campaign-os-v1/scripts/qa/flagship-system-audit.mjs",
-      "?? futurefunded-campaign-os-v1/scripts/qa/run-flagship-checks.mjs"
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/audit-report.json",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/ff-component-authority.css.20260629T154206.before-v17e.bak",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/ff-hero-composition.css.20260629T154206.before-v17e.bak",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/ff-series-c-skin.css.20260629T154206.before-v17e.bak",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7e-series-c-flagship-skin/page.module.css.20260629T154206.before-v17e.bak",
+      "?? futurefunded-campaign-os-v1/docs/release/v1.7e-series-c-flagship-skin.md",
+      "?? futurefunded-campaign-os-v1/scripts/qa/flagship-v17e-visual-audit.mjs"
     ]
   }
 }

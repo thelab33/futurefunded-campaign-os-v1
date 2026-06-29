@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "app": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1",
+  "scope": "V1.7E visual authority audit. Verifies typography reduction, important cleanup, and protected payment/campaign boundaries.",
+  "cssFiles": [
+    "src/app/page.module.css",
+    "src/app/globals.css",
+    "src/app/ff-series-c-skin.css",
+    "src/app/ff-component-authority.css",
+    "src/app/ff-hero-composition.css"
+  ],
+  "checks": [
+    {
+      "name": "V1.7E marker exists",
+      "pass": true
+    },
+    {
+      "name": "no font clamp max above 5.25rem",
+      "pass": true
+    },
+    {
+      "name": "important usage reduced to 8 or fewer",
+      "pass": true,
+      "details": "0 !important usages"
+    },
+    {
+      "name": "homepage source marker preserved",
+      "pass": true
+    },
+    {
+      "name": "no campaign page hook introduced",
+      "pass": true
+    },
+    {
+      "name": "no payment terms in visual CSS",
+      "pass": true
+    },
+    {
+      "name": "44px touch targets preserved",
+      "pass": true
+    },
+    {
+      "name": "focus-visible preserved",
+      "pass": true
+    },
+    {
+      "name": "reduced motion preserved",
+      "pass": true
+    },
+    {
+      "name": "overflow guard preserved",
+      "pass": true
+    }
+  ]
+}

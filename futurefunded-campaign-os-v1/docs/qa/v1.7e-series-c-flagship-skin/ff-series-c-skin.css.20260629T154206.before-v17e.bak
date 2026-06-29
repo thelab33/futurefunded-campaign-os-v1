@@ -1,0 +1,1486 @@
+/* ==========================================================================
+   FutureFunded — Series C Flagship Skin
+   Version: V1.7A
+   Purpose:
+   - Premium restrained enterprise SaaS skin
+   - Mobile-first fundraising UX polish
+   - White-label-ready semantic tokens
+   - No payment logic changes
+   - No hook renames
+   - No duplicate visual authority
+   ========================================================================== */
+
+@layer ff-series-c-tokens, ff-series-c-base, ff-series-c-components, ff-series-c-responsive;
+
+/* --------------------------------------------------------------------------
+   1. Semantic white-label tokens
+   -------------------------------------------------------------------------- */
+
+@layer ff-series-c-tokens {
+  :root {
+    color-scheme: light;
+
+    --ff-brand-hue: 18;
+    --ff-brand: #ff6a2a;
+    --ff-brand-strong: #e84f12;
+    --ff-brand-soft: #fff0e8;
+    --ff-brand-ink: #7c2d12;
+
+    --ff-bg: #f7f4ee;
+    --ff-bg-soft: #fbfaf7;
+    --ff-surface: #ffffff;
+    --ff-surface-raised: #ffffff;
+    --ff-surface-warm: #fff8f1;
+    --ff-surface-cool: #eefcff;
+
+    --ff-ink: #0b1020;
+    --ff-ink-strong: #070a12;
+    --ff-muted: #5e6878;
+    --ff-muted-strong: #394354;
+    --ff-subtle: #7c8796;
+
+    --ff-line: rgba(15, 23, 42, 0.12);
+    --ff-line-strong: rgba(15, 23, 42, 0.2);
+    --ff-ring: rgba(255, 106, 42, 0.42);
+
+    --ff-dark: #0d1728;
+    --ff-dark-2: #101c31;
+    --ff-dark-3: #142238;
+    --ff-dark-line: rgba(226, 232, 240, 0.16);
+    --ff-dark-text: #f8fafc;
+    --ff-dark-muted: #cbd5e1;
+
+    --ff-success: #16a34a;
+    --ff-success-soft: #dcfce7;
+    --ff-warning: #f59e0b;
+    --ff-danger: #dc2626;
+
+    --ff-radius-xs: 10px;
+    --ff-radius-sm: 14px;
+    --ff-radius-md: 18px;
+    --ff-radius-lg: 24px;
+    --ff-radius-xl: 32px;
+    --ff-radius-2xl: 42px;
+    --ff-radius-pill: 999px;
+
+    --ff-space-1: 0.25rem;
+    --ff-space-2: 0.5rem;
+    --ff-space-3: 0.75rem;
+    --ff-space-4: 1rem;
+    --ff-space-5: 1.25rem;
+    --ff-space-6: 1.5rem;
+    --ff-space-7: 2rem;
+    --ff-space-8: 2.5rem;
+    --ff-space-9: 3rem;
+    --ff-space-10: 4rem;
+    --ff-space-11: 5rem;
+    --ff-space-12: 6rem;
+
+    --ff-container: 1220px;
+    --ff-container-wide: 1360px;
+    --ff-page-pad: clamp(16px, 4vw, 56px);
+    --ff-section-y: clamp(56px, 8vw, 112px);
+    --ff-card-pad: clamp(18px, 2.4vw, 32px);
+
+    --ff-font-sans:
+      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+
+    --ff-text-xs: 0.75rem;
+    --ff-text-sm: 0.875rem;
+    --ff-text-base: 1rem;
+    --ff-text-md: 1.0625rem;
+    --ff-text-lg: 1.1875rem;
+    --ff-text-xl: 1.375rem;
+
+    --ff-h1: clamp(2.75rem, 7vw, 5.35rem);
+    --ff-h2: clamp(2.1rem, 5vw, 4.1rem);
+    --ff-h3: clamp(1.45rem, 3vw, 2.35rem);
+
+    --ff-leading-tight: 0.96;
+    --ff-leading-title: 1.02;
+    --ff-leading-body: 1.55;
+
+    --ff-track-label: 0.13em;
+
+    --ff-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --ff-shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --ff-shadow-md: 0 18px 50px rgba(15, 23, 42, 0.12);
+    --ff-shadow-lg: 0 28px 80px rgba(15, 23, 42, 0.16);
+    --ff-shadow-dark: 0 26px 70px rgba(2, 8, 23, 0.32);
+
+    --ff-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ff-motion-fast: 160ms;
+    --ff-motion: 240ms;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+
+      --ff-bg: #070b14;
+      --ff-bg-soft: #0b1120;
+      --ff-surface: #101827;
+      --ff-surface-raised: #121c2f;
+      --ff-surface-warm: #17120e;
+      --ff-surface-cool: #071d23;
+
+      --ff-ink: #f8fafc;
+      --ff-ink-strong: #ffffff;
+      --ff-muted: #c4ccda;
+      --ff-muted-strong: #e2e8f0;
+      --ff-subtle: #94a3b8;
+
+      --ff-line: rgba(226, 232, 240, 0.14);
+      --ff-line-strong: rgba(226, 232, 240, 0.24);
+
+      --ff-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --ff-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.26);
+      --ff-shadow-md: 0 18px 50px rgba(0, 0, 0, 0.32);
+      --ff-shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.42);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Base system polish
+   -------------------------------------------------------------------------- */
+
+@layer ff-series-c-base {
+  html {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--ff-font-sans);
+    background:
+      radial-gradient(circle at 12% 0%, rgba(255, 106, 42, 0.105), transparent 32rem),
+      radial-gradient(circle at 86% 8%, rgba(34, 211, 238, 0.12), transparent 30rem),
+      var(--ff-bg);
+    color: var(--ff-ink);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  :where(button, a, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+    outline: 3px solid var(--ff-ring);
+    outline-offset: 3px;
+  }
+
+  :where(button, a, input, select, textarea, summary, [role="button"]) {
+    min-height: 44px;
+  }
+
+  :where(button, [role="button"]) {
+    cursor: pointer;
+  }
+
+  :where(input, select, textarea) {
+    color: var(--ff-ink);
+    background: var(--ff-surface);
+    border-color: var(--ff-line);
+  }
+
+  :where(input, select, textarea)::placeholder {
+    color: color-mix(in srgb, var(--ff-muted) 78%, transparent);
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page], main) {
+    isolation: isolate;
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) {
+    overflow-x: clip;
+  }
+
+  :where(h1, h2, h3) {
+    color: var(--ff-ink-strong);
+    letter-spacing: -0.065em;
+    text-wrap: balance;
+  }
+
+  :where(h1) {
+    font-size: var(--ff-h1);
+    line-height: var(--ff-leading-tight);
+  }
+
+  :where(h2) {
+    font-size: var(--ff-h2);
+    line-height: var(--ff-leading-title);
+  }
+
+  :where(h3) {
+    font-size: var(--ff-h3);
+    line-height: 1.08;
+  }
+
+  :where(p) {
+    line-height: var(--ff-leading-body);
+  }
+
+  :where(small, figcaption, .muted, [class*="muted"], [class*="eyebrow"], [class*="label"]) {
+    color: var(--ff-muted);
+  }
+
+  :where([class*="stat"], [class*="amount"], [class*="total"], [class*="raised"], [class*="goal"], [class*="percent"]) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    color: #fff;
+    background: var(--ff-brand);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Product components
+   -------------------------------------------------------------------------- */
+
+@layer ff-series-c-components {
+  :where(.ff-shell, .ffShell, .ff-container, .ffContainer, [data-ff-shell], [data-ff-container]) {
+    width: min(100% - calc(var(--ff-page-pad) * 2), var(--ff-container));
+    margin-inline: auto;
+  }
+
+  :where(.ff-section, .ffSection, section[data-ff-section]) {
+    padding-block: var(--ff-section-y);
+  }
+
+  :where(.ff-card, .ffCard, .ff-panel, .ffPanel, [data-ff-card], [data-ff-panel]) {
+    background: var(--ff-surface-raised);
+    border: 1px solid var(--ff-line);
+    border-radius: var(--ff-radius-lg);
+    box-shadow: var(--ff-shadow-sm);
+  }
+
+  :where(.ff-card, .ffCard, .ff-panel, .ffPanel, [data-ff-card], [data-ff-panel]):where(:hover, :focus-within) {
+    border-color: var(--ff-line-strong);
+    box-shadow: var(--ff-shadow-md);
+  }
+
+  :where(.ff-dark-card, .ffDarkCard, .ffHeroCard, .ffCampaignHeroCard, [data-ff-dark-card]) {
+    color: var(--ff-dark-text);
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 36%),
+      linear-gradient(135deg, var(--ff-dark), var(--ff-dark-2));
+    border: 1px solid var(--ff-dark-line);
+    box-shadow: var(--ff-shadow-dark);
+  }
+
+  :where(.ff-dark-card, .ffDarkCard, .ffHeroCard, .ffCampaignHeroCard, [data-ff-dark-card]) :where(h1, h2, h3, strong) {
+    color: var(--ff-dark-text);
+  }
+
+  :where(.ff-dark-card, .ffDarkCard, .ffHeroCard, .ffCampaignHeroCard, [data-ff-dark-card]) :where(p, small, .muted, [class*="muted"]) {
+    color: var(--ff-dark-muted);
+  }
+
+  :where(.ff-eyebrow, .ffEyebrow, [data-ff-eyebrow]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    min-height: 30px;
+    padding: 0.42rem 0.7rem;
+    border: 1px solid color-mix(in srgb, var(--ff-brand) 22%, transparent);
+    border-radius: var(--ff-radius-pill);
+    background: color-mix(in srgb, var(--ff-brand-soft) 82%, var(--ff-surface));
+    color: var(--ff-brand-ink);
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--ff-track-label);
+    text-transform: uppercase;
+  }
+
+  :where(.ff-btn, .ffButton, .ff-cta, .ffCTA, button[type="submit"], [data-ff-cta]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.78rem 1.05rem;
+    border-radius: var(--ff-radius-pill);
+    border: 1px solid transparent;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      transform var(--ff-motion-fast) var(--ff-ease),
+      box-shadow var(--ff-motion-fast) var(--ff-ease),
+      border-color var(--ff-motion-fast) var(--ff-ease),
+      background-color var(--ff-motion-fast) var(--ff-ease);
+  }
+
+  :where(.ff-btn, .ffButton, .ff-cta, .ffCTA, button[type="submit"], [data-ff-cta]):where(:hover, :focus-visible) {
+    transform: translateY(-1px);
+  }
+
+  :where(.ff-btn-primary, .ffButton--primary, .ff-cta-primary, [data-ff-cta="primary"], button[type="submit"]) {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--ff-brand), var(--ff-brand-strong));
+    box-shadow: 0 14px 28px rgba(255, 106, 42, 0.24);
+  }
+
+  :where(.ff-btn-secondary, .ffButton--secondary, .ff-cta-secondary, [data-ff-cta="secondary"]) {
+    color: var(--ff-ink);
+    background: color-mix(in srgb, var(--ff-surface) 92%, transparent);
+    border-color: var(--ff-line);
+  }
+
+  :where(.ff-chip, .ffChip, .ffAmountChip, [data-ff-chip], [data-amount]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid var(--ff-line);
+    border-radius: var(--ff-radius-pill);
+    background: var(--ff-surface);
+    color: var(--ff-ink);
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: var(--ff-shadow-xs);
+  }
+
+  :where(.ff-chip, .ffChip, .ffAmountChip, [data-ff-chip], [data-amount]):where(:hover, :focus-visible, [aria-pressed="true"], .is-active, [data-active="true"]) {
+    border-color: color-mix(in srgb, var(--ff-brand) 55%, var(--ff-line));
+    background: var(--ff-brand-soft);
+    color: var(--ff-brand-ink);
+  }
+
+  :where(.ff-progress, .ffProgress, progress, [data-ff-progress]) {
+    overflow: hidden;
+    width: 100%;
+    min-height: 12px;
+    border-radius: var(--ff-radius-pill);
+    background: color-mix(in srgb, var(--ff-ink) 12%, transparent);
+  }
+
+  :where(.ff-progress__bar, .ffProgress__bar, [data-ff-progress-bar]) {
+    min-height: inherit;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--ff-brand), #ff8a4c);
+  }
+
+  :where(.ff-nav, .ffNav, header, [data-ff-nav]) {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  :where(.ff-hero, .ffHero, [data-ff-hero]) {
+    position: relative;
+  }
+
+  :where(.ff-hero, .ffHero, [data-ff-hero])::before {
+    content: "";
+    position: absolute;
+    inset: -5rem var(--ff-page-pad) auto;
+    z-index: -1;
+    height: min(42vw, 34rem);
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 22% 24%, rgba(255, 106, 42, 0.16), transparent 34%),
+      radial-gradient(circle at 82% 8%, rgba(34, 211, 238, 0.14), transparent 32%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  :where(.ffHero h1, .ff-hero h1, [data-ff-hero] h1) {
+    max-width: 12ch;
+  }
+
+  :where(.ffHero p, .ff-hero p, [data-ff-hero] p) {
+    max-width: 62ch;
+  }
+
+  :where(.ffStats, .ff-stats, [data-ff-stats]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.65rem, 2vw, 1rem);
+  }
+
+  :where(.ffStats > *, .ff-stats > *, [data-ff-stats] > *) {
+    min-width: 0;
+  }
+
+  :where(.ffDonation, .ff-donation, .ffCheckout, .ff-checkout, [data-ff-donation], [data-ff-checkout]) {
+    border-radius: var(--ff-radius-xl);
+    border: 1px solid var(--ff-line);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--ff-surface) 96%, transparent), var(--ff-surface)),
+      var(--ff-surface);
+    box-shadow: var(--ff-shadow-md);
+  }
+
+  :where(.ffDonation, .ff-donation, .ffCheckout, .ff-checkout, [data-ff-donation], [data-ff-checkout]) :where(input, select, textarea) {
+    min-height: 48px;
+    border-radius: var(--ff-radius-sm);
+  }
+
+  :where(.ffProof, .ff-proof, .ffTrust, .ff-trust, [data-ff-proof], [data-ff-trust]) {
+    border: 1px solid var(--ff-line);
+    border-radius: var(--ff-radius-xl);
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.76)),
+      color-mix(in srgb, var(--ff-surface-cool) 55%, var(--ff-surface));
+    box-shadow: var(--ff-shadow-sm);
+  }
+
+  :where(.ff-grid, .ffGrid, [data-ff-grid]) {
+    display: grid;
+    gap: clamp(0.9rem, 2vw, 1.25rem);
+  }
+
+  :where(.ff-grid[data-cols="2"], .ffGrid--2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where(.ff-grid[data-cols="3"], .ffGrid--3) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where(.ff-grid[data-cols="4"], .ffGrid--4) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :where(.ff-float-bar, .ffFloatingBar, .floating-bar, [data-ff-floating-bar]) {
+    min-height: 64px;
+    border: 1px solid var(--ff-line);
+    border-radius: var(--ff-radius-2xl);
+    background: color-mix(in srgb, var(--ff-surface) 92%, transparent);
+    box-shadow: var(--ff-shadow-lg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Responsive structure pass
+   -------------------------------------------------------------------------- */
+
+@layer ff-series-c-responsive {
+  @media (max-width: 1024px) {
+    :root {
+      --ff-page-pad: clamp(16px, 3.6vw, 34px);
+      --ff-section-y: clamp(48px, 7vw, 82px);
+    }
+
+    :where(.ff-grid[data-cols="4"], .ffGrid--4) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    :where(.ffHero h1, .ff-hero h1, [data-ff-hero] h1) {
+      max-width: 13ch;
+    }
+  }
+
+  @media (max-width: 760px) {
+    :root {
+      --ff-page-pad: 16px;
+      --ff-section-y: 48px;
+      --ff-card-pad: 18px;
+      --ff-h1: clamp(2.65rem, 13vw, 4rem);
+      --ff-h2: clamp(2.15rem, 10vw, 3.2rem);
+      --ff-h3: clamp(1.4rem, 7vw, 2rem);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255, 106, 42, 0.14), transparent 20rem),
+        var(--ff-bg);
+    }
+
+    :where(.ffHero h1, .ff-hero h1, [data-ff-hero] h1) {
+      max-width: 10.8ch;
+      letter-spacing: -0.075em;
+    }
+
+    :where(.ffHero p, .ff-hero p, [data-ff-hero] p) {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    :where(.ffStats, .ff-stats, [data-ff-stats]) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    :where(.ffStats > *, .ff-stats > *, [data-ff-stats] > *) {
+      padding: 0.8rem;
+      border-radius: var(--ff-radius-md);
+    }
+
+    :where(.ff-grid[data-cols], .ffGrid--2, .ffGrid--3, .ffGrid--4) {
+      grid-template-columns: 1fr;
+    }
+
+    :where(.ff-btn, .ffButton, .ff-cta, .ffCTA, button[type="submit"], [data-ff-cta]) {
+      min-height: 48px;
+      width: 100%;
+    }
+
+    :where(.ff-chip, .ffChip, .ffAmountChip, [data-ff-chip], [data-amount]) {
+      min-height: 46px;
+      padding-inline: 0.9rem;
+    }
+
+    :where(.ff-float-bar, .ffFloatingBar, .floating-bar, [data-ff-floating-bar]) {
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: max(12px, env(safe-area-inset-left));
+      border-radius: 24px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    :root {
+      --ff-page-pad: 14px;
+      --ff-h1: clamp(2.45rem, 12.5vw, 3.45rem);
+    }
+
+    :where(.ffHero h1, .ff-hero h1, [data-ff-hero] h1) {
+      max-width: 10.2ch;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.001ms !important;
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+    }
+
+    :where(.ff-btn, .ffButton, .ff-cta, .ffCTA, button[type="submit"], [data-ff-cta]):where(:hover, :focus-visible) {
+      transform: none;
+    }
+  }
+}
+
+/* ==========================================================================
+   FutureFunded — V1.7A.1 Series C Hardening
+   Purpose:
+   - Tighten mobile homepage + campaign density
+   - Improve card rhythm, muted text, and dark-panel readability
+   - Preserve payment logic, hooks, IDs, and data attributes
+   ========================================================================== */
+
+@layer ff-series-c-hardening {
+  :where([data-ff-page-root], [data-ff-campaign-page]) {
+    --ff-series-c-max-readable: 68ch;
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(p, li, dd) {
+    color: var(--ff-muted-strong);
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    small,
+    figcaption,
+    .muted,
+    [class*="muted"],
+    [class*="caption"],
+    [class*="helper"],
+    [class*="description"]
+  ) {
+    color: color-mix(in srgb, var(--ff-muted-strong) 88%, var(--ff-ink));
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    .ff-card,
+    .ffCard,
+    .ff-panel,
+    .ffPanel,
+    [data-ff-card],
+    [data-ff-panel],
+    article
+  ) {
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    .ff-card,
+    .ffCard,
+    .ff-panel,
+    .ffPanel,
+    [data-ff-card],
+    [data-ff-panel]
+  ) {
+    transition:
+      border-color var(--ff-motion-fast) var(--ff-ease),
+      box-shadow var(--ff-motion-fast) var(--ff-ease),
+      transform var(--ff-motion-fast) var(--ff-ease);
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    .ff-card,
+    .ffCard,
+    .ff-panel,
+    .ffPanel,
+    [data-ff-card],
+    [data-ff-panel]
+  ):where(:hover, :focus-within) {
+    transform: translateY(-1px);
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    .ff-dark-card,
+    .ffDarkCard,
+    .ffHeroCard,
+    .ffCampaignHeroCard,
+    [data-ff-dark-card],
+    [class*="Hero"][class*="card"],
+    [class*="hero"][class*="card"]
+  ) {
+    background:
+      radial-gradient(circle at 80% 0%, rgba(255, 106, 42, 0.16), transparent 28rem),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.075), transparent 36%),
+      linear-gradient(135deg, #0b1424, #111d31 56%, #0d1728);
+    border-color: rgba(226, 232, 240, 0.18);
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    .ff-dark-card,
+    .ffDarkCard,
+    .ffHeroCard,
+    .ffCampaignHeroCard,
+    [data-ff-dark-card]
+  ) :where(.muted, [class*="muted"], p, small) {
+    color: #d8e0ec;
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    input,
+    select,
+    textarea
+  ) {
+    min-height: 48px;
+    border: 1px solid var(--ff-line-strong);
+    border-radius: var(--ff-radius-sm);
+    font-size: 16px;
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    input,
+    select,
+    textarea
+  ):focus {
+    border-color: color-mix(in srgb, var(--ff-brand) 64%, var(--ff-line));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ff-ring) 34%, transparent);
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    button,
+    .ff-btn,
+    .ffButton,
+    .ff-cta,
+    .ffCTA,
+    [role="button"],
+    [data-ff-cta],
+    [data-amount]
+  ) {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    [class*="amount"],
+    [class*="Amount"],
+    [class*="raised"],
+    [class*="Raised"],
+    [class*="goal"],
+    [class*="Goal"],
+    [class*="stat"],
+    [class*="Stat"]
+  ) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 900px) {
+    :where([data-ff-page-root], [data-ff-campaign-page]) {
+      --ff-section-y: clamp(44px, 8vw, 72px);
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ff-section,
+      .ffSection,
+      section
+    ) {
+      scroll-margin-top: 88px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    :where([data-ff-page-root], [data-ff-campaign-page]) {
+      --ff-page-pad: 14px;
+      --ff-card-pad: 16px;
+      --ff-section-y: 44px;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      h1,
+      .ffHero h1,
+      .ff-hero h1,
+      [data-ff-hero] h1
+    ) {
+      max-width: 11.25ch;
+      letter-spacing: -0.078em;
+      line-height: 0.96;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      h2,
+      .ffSection h2,
+      .ff-section h2
+    ) {
+      max-width: 12.5ch;
+      letter-spacing: -0.072em;
+      line-height: 0.98;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      p,
+      li
+    ) {
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ff-card,
+      .ffCard,
+      .ff-panel,
+      .ffPanel,
+      [data-ff-card],
+      [data-ff-panel]
+    ) {
+      border-radius: clamp(18px, 6vw, 28px);
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.10);
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ffHero,
+      .ff-hero,
+      [data-ff-hero]
+    ) {
+      padding-top: clamp(10px, 3vw, 20px);
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ffHero,
+      .ff-hero,
+      [data-ff-hero],
+      .ff-grid,
+      .ffGrid,
+      [data-ff-grid]
+    ) {
+      gap: 14px;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ffDonation,
+      .ff-donation,
+      .ffCheckout,
+      .ff-checkout,
+      [data-ff-donation],
+      [data-ff-checkout],
+      [class*="drawer"],
+      [class*="Drawer"]
+    ) {
+      border-radius: 24px;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ffAmountChip,
+      .ff-chip,
+      .ffChip,
+      [data-amount],
+      [data-ff-chip]
+    ) {
+      min-height: 48px;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ffStats,
+      .ff-stats,
+      [data-ff-stats]
+    ) {
+      gap: 8px;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ffStats > *,
+      .ff-stats > *,
+      [data-ff-stats] > *
+    ) {
+      min-height: 72px;
+      display: grid;
+      align-content: center;
+    }
+  }
+
+  @media (max-width: 430px) {
+    :where([data-ff-page-root], [data-ff-campaign-page]) {
+      --ff-page-pad: 12px;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      h1,
+      .ffHero h1,
+      .ff-hero h1,
+      [data-ff-hero] h1
+    ) {
+      font-size: clamp(2.48rem, 12vw, 3.3rem);
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      h2,
+      .ffSection h2,
+      .ff-section h2
+    ) {
+      font-size: clamp(2.05rem, 10vw, 2.85rem);
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ff-btn,
+      .ffButton,
+      .ff-cta,
+      .ffCTA,
+      button,
+      [role="button"],
+      [data-ff-cta]
+    ) {
+      min-height: 48px;
+      padding-inline: 1rem;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ff-float-bar,
+      .ffFloatingBar,
+      .floating-bar,
+      [data-ff-floating-bar]
+    ) {
+      left: 10px;
+      right: 10px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ff-card,
+      .ffCard,
+      .ff-panel,
+      .ffPanel,
+      [data-ff-card],
+      [data-ff-panel]
+    ):where(:hover, :focus-within) {
+      transform: none;
+    }
+  }
+}
+
+/* ==========================================================================
+   FutureFunded — V1.7B Campaign/Card Composition Polish
+   Purpose:
+   - Campaign donation drawer density
+   - Proof/card rhythm
+   - Sponsor tier polish
+   - Homepage mobile width + section rhythm
+   - Screenshot QA readiness at 390 / 430 / 768 / 1440
+   Non-negotiable:
+   - CSS-only. No payment logic, hooks, IDs, routes, or data attributes changed.
+   ========================================================================== */
+
+@layer ff-series-c-v17b {
+  :where([data-ff-page-root], [data-ff-campaign-page]) {
+    --ff-v17b-card-gap: clamp(14px, 2vw, 22px);
+    --ff-v17b-card-pad: clamp(16px, 2.2vw, 28px);
+    --ff-v17b-section-gap: clamp(22px, 4vw, 48px);
+    --ff-v17b-readable: 64ch;
+    --ff-v17b-tight-readable: 46ch;
+    --ff-v17b-border: color-mix(in srgb, var(--ff-line) 86%, var(--ff-ink) 14%);
+    --ff-v17b-border-strong: color-mix(in srgb, var(--ff-line-strong) 88%, var(--ff-ink) 12%);
+    --ff-v17b-soft-shadow: 0 16px 42px rgba(15, 23, 42, 0.10);
+    --ff-v17b-card-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --ff-v17b-dense-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
+  }
+
+  /* Page rhythm: stronger section spacing without poster-like type. */
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(section) {
+    position: relative;
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(section + section) {
+    margin-block-start: clamp(18px, 3vw, 36px);
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    section > header,
+    .ff-sectionHeader,
+    .ffSectionHeader,
+    [data-ff-section-header]
+  ) {
+    max-width: 760px;
+    margin-inline: auto;
+    margin-block-end: var(--ff-v17b-section-gap);
+    text-align: center;
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    section > header p,
+    .ff-sectionHeader p,
+    .ffSectionHeader p,
+    [data-ff-section-header] p
+  ) {
+    max-width: var(--ff-v17b-readable);
+    margin-inline: auto;
+  }
+
+  /* Cards: sharper SaaS hierarchy, less blur, cleaner borders. */
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    .ff-card,
+    .ffCard,
+    .ff-panel,
+    .ffPanel,
+    [data-ff-card],
+    [data-ff-panel],
+    article
+  ) {
+    border-color: var(--ff-v17b-border);
+    box-shadow: var(--ff-v17b-card-shadow);
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    .ff-card,
+    .ffCard,
+    .ff-panel,
+    .ffPanel,
+    [data-ff-card],
+    [data-ff-panel],
+    article
+  ):where(:hover, :focus-within) {
+    border-color: var(--ff-v17b-border-strong);
+    box-shadow: var(--ff-v17b-soft-shadow);
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    .ff-card h3,
+    .ffCard h3,
+    .ff-panel h3,
+    .ffPanel h3,
+    [data-ff-card] h3,
+    [data-ff-panel] h3,
+    article h3
+  ) {
+    letter-spacing: -0.055em;
+  }
+
+  :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+    .ff-card p,
+    .ffCard p,
+    .ff-panel p,
+    .ffPanel p,
+    [data-ff-card] p,
+    [data-ff-panel] p,
+    article p
+  ) {
+    max-width: var(--ff-v17b-readable);
+  }
+
+  /* Campaign hero: keeps Nike-like energy while tightening donation credibility. */
+  :where([data-ff-campaign-page]) :where(
+    .ffHero,
+    .ff-hero,
+    [data-ff-hero]
+  ) {
+    align-items: stretch;
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffHero,
+    .ff-hero,
+    [data-ff-hero]
+  ) :where(h1) {
+    max-width: 11.5ch;
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffHeroCard,
+    .ffCampaignHeroCard,
+    [data-ff-dark-card],
+    .ff-dark-card,
+    .ffDarkCard
+  ) {
+    border-radius: clamp(26px, 3vw, 38px);
+    box-shadow:
+      0 28px 70px rgba(2, 8, 23, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffHeroCard img,
+    .ffCampaignHeroCard img,
+    [data-ff-dark-card] img,
+    .ff-dark-card img,
+    .ffDarkCard img
+  ) {
+    border-radius: clamp(18px, 2vw, 28px);
+  }
+
+  /* Donation drawer / checkout module: denser, tap-safe, Stripe-trustworthy. */
+  :where([data-ff-campaign-page]) :where(
+    .ffDonation,
+    .ff-donation,
+    .ffCheckout,
+    .ff-checkout,
+    [data-ff-donation],
+    [data-ff-checkout],
+    [class*="Donation"],
+    [class*="Checkout"],
+    [class*="drawer"],
+    [class*="Drawer"]
+  ) {
+    border-color: var(--ff-v17b-border-strong);
+    box-shadow:
+      0 20px 54px rgba(15, 23, 42, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffDonation h2,
+    .ffDonation h3,
+    .ff-donation h2,
+    .ff-donation h3,
+    .ffCheckout h2,
+    .ffCheckout h3,
+    .ff-checkout h2,
+    .ff-checkout h3,
+    [data-ff-donation] h2,
+    [data-ff-donation] h3,
+    [data-ff-checkout] h2,
+    [data-ff-checkout] h3
+  ) {
+    max-width: 12ch;
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffAmountGrid,
+    .ff-amount-grid,
+    [data-ff-amount-grid],
+    [class*="amount"][class*="grid"],
+    [class*="Amount"][class*="Grid"]
+  ) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffAmountChip,
+    .ff-chip,
+    .ffChip,
+    [data-amount],
+    [data-ff-chip]
+  ) {
+    border-color: var(--ff-v17b-border);
+    box-shadow: var(--ff-v17b-dense-shadow);
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffAmountChip,
+    .ff-chip,
+    .ffChip,
+    [data-amount],
+    [data-ff-chip]
+  ):where(:hover, :focus-visible, [aria-pressed="true"], .is-active, [data-active="true"]) {
+    box-shadow: 0 10px 24px rgba(255, 106, 42, 0.16);
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffDonationSummary,
+    .ff-donation-summary,
+    [data-ff-donation-summary],
+    [class*="summary"],
+    [class*="Summary"]
+  ) {
+    border: 1px solid var(--ff-v17b-border);
+    border-radius: var(--ff-radius-lg);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--ff-surface-cool) 45%, var(--ff-surface)), var(--ff-surface));
+    box-shadow: var(--ff-v17b-dense-shadow);
+  }
+
+  /* Proof and ledger rhythm: stronger credibility rows, cleaner scan path. */
+  :where([data-ff-campaign-page]) :where(
+    .ffProof,
+    .ff-proof,
+    .ffTrust,
+    .ff-trust,
+    [data-ff-proof],
+    [data-ff-trust],
+    [class*="proof"],
+    [class*="Proof"],
+    [class*="ledger"],
+    [class*="Ledger"]
+  ) {
+    border-color: var(--ff-v17b-border);
+    box-shadow: var(--ff-v17b-card-shadow);
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffProof,
+    .ff-proof,
+    .ffTrust,
+    .ff-trust,
+    [data-ff-proof],
+    [data-ff-trust]
+  ) :where(h2) {
+    max-width: 12ch;
+    margin-inline: auto;
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffProofGrid,
+    .ff-proof-grid,
+    .ffLedgerGrid,
+    .ff-ledger-grid,
+    [data-ff-proof-grid],
+    [data-ff-ledger-grid]
+  ) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ff-v17b-card-gap);
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffProofGrid > *,
+    .ff-proof-grid > *,
+    .ffLedgerGrid > *,
+    .ff-ledger-grid > *,
+    [data-ff-proof-grid] > *,
+    [data-ff-ledger-grid] > *
+  ) {
+    min-width: 0;
+  }
+
+  /* Sponsor tiers: clearer package comparison and stronger featured tier. */
+  :where([data-ff-campaign-page]) :where(
+    .ffSponsor,
+    .ff-sponsor,
+    .ffSponsors,
+    .ff-sponsors,
+    [data-ff-sponsor],
+    [data-ff-sponsors],
+    [class*="sponsor"],
+    [class*="Sponsor"]
+  ) {
+    scroll-margin-top: 92px;
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffSponsorTier,
+    .ff-sponsor-tier,
+    [data-ff-sponsor-tier],
+    [class*="tier"],
+    [class*="Tier"]
+  ) {
+    border-color: var(--ff-v17b-border);
+    box-shadow: var(--ff-v17b-card-shadow);
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffSponsorTier,
+    .ff-sponsor-tier,
+    [data-ff-sponsor-tier],
+    [class*="tier"],
+    [class*="Tier"]
+  ):where(.is-featured, [data-featured="true"], [aria-current="true"]) {
+    color: #fff;
+    background:
+      radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.28), transparent 26rem),
+      linear-gradient(145deg, var(--ff-brand), var(--ff-brand-strong));
+    border-color: color-mix(in srgb, var(--ff-brand) 80%, #fff 20%);
+    box-shadow: 0 24px 58px rgba(255, 106, 42, 0.28);
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffSponsorTier.is-featured,
+    .ff-sponsor-tier.is-featured,
+    [data-ff-sponsor-tier][data-featured="true"],
+    [class*="tier"].is-featured,
+    [class*="Tier"].is-featured
+  ) :where(h3, p, li, small, span, strong) {
+    color: inherit;
+  }
+
+  /* Share / QR cards: more balanced mobile layout. */
+  :where([data-ff-campaign-page]) :where(
+    .ffShare,
+    .ff-share,
+    [data-ff-share],
+    [class*="share"],
+    [class*="Share"]
+  ) {
+    border-color: var(--ff-v17b-border);
+  }
+
+  :where([data-ff-campaign-page]) :where(
+    .ffShare img,
+    .ff-share img,
+    [data-ff-share] img,
+    [class*="qr"] img,
+    [class*="QR"] img
+  ) {
+    image-rendering: crisp-edges;
+  }
+
+  /* Homepage: prevent mobile from feeling like a thin poster strip. */
+  :where([data-ff-page-root]:not([data-ff-campaign-page])) :where(
+    .ffHero,
+    .ff-hero,
+    [data-ff-hero]
+  ) {
+    width: min(100% - calc(var(--ff-page-pad) * 2), var(--ff-container-wide));
+    margin-inline: auto;
+  }
+
+  :where([data-ff-page-root]:not([data-ff-campaign-page])) :where(
+    .ffHero h1,
+    .ff-hero h1,
+    [data-ff-hero] h1
+  ) {
+    max-width: 12ch;
+  }
+
+  :where([data-ff-page-root]:not([data-ff-campaign-page])) :where(
+    .ffHero p,
+    .ff-hero p,
+    [data-ff-hero] p
+  ) {
+    max-width: 56ch;
+  }
+
+  /* Mobile-specific correction pass. */
+  @media (max-width: 760px) {
+    :where([data-ff-page-root], [data-ff-campaign-page]) {
+      --ff-v17b-card-gap: 12px;
+      --ff-v17b-section-gap: 24px;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      section > header,
+      .ff-sectionHeader,
+      .ffSectionHeader,
+      [data-ff-section-header]
+    ) {
+      text-align: left;
+      margin-inline: 0;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      section > header h2,
+      .ff-sectionHeader h2,
+      .ffSectionHeader h2,
+      [data-ff-section-header] h2
+    ) {
+      max-width: 11.5ch;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ff-card,
+      .ffCard,
+      .ff-panel,
+      .ffPanel,
+      [data-ff-card],
+      [data-ff-panel],
+      article
+    ) {
+      padding: min(var(--ff-card-pad), 18px);
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffHero,
+      .ff-hero,
+      [data-ff-hero]
+    ) {
+      grid-template-columns: 1fr;
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffHero h1,
+      .ff-hero h1,
+      [data-ff-hero] h1
+    ) {
+      max-width: 10.75ch;
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffHeroCard,
+      .ffCampaignHeroCard,
+      [data-ff-dark-card],
+      .ff-dark-card,
+      .ffDarkCard
+    ) {
+      border-radius: 26px;
+      box-shadow:
+        0 18px 42px rgba(2, 8, 23, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffAmountGrid,
+      .ff-amount-grid,
+      [data-ff-amount-grid],
+      [class*="amount"][class*="grid"],
+      [class*="Amount"][class*="Grid"]
+    ) {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffDonation,
+      .ff-donation,
+      .ffCheckout,
+      .ff-checkout,
+      [data-ff-donation],
+      [data-ff-checkout],
+      [class*="Donation"],
+      [class*="Checkout"],
+      [class*="drawer"],
+      [class*="Drawer"]
+    ) {
+      padding: 16px;
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffDonationSummary,
+      .ff-donation-summary,
+      [data-ff-donation-summary],
+      [class*="summary"],
+      [class*="Summary"]
+    ) {
+      padding: 14px;
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffProofGrid,
+      .ff-proof-grid,
+      .ffLedgerGrid,
+      .ff-ledger-grid,
+      [data-ff-proof-grid],
+      [data-ff-ledger-grid]
+    ) {
+      grid-template-columns: 1fr;
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffSponsorTier,
+      .ff-sponsor-tier,
+      [data-ff-sponsor-tier],
+      [class*="tier"],
+      [class*="Tier"]
+    ) {
+      min-height: auto;
+    }
+
+    :where([data-ff-page-root]:not([data-ff-campaign-page])) :where(
+      .ffHero,
+      .ff-hero,
+      [data-ff-hero]
+    ) {
+      width: min(100% - 28px, 430px);
+    }
+
+    :where([data-ff-page-root]:not([data-ff-campaign-page])) :where(
+      .ffHero h1,
+      .ff-hero h1,
+      [data-ff-hero] h1
+    ) {
+      max-width: 11ch;
+    }
+  }
+
+  @media (max-width: 430px) {
+    :where([data-ff-page-root], [data-ff-campaign-page]) {
+      --ff-page-pad: 12px;
+    }
+
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      section
+    ) {
+      padding-block: 38px;
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffHeroCard,
+      .ffCampaignHeroCard,
+      [data-ff-dark-card],
+      .ff-dark-card,
+      .ffDarkCard
+    ) {
+      border-radius: 24px;
+    }
+
+    :where([data-ff-campaign-page]) :where(
+      .ffAmountChip,
+      .ff-chip,
+      .ffChip,
+      [data-amount],
+      [data-ff-chip]
+    ) {
+      min-height: 48px;
+      font-size: 0.92rem;
+    }
+
+    :where([data-ff-page-root]:not([data-ff-campaign-page])) :where(
+      .ffHero,
+      .ff-hero,
+      [data-ff-hero]
+    ) {
+      width: min(100% - 24px, 408px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-ff-page-root], [data-ff-campaign-page]) :where(
+      .ff-card,
+      .ffCard,
+      .ff-panel,
+      .ffPanel,
+      [data-ff-card],
+      [data-ff-panel],
+      article
+    ):where(:hover, :focus-within) {
+      transform: none;
+    }
+  }
+}
+

@@ -24,7 +24,7 @@
 body:not(:has([data-campaign])) main > section:first-of-type h1,
 body:not(:has([class*="campaign" i])) main > section:first-of-type h1 {
   max-width: 13.25ch;
-  font-size: clamp(3.15rem, 7.15vw, 5.75rem);
+  font-size: clamp(2.85rem, 5.8vw, 4.9rem);
   line-height: 0.965;
   letter-spacing: -0.058em;
   text-wrap: balance;
@@ -62,7 +62,7 @@ body:not(:has([data-campaign])) main > section:first-of-type :where([class*="car
 :where([data-campaign], [class*="campaign" i]) main > section:first-of-type h1,
 :where([data-campaign], [class*="campaign" i]) :where([class*="hero" i]) h1 {
   max-width: 8.85ch;
-  font-size: clamp(3rem, 7.4vw, 5.85rem);
+  font-size: clamp(2.7rem, 6vw, 5rem);
   line-height: 0.935;
   letter-spacing: -0.061em;
   text-wrap: balance;
@@ -105,7 +105,7 @@ main > section:first-of-type :where([class*="chip" i], [class*="pill" i], small)
   body:not(:has([data-campaign])) main > section:first-of-type h1,
   body:not(:has([class*="campaign" i])) main > section:first-of-type h1 {
     max-width: 11.5ch;
-    font-size: clamp(3.15rem, 9.4vw, 5rem);
+    font-size: clamp(2.55rem, 7.2vw, 4.45rem);
     line-height: 0.965;
   }
 
@@ -117,7 +117,7 @@ main > section:first-of-type :where([class*="chip" i], [class*="pill" i], small)
   :where([data-campaign], [class*="campaign" i]) main > section:first-of-type h1,
   :where([data-campaign], [class*="campaign" i]) :where([class*="hero" i]) h1 {
     max-width: 8.9ch;
-    font-size: clamp(3rem, 9vw, 4.9rem);
+    font-size: clamp(2.45rem, 7vw, 4.35rem);
   }
 }
 
@@ -133,7 +133,7 @@ main > section:first-of-type :where([class*="chip" i], [class*="pill" i], small)
   body:not(:has([data-campaign])) main > section:first-of-type h1,
   body:not(:has([class*="campaign" i])) main > section:first-of-type h1 {
     max-width: 9.65ch;
-    font-size: clamp(2.58rem, 11.15vw, 3.72rem);
+    font-size: clamp(2.22rem, 9.1vw, 3.28rem);
     line-height: 0.985;
     letter-spacing: -0.056em;
   }
@@ -186,9 +186,9 @@ main > section:first-of-type :where([class*="chip" i], [class*="pill" i], small)
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    scroll-behavior: auto;
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.001ms;
   }
 }

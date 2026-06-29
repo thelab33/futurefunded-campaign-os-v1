@@ -16,7 +16,8 @@
     "qa:series-c": "node docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs",
     "qa:campaign-composition": "node docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs",
     "qa:dark-containers": "node docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs",
-    "check:flagship": "node scripts/qa/run-flagship-checks.mjs"
+    "check:flagship": "node scripts/qa/run-flagship-checks.mjs",
+    "qa:v17e": "node scripts/qa/flagship-v17e-visual-audit.mjs"
   },
   "dependencies": {
     "next": "latest",

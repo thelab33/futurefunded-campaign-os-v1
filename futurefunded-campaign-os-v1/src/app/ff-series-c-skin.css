@@ -93,7 +93,7 @@
     --ff-text-lg: 1.1875rem;
     --ff-text-xl: 1.375rem;
 
-    --ff-h1: clamp(2.75rem, 7vw, 5.35rem);
+    --ff-h1: clamp(2.75rem, 6.2vw, 5.05rem);
     --ff-h2: clamp(2.1rem, 5vw, 4.1rem);
     --ff-h3: clamp(1.45rem, 3vw, 2.35rem);
 
@@ -569,10 +569,10 @@
     *,
     *::before,
     *::after {
-      scroll-behavior: auto !important;
-      transition-duration: 0.001ms !important;
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
+      scroll-behavior: auto;
+      transition-duration: 0.001ms;
+      animation-duration: 0.001ms;
+      animation-iteration-count: 1;
     }
 
     :where(.ff-btn, .ffButton, .ff-cta, .ffCTA, button[type="submit"], [data-ff-cta]):where(:hover, :focus-visible) {
@@ -856,7 +856,7 @@
       .ff-hero h1,
       [data-ff-hero] h1
     ) {
-      font-size: clamp(2.48rem, 12vw, 3.3rem);
+      font-size: clamp(2.12rem, 8.9vw, 3rem);
     }
 
     :where([data-ff-page-root], [data-ff-campaign-page]) :where(
@@ -864,7 +864,7 @@
       .ffSection h2,
       .ff-section h2
     ) {
-      font-size: clamp(2.05rem, 10vw, 2.85rem);
+      font-size: clamp(1.9rem, 7.5vw, 2.6rem);
     }
 
     :where([data-ff-page-root], [data-ff-campaign-page]) :where(
@@ -1484,3 +1484,28 @@
   }
 }
 
+
+
+/* --------------------------------------------------------------------------
+   FutureFunded V1.7E — Series C Flagship Skin Visual Authority
+   Purpose:
+   - Reduce poster-scale typography into premium SaaS proportion.
+   - Keep touch targets, focus states, dark readiness, and white-label tokens.
+   - No payment, checkout, campaign donor flow, or Stripe client logic.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --ff-v17e-type-max-hero: 5.15rem;
+  --ff-v17e-type-max-section: 4.5rem;
+  --ff-v17e-rhythm-section: clamp(72px, 9vw, 132px);
+  --ff-v17e-card-pad: clamp(20px, 3vw, 34px);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --ff-v17e-type-max-hero: 3.85rem;
+    --ff-v17e-type-max-section: 3.35rem;
+    --ff-v17e-rhythm-section: clamp(54px, 12vw, 86px);
+    --ff-v17e-card-pad: clamp(18px, 5vw, 26px);
+  }
+}
