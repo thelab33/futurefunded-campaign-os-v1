@@ -1,0 +1,920 @@
+{
+  "baseUrl": "http://127.0.0.1:3000",
+  "homePath": "/",
+  "campaignPath": "/c/connect-atx-elite",
+  "screenshots": [
+    {
+      "viewport": "mobile-390",
+      "target": "homepage",
+      "url": "http://127.0.0.1:3000/",
+      "ok": true,
+      "status": 200,
+      "overflowX": 0,
+      "minTapTargetOk": false,
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/screenshots/mobile-390-homepage.png",
+      "badTargets": [
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__headerCta",
+          "id": "",
+          "width": 113,
+          "height": 32,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 149,
+          "height": 40,
+          "text": "Open live campaign"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 120,
+          "height": 40,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__darkButton",
+          "id": "",
+          "width": 133,
+          "height": 40,
+          "text": "Discuss sponsors"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 120,
+          "height": 40,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__darkButton",
+          "id": "",
+          "width": 98,
+          "height": 40,
+          "text": "Plan launch"
+        }
+      ]
+    },
+    {
+      "viewport": "mobile-390",
+      "target": "campaign",
+      "url": "http://127.0.0.1:3000/c/connect-atx-elite",
+      "ok": true,
+      "status": 200,
+      "overflowX": 0,
+      "minTapTargetOk": false,
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/screenshots/mobile-390-campaign.png",
+      "badTargets": [
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 96,
+          "height": 32,
+          "text": "Give securely"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 168,
+          "height": 34,
+          "text": "Give securely"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--light",
+          "id": "",
+          "width": 168,
+          "height": 34,
+          "text": "Share campaign"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 91,
+          "height": 36,
+          "text": "Give now"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "",
+          "id": "",
+          "width": 34,
+          "height": 44,
+          "text": "×"
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 346,
+          "height": 40,
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 346,
+          "height": 40,
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 18,
+          "height": 44,
+          "text": ""
+        },
+        {
+          "tag": "SELECT",
+          "className": "",
+          "id": "",
+          "width": 346,
+          "height": 40,
+          "text": "Full season fundTravel and mealsGym time and practiceGear and essentials"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary ffBtn--wide",
+          "id": "",
+          "width": 346,
+          "height": 42,
+          "text": "Continue to secure checkout"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "",
+          "id": "",
+          "width": 33,
+          "height": 43,
+          "text": "×"
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 333,
+          "height": 39,
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 333,
+          "height": 39,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary ffBtn--wide",
+          "id": "",
+          "width": 333,
+          "height": 43,
+          "text": "Save sponsor request flow"
+        }
+      ]
+    },
+    {
+      "viewport": "mobile-430",
+      "target": "homepage",
+      "url": "http://127.0.0.1:3000/",
+      "ok": true,
+      "status": 200,
+      "overflowX": 0,
+      "minTapTargetOk": false,
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/screenshots/mobile-430-homepage.png",
+      "badTargets": [
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__headerCta",
+          "id": "",
+          "width": 113,
+          "height": 32,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 149,
+          "height": 40,
+          "text": "Open live campaign"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 120,
+          "height": 40,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__darkButton",
+          "id": "",
+          "width": 133,
+          "height": 40,
+          "text": "Discuss sponsors"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 120,
+          "height": 40,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__darkButton",
+          "id": "",
+          "width": 98,
+          "height": 40,
+          "text": "Plan launch"
+        }
+      ]
+    },
+    {
+      "viewport": "mobile-430",
+      "target": "campaign",
+      "url": "http://127.0.0.1:3000/c/connect-atx-elite",
+      "ok": true,
+      "status": 200,
+      "overflowX": 0,
+      "minTapTargetOk": false,
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/screenshots/mobile-430-campaign.png",
+      "badTargets": [
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 96,
+          "height": 32,
+          "text": "Give securely"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 188,
+          "height": 34,
+          "text": "Give securely"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--light",
+          "id": "",
+          "width": 188,
+          "height": 34,
+          "text": "Share campaign"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 91,
+          "height": 36,
+          "text": "Give now"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "",
+          "id": "",
+          "width": 34,
+          "height": 44,
+          "text": "×"
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 386,
+          "height": 40,
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 386,
+          "height": 40,
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 18,
+          "height": 44,
+          "text": ""
+        },
+        {
+          "tag": "SELECT",
+          "className": "",
+          "id": "",
+          "width": 386,
+          "height": 40,
+          "text": "Full season fundTravel and mealsGym time and practiceGear and essentials"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary ffBtn--wide",
+          "id": "",
+          "width": 386,
+          "height": 42,
+          "text": "Continue to secure checkout"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "",
+          "id": "",
+          "width": 33,
+          "height": 43,
+          "text": "×"
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 372,
+          "height": 39,
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 372,
+          "height": 39,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary ffBtn--wide",
+          "id": "",
+          "width": 372,
+          "height": 43,
+          "text": "Save sponsor request flow"
+        }
+      ]
+    },
+    {
+      "viewport": "tablet-768",
+      "target": "homepage",
+      "url": "http://127.0.0.1:3000/",
+      "ok": true,
+      "status": 200,
+      "overflowX": 0,
+      "minTapTargetOk": false,
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/screenshots/tablet-768-homepage.png",
+      "badTargets": [
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 75,
+          "height": 34,
+          "text": "Contact"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__headerCta",
+          "id": "",
+          "width": 122,
+          "height": 34,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 167,
+          "height": 42,
+          "text": "Open live campaign"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 136,
+          "height": 42,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__darkButton",
+          "id": "",
+          "width": 150,
+          "height": 42,
+          "text": "Discuss sponsors"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 136,
+          "height": 42,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__darkButton",
+          "id": "",
+          "width": 112,
+          "height": 42,
+          "text": "Plan launch"
+        }
+      ]
+    },
+    {
+      "viewport": "tablet-768",
+      "target": "campaign",
+      "url": "http://127.0.0.1:3000/c/connect-atx-elite",
+      "ok": true,
+      "status": 200,
+      "overflowX": 0,
+      "minTapTargetOk": false,
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/screenshots/tablet-768-campaign.png",
+      "badTargets": [
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 119,
+          "height": 36,
+          "text": "Give securely"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--light",
+          "id": "",
+          "width": 137,
+          "height": 36,
+          "text": "Share campaign"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 119,
+          "height": 36,
+          "text": "Give securely"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--light",
+          "id": "",
+          "width": 137,
+          "height": 36,
+          "text": "Share campaign"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "",
+          "id": "",
+          "width": 34,
+          "height": 44,
+          "text": "×"
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 18,
+          "height": 48,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "className": "",
+          "id": "",
+          "width": 33,
+          "height": 43,
+          "text": "×"
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 468,
+          "height": 43,
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 468,
+          "height": 43,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary ffBtn--wide",
+          "id": "",
+          "width": 468,
+          "height": 43,
+          "text": "Save sponsor request flow"
+        }
+      ]
+    },
+    {
+      "viewport": "desktop-1440",
+      "target": "homepage",
+      "url": "http://127.0.0.1:3000/",
+      "ok": true,
+      "status": 200,
+      "overflowX": 0,
+      "minTapTargetOk": false,
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/screenshots/desktop-1440-homepage.png",
+      "badTargets": [
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 76,
+          "height": 30,
+          "text": "Platform"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 80,
+          "height": 30,
+          "text": "Sponsors"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 81,
+          "height": 30,
+          "text": "Workflow"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 86,
+          "height": 30,
+          "text": "Live demo"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 75,
+          "height": 34,
+          "text": "Contact"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__headerCta",
+          "id": "",
+          "width": 122,
+          "height": 34,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 167,
+          "height": 42,
+          "text": "Open live campaign"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "",
+          "id": "",
+          "width": 141,
+          "height": 34,
+          "text": "View sponsor flow"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 136,
+          "height": 42,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__darkButton",
+          "id": "",
+          "width": 150,
+          "height": 42,
+          "text": "Discuss sponsors"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__primaryCta",
+          "id": "",
+          "width": 136,
+          "height": 42,
+          "text": "View campaign"
+        },
+        {
+          "tag": "A",
+          "className": "page-module___8aEwW__darkButton",
+          "id": "",
+          "width": 112,
+          "height": 42,
+          "text": "Plan launch"
+        }
+      ]
+    },
+    {
+      "viewport": "desktop-1440",
+      "target": "campaign",
+      "url": "http://127.0.0.1:3000/c/connect-atx-elite",
+      "ok": true,
+      "status": 200,
+      "overflowX": 0,
+      "minTapTargetOk": false,
+      "path": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/screenshots/desktop-1440-campaign.png",
+      "badTargets": [
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 119,
+          "height": 36,
+          "text": "Give securely"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--light",
+          "id": "",
+          "width": 137,
+          "height": 36,
+          "text": "Share campaign"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--dark",
+          "id": "",
+          "width": 98,
+          "height": 36,
+          "text": "Select tier"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary",
+          "id": "",
+          "width": 119,
+          "height": 36,
+          "text": "Give securely"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--light",
+          "id": "",
+          "width": 137,
+          "height": 36,
+          "text": "Share campaign"
+        },
+        {
+          "tag": "BUTTON",
+          "className": "",
+          "id": "",
+          "width": 34,
+          "height": 44,
+          "text": "×"
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 18,
+          "height": 48,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "className": "",
+          "id": "",
+          "width": 33,
+          "height": 43,
+          "text": "×"
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 468,
+          "height": 43,
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "className": "",
+          "id": "",
+          "width": 468,
+          "height": 43,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "className": "ffBtn ffBtn--primary ffBtn--wide",
+          "id": "",
+          "width": 468,
+          "height": 43,
+          "text": "Save sponsor request flow"
+        }
+      ]
+    }
+  ],
+  "checks": []
+}

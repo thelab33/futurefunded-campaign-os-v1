@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "qa": "v1.7b-campaign-card-composition",
+  "generatedAt": "2026-06-29T05:23:29.265Z",
+  "routes": [
+    {
+      "name": "homepage",
+      "path": "/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "campaign",
+      "path": "/c/connect-atx-elite",
+      "status": 200,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "globals exists",
+      "pass": true,
+      "details": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/src/app/globals.css"
+    },
+    {
+      "name": "seriesC exists",
+      "pass": true,
+      "details": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/src/app/ff-series-c-skin.css"
+    },
+    {
+      "name": "componentAuthority exists",
+      "pass": true,
+      "details": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/src/app/ff-component-authority.css"
+    },
+    {
+      "name": "heroComposition exists",
+      "pass": true,
+      "details": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/src/app/ff-hero-composition.css"
+    },
+    {
+      "name": "one visual skin import",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\"]"
+    },
+    {
+      "name": "active skin is ff-series-c-skin.css",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\"]"
+    },
+    {
+      "name": "component authority import present",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "hero composition import present",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series B skin is not imported",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "old Series C alias is not imported",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "import order is Series C -> component authority -> hero composition",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\",\"./ff-component-authority.css\",\"./ff-hero-composition.css\"]"
+    },
+    {
+      "name": "V1.7B block exists",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "V1.7B has campaign drawer selectors",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "V1.7B has proof/card rhythm selectors",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "V1.7B has sponsor tier selectors",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "V1.7B has homepage mobile width correction",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "V1.7B keeps 44px+ targets",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "V1.7B keeps reduced motion support",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "CSS does not contain payment JS term: stripe.confirmPayment",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "CSS does not contain payment JS term: redirectToCheckout",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "CSS does not contain payment JS term: initEmbeddedCheckout",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "CSS does not contain payment JS term: createPaymentMethod",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "CSS does not contain payment JS term: clientSecret",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "CSS does not contain payment JS term: payment_intent",
+      "pass": true,
+      "details": ""
+    }
+  ],
+  "git": {
+    "status_porcelain": []
+  }
+}
