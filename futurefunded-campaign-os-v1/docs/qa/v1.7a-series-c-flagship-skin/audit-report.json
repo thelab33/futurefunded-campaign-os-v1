@@ -1,0 +1,143 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "globals exists",
+      "pass": true,
+      "details": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/src/app/globals.css"
+    },
+    {
+      "name": "seriesC exists",
+      "pass": true,
+      "details": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/src/app/ff-series-c-skin.css"
+    },
+    {
+      "name": "componentAuthority exists",
+      "pass": true,
+      "details": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/src/app/ff-component-authority.css"
+    },
+    {
+      "name": "heroComposition exists",
+      "pass": true,
+      "details": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1/src/app/ff-hero-composition.css"
+    },
+    {
+      "name": "globals imports Series C skin",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "globals imports component authority",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "globals imports hero composition",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "globals does not import Series B skin",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "globals does not import old Series C flagship skin alias",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "only one visual skin import is active",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\"]"
+    },
+    {
+      "name": "no duplicate imports",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C import order is before component authority and hero composition",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\",\"./ff-component-authority.css\",\"./ff-hero-composition.css\"]"
+    },
+    {
+      "name": "Series C has token layer",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C has component layer",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C has hardening layer",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C has focus-visible support",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C has reduced motion support",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C has 44px touch targets",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C has tabular stat numbers",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C has white-label brand tokens",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C does not contain payment JS term: stripe.confirmPayment",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C does not contain payment JS term: redirectToCheckout",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C does not contain payment JS term: initEmbeddedCheckout",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C does not contain payment JS term: createPaymentMethod",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C does not contain payment JS term: clientSecret",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C does not contain payment JS term: payment_intent",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Series C CSS is tracked or visible as untracked",
+      "pass": true,
+      "details": ""
+    }
+  ],
+  "git": {
+    "status_porcelain": []
+  }
+}
