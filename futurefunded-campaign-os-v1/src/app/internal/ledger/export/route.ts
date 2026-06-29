@@ -10,21 +10,41 @@ import {
   filtersFromSearchParams,
 } from "../../../../lib/internal-ledger-filters";
 
-function safeInternalExportTokenMatches(candidate: string | null) {
-  const expected = process.env.FUTUREFUNDED_INTERNAL_LEDGER_TOKEN || "";
+function safeInternalExportTokenMatches(request: Request): { ok: boolean; reason: string } {
+  const expected = process.env.FUTUREFUNDED_INTERNAL_LEDGER_TOKEN?.trim() || "";
+  const url = new URL(request.url);
 
-  if (!candidate || !expected) {
-    return false;
+  const provided =
+    url.searchParams.get("token")?.trim() ||
+    request.headers.get("x-futurefunded-internal-token")?.trim() ||
+    request.headers.get("x-internal-admin-token")?.trim() ||
+    request.headers.get("x-internal-token")?.trim() ||
+    request.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim() ||
+    "";
+
+  if (!expected) {
+    return {
+      ok: false,
+      reason:
+        "Forbidden: internal ledger export token is not configured. Set FUTUREFUNDED_INTERNAL_LEDGER_TOKEN before enabling CSV export.",
+    };
   }
 
-  const candidateBuffer = Buffer.from(candidate);
   const expectedBuffer = Buffer.from(expected);
+  const providedBuffer = Buffer.from(provided);
 
-  if (candidateBuffer.length !== expectedBuffer.length) {
-    return false;
+  if (
+    !provided ||
+    expectedBuffer.length !== providedBuffer.length ||
+    !timingSafeEqual(expectedBuffer, providedBuffer)
+  ) {
+    return {
+      ok: false,
+      reason: "Forbidden: valid internal ledger export token required.",
+    };
   }
 
-  return timingSafeEqual(candidateBuffer, expectedBuffer);
+  return { ok: true, reason: "ok" };
 }
 
 export const runtime = "nodejs";
@@ -49,12 +69,12 @@ export async function GET(request: NextRequest) {
   // V1.3S.1 tokenized export access
   const exportUrl = new URL(request.url);
   const exportQuery = Object.fromEntries(exportUrl.searchParams.entries()) as Parameters<typeof getInternalLedgerAccess>[0];
-  const exportTokenAllowed = safeInternalExportTokenMatches(exportUrl.searchParams.get("token"));
-const params = paramsObject(request);
+  const exportTokenAccess = safeInternalExportTokenMatches(request);
+  const params = paramsObject(request);
   const access = getInternalLedgerAccess(exportQuery);
 
-  if (!access.allowed && !exportTokenAllowed) {
-    return new Response(access.reason, {
+  if (!exportTokenAccess.ok) {
+    return new Response(exportTokenAccess.reason || access.reason, {
       status: 403,
       headers: {
         "content-type": "text/plain; charset=utf-8",

@@ -1,45 +1,63 @@
 {
   "ok": true,
+  "app": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1",
+  "scope": "Modernized V1.7C dark-container audit. Dark heading contrast is now source-owned in page.module.css, not appended as an EOF patch.",
   "checks": [
     {
-      "name": "dark container patch exists",
-      "pass": true,
-      "details": ""
+      "name": ".commandCenter h2 owns dark contrast at source",
+      "pass": true
     },
     {
-      "name": "uses commandCenter container selector",
-      "pass": true,
-      "details": ""
+      "name": ".commandCenter h2 owns text shadow at source",
+      "pass": true
     },
     {
-      "name": "uses architectureLead container selector",
-      "pass": true,
-      "details": ""
+      "name": ".architectureLead h2 owns dark contrast at source",
+      "pass": true
     },
     {
-      "name": "uses walkthrough container selector",
-      "pass": true,
-      "details": ""
+      "name": ".architectureLead h2 owns text shadow at source",
+      "pass": true
     },
     {
-      "name": "uses finalCta container selector",
-      "pass": true,
-      "details": ""
+      "name": ".walkthrough h2 owns dark contrast at source",
+      "pass": true
+    },
+    {
+      "name": ".walkthrough h2 owns text shadow at source",
+      "pass": true
+    },
+    {
+      "name": ".finalCta h2 owns dark contrast at source",
+      "pass": true
+    },
+    {
+      "name": ".finalCta h2 owns text shadow at source",
+      "pass": true
+    },
+    {
+      "name": "old V1.7C EOF patch removed",
+      "pass": true
+    },
+    {
+      "name": "grouped heading block stays neutral",
+      "pass": true
+    },
+    {
+      "name": "homepage source marker exists",
+      "pass": true
     },
     {
       "name": "does not create broad .page heading selector",
-      "pass": true,
-      "details": ""
+      "pass": true
     },
     {
       "name": "does not include campaign selector",
-      "pass": true,
-      "details": ""
+      "pass": true
     },
     {
       "name": "does not include payment terms",
-      "pass": true,
-      "details": ""
+      "pass": true
     }
   ]
 }

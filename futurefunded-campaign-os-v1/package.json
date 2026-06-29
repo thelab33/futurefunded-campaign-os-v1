@@ -10,7 +10,13 @@
     "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
     "launch:gate": "node scripts/release/production-launch-gate.mjs",
     "deploy:readiness": "node scripts/release/deployment-readiness-summary.mjs",
-    "deploy:bootstrap": "node scripts/release/production-deploy-bootstrap-summary.mjs"
+    "deploy:bootstrap": "node scripts/release/production-deploy-bootstrap-summary.mjs",
+    "qa:source": "node docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs",
+    "qa:flagship": "node scripts/qa/flagship-system-audit.mjs",
+    "qa:series-c": "node docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs",
+    "qa:campaign-composition": "node docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs",
+    "qa:dark-containers": "node docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs",
+    "check:flagship": "node scripts/qa/run-flagship-checks.mjs"
   },
   "dependencies": {
     "next": "latest",

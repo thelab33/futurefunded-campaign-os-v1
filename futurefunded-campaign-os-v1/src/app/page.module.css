@@ -161,6 +161,15 @@
   gap: clamp(34px, 6vw, 78px);
 }
 
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  max-width: 780px;
+}
+
 .eyebrow,
 .sectionKicker,
 .darkKicker {
@@ -300,9 +309,11 @@
   position: relative;
   max-width: 12ch;
   margin: 14px 0 24px;
-  font-size: clamp(2.5rem, 4vw, 4.2rem);
-  line-height: 0.86;
-  letter-spacing: -0.075em;
+  color: #fff7ed;
+  font-size: clamp(2.35rem, 3.35vw, 3.65rem);
+  line-height: 0.9;
+  letter-spacing: -0.064em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
 }
 
 .readiness {
@@ -500,7 +511,11 @@
 }
 
 .architectureLead h2 {
-  font-size: clamp(2.7rem, 4.5vw, 4.55rem);
+  color: #fff7ed;
+  font-size: clamp(2.3rem, 3.55vw, 3.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.062em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
 }
 
 .architectureLead div {
@@ -665,9 +680,9 @@
 }
 
 .sponsorIntro h2 {
-  font-size: clamp(3rem, 5.3vw, 5.3rem);
-  line-height: 0.86;
-  letter-spacing: -0.075em;
+  font-size: clamp(2.65rem, 4.35vw, 4.45rem);
+  line-height: 0.9;
+  letter-spacing: -0.064em;
 }
 
 .tierGrid {
@@ -732,7 +747,11 @@
 }
 
 .walkthrough h2 {
-  font-size: clamp(2.65rem, 4.4vw, 4.55rem);
+  color: #fff7ed;
+  font-size: clamp(2.25rem, 3.45vw, 3.7rem);
+  line-height: 0.92;
+  letter-spacing: -0.062em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
 }
 
 .walkthrough > span {
@@ -898,7 +917,11 @@
 
 .finalCta h2 {
   max-width: 17ch;
-  font-size: clamp(2.65rem, 4.6vw, 4.5rem);
+  color: #fff7ed;
+  font-size: clamp(2.3rem, 3.45vw, 3.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.062em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
 }
 
 .finalCta span {
@@ -960,6 +983,14 @@
 }
 
 @media (max-width: 640px) {
+  .sponsors {
+    grid-template-columns: 1fr;
+  }
+
+  .tierGrid {
+    grid-template-columns: 1fr;
+  }
+
   .page {
     --shell: min(100% - 28px, 430px);
   }
@@ -1033,7 +1064,7 @@
   }
 
   .commandCenter h2 {
-    font-size: clamp(2.35rem, 11.5vw, 3.35rem);
+    font-size: clamp(2.15rem, 9.2vw, 2.9rem);
   }
 
   .commandGrid {
@@ -1068,7 +1099,7 @@
   .workflow h2,
   .walkthrough h2,
   .finalCta h2 {
-    font-size: clamp(2.45rem, 10vw, 3.45rem);
+    font-size: clamp(2.15rem, 8.8vw, 2.95rem);
     line-height: 0.92;
     letter-spacing: -0.058em;
   }
@@ -1121,11 +1152,3 @@
   }
 }
 
-/* V1.7C-HOME — dark container heading contrast only */
-.commandCenter :where(h2),
-.architectureLead :where(h2),
-.walkthrough :where(h2),
-.finalCta :where(h2) {
-  color: #fff7ed;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
-}

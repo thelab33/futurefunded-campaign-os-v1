@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "app": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1",
+  "scope": "Flagship static code-system and pixel-structure audit. Hard failures block safety; advisories guide the Series C visual skin wave.",
+  "cssFiles": [
+    "src/app/page.module.css",
+    "src/app/globals.css",
+    "src/app/ff-series-c-skin.css",
+    "src/app/ff-component-authority.css",
+    "src/app/ff-hero-composition.css"
+  ],
+  "checks": [
+    {
+      "name": "one Series visual authority import",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\"]"
+    },
+    {
+      "name": "component authority import exists",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\",\"./ff-component-authority.css\",\"./ff-hero-composition.css\"]"
+    },
+    {
+      "name": "hero composition import exists",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\",\"./ff-component-authority.css\",\"./ff-hero-composition.css\"]"
+    },
+    {
+      "name": "CSS module classes close the loop",
+      "pass": true
+    },
+    {
+      "name": "homepage source marker exists",
+      "pass": true
+    },
+    {
+      "name": "no Stripe client calls in homepage",
+      "pass": true
+    },
+    {
+      "name": "no campaign page hook in homepage",
+      "pass": true
+    },
+    {
+      "name": "44px touch target standard exists",
+      "pass": true
+    },
+    {
+      "name": "focus-visible states exist",
+      "pass": true
+    },
+    {
+      "name": "reduced motion support exists",
+      "pass": true
+    },
+    {
+      "name": "dark-ready tokens/selectors exist",
+      "pass": true
+    },
+    {
+      "name": "overflow guard exists",
+      "pass": true
+    },
+    {
+      "name": "glow clutter controlled",
+      "pass": true,
+      "details": "11 glow-like shadows"
+    },
+    {
+      "name": "no duplicate page data hooks",
+      "pass": true
+    }
+  ],
+  "advisories": [
+    {
+      "name": "extreme poster typography to remove in Series C wave",
+      "pass": false,
+      "details": ".hero h1 => 5.5rem, 7.8vw, 8.85rem | .why h2 => 3.4rem, 6vw, 5.85rem | .liveSurface h2 => 3rem, 5vw, 5.3rem | .workflow h2 => 3rem, 5.6vw, 5.6rem | /* 1. Less poster, more premium SaaS */ :where(main > section:first-of-type) :where(h1) => 3rem, 8.2vw, 6.05rem | /* src/app/ff-hero-composition.css */ /* FutureFunded V1.6N — Selector-Specific Hero Composition Purpose: - Reduce homepage headline density. - Improve desktop/tablet/mobile hero line breaks. - Make the homepage feel more premium SaaS and less poster-stacked. - Preserve campaign hero urgency and sports energy. - Keep 44px+ touch targets, focus states, and reduced-motion behavior. */ /* -------------------------------------------------------------------------- 1. Homepage hero composition Target: first visible homepage fold. -------------------------------------------------------------------------- */ /* The homepage hero headline was still visually too compressed: Campaign / pages / that make / giving / feel / obvious. This layer gives the heading a wider measure and calmer type scale so it can breathe more like a Series B SaaS homepage. */ body:not(:has([data-campaign])) main > section:first-of-type h1, body:not(:has([class*=\"campaign\" i])) main > section:first-of-type h1 => 3.15rem, 7.15vw, 5.75rem | /* -------------------------------------------------------------------------- 2. Campaign hero composition Target: preserve energy, refine only slightly. -------------------------------------------------------------------------- */ :where([data-campaign], [class*=\"campaign\" i]) main > section:first-of-type h1, :where([data-campaign], [class*=\"campaign\" i]) :where([class*=\"hero\" i]) h1 => 3rem, 7.4vw, 5.85rem"
+    },
+    {
+      "name": "large typography to tighten in Series C wave",
+      "pass": true,
+      "details": ".hero h1 => 5.5rem, 7.8vw, 8.85rem | .why h2 => 3.4rem, 6vw, 5.85rem | .liveSurface h2 => 3rem, 5vw, 5.3rem | .workflow h2 => 3rem, 5.6vw, 5.6rem | .faq h2 => 3rem, 5.5vw, 5.1rem | /* 1. Less poster, more premium SaaS */ :where(main > section:first-of-type) :where(h1) => 3rem, 8.2vw, 6.05rem | /* src/app/ff-hero-composition.css */ /* FutureFunded V1.6N — Selector-Specific Hero Composition Purpose: - Reduce homepage headline density. - Improve desktop/tablet/mobile hero line breaks. - Make the homepage feel more premium SaaS and less poster-stacked. - Preserve campaign hero urgency and sports energy. - Keep 44px+ touch targets, focus states, and reduced-motion behavior. */ /* -------------------------------------------------------------------------- 1. Homepage hero composition Target: first visible homepage fold. -------------------------------------------------------------------------- */ /* The homepage hero headline was still visually too compressed: Campaign / pages / that make / giving / feel / obvious. This layer gives the heading a wider measure and calmer type scale so it can breathe more like a Series B SaaS homepage. */ body:not(:has([data-campaign])) main > section:first-of-type h1, body:not(:has([class*=\"campaign\" i])) main > section:first-of-type h1 => 3.15rem, 7.15vw, 5.75rem | /* -------------------------------------------------------------------------- 2. Campaign hero composition Target: preserve energy, refine only slightly. -------------------------------------------------------------------------- */ :where([data-campaign], [class*=\"campaign\" i]) main > section:first-of-type h1, :where([data-campaign], [class*=\"campaign\" i]) :where([class*=\"hero\" i]) h1 => 3rem, 7.4vw, 5.85rem | body:not(:has([data-campaign])) main > section:first-of-type h1, body:not(:has([class*=\"campaign\" i])) main > section:first-of-type h1 => 3.15rem, 9.4vw, 5rem | :where([data-campaign], [class*=\"campaign\" i]) main > section:first-of-type h1, :where([data-campaign], [class*=\"campaign\" i]) :where([class*=\"hero\" i]) h1 => 3rem, 9vw, 4.9rem"
+    },
+    {
+      "name": "important usage to reduce in Series C wave",
+      "pass": false,
+      "details": "16 !important usages"
+    },
+    {
+      "name": "important rule samples",
+      "pass": false,
+      "details": ".primaryCta { color: #130903 !important; background: linear-gradient(135deg, var(--orange), var(--orange-2)); box-shadow: 0 12px 24px rgba(255, 107, 33, 0.25); } | .headerCta { min-height: 32px !important; padding-inline: 11px !important; font-size: 0.68rem !important; } | *::after { scroll-behavior: auto !important; transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; } | *::after { scroll-behavior: auto !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } | *::after { scroll-behavior: auto !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }"
+    }
+  ]
+}

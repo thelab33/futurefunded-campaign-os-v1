@@ -1,0 +1,251 @@
+{
+  "ok": true,
+  "app": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1",
+  "scope": "V1.7D homepage source contract. No campaign, checkout, payment, or Stripe edits.",
+  "checks": [
+    {
+      "name": "css defines architecture",
+      "pass": true
+    },
+    {
+      "name": "css defines architectureGrid",
+      "pass": true
+    },
+    {
+      "name": "css defines architectureLead",
+      "pass": true
+    },
+    {
+      "name": "css defines brand",
+      "pass": true
+    },
+    {
+      "name": "css defines brandMark",
+      "pass": true
+    },
+    {
+      "name": "css defines brandText",
+      "pass": true
+    },
+    {
+      "name": "css defines commandCenter",
+      "pass": true
+    },
+    {
+      "name": "css defines commandGlow",
+      "pass": true
+    },
+    {
+      "name": "css defines commandGrid",
+      "pass": true
+    },
+    {
+      "name": "css defines commandHeader",
+      "pass": true
+    },
+    {
+      "name": "css defines commandTabs",
+      "pass": true
+    },
+    {
+      "name": "css defines darkButton",
+      "pass": true
+    },
+    {
+      "name": "css defines darkKicker",
+      "pass": true
+    },
+    {
+      "name": "css defines eyebrow",
+      "pass": true
+    },
+    {
+      "name": "css defines faq",
+      "pass": true
+    },
+    {
+      "name": "css defines finalCta",
+      "pass": true
+    },
+    {
+      "name": "css defines footer",
+      "pass": true
+    },
+    {
+      "name": "css defines formGrid",
+      "pass": true
+    },
+    {
+      "name": "css defines header",
+      "pass": true
+    },
+    {
+      "name": "css defines headerActions",
+      "pass": true
+    },
+    {
+      "name": "css defines headerCta",
+      "pass": true
+    },
+    {
+      "name": "css defines hero",
+      "pass": true
+    },
+    {
+      "name": "css defines heroActions",
+      "pass": true
+    },
+    {
+      "name": "css defines heroCopy",
+      "pass": true
+    },
+    {
+      "name": "css defines heroLead",
+      "pass": true
+    },
+    {
+      "name": "css defines intakeCard",
+      "pass": true
+    },
+    {
+      "name": "css defines launchSystem",
+      "pass": true
+    },
+    {
+      "name": "css defines liveSurface",
+      "pass": true
+    },
+    {
+      "name": "css defines nav",
+      "pass": true
+    },
+    {
+      "name": "css defines operatingCard",
+      "pass": true
+    },
+    {
+      "name": "css defines operatingCards",
+      "pass": true
+    },
+    {
+      "name": "css defines page",
+      "pass": true
+    },
+    {
+      "name": "css defines primaryCta",
+      "pass": true
+    },
+    {
+      "name": "css defines proofBand",
+      "pass": true
+    },
+    {
+      "name": "css defines pulseCard",
+      "pass": true
+    },
+    {
+      "name": "css defines pulseStats",
+      "pass": true
+    },
+    {
+      "name": "css defines readiness",
+      "pass": true
+    },
+    {
+      "name": "css defines secondaryCta",
+      "pass": true
+    },
+    {
+      "name": "css defines sectionKicker",
+      "pass": true
+    },
+    {
+      "name": "css defines sponsorIntro",
+      "pass": true
+    },
+    {
+      "name": "css defines sponsors",
+      "pass": true
+    },
+    {
+      "name": "css defines textCta",
+      "pass": true
+    },
+    {
+      "name": "css defines tierCard",
+      "pass": true
+    },
+    {
+      "name": "css defines tierGrid",
+      "pass": true
+    },
+    {
+      "name": "css defines trustStrip",
+      "pass": true
+    },
+    {
+      "name": "css defines walkthrough",
+      "pass": true
+    },
+    {
+      "name": "css defines why",
+      "pass": true
+    },
+    {
+      "name": "css defines workflow",
+      "pass": true
+    },
+    {
+      "name": "css defines workflowGrid",
+      "pass": true
+    },
+    {
+      "name": "source marker exists",
+      "pass": true
+    },
+    {
+      "name": "heroCopy source class exists",
+      "pass": true
+    },
+    {
+      "name": "old EOF patch removed",
+      "pass": true
+    },
+    {
+      "name": "grouped heading has no dark color",
+      "pass": true
+    },
+    {
+      "name": "grouped heading has no text shadow",
+      "pass": true
+    },
+    {
+      "name": "dark command heading has source contrast",
+      "pass": true
+    },
+    {
+      "name": "dark architecture heading has source contrast",
+      "pass": true
+    },
+    {
+      "name": "dark walkthrough heading has source contrast",
+      "pass": true
+    },
+    {
+      "name": "dark final CTA heading has source contrast",
+      "pass": true
+    },
+    {
+      "name": "globals unchanged",
+      "pass": true
+    },
+    {
+      "name": "no campaign hook",
+      "pass": true
+    },
+    {
+      "name": "no stripe client calls",
+      "pass": true
+    }
+  ]
+}

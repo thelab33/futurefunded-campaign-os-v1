@@ -1,0 +1,237 @@
+== Branch/status ==
+feature/campaign-os-v1.7d-homepage-source-visual-rebuild
+## feature/campaign-os-v1.7d-homepage-source-visual-rebuild
+ M futurefunded-campaign-os-v1/src/app/page.module.css
+ M futurefunded-campaign-os-v1/src/app/page.tsx
+?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-report.json
+?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs
+?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt
+?? futurefunded-campaign-os-v1/docs/release/v1.7d-homepage-source-contract.md
+
+== Node/npm versions ==
+v20.20.1
+11.11.1
+10.33.0
+1.22.22
+
+== Root package files ==
+./futurefunded-campaign-os-v1/next.config.mjs
+./futurefunded-campaign-os-v1/.next/package.json
+./futurefunded-campaign-os-v1/package.json
+./futurefunded-campaign-os-v1/pnpm-lock.yaml
+./futurefunded-campaign-os-v1/tsconfig.json
+./_futurefunded-os-backups/v12-20260626T110121/package.json
+./_futurefunded-os-backups/v13f-20260626T160204/package.json
+./_futurefunded-os-backups/v13f-20260626T160204/pnpm-lock.yaml
+
+== Package scripts ==
+
+-- ./futurefunded-campaign-os-v1/.next/dev/package.json --
+{}
+
+-- ./futurefunded-campaign-os-v1/.next/package.json --
+{}
+
+-- ./futurefunded-campaign-os-v1/package.json --
+{
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "typecheck": "tsc --noEmit",
+  "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
+  "launch:gate": "node scripts/release/production-launch-gate.mjs",
+  "deploy:readiness": "node scripts/release/deployment-readiness-summary.mjs",
+  "deploy:bootstrap": "node scripts/release/production-deploy-bootstrap-summary.mjs"
+}
+
+-- ./_futurefunded-os-backups/v12-20260626T110121/package.json --
+{
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "typecheck": "tsc --noEmit"
+}
+
+-- ./_futurefunded-os-backups/v13f-20260626T160204/package.json --
+{
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "typecheck": "tsc --noEmit"
+}
+
+== Likely QA / smoke / audit scripts ==
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/capture-v17b-screenshots.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs
+futurefunded-campaign-os-v1/scripts/qa/ff-visual-launch-gate.mjs
+futurefunded-campaign-os-v1/scripts/qa/open-latest-screenshot-board.sh
+futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs
+futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs
+scripts/qa/open-latest-screenshot-board.sh
+
+== Search for smoke/audit/lint/build/typecheck/playwright keywords ==
+futurefunded-campaign-os-v1/package.json:7:    "build": "next build",
+futurefunded-campaign-os-v1/package.json:9:    "typecheck": "tsc --noEmit",
+futurefunded-campaign-os-v1/package.json:10:    "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
+futurefunded-campaign-os-v1/package.json:11:    "launch:gate": "node scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/package.json:16:    "next": "latest",
+futurefunded-campaign-os-v1/package.json:18:    "react": "latest",
+futurefunded-campaign-os-v1/package.json:19:    "react-dom": "latest",
+futurefunded-campaign-os-v1/package.json:23:    "@playwright/test": "^1.61.1",
+futurefunded-campaign-os-v1/package.json:24:    "@types/node": "latest",
+futurefunded-campaign-os-v1/package.json:25:    "@types/react": "latest",
+futurefunded-campaign-os-v1/package.json:26:    "@types/react-dom": "latest",
+futurefunded-campaign-os-v1/package.json:28:    "typescript": "latest"
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:15:const START_LOG = process.env.LAUNCH_GATE_START_LOG || "/tmp/futurefunded-launch-gate-next-start.log";
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:202:  console.log("\n== Launch gate summary ==");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:208:    console.log("\n❌ Launch gate failed.");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:213:    console.log("\n⚠️ Launch gate passed with warnings.");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:215:    console.log("\n✅ Launch gate passed. Campaign OS is safe to deploy from this gate.");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:226:  run("pnpm", ["typecheck"], "typecheck passed");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:227:  run("pnpm", ["build"], "production build passed");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:233:  logStep("Internal admin smoke");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:236:    ["scripts/smoke/internal-admin-smoke.mjs"],
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:237:    "internal admin smoke passed",
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:299:  fail("launch gate crashed", error instanceof Error ? error.message : String(error));
+futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:18:  "scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:20:  "scripts/smoke/internal-admin-smoke.mjs",
+futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:26:  "launch:gate": "node scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:32:  buildCommand: "pnpm build",
+futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:105:console.log("Provider build command:");
+futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:106:console.log("pnpm build");
+futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:109:console.log("pnpm launch:gate");
+futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:14:  "scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:15:  "scripts/smoke/internal-admin-smoke.mjs",
+futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:23:  "launch:gate": "node scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:24:  "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
+futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:77:console.log("pnpm launch:gate");
+futurefunded-campaign-os-v1/scripts/qa/open-latest-screenshot-board.sh:33:def latest_qa_dir() -> pathlib.Path:
+futurefunded-campaign-os-v1/scripts/qa/open-latest-screenshot-board.sh:54:qa_dir = pathlib.Path(qa_arg).resolve() if qa_arg else latest_qa_dir()
+futurefunded-campaign-os-v1/scripts/qa/ff-visual-launch-gate.mjs:4:import { chromium } from "@playwright/test"
+futurefunded-campaign-os-v1/scripts/qa/ff-visual-launch-gate.mjs:8:const qaDir = process.env.FF_QA_DIR || path.join(appDir, "docs", "qa", "v1.6k4-pixel-truth-gate")
+futurefunded-campaign-os-v1/scripts/qa/ff-visual-launch-gate.mjs:300:const reportPath = path.join(qaDir, "visual-report.json")
+futurefunded-campaign-os-v1/scripts/qa/ff-visual-launch-gate.mjs:317:  console.error("Visual launch gate failed:")
+futurefunded-campaign-os-v1/scripts/qa/ff-visual-launch-gate.mjs:325:console.log("Visual launch gate passed.")
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:97:  console.log("== FutureFunded internal admin smoke ==");
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:169:  console.log("✅ Internal admin smoke passed.");
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:173:  console.error("❌ Internal admin smoke failed.");
+futurefunded-campaign-os-v1/docs/qa/v1.6d-homepage-root-separation-production-lock/README.md:59:- Production smoke passed.
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs:45:const visualSkinImports = imports.filter((item) => /ff-series-.*skin\.css$/.test(item));
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs:47:  "only one visual skin import is active",
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs:48:  visualSkinImports.length === 1 && visualSkinImports[0] === "./ff-series-c-skin.css",
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs:49:  JSON.stringify(visualSkinImports)
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs:107:const reportPath = path.join(appDir, "docs/qa/v1.7a-series-c-flagship-skin/audit-report.json");
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-report.json:50:      "name": "only one visual skin import is active",
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/backups/ff-component-authority.css.20260628T235522.bak:44:/* Avoid hidden horizontal mistakes becoming visual debt. */
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/backups/ff-series-c-skin.css.20260629T000109.before-v17a1.bak:10:   - No duplicate visual authority
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/backups/ff-hero-composition.css.20260628T235522.bak:18:  The homepage hero headline was still visually too compressed:
+futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/backups/ff-hero-composition.css.20260628T235522.bak:51:/* Keep the first hero card from feeling too visually heavy beside the headline. */
+futurefunded-campaign-os-v1/docs/qa/v1.4a-production-visual-qa/README.md:18:Production visual/mobile donor QA passed across mobile, tablet, and desktop viewports.
+futurefunded-campaign-os-v1/docs/qa/v1.4f-final-uiux-polish-screenshot-review/README.md:88:V1.4F final production UI/UX polish pass completed with screenshot proof and payment-safe production smoke.
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/capture-v17b-screenshots.mjs:25:    ({ chromium } = await import("playwright"));
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/capture-v17b-screenshots.mjs:27:    console.error("Playwright is not installed. Run: npm install -D playwright && npx playwright install chromium");
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs:37:const visualSkinImports = imports.filter((item) => /ff-series-.*skin\.css$/.test(item));
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs:39:check("one visual skin import", visualSkinImports.length === 1, JSON.stringify(visualSkinImports));
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs:40:check("active skin is ff-series-c-skin.css", visualSkinImports[0] === "./ff-series-c-skin.css", JSON.stringify(visualSkinImports));
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs:59:check("V1.7B has campaign drawer selectors", /ffDonation|ffCheckout|data-ff-donation|data-ff-checkout/.test(seriesC));
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs:60:check("V1.7B has proof/card rhythm selectors", /ffProof|ffTrust|data-ff-proof|data-ff-trust/.test(seriesC));
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs:61:check("V1.7B has sponsor tier selectors", /ffSponsorTier|data-ff-sponsor-tier/.test(seriesC));
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs:63:check("V1.7B keeps 44px+ targets", /min-height:\s*4[48]px/.test(seriesC));
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs:88:const reportPath = path.join(appDir, "docs/qa/v1.7b-campaign-card-composition/audit-report.json");
+futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-report.json:25:      "name": "one visual skin import",
+futurefunded-campaign-os-v1/docs/qa/v1.6h-production-homepage-visual-proof-lock/production-homepage-visual-proof-report.json:5:  "scope": "Production visual proof lock only. No code changes.",
+futurefunded-campaign-os-v1/docs/qa/v1.6h-production-homepage-visual-proof-lock/README.md:40:V1.6H production homepage visual proof lock passed.
+futurefunded-campaign-os-v1/docs/qa/v1.4d-security-headers-public-surface/security-surface-report.json:283:      "bodyPreview": "{\"ok\":true,\"stripeConfigured\":true,\"mode\":\"test\"}"
+futurefunded-campaign-os-v1/docs/qa/v1.4d-security-headers-public-surface/security-surface-report.json:310:      "bodyPreview": "{\"ok\":true,\"stripeConfigured\":true,\"webhookConfigured\":false,\"stripeMode\":\"test\",\"ledgerStorage\":{\"configuredDriver\":\"local_json\",\"activeDriver\":\"local_json\",\"storageKind\":\"local_filesystem\",\"productionReady\":false,\"data"
+futurefunded-campaign-os-v1/docs/qa/v1.4c-production-performance-cwv-donor-flow/README.md:7:Production read-only performance and Core Web Vitals proxy audit across campaign and success donor flow surfaces.
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs:19:  check(`css defines ${cls}`, new RegExp(`\\.${cls}(?=[\\s.{:#>\\[,])`).test(css));
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs:29:check("dark command heading has source contrast", /\.commandCenter h2 \{[\s\S]*?color: #fff7ed;/.test(css));
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs:30:check("dark architecture heading has source contrast", /\.architectureLead h2 \{[\s\S]*?color: #fff7ed;/.test(css));
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs:31:check("dark walkthrough heading has source contrast", /\.walkthrough h2 \{[\s\S]*?color: #fff7ed;/.test(css));
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs:32:check("dark final CTA heading has source contrast", /\.finalCta h2 \{[\s\S]*?color: #fff7ed;/.test(css));
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs:38:fs.writeFileSync(path.join(app, "docs/qa/v1.7d-homepage-source-contract/audit-report.json"), JSON.stringify(report, null, 2));
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:2:feature/campaign-os-v1.7d-homepage-source-visual-rebuild
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:3:## feature/campaign-os-v1.7d-homepage-source-visual-rebuild
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:6:?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-report.json
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:7:?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:8:?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:22:./futurefunded-campaign-os-v1/tsconfig.json
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:38:  "build": "next build",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:40:  "typecheck": "tsc --noEmit",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:41:  "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:42:  "launch:gate": "node scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:50:  "build": "next build",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:52:  "typecheck": "tsc --noEmit"
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:58:  "build": "next build",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:60:  "typecheck": "tsc --noEmit"
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:63:== Likely QA / smoke / audit scripts ==
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:64:futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:65:futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:67:futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:68:futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:69:futurefunded-campaign-os-v1/scripts/qa/ff-visual-launch-gate.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:70:futurefunded-campaign-os-v1/scripts/qa/open-latest-screenshot-board.sh
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:73:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:74:futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:75:scripts/qa/open-latest-screenshot-board.sh
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:77:== Search for smoke/audit/lint/build/typecheck/playwright keywords ==
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:78:futurefunded-campaign-os-v1/package.json:7:    "build": "next build",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:79:futurefunded-campaign-os-v1/package.json:9:    "typecheck": "tsc --noEmit",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:80:futurefunded-campaign-os-v1/package.json:10:    "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:81:futurefunded-campaign-os-v1/package.json:11:    "launch:gate": "node scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:82:futurefunded-campaign-os-v1/package.json:16:    "next": "latest",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:83:futurefunded-campaign-os-v1/package.json:18:    "react": "latest",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:84:futurefunded-campaign-os-v1/package.json:19:    "react-dom": "latest",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:85:futurefunded-campaign-os-v1/package.json:23:    "@playwright/test": "^1.61.1",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:86:futurefunded-campaign-os-v1/package.json:24:    "@types/node": "latest",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:87:futurefunded-campaign-os-v1/package.json:25:    "@types/react": "latest",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:88:futurefunded-campaign-os-v1/package.json:26:    "@types/react-dom": "latest",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:89:futurefunded-campaign-os-v1/package.json:28:    "typescript": "latest"
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:90:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:15:const START_LOG = process.env.LAUNCH_GATE_START_LOG || "/tmp/futurefunded-launch-gate-next-start.log";
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:91:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:202:  console.log("\n== Launch gate summary ==");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:92:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:208:    console.log("\n❌ Launch gate failed.");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:93:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:213:    console.log("\n⚠️ Launch gate passed with warnings.");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:94:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:215:    console.log("\n✅ Launch gate passed. Campaign OS is safe to deploy from this gate.");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:95:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:226:  run("pnpm", ["typecheck"], "typecheck passed");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:96:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:227:  run("pnpm", ["build"], "production build passed");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:97:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:233:  logStep("Internal admin smoke");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:98:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:236:    ["scripts/smoke/internal-admin-smoke.mjs"],
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:99:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:237:    "internal admin smoke passed",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:100:futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:299:  fail("launch gate crashed", error instanceof Error ? error.message : String(error));
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:101:futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:18:  "scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:102:futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:20:  "scripts/smoke/internal-admin-smoke.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:103:futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:26:  "launch:gate": "node scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:104:futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:32:  buildCommand: "pnpm build",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:105:futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:105:console.log("Provider build command:");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:106:futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:106:console.log("pnpm build");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:107:futurefunded-campaign-os-v1/scripts/release/production-deploy-bootstrap-summary.mjs:109:console.log("pnpm launch:gate");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:108:futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:14:  "scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:109:futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:15:  "scripts/smoke/internal-admin-smoke.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:110:futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:23:  "launch:gate": "node scripts/release/production-launch-gate.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:111:futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:24:  "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:112:futurefunded-campaign-os-v1/scripts/release/deployment-readiness-summary.mjs:77:console.log("pnpm launch:gate");
+futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt:113:futurefunded-campaign-os-v1/scripts/qa/open-latest-screenshot-board.sh:33:def latest_qa_
+futurefunded-campaign-os-v1/docs/qa/v1.6g-homepage-module-visual-tightening/README.md:35:V1.6G homepage module visual tightening passed.
+futurefunded-campaign-os-v1/docs/qa/v1.6g-homepage-module-visual-tightening/homepage-module-visual-tightening-report.json:4:  "scope": "Homepage module visual tightening only: src/app/page.module.css",
+futurefunded-campaign-os-v1/docs/qa/v1.4e-internal-admin-readiness-smoke/internal-readiness-report.json:121:      "bodyPreview": "{\"ok\":true,\"stripeConfigured\":true,\"mode\":\"test\"}",
+futurefunded-campaign-os-v1/docs/qa/v1.4e-internal-admin-readiness-smoke/internal-readiness-report.json:143:      "bodyPreview": "{\"ok\":true,\"stripeConfigured\":true,\"webhookConfigured\":false,\"stripeMode\":\"test\",\"ledgerStorage\":{\"configuredDriver\":\"local_json\",\"activeDriver\":\"local_json\",\"storageKind\":\"local_filesystem\",\"productionReady\":false,\"databaseUrlConfigured\":true,\"notes\":[\"Using ",
+futurefunded-campaign-os-v1/docs/qa/v1.4e-internal-admin-readiness-smoke/internal-readiness-report.json:743:    "POST /internal/readiness may return 200 when treated as a safe readiness probe; this audit verifies useful status shape and real secret-value leak absence."
+futurefunded-campaign-os-v1/docs/qa/v1.4e-internal-admin-readiness-smoke/README.md:2:  - Internal root POST behavior accepted as safe when it returns useful internal/status fields and no real secret values.\n- Internal export without token remains 403.\n- Internal export with fake token remains 403.\n- Method restrictions on internal/export/readiness surfaces.\n- Public/private boundary leak scan.\n- Browser console, hydration, page error, and failed request scans.\n- Mobile and desktop screenshot baseline captured for campaign, success, and internal surfaces.\n\n## Screenshot baseline\n\n- screenshots/mobile-390-campaign.png\n- screenshots/mobile-390-success.png\n- screenshots/mobile-390-internal_root.png\n- screenshots/mobile-390-internal_readiness.png\n- screenshots/mobile-390-internal_ledger.png\n- screenshots/desktop-1440-campaign.png\n- screenshots/desktop-1440-success.png\n- screenshots/desktop-1440-internal_root.png\n- screenshots/desktop-1440-internal_readiness.png\n- screenshots/desktop-1440-internal_ledger.png\n\n## Result\n\nV1.4E production internal admin surface and readiness smoke sweep passed.\n
+futurefunded-campaign-os-v1/docs/qa/v1.4g-final-donor-flow-readiness-audit/final-donor-flow-readiness-report.json:3:  "scope": "V1.4G final donor-flow real-user readiness audit. No charges. No checkout POST. No product-code changes.",
+futurefunded-campaign-os-v1/docs/qa/v1.4g-final-donor-flow-readiness-audit/final-donor-flow-readiness-report.json:21:      "textPreview": "{\"ok\":true,\"stripeConfigured\":true,\"mode\":\"test\"}",
+futurefunded-campaign-os-v1/docs/qa/v1.4g-final-donor-flow-readiness-audit/final-donor-flow-readiness-report.json:46:      "textPreview": "{\"ok\":true,\"stripeConfigured\":true,\"webhookConfigured\":false,\"stripeMode\":\"test\",\"ledgerStorage\":{\"configuredDriver\":\"local_json\",\"activeDriver\":\"local_json\",\"storageKind\":\"local_filesystem\",\"productionReady\":false,\"databaseUrlConfigured\":true,\"notes\":[\"Using local JSON ledger storage for development. This is intentionally replaceable by the production database adapter.\",\"Webhook, ledger API, and verified totals use this storage seam.\",\"Set FUTUREFUNDED_LEDGER_DRIVER=postgres with FUTUREFUNDED_D",
+futurefunded-campaign-os-v1/docs/qa/v1.4g-final-donor-flow-readiness-audit/operator-go-live-checklist.md:9:- No checkout session POST submitted by the audit.
+futurefunded-campaign-os-v1/docs/qa/v1.4g-final-donor-flow-readiness-audit/operator-go-live-checklist.md:57:- Send one manual test share link to yourself or family and confirm the preview title/image look right.
+futurefunded-campaign-os-v1/docs/qa/v1.4g-final-donor-flow-readiness-audit/operator-go-live-checklist.md:69:- Do not repeatedly test live payments.
+futurefunded-campaign-os-v1/docs/qa/v1.4g-final-donor-flow-readiness-audit/operator-go-live-checklist.md:73:- If a visual issue appears, revert or disable `src/app/v14f-polish.css` import.
+futurefunded-campaign-os-v1/docs/qa/v1.4g-final-donor-flow-readiness-audit/README.md:7:Read-only final donor-flow readiness audit for the live production campaign.
+futurefunded-campaign-os-v1/docs/qa/v1.6i-homepage-blueprint-module-rebuild/homepage-blueprint-module-rebuild-report.json:4:  "scope": "Homepage blueprint module rebuild: src/app/page.tsx and src/app/page.module.css",
+futurefunded-campaign-os-v1/docs/qa/v1.6i-homepage-blueprint-module-rebuild/README.md:1:# V1.6I Homepage Blueprint Module Rebuild
+futurefunded-campaign-os-v1/docs/qa/v1.6i-homepage-blueprint-module-rebuild/README.md:39:V1.6I homepage blueprint module rebuild passed.
+futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs:24:const out = path.join(root, "futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-report.json");
+futurefunded-campaign-os-v1/docs/qa/v1.4b-production-accessibility-keyboard-donor-flow/README.md:7:Production accessibility and keyboard donor flow audit across campaign and success pages.

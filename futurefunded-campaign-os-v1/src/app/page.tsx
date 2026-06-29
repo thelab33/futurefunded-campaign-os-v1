@@ -67,7 +67,11 @@ const faqs = [
 
 export default function Home() {
   return (
-    <main className={styles.page} data-ff-homepage-v16i="true">
+    <main
+      className={styles.page}
+      data-ff-homepage-v16i="true"
+      data-ff-homepage-source-v17d="true"
+    >
       <header className={styles.header}>
         <Link className={styles.brand} href="/" aria-label="FutureFunded homepage">
           <span className={styles.brandMark}>FF</span>

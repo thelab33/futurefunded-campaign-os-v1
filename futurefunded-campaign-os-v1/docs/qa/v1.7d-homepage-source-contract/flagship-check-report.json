@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "app": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1",
+  "outer": "/home/elCUCO/futurefunded-campaign-os-v1",
+  "results": [
+    {
+      "label": "V1.7D source contract",
+      "pass": true,
+      "status": 0
+    },
+    {
+      "label": "flagship static system audit",
+      "pass": true,
+      "status": 0
+    },
+    {
+      "label": "Series C skin audit",
+      "pass": true,
+      "status": 0
+    },
+    {
+      "label": "campaign composition audit",
+      "pass": true,
+      "status": 0
+    },
+    {
+      "label": "dark container audit",
+      "pass": true,
+      "status": 0
+    },
+    {
+      "label": "typecheck",
+      "pass": true,
+      "status": 0
+    },
+    {
+      "label": "production build",
+      "pass": true,
+      "status": 0
+    }
+  ]
+}

@@ -123,6 +123,29 @@
     }
   ],
   "git": {
-    "status_porcelain": []
+    "status_porcelain": [
+      "M futurefunded-campaign-os-v1/docs/qa/v1.7a-series-c-flagship-skin/audit-report.json",
+      " M futurefunded-campaign-os-v1/docs/qa/v1.7b-campaign-card-composition/audit-report.json",
+      " M futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs",
+      " M futurefunded-campaign-os-v1/docs/qa/v1.7c-homepage-dark-container-only/audit-report.json",
+      " M futurefunded-campaign-os-v1/package.json",
+      " M futurefunded-campaign-os-v1/src/app/internal/ledger/export/route.ts",
+      " M futurefunded-campaign-os-v1/src/app/page.module.css",
+      " M futurefunded-campaign-os-v1/src/app/page.tsx",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-report.json",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/flagship-system-audit-report.json",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/flagship-system-audit.mjs.20260629T145032.before-v17d3.bak",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/route.ts.20260629T145032.before-v17d3.bak",
+      "?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/v17d3-blocker-source-audit.txt",
+      "?? futurefunded-campaign-os-v1/docs/release/v1.7d-homepage-source-contract.md",
+      "?? futurefunded-campaign-os-v1/docs/release/v1.7d2-flagship-tooling-foundation.md",
+      "?? futurefunded-campaign-os-v1/docs/release/v1.7d3-export-gate-and-audit-calibration.md",
+      "?? futurefunded-campaign-os-v1/docs/release/v1.7d5-cwd-safe-audits-and-strict-export.md",
+      "?? futurefunded-campaign-os-v1/docs/release/v1.7d6-modernize-dark-container-audit.md",
+      "?? futurefunded-campaign-os-v1/scripts/qa/flagship-system-audit.mjs",
+      "?? futurefunded-campaign-os-v1/scripts/qa/run-flagship-checks.mjs"
+    ]
   }
 }

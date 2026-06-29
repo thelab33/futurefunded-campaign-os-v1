@@ -1,0 +1,235 @@
+== Branch/status ==
+feature/campaign-os-v1.7d-homepage-source-visual-rebuild
+## feature/campaign-os-v1.7d-homepage-source-visual-rebuild
+ M futurefunded-campaign-os-v1/package.json
+ M futurefunded-campaign-os-v1/src/app/page.module.css
+ M futurefunded-campaign-os-v1/src/app/page.tsx
+?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-report.json
+?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs
+?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/cli-tool-audit.txt
+?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/flagship-system-audit-report.json
+?? futurefunded-campaign-os-v1/docs/qa/v1.7d-homepage-source-contract/v17d3-blocker-source-audit.txt
+?? futurefunded-campaign-os-v1/docs/release/v1.7d-homepage-source-contract.md
+?? futurefunded-campaign-os-v1/docs/release/v1.7d2-flagship-tooling-foundation.md
+?? futurefunded-campaign-os-v1/scripts/qa/flagship-system-audit.mjs
+?? futurefunded-campaign-os-v1/scripts/qa/run-flagship-checks.mjs
+
+== Package scripts ==
+{
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "typecheck": "tsc --noEmit",
+  "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
+  "launch:gate": "node scripts/release/production-launch-gate.mjs",
+  "deploy:readiness": "node scripts/release/deployment-readiness-summary.mjs",
+  "deploy:bootstrap": "node scripts/release/production-deploy-bootstrap-summary.mjs",
+  "qa:source": "node docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs",
+  "qa:flagship": "node scripts/qa/flagship-system-audit.mjs",
+  "qa:series-c": "node docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs",
+  "qa:campaign-composition": "node docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs",
+  "qa:dark-containers": "node docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs",
+  "check:flagship": "node scripts/qa/run-flagship-checks.mjs"
+}
+
+== Locate internal ledger export route ==
+futurefunded-campaign-os-v1/src/components/campaign/CampaignLedger.tsx:24:type LedgerApiResponse = {
+futurefunded-campaign-os-v1/src/components/campaign/CampaignLedger.tsx:86:        const data = (await response.json().catch(() => ({}))) as LedgerApiResponse;
+futurefunded-campaign-os-v1/src/components/internal/InternalAdminShell.tsx:52:    csvHref || `/internal/ledger/export?slug=${encodedSlug}${tokenJoin(tokenSuffix)}`;
+futurefunded-campaign-os-v1/src/app/api/campaign/[slug]/ledger/route.ts:1:import { NextResponse } from "next/server";
+futurefunded-campaign-os-v1/src/app/api/campaign/[slug]/ledger/route.ts:25:  return NextResponse.json({
+futurefunded-campaign-os-v1/src/app/api/checkout/health/route.ts:1:import { NextResponse } from "next/server";
+futurefunded-campaign-os-v1/src/app/api/checkout/health/route.ts:6:  return NextResponse.json({
+futurefunded-campaign-os-v1/src/app/api/checkout/session/route.ts:1:import { NextResponse } from "next/server";
+futurefunded-campaign-os-v1/src/app/api/checkout/session/route.ts:22:  return NextResponse.json({ ok: false, error: message }, { status });
+futurefunded-campaign-os-v1/src/app/api/checkout/session/route.ts:157:    return NextResponse.json({
+futurefunded-campaign-os-v1/src/app/api/stripe/webhook/health/route.ts:1:import { NextResponse } from "next/server";
+futurefunded-campaign-os-v1/src/app/api/stripe/webhook/health/route.ts:10:  return NextResponse.json({
+futurefunded-campaign-os-v1/src/app/api/stripe/webhook/route.ts:1:import { NextResponse } from "next/server";
+futurefunded-campaign-os-v1/src/app/api/stripe/webhook/route.ts:12:  return NextResponse.json(body, { status });
+futurefunded-campaign-os-v1/src/app/internal/page.tsx:195:  const exportHref = `/internal/ledger/export?slug=${encodedSlug}&limit=1000${tokenQuery ? `&${tokenQuery.slice(1)}` : ""}`;
+futurefunded-campaign-os-v1/src/app/internal/page.tsx:348:          <strong>/internal/ledger/export</strong>
+futurefunded-campaign-os-v1/src/app/internal/insights/page.tsx:258:  const exportHref = `/internal/ledger/export?slug=${encodeURIComponent(
+futurefunded-campaign-os-v1/src/app/internal/insights/page.tsx:424:          <strong>/internal/ledger/export</strong>
+futurefunded-campaign-os-v1/src/app/internal/campaign/page.tsx:143:  const exportHref = `/internal/ledger/export?slug=${encodeURIComponent(
+futurefunded-campaign-os-v1/src/app/internal/campaign/page.tsx:265:          <strong>/internal/ledger/export</strong>
+futurefunded-campaign-os-v1/src/app/internal/ledger/page.tsx:133:  const csvHref = `/internal/ledger/export?${filteredQueryString(filters, tokenQuery, {
+futurefunded-campaign-os-v1/src/app/internal/ledger/export/route.ts:57:    return new Response(access.reason, {
+futurefunded-campaign-os-v1/src/app/internal/ledger/export/route.ts:110:  return new Response(csv + "\n", {
+futurefunded-campaign-os-v1/src/app/internal/activity/page.tsx:221:  const exportHref = `/internal/ledger/export?slug=${encodeURIComponent(
+futurefunded-campaign-os-v1/src/app/internal/activity/page.tsx:346:          <strong>/internal/ledger/export</strong>
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:253:  const exportResponse = await expectStatus(
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:254:    "/internal/ledger/export",
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:263:  const exportContentType = exportResponse.headers.get("content-type") || "";
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:272:      "/internal/ledger/export",
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:144:  const exportWithoutToken = withQuery("/internal/ledger/export", {
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:152:    const exportWithToken = withQuery("/internal/ledger/export", {
+
+== Files likely owning CSV export ==
+futurefunded-campaign-os-v1/src/app/api/campaign/[slug]/ledger/route.ts
+futurefunded-campaign-os-v1/src/app/api/checkout/health/route.ts
+futurefunded-campaign-os-v1/src/app/api/checkout/session/route.ts
+futurefunded-campaign-os-v1/src/app/api/stripe/webhook/health/route.ts
+futurefunded-campaign-os-v1/src/app/api/stripe/webhook/route.ts
+futurefunded-campaign-os-v1/src/app/internal/activity/page.tsx
+futurefunded-campaign-os-v1/src/app/internal/campaign/page.tsx
+futurefunded-campaign-os-v1/src/app/internal/health/page.tsx
+futurefunded-campaign-os-v1/src/app/internal/insights/page.tsx
+futurefunded-campaign-os-v1/src/app/internal/ledger/export/route.ts
+futurefunded-campaign-os-v1/src/app/internal/ledger/page.tsx
+futurefunded-campaign-os-v1/src/app/internal/page.tsx
+futurefunded-campaign-os-v1/src/app/internal/readiness/page.tsx
+futurefunded-campaign-os-v1/src/components/internal/InternalAdminShell.tsx
+futurefunded-campaign-os-v1/src/lib/donation-ledger-local-store.ts
+futurefunded-campaign-os-v1/src/lib/donation-ledger-postgres-store.ts
+futurefunded-campaign-os-v1/src/lib/donation-ledger-store.ts
+futurefunded-campaign-os-v1/src/lib/donation-ledger.ts
+futurefunded-campaign-os-v1/src/lib/internal-ledger-access.ts
+futurefunded-campaign-os-v1/src/lib/internal-ledger-filters.ts
+
+== Internal auth helpers ==
+futurefunded-campaign-os-v1/src/components/internal/InternalAdminShell.tsx:112:    warnings.push("Production internal token is not configured.");
+futurefunded-campaign-os-v1/src/lib/internal-ledger-access.ts:37:    process.env.FUTUREFUNDED_INTERNAL_LEDGER_ENABLED === "1";
+futurefunded-campaign-os-v1/src/lib/internal-ledger-access.ts:39:    process.env.FUTUREFUNDED_INTERNAL_LEDGER_TOKEN?.trim() || "";
+futurefunded-campaign-os-v1/src/lib/internal-ledger-access.ts:57:        "Production internal ledger is disabled. Set FUTUREFUNDED_INTERNAL_LEDGER_ENABLED=1 only after access is protected.",
+futurefunded-campaign-os-v1/src/lib/internal-ledger-access.ts:69:        "Production internal ledger token is missing. Set FUTUREFUNDED_INTERNAL_LEDGER_TOKEN.",
+futurefunded-campaign-os-v1/src/app/internal/page.tsx:141:          <code>FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=&lt;long-random-token&gt;</code>
+futurefunded-campaign-os-v1/src/app/internal/insights/page.tsx:226:          <code>FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=&lt;long-random-token&gt;</code>
+futurefunded-campaign-os-v1/src/app/internal/campaign/page.tsx:111:          <code>FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=&lt;long-random-token&gt;</code>
+futurefunded-campaign-os-v1/src/app/internal/ledger/page.tsx:109:          <code>FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=&lt;long-random-token&gt;</code>
+futurefunded-campaign-os-v1/src/app/internal/ledger/export/route.ts:14:  const expected = process.env.FUTUREFUNDED_INTERNAL_LEDGER_TOKEN || "";
+futurefunded-campaign-os-v1/src/app/internal/ledger/export/route.ts:58:      status: 403,
+futurefunded-campaign-os-v1/src/app/internal/health/page.tsx:60:          <code>FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=&lt;long-random-token&gt;</code>
+futurefunded-campaign-os-v1/src/app/internal/readiness/page.tsx:71:          <code>FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=&lt;long-random-token&gt;</code>
+futurefunded-campaign-os-v1/src/app/internal/activity/page.tsx:196:          <code>FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=&lt;long-random-token&gt;</code>
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:11:  process.env.INTERNAL_ADMIN_BASE_URL ||
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:87:    .replace(/(FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=)[^\s]+/gi, "$1<redacted>");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:91:const internalToken =
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:92:  envValue("FUTUREFUNDED_INTERNAL_LEDGER_TOKEN") ||
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:93:  envValue("INTERNAL_ADMIN_TOKEN") ||
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:94:  envValue("FUTUREFUNDED_INTERNAL_ADMIN_TOKEN");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:223:  console.log(internalToken ? "Internal token detected. Token value will not be printed." : "No internal token detected.");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:240:        INTERNAL_ADMIN_BASE_URL: BASE_URL,
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:241:        INTERNAL_ADMIN_CAMPAIGN_SLUG: CAMPAIGN_SLUG,
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:250:  await expectStatus(`/api/campaign/${encodeURIComponent(CAMPAIGN_SLUG)}/ledger`, [200, 403, 404], "campaign ledger diagnostic route responds");
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:255:    [403],
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:256:    "protected CSV export remains 403 without token",
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:270:  if (internalToken) {
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:278:        token: internalToken,
+futurefunded-campaign-os-v1/scripts/release/production-launch-gate.mjs:290:    warn("authenticated CSV export skipped", "no internal token configured");
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:7:const DEFAULT_SLUG = process.env.INTERNAL_ADMIN_CAMPAIGN_SLUG || "connect-atx-elite";
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:9:  process.env.INTERNAL_ADMIN_BASE_URL ||
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:45:    .replace(/(FUTUREFUNDED_INTERNAL_LEDGER_TOKEN=)[^\s]+/gi, "$1<redacted>");
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:49:  envValue("FUTUREFUNDED_INTERNAL_LEDGER_TOKEN") ||
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:50:  envValue("INTERNAL_ADMIN_TOKEN") ||
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:51:  envValue("FUTUREFUNDED_INTERNAL_ADMIN_TOKEN");
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:100:  console.log(token ? "Internal token detected. Token value will not be printed." : "No internal token detected.");
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:132:      expectStatus(result, [200, 403], "local/protected internal route");
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:141:    expectStatus(result, [200, 403, 404], "supporting diagnostic route");
+futurefunded-campaign-os-v1/scripts/smoke/internal-admin-smoke.mjs:149:  expectStatus(exportWithoutTokenResult, [403], "protected CSV export without token");
+
+== Current flagship audit blockers ==
+{
+  "ok": false,
+  "app": "/home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1",
+  "scope": "Flagship static code-system and pixel-structure audit. No runtime mutation.",
+  "cssFiles": [
+    "src/app/page.module.css",
+    "src/app/globals.css",
+    "src/app/ff-series-c-skin.css",
+    "src/app/ff-component-authority.css",
+    "src/app/ff-hero-composition.css"
+  ],
+  "checks": [
+    {
+      "name": "one Series visual authority import",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\"]"
+    },
+    {
+      "name": "component authority import exists",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\",\"./ff-component-authority.css\",\"./ff-hero-composition.css\"]"
+    },
+    {
+      "name": "hero composition import exists",
+      "pass": true,
+      "details": "[\"./ff-series-c-skin.css\",\"./ff-component-authority.css\",\"./ff-hero-composition.css\"]"
+    },
+    {
+      "name": "CSS module classes close the loop",
+      "pass": true
+    },
+    {
+      "name": "homepage source marker exists",
+      "pass": true
+    },
+    {
+      "name": "no Stripe client calls in homepage",
+      "pass": true
+    },
+    {
+      "name": "no campaign page hook in homepage",
+      "pass": true
+    },
+    {
+      "name": "44px touch target standard exists",
+      "pass": true
+    },
+    {
+      "name": "focus-visible states exist",
+      "pass": true
+    },
+    {
+      "name": "reduced motion support exists",
+      "pass": true
+    },
+    {
+      "name": "dark-ready tokens/selectors exist",
+      "pass": true
+    },
+    {
+      "name": "overflow guard exists",
+      "pass": true
+    },
+    {
+      "name": "oversized poster typography controlled",
+      "pass": false,
+      "details": "5.5rem, 7.8vw, 8.85rem | 1rem, 1.1vw, 1.08rem | 2.35rem, 3.35vw, 3.65rem | 3.4rem, 6vw, 5.85rem | 2.3rem, 3.55vw, 3.8rem | 3rem, 5vw, 5.3rem | 3rem, 5.6vw, 5.6rem | 2.65rem, 4.35vw, 4.45rem | 2.25rem, 3.45vw, 3.7rem | 3rem, 5.5vw, 5.1rem | 2.3rem, 3.45vw, 3.75rem | 3.25rem, 15vw, 4.55rem | 2.15rem, 9.2vw, 2.9rem | 2.55rem, 11vw, 3.55rem | 2.15rem, 8.8vw, 2.95rem | 2.9rem, 14.2vw, 3.85rem | 2.48rem, 12vw, 3.3rem | 2.05rem, 10vw, 2.85rem | 2.78rem, 12.4vw, 4.15rem | 2.75rem, 12.2vw, 4.05rem | 1.86rem, 8.1vw, 2.82rem | 2.55rem, 11.9vw, 3.75rem | 2.58rem, 11.7vw, 3.72rem | 3rem, 8.2vw, 6.05rem | 2.6rem, 11.3vw, 3.82rem | 2.55rem, 11.1vw, 3.72rem | 2.48rem, 10.9vw, 3.5rem | 2.46rem, 10.8vw, 3.45rem | 3.15rem, 7.15vw, 5.75rem | 0.98rem, 1.12vw, 1.08rem | 3rem, 7.4vw, 5.85rem | 3.15rem, 9.4vw, 5rem | 3rem, 9vw, 4.9rem | 2.58rem, 11.15vw, 3.72rem"
+    },
+    {
+      "name": "limited important usage",
+      "pass": false,
+      "details": "16 !important usages"
+    },
+    {
+      "name": "glow clutter controlled",
+      "pass": true,
+      "details": "11 glow-like shadows"
+    },
+    {
+      "name": "no duplicate page data hooks",
+      "pass": true
+    }
+  ]
+}
+
+== Launch gate blocker confirmation ==
+
+> futurefunded-campaign-os-v1@0.1.0 smoke:internal-admin /home/elCUCO/futurefunded-campaign-os-v1/futurefunded-campaign-os-v1
+> node scripts/smoke/internal-admin-smoke.mjs
+
+== FutureFunded internal admin smoke ==
+Base URL: http://localhost:3000
+Campaign slug: connect-atx-elite
+No internal token detected.
+✅ local/protected internal route: 200 /internal
+✅ local/protected internal route: 200 /internal/campaign?slug=connect-atx-elite
+✅ local/protected internal route: 200 /internal/activity?slug=connect-atx-elite&limit=10
+✅ local/protected internal route: 200 /internal/insights?slug=connect-atx-elite&limit=10
+✅ local/protected internal route: 200 /internal/readiness
+✅ local/protected internal route: 200 /internal/health
+✅ local/protected internal route: 200 /internal/ledger?slug=connect-atx-elite&limit=10
+✅ supporting diagnostic route: 200 /api/stripe/webhook/health
+✅ supporting diagnostic route: 200 /api/campaign/connect-atx-elite/ledger
+ ELIFECYCLE  Command failed with exit code 1.
