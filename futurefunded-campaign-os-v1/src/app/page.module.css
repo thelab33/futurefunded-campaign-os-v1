@@ -2,20 +2,27 @@
   --bg: #f7f2e9;
   --bg-soft: #fffaf1;
   --ink: #0d0d0b;
-  --muted: #5e574d;
-  --line: rgba(36, 24, 14, 0.11);
-  --line-strong: rgba(36, 24, 14, 0.18);
+  --ink-strong: #070a12;
+  --muted: #62594d;
+  --muted-strong: #433b32;
+  --line: rgba(36, 24, 14, 0.12);
+  --line-strong: rgba(36, 24, 14, 0.2);
   --orange: #ff6b21;
   --orange-2: #ff8a3d;
   --brown: #2a120a;
-  --brown-2: #160c08;
-  --card: rgba(255, 255, 255, 0.77);
-  --shadow: 0 28px 90px rgba(59, 38, 20, 0.14);
+  --brown-2: #120b08;
+  --card: rgba(255, 255, 255, 0.76);
+  --card-strong: rgba(255, 255, 255, 0.9);
+  --dark-card: #120b08;
+  --dark-ink: #fff7ed;
+  --shell: min(1180px, calc(100% - 48px));
+  --radius-xl: 34px;
+  --radius-lg: 26px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+  --shadow: 0 30px 90px rgba(59, 38, 20, 0.14);
   --shadow-soft: 0 18px 54px rgba(42, 26, 12, 0.11);
-  --radius-xl: 32px;
-  --radius-lg: 24px;
-  --radius-md: 18px;
-  --shell: min(1120px, calc(100% - 44px));
+  --ring: 0 0 0 6px rgba(255, 107, 33, 0.16);
 
   min-height: 100vh;
   overflow-x: clip;
@@ -36,6 +43,16 @@
   box-sizing: border-box;
 }
 
+.page :where(a, button, input, select, textarea, summary) {
+  min-height: 44px;
+}
+
+.page :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid rgba(255, 107, 42, 0.72);
+  outline-offset: 3px;
+  box-shadow: var(--ring);
+}
+
 .page a {
   color: inherit;
   text-decoration: none;
@@ -46,16 +63,16 @@
   top: 12px;
   z-index: 20;
   width: var(--shell);
-  min-height: 54px;
+  min-height: 62px;
   margin: 12px auto 0;
-  padding: 7px;
+  padding: 8px 10px;
   display: grid;
   grid-template-columns: minmax(190px, 1fr) auto minmax(190px, 1fr);
   align-items: center;
   gap: 12px;
   border: 1px solid rgba(26, 19, 13, 0.1);
   border-radius: 999px;
-  background: rgba(255, 251, 243, 0.82);
+  background: rgba(255, 251, 243, 0.86);
   box-shadow: 0 18px 50px rgba(27, 17, 8, 0.1);
   backdrop-filter: blur(18px);
 }
@@ -70,17 +87,17 @@
 
 .brand {
   gap: 9px;
-  padding-left: 6px;
 }
 
 .brandMark {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
+  flex: 0 0 auto;
   border-radius: 50%;
   color: #fff;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 950;
   letter-spacing: -0.08em;
   background: #0f0f0d;
@@ -88,6 +105,7 @@
 }
 
 .brandText {
+  min-width: 0;
   display: flex;
   align-items: baseline;
   gap: 7px;
@@ -95,7 +113,7 @@
 }
 
 .brandText strong {
-  font-size: 0.77rem;
+  font-size: 0.78rem;
   letter-spacing: -0.04em;
 }
 
@@ -113,11 +131,13 @@
   background: rgba(15, 14, 12, 0.055);
 }
 
-.nav a {
-  min-height: 30px;
-  padding: 0 11px;
+.nav a,
+.headerActions > a {
+  min-height: 44px;
+  padding: 0 14px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 900;
@@ -125,23 +145,12 @@
 }
 
 .nav a:hover {
-  background: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.82);
 }
 
 .headerActions {
   justify-content: flex-end;
   gap: 7px;
-}
-
-.headerActions > a {
-  min-height: 34px;
-  padding: 0 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 900;
 }
 
 .headerCta,
@@ -154,11 +163,11 @@
 .hero {
   width: var(--shell);
   margin: 0 auto;
-  padding: clamp(54px, 7vw, 92px) 0 clamp(58px, 8vw, 96px);
+  padding: clamp(62px, 7.2vw, 96px) 0 clamp(70px, 8vw, 108px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.82fr);
+  grid-template-columns: minmax(0, 0.96fr) minmax(360px, 0.78fr);
   align-items: center;
-  gap: clamp(34px, 6vw, 78px);
+  gap: clamp(34px, 5.5vw, 78px);
 }
 
 .heroCopy {
@@ -167,7 +176,7 @@
   display: grid;
   align-content: center;
   min-width: 0;
-  max-width: 780px;
+  max-width: 720px;
 }
 
 .eyebrow,
@@ -192,20 +201,21 @@
 .finalCta h2 {
   margin: 0;
   font-weight: 1000;
-  letter-spacing: -0.075em;
-  line-height: 0.86;
+  letter-spacing: -0.064em;
+  line-height: 0.94;
 }
 
 .hero h1 {
-  max-width: 10.7ch;
-  font-size: clamp(3.65rem, 6.2vw, 5.15rem);
+  max-width: 10.25ch;
+  color: var(--ink-strong);
+  font-size: clamp(3.15rem, 5.25vw, 4.85rem);
 }
 
 .heroLead {
-  max-width: 60ch;
+  max-width: 58ch;
   margin: 18px 0 0;
   color: var(--muted);
-  font-size: clamp(1rem, 1.1vw, 1.08rem);
+  font-size: clamp(0.98rem, 1.08vw, 1.08rem);
   font-weight: 720;
   line-height: 1.58;
 }
@@ -222,7 +232,7 @@
 .secondaryCta,
 .textCta,
 .darkButton {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 17px;
   display: inline-flex;
   align-items: center;
@@ -234,7 +244,7 @@
 }
 
 .secondaryCta {
-  background: rgba(255,255,255,0.82);
+  background: rgba(255,255,255,0.84);
   border: 1px solid var(--line);
   box-shadow: 0 12px 28px rgba(34, 21, 9, 0.08);
 }
@@ -251,7 +261,10 @@
 }
 
 .trustStrip span {
-  padding: 8px 11px;
+  min-height: 34px;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
   border: 1px solid rgba(28, 20, 12, 0.08);
   border-radius: 999px;
   background: rgba(255,255,255,0.62);
@@ -307,12 +320,12 @@
 
 .commandCenter h2 {
   position: relative;
-  max-width: 12ch;
+  max-width: 13ch;
   margin: 14px 0 24px;
-  color: #fff7ed;
-  font-size: clamp(2.35rem, 3.35vw, 3.65rem);
-  line-height: 0.9;
-  letter-spacing: -0.064em;
+  color: var(--dark-ink);
+  font-size: clamp(2.1rem, 2.65vw, 3.05rem);
+  line-height: 0.96;
+  letter-spacing: -0.052em;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
 }
 
@@ -391,7 +404,7 @@
   line-height: 1.35;
 }
 
-.operatingCards,
+.outcomeGrid,
 .architecture,
 .liveSurface,
 .sponsors,
@@ -404,43 +417,47 @@
   margin-inline: auto;
 }
 
-.operatingCards {
+.outcomeGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 22px);
 }
 
-.operatingCard,
+.outcomeCard,
 .architectureGrid article,
 .tierCard,
 .intakeCard,
-.proofBand article {
+.proofBand article,
+.faq details {
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   background: var(--card);
   box-shadow: var(--shadow-soft);
   backdrop-filter: blur(18px);
 }
 
-.operatingCard {
-  min-height: 150px;
-  padding: 20px;
-  border-radius: 18px;
+.outcomeCard {
+  min-height: 172px;
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 26px);
 }
 
-.operatingCard span {
+.outcomeCard span {
   font-size: 0.78rem;
   font-weight: 1000;
 }
 
-.operatingCard h2,
+.outcomeCard h2,
 .architectureGrid h3,
-.tierCard h3 {
+.tierCard h3,
+.workflowGrid h3 {
   margin: 12px 0 8px;
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.05vw, 1.12rem);
+  line-height: 1.08;
   letter-spacing: -0.04em;
 }
 
-.operatingCard p,
+.outcomeCard p,
 .architectureGrid p,
 .tierCard h3,
 .tierCard li,
@@ -454,20 +471,50 @@
   line-height: 1.5;
 }
 
-.operatingCard p,
+.outcomeCard p,
 .architectureGrid p {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: clamp(0.84rem, 0.92vw, 0.92rem);
+}
+
+.outcomeCard,
+.architectureLead,
+.architectureGrid,
+.architectureGrid article,
+.liveSurface,
+.pulseCard,
+.workflowGrid article,
+.sponsorIntro,
+.tierGrid,
+.tierCard,
+.walkthrough,
+.intakeCard,
+.finalCta {
+  min-width: 0;
+}
+
+.outcomeCard p,
+.architectureGrid p,
+.workflowGrid p,
+.tierCard li,
+.sponsorIntro p,
+.liveSurface p,
+.walkthrough > span,
+.finalCta span {
+  overflow-wrap: anywhere;
 }
 
 .why {
   width: min(760px, calc(100% - 44px));
-  margin: clamp(78px, 10vw, 128px) auto clamp(42px, 6vw, 70px);
+  margin: clamp(78px, 10vw, 120px) auto clamp(42px, 6vw, 68px);
   text-align: center;
 }
 
 .why h2 {
-  font-size: clamp(2.55rem, 4.25vw, 4.5rem);
+  max-width: 14ch;
+  color: var(--ink-strong);
+  font-size: clamp(2.45rem, 3.85vw, 4.15rem);
+  line-height: 0.96;
 }
 
 .why p {
@@ -480,8 +527,8 @@
 
 .architecture {
   display: grid;
-  grid-template-columns: 0.86fr 1.4fr;
-  gap: 18px;
+  grid-template-columns: minmax(330px, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 3vw, 34px);
 }
 
 .architectureLead,
@@ -495,8 +542,8 @@
 }
 
 .architectureLead {
-  padding: 28px;
-  border-radius: 26px;
+  padding: clamp(24px, 3vw, 34px);
+  border-radius: var(--radius-lg);
 }
 
 .architectureLead p,
@@ -510,11 +557,13 @@
   text-transform: uppercase;
 }
 
-.architectureLead h2 {
-  color: #fff7ed;
-  font-size: clamp(2.3rem, 3.55vw, 3.8rem);
-  line-height: 0.92;
-  letter-spacing: -0.062em;
+.architectureLead h2,
+.walkthrough h2,
+.finalCta h2 {
+  color: var(--dark-ink);
+  font-size: clamp(2.25rem, 2.85vw, 3.2rem);
+  line-height: 0.97;
+  letter-spacing: -0.052em;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
 }
 
@@ -536,32 +585,34 @@
 
 .architectureGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 22px);
 }
 
 .architectureGrid article {
-  min-height: 210px;
-  padding: 22px;
-  border-radius: 22px;
+  min-height: 220px;
+  min-width: 0;
+  padding: clamp(22px, 2.4vw, 28px);
 }
 
 .liveSurface {
-  margin-top: clamp(56px, 8vw, 92px);
-  padding: clamp(24px, 4vw, 36px);
+  margin-top: clamp(56px, 8vw, 88px);
+  padding: clamp(24px, 4vw, 40px);
   display: grid;
-  grid-template-columns: 1fr minmax(280px, 0.55fr);
-  gap: clamp(26px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.56fr);
+  gap: clamp(26px, 5vw, 66px);
   align-items: center;
   border: 1px solid rgba(255,255,255,0.76);
-  border-radius: 30px;
+  border-radius: var(--radius-xl);
   background: rgba(255,255,255,0.68);
   box-shadow: var(--shadow);
 }
 
 .liveSurface h2 {
-  max-width: 10ch;
-  font-size: clamp(2.35rem, 3.75vw, 4.25rem);
+  max-width: 13.5ch;
+  color: var(--ink-strong);
+  font-size: clamp(2.35rem, 3.25vw, 3.45rem);
+  line-height: 0.97;
 }
 
 .liveSurface p {
@@ -617,8 +668,8 @@
 
 .workflow {
   width: 100%;
-  margin-top: clamp(64px, 9vw, 110px);
-  padding: clamp(64px, 8vw, 100px) max(22px, calc((100vw - 1120px) / 2));
+  margin-top: clamp(64px, 9vw, 104px);
+  padding: clamp(58px, 8vw, 92px) max(22px, calc((100vw - 1120px) / 2));
   color: #fff;
   background:
     radial-gradient(circle at 78% 0%, rgba(255, 107, 33, 0.24), transparent 24rem),
@@ -631,17 +682,19 @@
 }
 
 .workflow h2 {
-  max-width: 15ch;
+  max-width: 16ch;
   margin-inline: auto;
+  color: var(--dark-ink);
   text-align: center;
-  font-size: clamp(2.35rem, 4vw, 4.45rem);
+  font-size: clamp(2.35rem, 3.25vw, 3.45rem);
+  line-height: 0.97;
 }
 
 .workflowGrid {
   margin-top: 34px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 22px);
 }
 
 .workflowGrid article {
@@ -659,8 +712,7 @@
 }
 
 .workflowGrid h3 {
-  margin: 12px 0 8px;
-  letter-spacing: -0.04em;
+  color: #fff;
 }
 
 .workflowGrid p {
@@ -672,29 +724,41 @@
 }
 
 .sponsors {
-  margin-top: clamp(60px, 9vw, 102px);
+  margin-top: clamp(60px, 8vw, 96px);
   display: grid;
-  grid-template-columns: minmax(230px, 0.8fr) 1.45fr;
-  gap: 24px;
+  grid-template-columns: minmax(360px, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(30px, 4.4vw, 58px);
   align-items: start;
 }
 
+.sponsorIntro {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+}
+
 .sponsorIntro h2 {
-  font-size: clamp(2.65rem, 4.35vw, 4.45rem);
-  line-height: 0.9;
-  letter-spacing: -0.064em;
+  max-width: 16ch;
+  color: var(--ink-strong);
+  font-size: clamp(2.55rem, 3.55vw, 3.85rem);
+  line-height: 0.97;
+}
+
+.sponsorIntro p:not(.sectionKicker) {
+  max-width: 58ch;
+  margin-top: 16px;
 }
 
 .tierGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 22px);
 }
 
 .tierCard {
-  min-height: 310px;
-  padding: 22px;
-  border-radius: 22px;
+  min-height: 300px;
+  min-width: 0;
+  padding: clamp(22px, 2.4vw, 28px);
 }
 
 .tierCard > span {
@@ -715,6 +779,7 @@
 .tierCard ul {
   margin: 18px 0 18px;
   padding-left: 18px;
+  line-height: 1.62;
 }
 
 .tierCard li {
@@ -723,8 +788,8 @@
 }
 
 .tierCard a {
-  min-height: 34px;
-  padding: 0 13px;
+  min-height: 44px;
+  padding: 0 14px;
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
@@ -737,37 +802,26 @@
 .launchSystem {
   margin-top: clamp(60px, 8vw, 90px);
   display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
-  gap: 18px;
+  grid-template-columns: minmax(340px, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 3vw, 34px);
 }
 
 .walkthrough {
-  padding: 28px;
-  border-radius: 26px;
-}
-
-.walkthrough h2 {
-  color: #fff7ed;
-  font-size: clamp(2.25rem, 3.45vw, 3.7rem);
-  line-height: 0.92;
-  letter-spacing: -0.062em;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
+  padding: clamp(24px, 3vw, 34px);
+  border-radius: var(--radius-lg);
 }
 
 .walkthrough > span {
   display: block;
-  margin-top: 16px;
-  color: rgba(255,255,255,0.72);
-  font-size: 0.82rem;
-  font-weight: 830;
-  line-height: 1.55;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  margin-top: 14px;
+  color: rgba(255,255,255,0.68);
+  font-weight: 760;
+  line-height: 1.5;
 }
 
-.walkthrough div,
-.finalCta div:last-child {
-  margin-top: 24px;
+.walkthrough > div,
+.finalCta > div:last-child {
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -775,18 +829,19 @@
 
 .darkButton {
   color: #fff;
-  background: rgba(255,255,255,0.11);
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.08);
 }
 
 .intakeCard {
-  padding: clamp(22px, 3vw, 30px);
-  border-radius: 26px;
+  padding: clamp(22px, 2.8vw, 32px);
+  border-radius: var(--radius-lg);
 }
 
 .intakeCard h2 {
   margin: 0 0 18px;
-  font-size: 1.35rem;
-  letter-spacing: -0.05em;
+  font-size: clamp(1.7rem, 2.2vw, 2.35rem);
+  letter-spacing: -0.06em;
 }
 
 .formGrid {
@@ -798,8 +853,8 @@
 .intakeCard label {
   display: grid;
   gap: 7px;
-  color: #312820;
-  font-size: 0.73rem;
+  color: var(--muted-strong);
+  font-size: 0.76rem;
   font-weight: 950;
 }
 
@@ -807,38 +862,44 @@
 .intakeCard select,
 .intakeCard textarea {
   width: 100%;
-  min-height: 44px;
-  border: 1px solid rgba(32, 21, 12, 0.1);
-  border-radius: 13px;
-  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.82);
   color: var(--ink);
-  background: rgba(255,255,255,0.72);
   font: inherit;
-  font-size: 0.86rem;
-  font-weight: 700;
-  outline: none;
+  font-size: 0.88rem;
+  font-weight: 720;
+}
+
+.intakeCard input,
+.intakeCard select {
+  min-height: 48px;
+  padding: 0 13px;
 }
 
 .intakeCard textarea {
-  min-height: 124px;
-  padding-top: 13px;
+  min-height: 120px;
+  margin-top: 12px;
+  padding: 13px;
   resize: vertical;
 }
 
 .intakeCard button {
-  width: 100%;
   min-height: 48px;
-  margin-top: 14px;
+  margin-top: 16px;
+  padding: 0 18px;
   border: 0;
   border-radius: 999px;
   color: #130903;
   background: linear-gradient(135deg, var(--orange), var(--orange-2));
+  font: inherit;
+  font-size: 0.82rem;
   font-weight: 950;
   cursor: pointer;
 }
 
 .proofBand {
-  margin-top: 18px;
+  margin-top: clamp(18px, 2vw, 24px);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
@@ -846,7 +907,6 @@
 
 .proofBand article {
   padding: 20px;
-  border-radius: 20px;
 }
 
 .proofBand strong,
@@ -856,96 +916,99 @@
 
 .proofBand strong {
   font-size: 1.45rem;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.06em;
 }
 
 .proofBand span {
   margin-top: 4px;
   color: var(--muted);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 720;
 }
 
 .faq {
-  margin-top: clamp(60px, 8vw, 90px);
-  text-align: center;
+  margin-top: clamp(62px, 8vw, 96px);
 }
 
 .faq h2 {
   max-width: 17ch;
-  margin-inline: auto;
-  font-size: clamp(3rem, 5.5vw, 5.1rem);
+  color: var(--ink-strong);
+  font-size: clamp(2.35rem, 3.55vw, 3.75rem);
+  line-height: 0.97;
 }
 
 .faq > div {
-  margin-top: 24px;
+  margin-top: 26px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  text-align: left;
+  gap: 14px;
 }
 
 .faq details {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255,255,255,0.76);
-  box-shadow: 0 12px 30px rgba(44, 29, 13, 0.08);
+  padding: 6px 18px 14px;
 }
 
 .faq summary {
-  padding: 13px 16px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
   cursor: pointer;
-  font-size: 0.82rem;
   font-weight: 950;
+  letter-spacing: -0.03em;
 }
 
-.faq details p {
-  padding: 0 16px 16px;
-  margin: 0;
-  font-size: 0.82rem;
+.faq p {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
 }
 
 .finalCta {
-  margin-top: clamp(56px, 8vw, 90px);
-  padding: clamp(26px, 4vw, 42px);
+  margin-top: clamp(58px, 8vw, 92px);
+  padding: clamp(26px, 3.6vw, 44px);
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(24px, 3vw, 36px);
   align-items: center;
-  border-radius: 28px;
+  border-radius: var(--radius-xl);
 }
 
 .finalCta h2 {
-  max-width: 17ch;
-  color: #fff7ed;
-  font-size: clamp(2.3rem, 3.45vw, 3.75rem);
-  line-height: 0.92;
-  letter-spacing: -0.062em;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
+  max-width: 13ch;
 }
 
 .finalCta span {
   display: block;
-  max-width: 72ch;
+  max-width: 62ch;
   margin-top: 12px;
-  color: rgba(255,255,255,0.72);
+  color: rgba(255,255,255,0.68);
 }
 
 .footer {
-  margin-top: 46px;
-  padding: 18px 0 34px;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 18px;
+  padding: 42px 0 34px;
+  display: flex;
+  gap: 16px;
   align-items: center;
-  color: rgba(18, 15, 12, 0.72);
-  font-size: 0.76rem;
-  font-weight: 720;
+  justify-content: space-between;
+}
+
+.footer strong {
+  font-size: 0.95rem;
+  letter-spacing: -0.04em;
+}
+
+.footer span {
+  max-width: 54ch;
+  font-size: 0.82rem;
 }
 
 .footer nav {
   display: flex;
   gap: 14px;
+  align-items: center;
+}
+
+.footer a {
+  font-size: 0.78rem;
   font-weight: 900;
 }
 
@@ -967,40 +1030,44 @@
     grid-template-columns: 1fr;
   }
 
-  .operatingCards,
-  .workflowGrid,
-  .tierGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .hero {
-    padding-top: 44px;
+    padding-top: 58px;
   }
 
   .commandCenter {
     max-width: 560px;
   }
+
+  .outcomeGrid,
+  .workflowGrid,
+  .tierGrid,
+  .proofBand,
+  .faq > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sponsorIntro h2 {
+    max-width: 13ch;
+  }
+
+  .finalCta > div:last-child {
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 640px) {
-  .sponsors {
-    grid-template-columns: 1fr;
-  }
-
-  .tierGrid {
-    grid-template-columns: 1fr;
-  }
-
   .page {
-    --shell: min(100% - 28px, 430px);
+    --shell: min(100% - 28px, 1120px);
   }
 
   .header {
     top: 8px;
-    min-height: 48px;
-    grid-template-columns: 1fr auto;
-    gap: 6px;
-    margin-top: 8px;
+    min-height: 56px;
+    padding: 7px 8px;
+  }
+
+  .brand {
+    min-width: 0;
   }
 
   .brandText span,
@@ -1008,70 +1075,62 @@
     display: none;
   }
 
-  .brandMark {
-    width: 28px;
-    height: 28px;
-    font-size: 0.62rem;
-  }
-
-  .brandText strong {
-    font-size: 0.72rem;
-  }
-
   .headerCta {
-    min-height: 36px;
-    padding-inline: 12px;
-    font-size: 0.72rem;
+    padding-inline: 13px;
   }
 
   .hero {
-    padding: 40px 0 48px;
+    padding: 34px 0 54px;
     gap: 26px;
   }
 
   .hero h1 {
-    max-width: 8.95ch;
-    font-size: clamp(2.65rem, 11vw, 3.85rem);
-    line-height: 0.88;
+    max-width: 9.9ch;
+    font-size: clamp(2.7rem, 12vw, 4rem);
+    line-height: 0.95;
     letter-spacing: -0.058em;
   }
 
   .heroLead {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
+    line-height: 1.55;
   }
 
-  .heroActions {
-    gap: 8px;
-  }
-
-  .primaryCta,
-  .secondaryCta,
-  .textCta,
-  .darkButton {
-    min-height: 40px;
-    padding-inline: 13px;
-    font-size: 0.72rem;
-  }
-
-  .trustStrip {
+  .heroActions,
+  .walkthrough > div,
+  .finalCta > div:last-child {
     display: grid;
     grid-template-columns: 1fr;
   }
 
-  .commandCenter {
-    padding: 20px;
+  .heroActions a,
+  .walkthrough a,
+  .finalCta a {
+    width: 100%;
+  }
+
+  .textCta {
+    justify-content: center;
+  }
+
+  .trustStrip span {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .commandCenter,
+  .architectureLead,
+  .liveSurface,
+  .walkthrough,
+  .intakeCard,
+  .finalCta {
+    padding: 22px;
     border-radius: 24px;
   }
 
-  .commandCenter h2 {
-    font-size: clamp(1.96rem, 7.8vw, 2.65rem);
-  }
-
-  .commandGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .operatingCards,
+  .commandTabs,
+  .commandGrid,
+  .outcomeGrid,
   .architectureGrid,
   .workflowGrid,
   .tierGrid,
@@ -1081,74 +1140,69 @@
     grid-template-columns: 1fr;
   }
 
-  .why {
-    width: var(--shell);
+  .pulseStats {
+    grid-template-columns: 1fr;
+  }
+
+  .outcomeCard,
+  .architectureGrid article,
+  .tierCard,
+  .proofBand article {
+    min-height: auto;
+  }
+
+  .why,
+  .sponsors,
+  .faq {
     margin-top: 58px;
   }
 
   .why h2,
   .sponsorIntro h2,
   .faq h2 {
-    font-size: clamp(2.18rem, 8.8vw, 3.18rem);
-    line-height: 0.92;
-    letter-spacing: -0.058em;
+    max-width: 13.5ch;
+    font-size: clamp(2.25rem, 9.5vw, 3.18rem);
+    line-height: 0.94;
+    letter-spacing: -0.056em;
   }
 
   .architectureLead h2,
   .liveSurface h2,
   .workflow h2,
   .walkthrough h2,
-  .finalCta h2 {
-    font-size: clamp(1.96rem, 7.6vw, 2.68rem);
-    line-height: 0.92;
-    letter-spacing: -0.058em;
+  .finalCta h2,
+  .commandCenter h2 {
+    max-width: 14ch;
+    font-size: clamp(2.05rem, 8.4vw, 2.82rem);
+    line-height: 0.95;
+    letter-spacing: -0.054em;
   }
 
   .workflow {
-    margin-top: 56px;
-    padding: 56px 14px;
+    padding-block: 46px;
   }
 
-  .liveSurface,
-  .architecture,
-  .sponsors,
-  .launchSystem,
-  .proofBand,
-  .faq,
-  .finalCta {
-    margin-top: 54px;
-  }
-
-  .pulseStats {
-    grid-template-columns: 1fr;
+  .faq details {
+    padding-inline: 16px;
   }
 
   .footer {
-    grid-template-columns: 1fr;
-    text-align: center;
+    display: grid;
+    gap: 12px;
   }
 
   .footer nav {
-    justify-content: center;
     flex-wrap: wrap;
   }
 }
 
-@media (max-width: 390px) {
-  .page {
-    --shell: min(100% - 22px, 390px);
-  }
-
-  .hero h1 {
-    font-size: clamp(2.35rem, 10.5vw, 3.35rem);
-    max-width: 8.65ch;
-  }
-
-  .heroLead,
-  .operatingCard p,
-  .architectureGrid p,
-  .workflowGrid p {
-    font-size: 0.86rem;
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
-

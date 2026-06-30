@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./page.module.css";
 
-const operatingCards = [
+const outcomes = [
   {
     number: "01",
     title: "Campaign hub",
@@ -25,7 +25,7 @@ const operatingCards = [
 ];
 
 const workflow = [
-  ["Package", "Shape the campaign story, sponsor path, and urgency into a shareable launch plan."],
+  ["Package", "Shape the story, sponsor path, and urgency into a shareable launch plan."],
   ["Publish", "Give donors and sponsors one polished page with clear next steps."],
   ["Route", "Move families, sponsors, and organizers into the right action quickly."],
   ["Track", "Keep activity, receipts, sponsor follow-up, and readiness signals organized."],
@@ -70,7 +70,7 @@ export default function Home() {
     <main
       className={styles.page}
       data-ff-homepage-v16i="true"
-      data-ff-homepage-source-v17d="true"
+      data-ff-homepage-source-v17h="true"
     >
       <header className={styles.header}>
         <Link className={styles.brand} href="/" aria-label="FutureFunded homepage">
@@ -130,6 +130,7 @@ export default function Home() {
             <span>Campaign operating layer</span>
             <strong>Live-ready</strong>
           </div>
+
           <h2>One operating layer for pages, sponsors, giving, and follow-up.</h2>
 
           <div className={styles.readiness}>
@@ -168,9 +169,9 @@ export default function Home() {
         </aside>
       </section>
 
-      <section className={styles.operatingCards} aria-label="Platform outcomes">
-        {operatingCards.map((card) => (
-          <article key={card.number} className={styles.operatingCard}>
+      <section className={styles.outcomeGrid} aria-label="Platform outcomes">
+        {outcomes.map((card) => (
+          <article key={card.number} className={styles.outcomeCard}>
             <span>{card.number}</span>
             <h2>{card.title}</h2>
             <p>{card.text}</p>
@@ -201,19 +202,19 @@ export default function Home() {
         <div className={styles.architectureGrid}>
           <article>
             <h3>Campaign pages</h3>
-            <p>Launch with story, proof, goal clarity, secure giving, and sponsor context in one public experience.</p>
+            <p>Launch with story, proof, goal clarity, secure giving, and sponsor context.</p>
           </article>
           <article>
             <h3>Sponsor packages</h3>
-            <p>Turn sponsorship into a clear, approval-friendly offer for local businesses and community partners.</p>
+            <p>Turn sponsorship into a clear, approval-friendly offer for community partners.</p>
           </article>
           <article>
             <h3>Launch workflow</h3>
-            <p>Give families, coaches, and organizers a simple path to share, verify, and follow up.</p>
+            <p>Give families, coaches, and organizers a simple path to share and follow up.</p>
           </article>
           <article>
             <h3>Operator handoff</h3>
-            <p>Document the exact links, first-donation checklist, and safe rollback notes before going public.</p>
+            <p>Document exact links, first-donation checks, and safe rollback notes.</p>
           </article>
         </div>
       </section>

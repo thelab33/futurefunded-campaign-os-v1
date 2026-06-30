@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "usedCount": 49,
+  "definedCount": 49,
+  "missing": [],
+  "orphan": [],
+  "checks": {
+    "sourceMarker": true,
+    "legacyHomepageMarkerPreserved": true,
+    "moduleImportOnly": true,
+    "noMissingStyles": true,
+    "noOrphanStyles": true,
+    "focusVisible": true,
+    "reducedMotion": true,
+    "touchTargets": true,
+    "globalsStillOwnImports": true,
+    "noHomepageGlobalImport": true,
+    "noForbiddenPageTerms": true,
+    "noForbiddenCssTerms": true
+  }
+}
