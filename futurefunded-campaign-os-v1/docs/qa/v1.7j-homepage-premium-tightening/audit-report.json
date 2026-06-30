@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "usedCount": 49,
+  "definedCount": 49,
+  "missing": [],
+  "orphan": [],
+  "checks": {
+    "sourceMarker": true,
+    "singleAuthorityClassMatch": true,
+    "visualTrace": true,
+    "sponsorButtonsNoWrap": true,
+    "tierCardsFlex": true,
+    "proofBandProtected": true,
+    "intakeContrast": true,
+    "globalsUnchanged": true,
+    "noForbidden": true
+  }
+}

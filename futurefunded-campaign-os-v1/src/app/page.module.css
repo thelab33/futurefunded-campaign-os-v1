@@ -1,3 +1,5 @@
+/* V1.7J.1 premium tightening: CSS-only, preserves V1.7H/V1.7I single authority. */
+/* V1.7J.2 sponsor column balance: keeps sponsor cards readable while reducing headline wrapping. */
 
 /* V1.7I.1 note: still single-authority; no new selectors used by JSX. */
 .page {
@@ -730,8 +732,8 @@
 .sponsors {
   margin-top: clamp(60px, 8vw, 96px);
   display: grid;
-  grid-template-columns: minmax(390px, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(34px, 4vw, 56px);
+  grid-template-columns: minmax(390px, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(30px, 3.8vw, 52px);
   align-items: start;
 }
 
@@ -742,10 +744,10 @@
 }
 
 .sponsorIntro h2 {
-  max-width: 16ch;
+  max-width: 17.25ch;
   color: var(--ink-strong);
-  font-size: clamp(2.55rem, 3.55vw, 3.85rem);
-  line-height: 0.97;
+  font-size: clamp(2.45rem, 3.35vw, 3.62rem);
+  line-height: 0.98;
 }
 
 .sponsorIntro p:not(.sectionKicker) {
@@ -755,14 +757,16 @@
 
 .tierGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(190px, 1fr));
+  grid-template-columns: repeat(3, minmax(210px, 1fr));
   gap: clamp(18px, 2vw, 24px);
 }
 
 .tierCard {
-  min-height: 292px;
+  min-height: 304px;
   min-width: 0;
-  padding: clamp(24px, 2.5vw, 30px);
+  padding: clamp(24px, 2.6vw, 32px);
+  display: flex;
+  flex-direction: column;
 }
 
 .tierCard > span {
@@ -792,15 +796,21 @@
 }
 
 .tierCard a {
+  width: fit-content;
+  min-width: 132px;
   min-height: 44px;
-  padding: 0 14px;
+  margin-top: auto;
+  padding: 0 16px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   border-radius: 999px;
   color: #fff;
   background: #0e0d0b;
   font-size: 0.72rem;
   font-weight: 950;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .launchSystem {
@@ -844,6 +854,7 @@
 
 .intakeCard h2 {
   margin: 0 0 18px;
+  color: var(--ink-strong);
   font-size: clamp(1.7rem, 2.2vw, 2.35rem);
   letter-spacing: -0.06em;
 }
@@ -903,14 +914,16 @@
 }
 
 .proofBand {
-  margin-top: clamp(18px, 2vw, 24px);
+  margin-top: clamp(24px, 3vw, 34px);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 
 .proofBand article {
-  padding: 20px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 18px 20px;
 }
 
 .proofBand strong,
@@ -926,8 +939,10 @@
 .proofBand span {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 720;
+  font-size: clamp(0.76rem, 0.86vw, 0.82rem);
+  font-weight: 760;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .faq {
@@ -954,6 +969,7 @@
 
 .faq summary {
   min-height: 48px;
+  color: var(--ink-strong);
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -1142,6 +1158,14 @@
   .proofBand,
   .faq > div {
     grid-template-columns: 1fr;
+  }
+
+  .tierCard {
+    min-height: auto;
+  }
+
+  .tierCard a {
+    width: 100%;
   }
 
   .pulseStats {
