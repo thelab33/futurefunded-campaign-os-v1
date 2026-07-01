@@ -1,24 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { CampaignMediaItem } from "../../lib/campaign";
 
-function SmartMediaImage({
-  item,
-  className,
-}: {
+type SmartMediaImageProps = {
   item: CampaignMediaItem;
   className?: string;
-}) {
+  priority?: boolean;
+};
+
+type CampaignMediaConsoleProps = {
+  media: CampaignMediaItem[];
+  eyebrow?: string;
+};
+
+function SmartMediaImage({ item, className, priority = false }: SmartMediaImageProps) {
   const [src, setSrc] = useState(item.src);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setSrc(item.src);
+    setFailed(false);
+  }, [item.id, item.src]);
 
   return (
     <img
       className={className}
       src={src}
       alt={item.alt}
-      loading={item.id === "hero" ? "eager" : "lazy"}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
       onError={() => {
         if (!failed) {
           setFailed(true);
@@ -29,15 +40,26 @@ function SmartMediaImage({
   );
 }
 
+function mediaStatusFor(item: CampaignMediaItem) {
+  return item.label || item.title || "Campaign media";
+}
+
 export function CampaignMediaConsole({
   media,
   eyebrow = "Live season cinema",
-}: {
-  media: CampaignMediaItem[];
-  eyebrow?: string;
-}) {
-  const [activeId, setActiveId] = useState(media[0]?.id ?? "");
-  const active = media.find((item) => item.id === activeId) ?? media[0];
+}: CampaignMediaConsoleProps) {
+  const initialActiveId = media[0]?.id ?? "";
+  const [activeId, setActiveId] = useState(initialActiveId);
+
+  useEffect(() => {
+    if (!media.some((item) => item.id === activeId)) {
+      setActiveId(media[0]?.id ?? "");
+    }
+  }, [activeId, media]);
+
+  const active = useMemo(() => {
+    return media.find((item) => item.id === activeId) ?? media[0];
+  }, [activeId, media]);
 
   if (!active) return null;
 
@@ -51,15 +73,16 @@ export function CampaignMediaConsole({
         <strong>Austin, TX</strong>
       </div>
 
-      <figure className="ffCinema__stage">
-        <SmartMediaImage item={active} />
+      <figure className="ffCinema__stage" aria-labelledby={`media-title-${active.id}`}>
+        <SmartMediaImage key={active.id} item={active} priority={active.id === "hero"} />
+
         <figcaption>
-          <strong>{active.title}</strong>
+          <strong id={`media-title-${active.id}`}>{active.title}</strong>
           <span>{active.caption}</span>
         </figcaption>
       </figure>
 
-      <div className="ffCinema__pulse">
+      <div className="ffCinema__pulse" aria-label="Campaign media proof points">
         <article>
           <span>Live season pulse</span>
           <strong>Families are helping close the gap.</strong>
@@ -70,20 +93,25 @@ export function CampaignMediaConsole({
         </article>
       </div>
 
-      <div className="ffCinema__thumbs" role="tablist" aria-label="Campaign media">
-        {media.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={item.id === active.id}
-            className={item.id === active.id ? "is-active" : ""}
-            onClick={() => setActiveId(item.id)}
-          >
-            <SmartMediaImage item={item} />
-            <span>{item.label}</span>
-          </button>
-        ))}
+      <div className="ffCinema__thumbs" role="list" aria-label="Campaign media options">
+        {media.map((item) => {
+          const isActive = item.id === active.id;
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="listitem"
+              aria-pressed={isActive}
+              aria-label={`Show ${mediaStatusFor(item)}`}
+              className={isActive ? "is-active" : ""}
+              onClick={() => setActiveId(item.id)}
+            >
+              <SmartMediaImage item={item} />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );
