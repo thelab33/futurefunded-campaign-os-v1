@@ -1,13 +1,17 @@
 export type MoneyCents = number;
 
+export type CampaignMediaKind = "image" | "video";
+
 export type CampaignMediaItem = {
   id: string;
+  kind?: CampaignMediaKind;
   title: string;
   label: string;
   src: string;
   fallbackSrc: string;
   alt: string;
   caption: string;
+  poster?: string;
 };
 
 export type CampaignImpactItem = {
@@ -46,6 +50,8 @@ export type CampaignRecentSupportItem = {
   amountCents: MoneyCents;
   focus: string;
   when: string;
+  time: string;
+  timeAgo: string;
   note: string;
   anonymous?: boolean;
 };
@@ -91,6 +97,17 @@ export function formatMoney(cents: MoneyCents, compact = false): string {
 
 const mediaBase = "/images/campaign/connect-atx-elite";
 
+const heroTeamMedia: CampaignMediaItem = {
+  id: "hero-team",
+  kind: "image",
+  title: "7th Grade Gold",
+  label: "7th Gold",
+  src: `${mediaBase}/hero-team.jpg`,
+  fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
+  alt: "Connect ATX Elite athletes standing together in uniform inside a basketball gym.",
+  caption: "Live season status · verified campaign surface",
+};
+
 const connectAtxElite: Campaign = {
   slug: "connect-atx-elite",
   orgName: "Connect ATX Elite",
@@ -101,57 +118,74 @@ const connectAtxElite: Campaign = {
   title: "Fund the season.",
   accentTitle: "Back the athletes.",
   description:
-    "A verified youth basketball campaign operating system for families, sponsors, and supporters helping cover gym time, tournament fees, meals, gear, and travel.",
+    "A verified youth basketball campaign for families, sponsors, and supporters helping cover gym time, tournament fees, meals, gear, travel, and the moments that keep athletes showing up prepared.",
   goalCents: 2_000_000,
   raisedCents: 1_185_000,
   supporters: 143,
   stillNeededCents: 815_000,
   progress: 59,
-  primaryMedia: {
-    id: "hero",
-    title: "Connect ATX Elite",
-    label: "7th Gold",
-    src: `${mediaBase}/hero-team.jpg`,
-    fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
-    alt: "Connect ATX Elite athletes and coaches",
-    caption: "Campaign Operating System · Verified season support",
-  },
+  primaryMedia: heroTeamMedia,
   media: [
+    heroTeamMedia,
     {
-      id: "gold",
+      id: "6th-grade-gold",
+      kind: "image",
+      title: "6th Grade Gold",
+      label: "6th Gold",
+      src: `${mediaBase}/6th-grade-gold.svg`,
+      fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
+      alt: "6th Grade Gold team campaign photo.",
+      caption: "Young athletes building rhythm, confidence, and team habits.",
+    },
+    {
+      id: "7th-grade-gold",
+      kind: "image",
       title: "7th Grade Gold",
       label: "7th Gold",
-      src: `${mediaBase}/7th-grade-gold.jpg`,
+      src: `${mediaBase}/7th-grade-gold.svg`,
       fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
-      alt: "7th Grade Gold team photo",
-      caption: "Featured story · championship weekend",
+      alt: "7th Grade Gold team campaign photo.",
+      caption: "Featured squad pushing through a championship-season schedule.",
     },
     {
-      id: "prep",
-      title: "Preparation",
-      label: "Prep",
-      src: `${mediaBase}/media-prep.svg`,
-      fallbackSrc: `${mediaBase}/media-prep.svg`,
-      alt: "Court preparation graphic",
-      caption: "Gym access, practice time, and training rhythm",
+      id: "7th-grade-black",
+      kind: "image",
+      title: "7th Grade Black",
+      label: "7th Black",
+      src: `${mediaBase}/7th-grade-black.svg`,
+      fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
+      alt: "7th Grade Black team campaign photo.",
+      caption: "Road weekends, practice access, and family-supported competition.",
     },
     {
-      id: "travel",
-      title: "Road weekends",
-      label: "Travel",
-      src: `${mediaBase}/media-travel.svg`,
-      fallbackSrc: `${mediaBase}/media-travel.svg`,
-      alt: "Travel support graphic",
-      caption: "Hotels, meals, gas, and tournament logistics",
+      id: "8th-grade-black",
+      kind: "image",
+      title: "8th Grade Black",
+      label: "8th Black",
+      src: `${mediaBase}/8th-grade-black.svg`,
+      fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
+      alt: "8th Grade Black team campaign photo.",
+      caption: "Older athletes modeling preparation and leadership for the program.",
     },
     {
-      id: "sponsor",
-      title: "Community backing",
-      label: "Sponsors",
+      id: "8th-grade-gold",
+      kind: "image",
+      title: "8th Grade Gold",
+      label: "8th Gold",
+      src: `${mediaBase}/8th-grade-gold.svg`,
+      fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
+      alt: "8th Grade Gold team campaign photo.",
+      caption: "Team support for travel, gear, meals, and tournament weekends.",
+    },
+    {
+      id: "season-story",
+      kind: "image",
+      title: "Season story",
+      label: "Program proof",
       src: `${mediaBase}/media-sponsors.svg`,
-      fallbackSrc: `${mediaBase}/media-sponsors.svg`,
-      alt: "Sponsor recognition graphic",
-      caption: "Reviewed recognition for businesses and partners",
+      fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
+      alt: "Connect ATX Elite athletes and coaches after a tournament.",
+      caption: "Program proof for donors, families, and local sponsors.",
     },
   ],
   impact: [
@@ -168,26 +202,26 @@ const connectAtxElite: Campaign = {
       description: "Game-day food for athletes and families between games.",
     },
     {
-      id: "gear",
+      id: "gear-gap",
       amountCents: 5_000,
       title: "Gear gap",
       description: "Uniform help, training items, and player essentials.",
       badge: "Most direct",
     },
     {
-      id: "gym",
+      id: "gym-time",
       amountCents: 10_000,
       title: "Gym time",
       description: "Court rental and practice access so athletes can prepare.",
     },
     {
-      id: "travel",
+      id: "travel-boost",
       amountCents: 25_000,
       title: "Travel boost",
       description: "Hotels, gas, meals, and road-weekend relief.",
     },
     {
-      id: "anchor",
+      id: "season-anchor",
       amountCents: 50_000,
       title: "Season anchor",
       description: "Protects a larger season need and keeps the schedule stable.",
@@ -198,7 +232,7 @@ const connectAtxElite: Campaign = {
       eyebrow: "Season pulse",
       title: "Families are helping close the gap.",
       description:
-        "The fund is already covering pieces of the season. The next wave helps protect the schedule so athletes can show up prepared and supported.",
+        "The fund is already covering pieces of the season. The next wave helps protect the schedule so athletes can show up prepared, supported, and focused.",
       action: "Live campaign proof",
     },
     {
@@ -222,7 +256,9 @@ const connectAtxElite: Campaign = {
       displayName: "ATX family",
       amountCents: 5_000,
       focus: "Gear gap",
-      when: "Recently",
+      when: "recent",
+      time: "recent",
+      timeAgo: "recent",
       note: "Helping keep athletes equipped for the season.",
       anonymous: true,
     },
@@ -231,7 +267,9 @@ const connectAtxElite: Campaign = {
       displayName: "Community sponsor",
       amountCents: 25_000,
       focus: "Travel boost",
-      when: "Recently",
+      when: "recent",
+      time: "recent",
+      timeAgo: "recent",
       note: "Supporting road weekends, meals, and tournament logistics.",
     },
     {
@@ -239,69 +277,59 @@ const connectAtxElite: Campaign = {
       displayName: "Program supporter",
       amountCents: 10_000,
       focus: "Gym time",
-      when: "Recently",
+      when: "recent",
+      time: "recent",
+      timeAgo: "recent",
       note: "Backing practice access and court time.",
     },
   ],
   sponsorTiers: [
     {
-      id: "community",
+      id: "community-partner",
       eyebrow: "Community",
       name: "Community Partner",
       amountCents: 30_000,
       description: "Support practical needs like food, hydration, gym access, and family relief.",
-      benefits: [
-        "Sponsor wall recognition",
-        "Family-safe campaign placement",
-        "Thank-you follow-up",
-      ],
+      benefits: ["Sponsor wall recognition", "Campaign placement", "Thank-you follow-up"],
     },
     {
-      id: "featured",
+      id: "featured-sponsor",
       eyebrow: "Most helpful",
       name: "Featured Sponsor",
       amountCents: 75_000,
       description: "Help cover tournament fees, travel needs, and team essentials.",
       featured: true,
-      benefits: [
-        "Featured sponsor card",
-        "Reviewed sponsor recognition",
-        "Sponsor follow-up workflow",
-      ],
+      benefits: ["Featured sponsor card", "Reviewed sponsor recognition", "Sponsor follow-up workflow"],
     },
     {
-      id: "season",
+      id: "season-sponsor",
       eyebrow: "Season",
       name: "Season Sponsor",
       amountCents: 150_000,
       description: "Anchor a major season need and help protect access for athletes.",
-      benefits: [
-        "Higher-visibility recognition",
-        "Season-level placement",
-        "Custom sponsor spotlight",
-      ],
+      benefits: ["Higher-visibility recognition", "Season-level placement", "Custom sponsor spotlight"],
     },
   ],
   faq: [
     {
       question: "Is checkout secure?",
       answer:
-        "This V1.1 shell is frontend-only. The next payment build will connect secure Stripe checkout without storing card details on FutureFunded.",
+        "Yes. Giving opens a secure Stripe-powered checkout flow. FutureFunded does not store card details on the campaign page.",
     },
     {
       question: "Where does support go?",
       answer:
-        "Support helps cover gym time, tournament fees, travel, meals, gear, and family relief.",
+        "Support helps cover gym time, tournament fees, travel, meals, gear, hydration, and family relief for the season.",
     },
     {
       question: "Can businesses sponsor?",
       answer:
-        "Yes. Sponsor tiers open a sponsor request flow so businesses can choose a package and submit details for review.",
+        "Yes. Sponsor tiers give local businesses a clear path to support the program and receive reviewed campaign recognition.",
     },
     {
       question: "Will I get a receipt?",
       answer:
-        "Receipt handling will be wired when payments are connected. The frontend already reserves the receipt and donor flow.",
+        "Yes. Receipts are handled through the checkout email, while public recognition can still remain anonymous.",
     },
   ],
 };

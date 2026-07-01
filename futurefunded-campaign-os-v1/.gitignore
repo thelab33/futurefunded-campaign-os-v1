@@ -25,3 +25,5 @@ data/*.corrupt-*.local.json
 data/*.corrupt-before-*.local.json
 
 .env*
+backups/
+futurefunded-next-live-audit-*.txt

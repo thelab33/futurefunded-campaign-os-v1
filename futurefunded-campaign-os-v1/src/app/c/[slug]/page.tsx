@@ -8,11 +8,13 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const siteUrl = "https://getfuturefunded.com";
+const siteName = "FutureFunded";
+const productName = "FutureFunded Campaign OS";
 const defaultCampaignSlug = "connect-atx-elite";
 const defaultCampaignName = "Connect ATX Elite";
-const defaultCampaignTitle = `${defaultCampaignName} — FutureFunded Campaign OS`;
+
 const defaultCampaignDescription =
-  "A verified youth basketball campaign operating system for families, sponsors, and supporters helping cover gym time, tournament fees, meals, gear, and travel.";
+  "A verified youth basketball fundraising campaign for families, sponsors, and supporters helping cover gym time, tournament fees, meals, gear, and travel.";
 
 type RouteParams = {
   slug: string;
@@ -22,16 +24,22 @@ type CampaignPageProps = {
   params: Promise<RouteParams>;
 };
 
+function normalizeSlug(slug: string) {
+  return slug.trim().toLowerCase();
+}
+
 function campaignUrlFor(slug: string) {
-  return `${siteUrl}/c/${encodeURIComponent(slug)}`;
+  return `${siteUrl}/c/${encodeURIComponent(normalizeSlug(slug))}`;
 }
 
 function readableNameFromSlug(slug: string) {
-  if (slug === defaultCampaignSlug) {
+  const normalizedSlug = normalizeSlug(slug);
+
+  if (normalizedSlug === defaultCampaignSlug) {
     return defaultCampaignName;
   }
 
-  return slug
+  return normalizedSlug
     .split("-")
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -40,58 +48,118 @@ function readableNameFromSlug(slug: string) {
 
 function campaignTitleFor(slug: string) {
   const campaignName = readableNameFromSlug(slug);
-  return `${campaignName} — FutureFunded Campaign OS`;
+  return `${campaignName} — ${productName}`;
 }
 
 function campaignDescriptionFor(slug: string) {
-  if (slug === defaultCampaignSlug) {
+  const normalizedSlug = normalizeSlug(slug);
+
+  if (normalizedSlug === defaultCampaignSlug) {
     return defaultCampaignDescription;
   }
 
-  const campaignName = readableNameFromSlug(slug);
+  const campaignName = readableNameFromSlug(normalizedSlug);
 
-  return `${campaignName} runs on FutureFunded: premium crowdfunding campaign pages, sponsor-ready packages, donor checkout, QR/share tools, reporting, and launch workflows in one trusted system.`;
+  return `${campaignName} runs on FutureFunded: premium campaign pages, sponsor packages, donor checkout, QR/share tools, reporting, and launch workflows in one trusted system.`;
 }
 
 function campaignOgImageFor(slug: string) {
-  if (slug === defaultCampaignSlug) {
+  const normalizedSlug = normalizeSlug(slug);
+
+  if (normalizedSlug === defaultCampaignSlug) {
     return `${siteUrl}/og/connect-atx-elite.svg`;
   }
 
   return `${siteUrl}/og/futurefunded-campaign.svg`;
 }
 
-function campaignJsonLdFor(slug: string) {
+function campaignKeywordsFor(slug: string) {
   const campaignName = readableNameFromSlug(slug);
-  const url = campaignUrlFor(slug);
+
+  return [
+    campaignName,
+    "FutureFunded",
+    "fundraising campaign",
+    "youth sports fundraising",
+    "basketball fundraising",
+    "team sponsorship",
+    "community sponsorship",
+    "secure donation checkout",
+    "sponsor packages",
+    "campaign ledger",
+  ];
+}
+
+function campaignJsonLdFor(slug: string) {
+  const normalizedSlug = normalizeSlug(slug);
+  const campaignName = readableNameFromSlug(normalizedSlug);
+  const url = campaignUrlFor(normalizedSlug);
+  const title = campaignTitleFor(normalizedSlug);
+  const description = campaignDescriptionFor(normalizedSlug);
 
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: campaignTitleFor(slug),
-    url,
-    description: campaignDescriptionFor(slug),
-    isPartOf: {
-      "@type": "WebSite",
-      name: "FutureFunded",
-      url: siteUrl,
-    },
-    about: {
-      "@type": "FundraisingCampaign",
-      name: campaignName,
-      description: campaignDescriptionFor(slug),
-      url,
-    },
-    audience: {
-      "@type": "Audience",
-      audienceType:
-        "Families, donors, local sponsors, youth teams, schools, clubs, nonprofits, and community supporters",
-    },
-    provider: {
-      "@type": "Organization",
-      name: "FutureFunded",
-      url: siteUrl,
-    },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        name: siteName,
+        url: siteUrl,
+        publisher: {
+          "@id": `${siteUrl}/#organization`,
+        },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: siteName,
+        url: siteUrl,
+        logo: `${siteUrl}/icon.svg`,
+        sameAs: [siteUrl],
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        name: title,
+        url,
+        description,
+        isPartOf: {
+          "@id": `${siteUrl}/#website`,
+        },
+        about: {
+          "@id": `${url}#campaign`,
+        },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: campaignOgImageFor(normalizedSlug),
+          width: 1200,
+          height: 630,
+        },
+      },
+      {
+        "@type": "FundraisingCampaign",
+        "@id": `${url}#campaign`,
+        name: campaignName,
+        url,
+        description,
+        provider: {
+          "@id": `${siteUrl}/#organization`,
+        },
+        audience: {
+          "@type": "Audience",
+          audienceType:
+            "Families, donors, local sponsors, youth teams, schools, clubs, nonprofits, and community supporters",
+        },
+        potentialAction: {
+          "@type": "DonateAction",
+          target: url,
+          recipient: {
+            "@type": "Organization",
+            name: campaignName,
+          },
+        },
+      },
+    ],
   };
 }
 
@@ -100,16 +168,19 @@ function safeJsonLd(value: unknown) {
 }
 
 export async function generateMetadata({ params }: CampaignPageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug: rawSlug } = await params;
+  const slug = normalizeSlug(rawSlug);
 
   const title = campaignTitleFor(slug);
   const description = campaignDescriptionFor(slug);
   const campaignUrl = campaignUrlFor(slug);
   const imageUrl = campaignOgImageFor(slug);
+  const campaignName = readableNameFromSlug(slug);
 
   return {
     title,
     description,
+    keywords: campaignKeywordsFor(slug),
     alternates: {
       canonical: campaignUrl,
     },
@@ -118,13 +189,14 @@ export async function generateMetadata({ params }: CampaignPageProps): Promise<M
       description,
       type: "website",
       url: campaignUrl,
-      siteName: "FutureFunded",
+      siteName,
+      locale: "en_US",
       images: [
         {
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: `${readableNameFromSlug(slug)} FutureFunded campaign preview`,
+          alt: `${campaignName} FutureFunded campaign preview`,
         },
       ],
     },
@@ -149,7 +221,8 @@ export async function generateMetadata({ params }: CampaignPageProps): Promise<M
 }
 
 export default async function CampaignPage({ params }: CampaignPageProps) {
-  const { slug } = await params;
+  const { slug: rawSlug } = await params;
+  const slug = normalizeSlug(rawSlug);
   const campaign = getCampaign(slug);
   const verifiedCampaign = await withVerifiedLedgerTotals(campaign);
 
@@ -161,7 +234,9 @@ export default async function CampaignPage({ params }: CampaignPageProps) {
           __html: safeJsonLd(campaignJsonLdFor(slug)),
         }}
       />
-      <CampaignOS campaign={verifiedCampaign} />
+      <div className="ffCampaignRoute" data-ff-route-campaign="atlas-v5-production">
+        <CampaignOS campaign={verifiedCampaign} />
+      </div>
     </>
   );
 }

@@ -1,40 +1,30 @@
-<svg width="1400" height="900" viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1400" height="900" rx="56" fill="#111c2d"/>
-  <circle cx="1110" cy="126" r="250" fill="#ff6b2c" opacity=".18"/>
-  <circle cx="260" cy="620" r="300" fill="#74d6ff" opacity=".12"/>
-  <rect x="190" y="520" width="1020" height="170" rx="28" fill="#f6b55d"/>
-  <rect x="190" y="625" width="1020" height="110" rx="28" fill="#ff7738"/>
-  <path d="M190 575H1210" stroke="#875129" stroke-width="9" opacity=".45"/>
-  <circle cx="700" cy="662" r="92" stroke="#875129" stroke-width="8" opacity=".55"/>
-  <path d="M700 520V735" stroke="#875129" stroke-width="8" opacity=".5"/>
-  <g>
-    <circle cx="350" cy="300" r="44" fill="#ffbd68"/>
-    <rect x="318" y="360" width="64" height="210" rx="30" fill="#ffc933"/>
-    <rect x="333" y="394" width="34" height="122" rx="10" fill="#45398d"/>
-  </g>
-  <g>
-    <circle cx="470" cy="285" r="44" fill="#ffbd68"/>
-    <rect x="438" y="345" width="64" height="225" rx="30" fill="#ffc933"/>
-    <rect x="453" y="382" width="34" height="126" rx="10" fill="#45398d"/>
-  </g>
-  <g>
-    <circle cx="590" cy="300" r="44" fill="#ffbd68"/>
-    <rect x="558" y="360" width="64" height="210" rx="30" fill="#ffc933"/>
-    <rect x="573" y="394" width="34" height="122" rx="10" fill="#45398d"/>
-  </g>
-  <g>
-    <circle cx="710" cy="275" r="44" fill="#ffbd68"/>
-    <rect x="678" y="335" width="64" height="235" rx="30" fill="#ffc933"/>
-    <rect x="693" y="370" width="34" height="132" rx="10" fill="#45398d"/>
-  </g>
-  <g>
-    <circle cx="830" cy="300" r="44" fill="#ffbd68"/>
-    <rect x="798" y="360" width="64" height="210" rx="30" fill="#ffc933"/>
-    <rect x="813" y="394" width="34" height="122" rx="10" fill="#45398d"/>
-  </g>
-  <g>
-    <circle cx="950" cy="285" r="44" fill="#ffbd68"/>
-    <rect x="918" y="345" width="64" height="225" rx="30" fill="#ffc933"/>
-    <rect x="933" y="382" width="34" height="126" rx="10" fill="#45398d"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title>Connect ATX Elite</title><desc>Fallback campaign illustration</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071832"/><stop offset="0.58" stop-color="#0b2a56"/><stop offset="1" stop-color="#041024"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff9b64"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000" flood-opacity="0.24"/></filter>
+</defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<circle cx="1020" cy="120" r="210" fill="#ff5a1f" opacity="0.18"/>
+<circle cx="220" cy="620" r="250" fill="#4fa3ff" opacity="0.16"/>
+<rect x="80" y="96" width="1040" height="568" rx="44" fill="#fff" opacity="0.07" stroke="#fff" stroke-opacity="0.12"/>
+<g filter="url(#shadow)">
+  <rect x="118" y="152" width="964" height="456" rx="34" fill="#f8fafc"/>
+  <rect x="118" y="152" width="964" height="116" rx="34" fill="#fff3ed"/>
+  <rect x="118" y="246" width="964" height="362" rx="34" fill="#ffffff"/>
+</g>
+<g transform="translate(172 310)">
+  <rect x="0" y="0" width="856" height="24" rx="12" fill="#e9eef6"/>
+  <rect x="0" y="0" width="550" height="24" rx="12" fill="url(#accent)"/>
+  <rect x="0" y="72" width="244" height="108" rx="22" fill="#071832" opacity="0.96"/>
+  <rect x="306" y="72" width="244" height="108" rx="22" fill="#071832" opacity="0.96"/>
+  <rect x="612" y="72" width="244" height="108" rx="22" fill="#071832" opacity="0.96"/>
+  <circle cx="74" cy="126" r="24" fill="#ff5a1f"/>
+  <circle cx="380" cy="126" r="24" fill="#ff5a1f"/>
+  <circle cx="686" cy="126" r="24" fill="#ff5a1f"/>
+</g>
+<text x="166" y="215" fill="#071832" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="-2">Connect ATX Elite</text>
+<text x="166" y="560" fill="#071832" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="900" letter-spacing="-1">Verified season surface</text>
+<text x="166" y="602" fill="#59667a" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">FutureFunded campaign proof</text>
 </svg>
