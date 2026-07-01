@@ -1,5 +1,5 @@
 /* =========================================================
-   FutureFunded Campaign OS — Atlas V5.1 Flagship DOM Contract
+   FutureFunded Campaign OS — Atlas V5 Production DOM Contract
    Drop-in replacement for src/components/campaign/CampaignOS.tsx
 
    Purpose:
@@ -367,14 +367,8 @@ function assetFromRecord(record: Record<string, unknown>, index: number): MediaA
 }
 
 function mediaCandidatesFrom(campaign: Campaign) {
-  const campaignRecord = asRecord(campaign);
   const raw = (campaign as { media?: unknown }).media;
-  const primaryMedia = campaignRecord?.primaryMedia;
   const candidates: unknown[] = [];
-
-  if (primaryMedia) {
-    candidates.push(primaryMedia);
-  }
 
   if (Array.isArray(raw)) {
     candidates.push(...raw);
@@ -561,12 +555,12 @@ export function CampaignOS({ campaign }: CampaignOSProps) {
     <CampaignUIProvider campaign={campaign}>
       <div
         className="ffPage"
-        data-ff-campaign-os="atlas-v51-flagship"
-        data-ff-campaign-os-version="v5.1.0"
+        data-ff-campaign-os="atlas-v59-hero-parity-lock"
+        data-ff-campaign-os-version="v5.9.0"
       >
         <CampaignTopbar campaign={campaign} />
 
-        <main className="ffMain" data-ff-campaign-main="atlas-v51">
+        <main className="ffMain" data-ff-campaign-main="atlas-v4">
           <CampaignHero campaign={campaign} mediaAssets={mediaAssets} progressStyle={progressStyle} />
           <TrustStrip />
           <GivingSection campaign={campaign} progressStyle={progressStyle} />
@@ -633,7 +627,7 @@ function CampaignHero({
       <div className="ffHero__copy">
         <div className="ffHero__badges">
           <span className="ffVerifiedPill">Verified season campaign</span>
-          <span className="ffPoweredPill">Powered by FutureFunded</span>
+          <span className="ffHeroMicro">Sponsor-ready · Share-ready · Checkout-ready</span>
         </div>
 
         <p className="ffKicker">Campaign Operating System</p>
@@ -653,21 +647,29 @@ function CampaignHero({
           />
           <ShareCampaignButton label="Share campaign" className="ffBtn ffBtn--secondary ffBtn--lg" />
         </div>
+
+        <div className="ffMetrics ffMetrics--hero" aria-label="Campaign progress metrics">
+          {metricItemsFor(campaign).map((metric, index) => (
+            <Metric
+              key={metric.label}
+              icon={metric.icon}
+              value={metric.value}
+              label={metric.label}
+              featured={index === 3}
+            />
+          ))}
+        </div>
+
+        <div className="ffHeroProgress" style={progressStyle} aria-label="Campaign funding progress">
+          <div>
+            <span>{formatMoney(campaign.raisedCents)} raised</span>
+            <span>{formatMoney(campaign.goalCents)} goal</span>
+          </div>
+          <i aria-hidden="true" />
+        </div>
       </div>
 
       <HeroDashboard campaign={campaign} mediaAssets={mediaAssets} progressStyle={progressStyle} />
-
-      <div className="ffMetrics" aria-label="Campaign progress metrics">
-        {metricItemsFor(campaign).map((metric, index) => (
-          <Metric
-            key={metric.label}
-            icon={metric.icon}
-            value={metric.value}
-            label={metric.label}
-            featured={index === 3}
-          />
-        ))}
-      </div>
     </section>
   );
 }
@@ -675,52 +677,42 @@ function CampaignHero({
 function HeroDashboard({
   campaign,
   mediaAssets,
-  progressStyle,
 }: CampaignOSProps & {
   mediaAssets: MediaAsset[];
   progressStyle: ProgressStyle;
 }) {
   const heroAsset = mediaAssets[0];
+  const railAssets = mediaAssets.slice(1, 5);
 
   return (
-    <aside className="ffHeroDash" aria-label="Campaign dashboard preview">
+    <aside className="ffHeroDash ffHeroDash--cinema" aria-label="Campaign media preview">
+      <div className="ffHeroDash__chrome" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+
       <div className="ffHeroDash__media">
         {heroAsset ? <MediaAssetView asset={heroAsset} priority /> : <MediaFallback title={campaign.teamName} />}
         <div className="ffHeroDash__overlay">
-          <span>Live season status</span>
-          <strong>
-            We’re in season <i aria-hidden="true" />
-          </strong>
-          <small>{heroAsset?.title ?? campaign.teamName}</small>
+          <span>Live campaign surface</span>
+          <strong>{heroAsset?.title ?? campaign.teamName}</strong>
+          <small>{heroAsset?.caption ?? "Verified season campaign"}</small>
         </div>
       </div>
 
-      <div className="ffHeroHub">
-        <strong>Campaign hub</strong>
-        <HubItem icon="prepare" title="Preparation" text="Equip & train" />
-        <HubItem icon="road" title="Road weekends" text="Travel & compete" />
-        <HubItem icon="community" title="Community backing" text="Local support" />
-        <div className="ffHeroHub__progress" style={progressStyle}>
-          <span>Funding progress</span>
-          <strong>{clampPercent(campaign.progress)}% funded</strong>
-          <i aria-hidden="true" />
-        </div>
+      <div className="ffHeroRail" role="list" aria-label="Campaign proof moments">
+        {railAssets.map((asset) => (
+          <article className="ffHeroRail__item" key={asset.id} role="listitem">
+            <MediaAssetView asset={asset} />
+            <strong>{asset.title}</strong>
+          </article>
+        ))}
       </div>
     </aside>
   );
 }
 
-function HubItem({ icon, title, text }: { icon: string; title: string; text: string }) {
-  return (
-    <article className="ffHubItem">
-      <Icon name={icon} />
-      <div>
-        <strong>{title}</strong>
-        <span>{text}</span>
-      </div>
-    </article>
-  );
-}
 
 function TrustStrip() {
   return (
@@ -744,23 +736,21 @@ function GivingSection({
 }: CampaignOSProps & {
   progressStyle: ProgressStyle;
 }) {
-  const pulse = campaign.pulse[0];
-
   return (
     <section className="ffGiving ffShell" id="give" aria-labelledby="give-title">
       <div className="ffGiving__head" id="impact">
         <p className="ffKicker">Choose your impact</p>
         <h2 id="give-title">Choose your impact.</h2>
-        <p>Every gift maps to a visible season need, so families and sponsors can see exactly what they are helping cover.</p>
+        <p>Every gift makes a real difference. Choose what matters most to you.</p>
       </div>
 
       <div className="ffGiving__grid">
         <article className="ffPulseCard">
-          <p className="ffKicker">{pulse?.eyebrow ?? "Live season pulse"}</p>
-          <h3>{pulse?.title ?? "Families are helping close the gap."}</h3>
+          <p className="ffKicker">Live season pulse</p>
+          <h3>Families are helping close the gap.</h3>
           <p>
-            {pulse?.description ??
-              "Real-time progress shows how support powers practices, tournaments, and unforgettable experiences."}
+            Real-time progress shows how your support powers practices, tournaments, and unforgettable
+            experiences.
           </p>
 
           <strong>{formatMoney(campaign.raisedCents, true)}</strong>
@@ -995,25 +985,21 @@ function SponsorSection({ campaign }: CampaignOSProps) {
       </div>
 
       <div className="ffSponsorGrid">
-        {campaign.sponsorTiers.map((tier, index) => {
-          const isFeatured = Boolean(tier.featured) || index === 1;
-
-          return (
-            <article key={tier.name} className={isFeatured ? "is-featured" : ""}>
-              {isFeatured ? <span className="ffSponsorRibbon">Most popular</span> : null}
-              <p className="ffKicker">{tier.eyebrow}</p>
-              <h3>{tier.name}</h3>
-              <strong>{formatMoney(sponsorAmountFor(tier))}</strong>
-              <p>{sponsorDescriptionFor(tier)}</p>
-              <ul>
-                {tier.benefits.map((benefit) => (
-                  <li key={benefit}>{benefit}</li>
-                ))}
-              </ul>
-              <SponsorButton tier={tier} label="Select this tier" className="ffBtn ffBtn--dark ffBtn--wide" />
-            </article>
-          );
-        })}
+        {campaign.sponsorTiers.map((tier, index) => (
+          <article key={tier.name} className={index === 1 ? "is-featured" : ""}>
+            {index === 1 ? <span className="ffSponsorRibbon">Most popular</span> : null}
+            <p className="ffKicker">{index === 1 ? "Featured sponsor" : index === 2 ? "Season" : "Community"}</p>
+            <h3>{tier.name}</h3>
+            <strong>{formatMoney(sponsorAmountFor(tier))}</strong>
+            <p>{sponsorDescriptionFor(tier)}</p>
+            <ul>
+              <li>Sponsor wall recognition</li>
+              <li>Campaign placement</li>
+              <li>Thank-you follow-up</li>
+            </ul>
+            <SponsorButton tier={tier} label="Select this tier" className="ffBtn ffBtn--dark ffBtn--wide" />
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -1138,18 +1124,13 @@ function MediaAssetView({ asset, priority = false }: { asset: MediaAsset; priori
     );
   }
 
-  const backgroundImage =
-    asset.fallbackSrc && asset.fallbackSrc !== asset.src
-      ? `url(${asset.src}), url(${asset.fallbackSrc})`
-      : `url(${asset.src})`;
-
   return (
     <span
       className="ffMediaAsset ffMediaAsset--image"
       role="img"
       aria-label={asset.alt}
       data-priority={priority ? "true" : "false"}
-      style={{ backgroundImage }}
+      style={{ backgroundImage: `url(${asset.src || asset.fallbackSrc || ""})` }}
     />
   );
 }
