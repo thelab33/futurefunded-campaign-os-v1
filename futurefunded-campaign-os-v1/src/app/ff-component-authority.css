@@ -1,577 +1,1460 @@
-/*
-  FutureFunded V1.6M — Component Authority Polish
-  Purpose:
-  - Tighten the real homepage/campaign component surfaces
-  - Improve mobile fold, CTA hierarchy, cards, proof blocks, sponsor sections
-  - Keep motion tasteful and accessible
-  - Preserve white-label readiness
+/* FutureFunded Atlas V1.7 — Shared Component Authority
+   Scope: global shared primitives + campaign component system.
+   This replaces the old component-authority + hero-composition overlap.
+
+   Owns:
+   - shared shell rhythm
+   - global component primitives
+   - campaign page class system
+   - campaign drawer/modal/mobile dock polish
+   - accessible focus/motion primitives
+
+   Does not own:
+   - homepage layout authority: src/app/page.module.css
+   - app reset/foundation: src/app/globals.css
+   - payment endpoint behavior
+   - checkout/sponsor/share JavaScript behavior
+
+   FF_ATLAS_GATE_SHARED_COMPONENT_AUTHORITY
+   FF_ATLAS_GATE_NO_CASCADE_SOUP
+   FF_ATLAS_GATE_CAMPAIGN_HOOKS_PRESERVED
 */
 
 /* --------------------------------------------------------------------------
-   1. Page shell and global rhythm
+   1. Atlas shared tokens
 -------------------------------------------------------------------------- */
 
 :root {
-  --ffm-shell: min(100% - 32px, 1180px);
-  --ffm-shell-wide: min(100% - 32px, 1320px);
-  --ffm-fold-gap: clamp(18px, 3.2vw, 42px);
-  --ffm-section-gap: clamp(42px, 7vw, 96px);
-  --ffm-card-gap: clamp(12px, 2vw, 22px);
-  --ffm-card-pad: clamp(16px, 2.4vw, 30px);
-  --ffm-tight-pad: clamp(12px, 1.8vw, 18px);
-  --ffm-radius-card: clamp(20px, 2.6vw, 32px);
-  --ffm-radius-shell: clamp(26px, 4vw, 44px);
-  --ffm-border: rgba(24, 18, 12, 0.12);
-  --ffm-border-strong: rgba(24, 18, 12, 0.2);
-  --ffm-raised: 0 22px 80px rgba(22, 18, 13, 0.12);
-  --ffm-raised-soft: 0 14px 44px rgba(22, 18, 13, 0.09);
-  --ffm-orange: #ff6b2c;
-  --ffm-orange-strong: #ed561c;
-  --ffm-ink: #11100e;
-  --ffm-muted: #665d53;
-  --ffm-cream: #fff8ed;
-  --ffm-paper: #fffdf8;
-  --ffm-navy: #101b2a;
-  --ffm-navy-2: #18283c;
-  --ffm-focus: 0 0 0 4px rgba(255, 107, 44, 0.24);
+  --ffa-shell: min(100% - 32px, 1180px);
+  --ffa-shell-wide: min(100% - 32px, 1320px);
+
+  --ffa-section-y: clamp(42px, 7vw, 92px);
+  --ffa-section-y-tight: clamp(28px, 5vw, 64px);
+  --ffa-gap: clamp(14px, 2.2vw, 24px);
+  --ffa-card-pad: clamp(16px, 2.4vw, 28px);
+
+  --ffa-ink: #0f172a;
+  --ffa-ink-soft: #1e293b;
+  --ffa-muted: #64748b;
+  --ffa-muted-strong: #475569;
+
+  --ffa-canvas: #f6f8fb;
+  --ffa-surface: rgba(255, 255, 255, 0.88);
+  --ffa-surface-solid: #ffffff;
+  --ffa-surface-warm: #fffaf3;
+  --ffa-command: #101722;
+  --ffa-command-2: #172232;
+
+  --ffa-line: rgba(15, 23, 42, 0.105);
+  --ffa-line-soft: rgba(15, 23, 42, 0.07);
+  --ffa-line-strong: rgba(15, 23, 42, 0.18);
+
+  --ffa-brand: #ff6a1f;
+  --ffa-brand-strong: #f2550d;
+  --ffa-brand-soft: rgba(255, 106, 31, 0.13);
+  --ffa-brand-ring: rgba(255, 106, 31, 0.26);
+
+  --ffa-sponsor: #c8942e;
+  --ffa-success: #12805c;
+  --ffa-danger: #b42318;
+
+  --ffa-radius-sm: 12px;
+  --ffa-radius-md: 16px;
+  --ffa-radius-lg: 22px;
+  --ffa-radius-xl: 28px;
+  --ffa-radius-2xl: 34px;
+  --ffa-pill: 999px;
+
+  --ffa-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ffa-shadow-sm: 0 10px 28px rgba(15, 23, 42, 0.07);
+  --ffa-shadow-md: 0 18px 48px rgba(15, 23, 42, 0.10);
+  --ffa-shadow-lg: 0 28px 80px rgba(15, 23, 42, 0.16);
+  --ffa-shadow-command: 0 28px 90px rgba(8, 13, 23, 0.30);
+  --ffa-shadow-cta: 0 16px 34px rgba(255, 106, 31, 0.28);
+
+  --ffa-focus: 0 0 0 4px var(--ffa-brand-ring);
+  --ffa-ease: cubic-bezier(0.2, 0.72, 0.24, 1);
 }
 
-/* Keep pages calm and premium. */
-:where(body) {
-  letter-spacing: -0.01em;
-}
+/* --------------------------------------------------------------------------
+   2. Shared safety primitives
+-------------------------------------------------------------------------- */
 
-/* Avoid hidden horizontal mistakes becoming visual debt. */
 :where(html, body) {
   max-width: 100%;
   overflow-x: clip;
 }
 
-:where(main) {
+:where(main, section, article, aside, div) {
   min-width: 0;
 }
 
-/* Section rhythm should feel authored, not stacked. */
-:where(main > section) {
-  position: relative;
-  margin-inline: auto;
+:where(img, video, canvas, svg) {
+  max-width: 100%;
 }
 
-:where(main > section + section) {
-  margin-top: clamp(18px, 4.8vw, 64px);
-}
-
-/* --------------------------------------------------------------------------
-   2. Header / nav authority
--------------------------------------------------------------------------- */
-
-:where(header) {
-  z-index: 40;
-}
-
-:where(header, nav) :where(a, button) {
-  min-height: 44px;
-}
-
-:where(header) :where(nav, [class*="nav" i], [class*="Nav"]) {
-  align-items: center;
-}
-
-/* Premium glass without random glow clutter. */
-:where(header) :where([class*="bar" i], [class*="shell" i], [class*="inner" i], nav) {
-  border-color: color-mix(in srgb, var(--ffm-border) 80%, transparent);
-}
-
-/* --------------------------------------------------------------------------
-   3. Homepage hero authority
--------------------------------------------------------------------------- */
-
-:where(main > section:first-of-type) {
-  isolation: isolate;
-}
-
-/* First fold headline: still bold, less poster-like, better SaaS trust. */
-:where(main > section:first-of-type) :where(h1) {
-  max-width: 10.6ch;
-  letter-spacing: -0.066em;
-  line-height: 0.94;
-  text-wrap: balance;
-}
-
-/* First fold copy: donor/sponsor comprehension at a glance. */
-:where(main > section:first-of-type) :where(p) {
-  max-width: 66ch;
-  color: color-mix(in srgb, var(--ffm-muted) 92%, #000);
-}
-
-/* First fold CTA cluster: clear hierarchy. */
-:where(main > section:first-of-type) :where(a, button) {
-  font-weight: 850;
-}
-
-:where(main > section:first-of-type) :where(a[href], button) {
-  border-radius: 999px;
-}
-
-/* Primary CTA: Stripe-like confidence. */
-:where(main > section:first-of-type) :where(a[href]:first-of-type, button:first-of-type) {
-  box-shadow: 0 12px 32px rgba(255, 107, 44, 0.18);
-}
-
-/* --------------------------------------------------------------------------
-   4. Campaign hero authority
--------------------------------------------------------------------------- */
-
-:where([class*="campaign" i], [data-campaign]) :where(header) {
-  backdrop-filter: blur(18px) saturate(1.08);
-}
-
-/* Campaign hero must feel like an operating system card, not a poster. */
-:where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type, [class*="hero" i]) {
-  isolation: isolate;
-}
-
-:where([class*="campaign" i], [data-campaign]) :where(h1) {
-  max-width: 9.6ch;
-  line-height: 0.93;
-  letter-spacing: -0.064em;
-}
-
-/* Campaign lead copy: tighter, trustworthy, scannable. */
-:where([class*="campaign" i], [data-campaign]) :where(p) {
-  text-wrap: pretty;
-}
-
-/* Campaign CTAs: donate first, share second. */
-:where([class*="campaign" i], [data-campaign]) :where(a, button) {
-  min-height: 46px;
-}
-
-/* --------------------------------------------------------------------------
-   5. Metric cards and proof blocks
--------------------------------------------------------------------------- */
-
-:where(
-  [class*="metric" i],
-  [class*="stat" i],
-  [class*="proof" i],
-  [class*="kpi" i],
-  [class*="Kpi"],
-  [class*="Stat"],
-  [class*="Metric"],
-  [class*="Proof"]
-) {
-  min-width: 0;
-}
-
-/* Make proof feel like product UI, not decoration. */
-:where(
-  [class*="metric" i],
-  [class*="stat" i],
-  [class*="proof" i],
-  [class*="kpi" i]
-) :where(strong, b) {
-  letter-spacing: -0.04em;
-  line-height: 0.96;
-}
-
-/* Cards should have intentional density and consistent borders. */
-:where(
-  [class*="card" i],
-  [class*="panel" i],
-  [class*="tile" i],
-  [class*="metric" i],
-  [class*="stat" i],
-  [class*="proof" i]
-) {
-  border-color: var(--ffm-border);
-  min-width: 0;
-}
-
-/* --------------------------------------------------------------------------
-   6. Impact cards / sponsor sections / conversion blocks
--------------------------------------------------------------------------- */
-
-:where(section) :where(h2) {
-  max-width: 12ch;
-}
-
-:where(section) :where(h2 + p) {
-  max-width: 66ch;
-}
-
-/* Impact and sponsor sections need clean operating-system rhythm. */
-:where(
-  [class*="impact" i],
-  [class*="sponsor" i],
-  [class*="pricing" i],
-  [class*="tier" i],
-  [class*="proof" i],
-  [class*="ledger" i],
-  [class*="donor" i]
-) {
-  min-width: 0;
-}
-
-/* Sponsor/business surfaces: more trusted, less noisy. */
-:where([class*="sponsor" i], [class*="tier" i]) :where([class*="card" i], article, li) {
-  border-color: color-mix(in srgb, var(--ffm-border) 88%, transparent);
-}
-
-/* Donation / checkout cards get extra trust clarity. */
-:where(
-  [class*="checkout" i],
-  [class*="donate" i],
-  [class*="payment" i],
-  form
-) :where(input, select, textarea) {
-  min-height: 46px;
-}
-
-/* Inputs need clear, premium interaction. */
-:where(input, select, textarea):focus {
-  outline: 0;
-  box-shadow: var(--ffm-focus);
-  border-color: color-mix(in srgb, var(--ffm-orange) 42%, var(--ffm-border-strong));
-}
-
-/* --------------------------------------------------------------------------
-   7. Border, shadow, and depth discipline
--------------------------------------------------------------------------- */
-
-:where(
-  [class*="card" i],
-  [class*="panel" i],
-  [class*="tile" i],
-  article
-) {
-  box-shadow: none;
-}
-
-@media (min-width: 900px) {
-  :where(main > section:first-of-type) :where([class*="card" i], [class*="panel" i]) {
-    box-shadow: var(--ffm-raised);
-  }
-
-  :where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article) {
-    box-shadow: var(--ffm-raised-soft);
-  }
-}
-
-/* Keep image cards crisp. */
 :where(img) {
   object-fit: cover;
 }
 
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid rgba(255, 106, 31, 0.58);
+  outline-offset: 4px;
+  box-shadow: var(--ffa-focus);
+}
+
+:where(a, button) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button) {
+  font: inherit;
+}
+
 /* --------------------------------------------------------------------------
-   8. Mobile fold polish
+   3. Shared buttons
 -------------------------------------------------------------------------- */
 
-@media (max-width: 760px) {
-  :root {
-    --ffm-shell: min(100% - 24px, 100%);
-    --ffm-shell-wide: min(100% - 24px, 100%);
-    --ffm-section-gap: 42px;
-    --ffm-card-pad: 16px;
-  }
-
-  :where(main > section + section) {
-    margin-top: clamp(18px, 8vw, 44px);
-  }
-
-  :where(header) :where(a, button) {
-    min-height: 44px;
-  }
-
-  :where(main > section:first-of-type) {
-    padding-top: clamp(12px, 3vw, 22px);
-  }
-
-  :where(main > section:first-of-type) :where(h1) {
-    max-width: 9.2ch;
-    font-size: clamp(2.35rem, 9.8vw, 3.5rem);
-    line-height: 0.94;
-    letter-spacing: -0.067em;
-  }
-
-  :where([class*="campaign" i], [data-campaign]) :where(h1) {
-    max-width: 8.6ch;
-    font-size: clamp(2.35rem, 9.6vw, 3.45rem);
-  }
-
-  :where(main > section:first-of-type) :where(p) {
-    font-size: clamp(0.94rem, 3.65vw, 1.02rem);
-    line-height: 1.48;
-  }
-
-  :where(main > section:first-of-type) :where(a, button) {
-    min-height: 48px;
-  }
-
-  :where(
-    [class*="card" i],
-    [class*="panel" i],
-    [class*="tile" i],
-    article
-  ) {
-    border-radius: clamp(18px, 5.8vw, 28px);
-  }
-
-  :where(
-    [class*="grid" i],
-    [class*="cards" i],
-    [class*="list" i]
-  ) {
-    gap: clamp(10px, 3.4vw, 16px);
-  }
-
-  :where(section) :where(h2) {
-    max-width: 10.6ch;
-    font-size: clamp(1.78rem, 6.8vw, 2.48rem);
-  }
+.ffBtn,
+.ffBtn:where(button, a) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--ffa-pill);
+  padding: 0 18px;
+  font-size: 0.82rem;
+  font-weight: 850;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    transform 180ms var(--ffa-ease),
+    box-shadow 180ms var(--ffa-ease),
+    border-color 180ms var(--ffa-ease),
+    background-color 180ms var(--ffa-ease);
 }
 
-@media (max-width: 430px) {
-  :where(main > section:first-of-type) :where(h1) {
-    font-size: clamp(2.2rem, 9.3vw, 3.3rem);
-    max-width: 8.95ch;
-  }
+.ffBtn--primary {
+  background:
+    radial-gradient(circle at 30% 0%, rgba(255,255,255,0.24), transparent 38%),
+    linear-gradient(135deg, var(--ffa-brand), var(--ffa-brand-strong));
+  color: #ffffff;
+  box-shadow: var(--ffa-shadow-cta);
+}
 
-  :where([class*="campaign" i], [data-campaign]) :where(h1) {
-    font-size: clamp(2.22rem, 9.2vw, 3.28rem);
-    max-width: 8.45ch;
-  }
+.ffBtn--light {
+  border-color: var(--ffa-line);
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--ffa-ink);
+  box-shadow: var(--ffa-shadow-xs);
+}
 
-  :where(main > section:first-of-type) :where(p) {
-    max-width: 34ch;
-  }
+.ffBtn--dark {
+  background: linear-gradient(135deg, var(--ffa-command-2), var(--ffa-command));
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(8, 13, 23, 0.18);
+}
+
+.ffBtn--wide {
+  width: 100%;
 }
 
 /* --------------------------------------------------------------------------
-   9. Motion and prestige effects
+   4. Campaign page shell
+-------------------------------------------------------------------------- */
+
+.ffPage {
+  min-height: 100svh;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 106, 31, 0.09), transparent 30rem),
+    radial-gradient(circle at 92% 0%, rgba(15, 42, 68, 0.12), transparent 34rem),
+    linear-gradient(180deg, #f8fafc 0%, #f2f6fa 52%, #edf3f8 100%);
+  color: var(--ffa-ink);
+}
+
+.ffShell {
+  width: var(--ffa-shell);
+  margin-inline: auto;
+}
+
+.ffPage main > section + section {
+  margin-top: var(--ffa-section-y-tight);
+}
+
+/* --------------------------------------------------------------------------
+   5. Campaign topbar
+-------------------------------------------------------------------------- */
+
+.ffTopbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: minmax(180px, 0.85fr) auto minmax(190px, 0.85fr);
+  align-items: center;
+  gap: 18px;
+  width: min(100% - 24px, 1240px);
+  min-height: 68px;
+  margin: 12px auto 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ffa-line-soft);
+  border-radius: var(--ffa-pill);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 34px rgba(15, 23, 42, 0.07);
+  backdrop-filter: blur(18px) saturate(1.08);
+}
+
+.ffBrand {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ffBrand > span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg, var(--ffa-command-2), var(--ffa-command));
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(15, 42, 68, 0.18);
+  font-size: 0.78rem;
+  font-weight: 950;
+}
+
+.ffBrand strong {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  font-size: 0.88rem;
+  letter-spacing: -0.025em;
+}
+
+.ffBrand small {
+  overflow: hidden;
+  color: var(--ffa-muted);
+  font-size: 0.68rem;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ffNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.ffNav a,
+.ffTopbar__actions button {
+  min-height: 42px;
+}
+
+.ffNav a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ffa-muted-strong);
+  font-size: 0.76rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.ffTopbar__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Campaign hero
+-------------------------------------------------------------------------- */
+
+.ffHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 0.82fr);
+  gap: clamp(28px, 4.8vw, 60px);
+  align-items: center;
+  padding-top: clamp(42px, 6.4vw, 78px);
+}
+
+.ffHero__story {
+  max-width: 650px;
+}
+
+.ffVerify {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid rgba(18, 128, 92, 0.18);
+  border-radius: var(--ffa-pill);
+  background: rgba(18, 128, 92, 0.10);
+  color: #0f6f51;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.ffKicker {
+  margin: 0 0 10px;
+  color: var(--ffa-muted-strong);
+  font-size: 0.7rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ffHero .ffKicker {
+  margin-top: 16px;
+}
+
+.ffHero h1 {
+  max-width: 9.4ch;
+  margin: 0;
+  color: var(--ffa-ink);
+  font-size: clamp(2.25rem, 5.8vw, 4.55rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.ffHero h1 span {
+  display: block;
+  color: var(--ffa-brand);
+}
+
+.ffHero__story > p:not(.ffKicker) {
+  max-width: 58ch;
+  margin: 18px 0 0;
+  color: var(--ffa-muted-strong);
+  font-size: clamp(0.94rem, 1vw, 1.05rem);
+  line-height: 1.54;
+}
+
+.ffHero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.ffMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.ffMetrics article {
+  min-height: 78px;
+  padding: 14px;
+  border: 1px solid var(--ffa-line);
+  border-radius: var(--ffa-radius-lg);
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: var(--ffa-shadow-sm);
+}
+
+.ffMetrics strong {
+  display: block;
+  color: var(--ffa-ink);
+  font-size: clamp(1rem, 1.6vw, 1.28rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.ffMetrics span {
+  display: block;
+  margin-top: 6px;
+  color: var(--ffa-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.ffProgress {
+  margin-top: 18px;
+}
+
+.ffProgress > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ffa-muted-strong);
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+.ffProgress i {
+  display: block;
+  height: 9px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: var(--ffa-pill);
+  background: rgba(15, 23, 42, 0.09);
+}
+
+.ffProgress i::before {
+  display: block;
+  width: var(--ff-progress, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ffa-brand), #ffb071);
+  content: "";
+}
+
+/* --------------------------------------------------------------------------
+   7. Cinema/media console
+-------------------------------------------------------------------------- */
+
+.ffCinema {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--ffa-radius-2xl);
+  background:
+    radial-gradient(circle at 85% 0%, rgba(255, 106, 31, 0.18), transparent 32%),
+    linear-gradient(145deg, var(--ffa-command-2), var(--ffa-command));
+  box-shadow: var(--ffa-shadow-command);
+  color: #ffffff;
+}
+
+.ffCinema__top {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 0;
+}
+
+.ffCinema__top span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 248, 239, 0.76);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ffCinema__top i {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ffa-pill);
+  background: var(--ffa-brand);
+  box-shadow: 0 0 0 4px rgba(255, 106, 31, 0.18);
+}
+
+.ffCinema__top strong {
+  color: rgba(255, 248, 239, 0.82);
+  font-size: 0.72rem;
+}
+
+.ffCinema__stage {
+  position: relative;
+  min-height: 310px;
+  margin: 14px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0b111a;
+}
+
+.ffCinema__stage img {
+  width: 100%;
+  height: clamp(280px, 34vw, 390px);
+  object-fit: cover;
+}
+
+.ffCinema__stage::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.58)),
+    radial-gradient(circle at 20% 0%, rgba(255, 106, 31, 0.16), transparent 36%);
+  content: "";
+}
+
+.ffCinema__stage figcaption {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+}
+
+.ffCinema__stage figcaption strong {
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.ffCinema__stage figcaption span {
+  color: rgba(255, 248, 239, 0.8);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.ffCinema__pulse {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 14px 14px;
+}
+
+.ffCinema__pulse article {
+  padding: 13px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.07);
+}
+
+.ffCinema__pulse span {
+  display: block;
+  color: rgba(255, 248, 239, 0.68);
+  font-size: 0.66rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ffCinema__pulse strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  line-height: 1.28;
+}
+
+.ffCinema__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0 14px 14px;
+}
+
+.ffCinema__thumbs button {
+  min-height: 78px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.07);
+  color: rgba(255, 248, 239, 0.76);
+  text-align: left;
+}
+
+.ffCinema__thumbs button.is-active {
+  border-color: rgba(255, 106, 31, 0.72);
+  background: rgba(255, 106, 31, 0.14);
+}
+
+.ffCinema__thumbs img {
+  width: 100%;
+  height: 54px;
+  object-fit: cover;
+}
+
+.ffCinema__thumbs span {
+  display: block;
+  padding: 7px 8px 9px;
+  font-size: 0.68rem;
+  font-weight: 850;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------------------------
+   8. Campaign trust, giving, dashboard, story
+-------------------------------------------------------------------------- */
+
+.ffTrustStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ffTrustStrip span {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ffa-line);
+  border-radius: var(--ffa-pill);
+  background: rgba(255,255,255,0.75);
+  color: var(--ffa-muted-strong);
+  font-size: 0.74rem;
+  font-weight: 850;
+  box-shadow: var(--ffa-shadow-xs);
+}
+
+.ffSectionHead {
+  max-width: 640px;
+  margin-bottom: 22px;
+}
+
+.ffSectionHead--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ffSectionHead h2,
+.ffStory h2,
+.ffShare h2,
+.ffFAQ h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.78rem);
+  line-height: 1.02;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+}
+
+.ffSectionHead p:not(.ffKicker),
+.ffStory p,
+.ffShare p {
+  max-width: 62ch;
+  color: var(--ffa-muted-strong);
+  line-height: 1.55;
+}
+
+.ffGiving__grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
+  gap: var(--ffa-gap);
+}
+
+.ffProgressCard,
+.ffImpactCard,
+.ffPulseGrid article,
+.ffSponsorGrid article,
+.ffLedgerGrid article,
+.ffFAQ details {
+  border: 1px solid var(--ffa-line);
+  background: rgba(255,255,255,0.82);
+  box-shadow: var(--ffa-shadow-sm);
+}
+
+.ffProgressCard {
+  border-radius: var(--ffa-radius-xl);
+  padding: var(--ffa-card-pad);
+}
+
+.ffProgressCard > strong {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+}
+
+.ffProgressCard dl {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+.ffProgressCard dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ffa-line-soft);
+}
+
+.ffProgressCard dt {
+  color: var(--ffa-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.ffProgressCard dd {
+  margin: 0;
+  color: var(--ffa-ink);
+  font-weight: 900;
+}
+
+.ffImpactGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ffa-gap);
+}
+
+.ffImpactCard {
+  position: relative;
+  display: grid;
+  min-height: 178px;
+  gap: 8px;
+  align-content: start;
+  border-radius: var(--ffa-radius-xl);
+  padding: 18px;
+}
+
+.ffImpactCard > p {
+  margin: 0;
+  color: var(--ffa-brand);
+  font-size: 1.45rem;
+  font-weight: 950;
+  letter-spacing: -0.055em;
+}
+
+.ffImpactCard strong {
+  font-size: 0.95rem;
+  letter-spacing: -0.025em;
+}
+
+.ffImpactCard > span:not(.ffBadge) {
+  color: var(--ffa-muted-strong);
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+
+.ffBadge {
+  width: fit-content;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 106, 31, 0.18);
+  border-radius: var(--ffa-pill);
+  background: var(--ffa-brand-soft);
+  color: var(--ffa-brand-strong);
+  font-size: 0.66rem;
+  font-weight: 900;
+}
+
+.ffCardHit {
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   9. Dashboard / ledger
+-------------------------------------------------------------------------- */
+
+.ffDashboard {
+  padding: clamp(28px, 5vw, 54px) 0;
+}
+
+.ffPulseGrid,
+.ffLedgerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ffa-gap);
+}
+
+.ffPulseGrid article,
+.ffLedgerGrid article {
+  border-radius: var(--ffa-radius-xl);
+  padding: 18px;
+}
+
+.ffPulseGrid h3,
+.ffLedgerGrid strong {
+  margin: 0;
+  color: var(--ffa-ink);
+  font-size: 0.96rem;
+  letter-spacing: -0.025em;
+}
+
+.ffPulseGrid p:not(.ffKicker),
+.ffLedgerGrid p,
+.ffLedgerGrid span {
+  color: var(--ffa-muted-strong);
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+
+.ffPulseGrid article > strong {
+  display: block;
+  margin-top: 12px;
+  color: var(--ffa-brand-strong);
+  font-size: 0.78rem;
+}
+
+.ffLedgerStatus {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 0 11px;
+  border: 1px solid var(--ffa-line);
+  border-radius: var(--ffa-pill);
+  background: rgba(255,255,255,0.74);
+  color: var(--ffa-muted-strong);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.ffLedgerStatus.is-live {
+  border-color: rgba(18, 128, 92, 0.2);
+  background: rgba(18, 128, 92, 0.1);
+  color: #0f6f51;
+}
+
+.ffLedgerGrid article.is-verified {
+  border-color: rgba(18, 128, 92, 0.2);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.78)),
+    rgba(18, 128, 92, 0.08);
+}
+
+.ffLedgerGrid article b {
+  display: block;
+  margin-top: 12px;
+  color: var(--ffa-brand-strong);
+  font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Story / sponsors / share / FAQ
+-------------------------------------------------------------------------- */
+
+.ffStory,
+.ffShare {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(380px, 0.8fr);
+  gap: var(--ffa-gap);
+  align-items: center;
+}
+
+.ffStoryStack {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ffStoryStack span {
+  display: grid;
+  gap: 3px;
+  padding: 13px 14px;
+  border: 1px solid var(--ffa-line);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.78);
+}
+
+.ffStoryStack strong {
+  color: var(--ffa-ink);
+  font-size: 0.78rem;
+}
+
+.ffSponsors {
+  padding: clamp(18px, 3vw, 26px) 0;
+}
+
+.ffSponsorGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ffa-gap);
+}
+
+.ffSponsorGrid article {
+  display: grid;
+  min-height: 320px;
+  align-content: start;
+  gap: 12px;
+  border-radius: var(--ffa-radius-xl);
+  padding: var(--ffa-card-pad);
+}
+
+.ffSponsorGrid article.is-featured {
+  border-color: rgba(200, 148, 46, 0.28);
+  background:
+    radial-gradient(circle at 85% 0%, rgba(200, 148, 46, 0.16), transparent 28%),
+    rgba(255,255,255,0.84);
+}
+
+.ffSponsorGrid h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  letter-spacing: -0.035em;
+}
+
+.ffSponsorGrid article > strong {
+  color: var(--ffa-sponsor);
+  font-size: 1.65rem;
+  letter-spacing: -0.055em;
+}
+
+.ffSponsorGrid ul {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ffa-muted-strong);
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+
+.ffQR {
+  justify-self: end;
+  width: min(100%, 360px);
+  padding: var(--ffa-card-pad);
+  border: 1px solid var(--ffa-line);
+  border-radius: var(--ffa-radius-2xl);
+  background: rgba(255,255,255,0.82);
+  box-shadow: var(--ffa-shadow-md);
+  text-align: center;
+}
+
+.ffQR__code {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: 188px;
+  height: 188px;
+  margin: 16px auto;
+  padding: 10px;
+  border: 1px solid var(--ffa-line);
+  border-radius: 22px;
+  background: #ffffff;
+}
+
+.ffQR__code i {
+  border-radius: 4px;
+  background: var(--ffa-command);
+}
+
+.ffQR strong {
+  display: block;
+  font-size: 1.08rem;
+}
+
+.ffQR span {
+  display: block;
+  margin-top: 5px;
+  color: var(--ffa-muted);
+  font-size: 0.72rem;
+}
+
+.ffFAQGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.ffFAQ details {
+  border-radius: 18px;
+  padding: 0 16px;
+}
+
+.ffFAQ summary {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ffa-ink);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.ffFAQ details p {
+  margin: 0;
+  padding: 0 0 16px;
+  color: var(--ffa-muted-strong);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   11. Drawer / modal / toast / mobile dock
+-------------------------------------------------------------------------- */
+
+.ffDrawer,
+.ffModal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.ffDrawer[data-state="open"],
+.ffModal[data-state="open"] {
+  pointer-events: auto;
+}
+
+.ffDrawer__shade,
+.ffModal__shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: rgba(15, 23, 42, 0.42);
+  opacity: 0;
+}
+
+.ffDrawer[data-state="open"] .ffDrawer__shade,
+.ffModal[data-state="open"] .ffModal__shade {
+  opacity: 1;
+}
+
+.ffDrawer__panel,
+.ffModal__card {
+  position: absolute;
+  overflow: auto;
+  border: 1px solid var(--ffa-line);
+  background: rgba(255,255,255,0.96);
+  box-shadow: var(--ffa-shadow-lg);
+}
+
+.ffDrawer__panel {
+  right: 14px;
+  bottom: 14px;
+  width: min(460px, calc(100% - 28px));
+  max-height: min(760px, calc(100dvh - 28px));
+  border-radius: 28px;
+  padding: 20px;
+  transform: translateY(18px);
+  opacity: 0;
+}
+
+.ffDrawer[data-state="open"] .ffDrawer__panel {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.ffModal__card {
+  top: 50%;
+  left: 50%;
+  width: min(520px, calc(100% - 28px));
+  max-height: min(760px, calc(100dvh - 28px));
+  border-radius: 28px;
+  padding: 20px;
+  transform: translate(-50%, calc(-50% + 18px));
+  opacity: 0;
+}
+
+.ffModal[data-state="open"] .ffModal__card {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+.ffDrawer__head,
+.ffModal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ffDrawer__head span,
+.ffModal__head span {
+  color: var(--ffa-muted-strong);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ffDrawer__head button,
+.ffModal__head button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--ffa-line);
+  border-radius: var(--ffa-pill);
+  background: #ffffff;
+  color: var(--ffa-ink);
+  font-size: 1.2rem;
+}
+
+.ffGivingForm,
+.ffSponsorForm {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.ffAmountGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ffAmountGrid button {
+  min-height: 70px;
+  border: 1px solid var(--ffa-line);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--ffa-ink);
+  text-align: left;
+}
+
+.ffAmountGrid button.is-active {
+  border-color: rgba(255, 106, 31, 0.42);
+  background: var(--ffa-brand-soft);
+}
+
+.ffAmountGrid strong,
+.ffAmountGrid span {
+  display: block;
+}
+
+.ffAmountGrid strong {
+  font-size: 1rem;
+}
+
+.ffAmountGrid span {
+  margin-top: 4px;
+  color: var(--ffa-muted);
+  font-size: 0.72rem;
+}
+
+.ffField,
+.ffCheck {
+  display: grid;
+  gap: 7px;
+}
+
+.ffField span,
+.ffCheck span {
+  color: var(--ffa-ink-soft);
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+.ffField input,
+.ffField select,
+.ffField textarea {
+  min-height: 46px;
+  width: 100%;
+  border: 1px solid var(--ffa-line);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--ffa-ink);
+  font: inherit;
+  padding: 0 12px;
+}
+
+.ffField textarea {
+  min-height: 94px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.ffCheck {
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+}
+
+.ffCheck input {
+  margin-top: 3px;
+}
+
+.ffCheck small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ffa-muted);
+  font-size: 0.7rem;
+}
+
+.ffGivingSummary,
+.ffSponsorPreview {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--ffa-line);
+  border-radius: 18px;
+  background: var(--ffa-surface-warm);
+}
+
+.ffGivingSummary span,
+.ffGivingSummary small,
+.ffSponsorPreview span {
+  color: var(--ffa-muted);
+  font-size: 0.72rem;
+}
+
+.ffGivingSummary strong,
+.ffSponsorPreview strong {
+  color: var(--ffa-ink);
+  font-size: 1.28rem;
+  letter-spacing: -0.04em;
+}
+
+.ffPaymentError {
+  margin: 0;
+  color: var(--ffa-danger);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ffToast {
+  position: fixed;
+  right: 16px;
+  bottom: 90px;
+  z-index: 120;
+  max-width: min(360px, calc(100% - 32px));
+  padding: 13px 15px;
+  border: 1px solid rgba(18, 128, 92, 0.22);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.96);
+  color: var(--ffa-ink);
+  box-shadow: var(--ffa-shadow-md);
+  font-size: 0.82rem;
+  font-weight: 850;
+}
+
+.ffMobileDock {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--ffa-line);
+  border-radius: 22px;
+  background: rgba(255,255,255,0.92);
+  box-shadow: var(--ffa-shadow-lg);
+  backdrop-filter: blur(18px) saturate(1.08);
+}
+
+.ffMobileDock strong,
+.ffMobileDock span {
+  display: block;
+}
+
+.ffMobileDock strong {
+  color: var(--ffa-ink);
+  font-size: 0.9rem;
+}
+
+.ffMobileDock span {
+  color: var(--ffa-muted);
+  font-size: 0.72rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer
+-------------------------------------------------------------------------- */
+
+.ffFooter {
+  display: grid;
+  gap: 5px;
+  padding: var(--ffa-section-y-tight) 0;
+  color: var(--ffa-muted);
+}
+
+.ffFooter strong {
+  color: var(--ffa-ink);
+}
+
+.ffFooter p {
+  max-width: 680px;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   13. Motion
 -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  :where(a, button) {
-    transition:
-      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  :where(a:hover, button:hover) {
+  .ffBtn:hover,
+  .ffTopbar a:hover,
+  .ffAmountGrid button:hover,
+  .ffCinema__thumbs button:hover {
     transform: translateY(-1px);
   }
 
-  :where(a:active, button:active) {
+  .ffBtn:active,
+  .ffTopbar a:active,
+  .ffAmountGrid button:active,
+  .ffCinema__thumbs button:active {
     transform: translateY(0);
   }
 
-  :where([class*="card" i], [class*="panel" i], article) {
+  .ffDrawer__shade,
+  .ffModal__shade,
+  .ffDrawer__panel,
+  .ffModal__card,
+  .ffBtn,
+  .ffCinema__thumbs button,
+  .ffAmountGrid button {
     transition:
-      transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    :where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article):hover {
-      transform: translateY(-2px);
-    }
+      transform 200ms var(--ffa-ease),
+      opacity 200ms var(--ffa-ease),
+      box-shadow 200ms var(--ffa-ease),
+      border-color 200ms var(--ffa-ease),
+      background-color 200ms var(--ffa-ease);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto;
-    animation-duration: 0.001ms;
-    animation-iteration-count: 1;
-    transition-duration: 0.001ms;
+  .ffPage *,
+  .ffPage *::before,
+  .ffPage *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   V1.6M.1 — Executive Tightening Pass
-   Purpose:
-   - Reduce poster-like headline pressure
-   - Improve mobile fold breathing
-   - Tighten CTA hierarchy
-   - Make cards feel designed, not just styled
-   - Keep white-label and accessibility discipline
+   14. Responsive
 -------------------------------------------------------------------------- */
 
-:root {
-  --ffm1-ink: #100f0d;
-  --ffm1-muted: #62584f;
-  --ffm1-border: rgba(22, 17, 12, 0.12);
-  --ffm1-border-strong: rgba(22, 17, 12, 0.19);
-  --ffm1-orange: #ff6b2c;
-  --ffm1-orange-strong: #ec561c;
-  --ffm1-paper: #fffaf2;
-  --ffm1-shadow: 0 18px 55px rgba(19, 15, 10, 0.11);
-  --ffm1-shadow-soft: 0 10px 34px rgba(19, 15, 10, 0.075);
-}
-
-/* 1. Less poster, more premium SaaS */
-:where(main > section:first-of-type) :where(h1) {
-  max-width: 10.2ch;
-  letter-spacing: -0.058em;
-  line-height: 0.965;
-  font-size: clamp(2.75rem, 6.2vw, 4.95rem);
-  word-break: normal;
-  overflow-wrap: normal;
-  hyphens: manual;
-}
-
-:where(main > section:first-of-type) :where(p) {
-  max-width: 60ch;
-  line-height: 1.5;
-  color: var(--ffm1-muted);
-}
-
-/* 2. Campaign hero: keep sports energy, reduce crowding */
-:where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type h1, [class*="hero" i] h1) {
-  max-width: 9.25ch;
-  letter-spacing: -0.061em;
-  line-height: 0.945;
-}
-
-:where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type p, [class*="hero" i] p) {
-  max-width: 58ch;
-}
-
-/* 3. CTA hierarchy: primary feels obvious, secondary feels calm */
-:where(main > section:first-of-type) :where(a[href], button) {
-  border-radius: 999px;
-  font-weight: 850;
-}
-
-:where(main > section:first-of-type) :where(a[href]:first-of-type, button:first-of-type) {
-  background-color: var(--ffm1-orange);
-  border-color: var(--ffm1-orange);
-  color: #fff;
-  box-shadow: 0 12px 28px rgba(255, 107, 44, 0.22);
-}
-
-:where(main > section:first-of-type) :where(a[href]:not(:first-of-type), button:not(:first-of-type)) {
-  box-shadow: none;
-}
-
-/* 4. Designed card rhythm */
-:where(section) :where([class*="card" i], [class*="panel" i], article) {
-  border-color: var(--ffm1-border);
-}
-
-:where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article) {
-  box-shadow: var(--ffm1-shadow-soft);
-}
-
-:where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article) :where(p) {
-  color: color-mix(in srgb, var(--ffm1-muted) 92%, #000);
-}
-
-/* 5. Section headings: stronger hierarchy, less blocky */
-:where(section:not(:first-of-type)) :where(h2) {
-  max-width: 11.2ch;
-  letter-spacing: -0.055em;
-  line-height: 1.02;
-}
-
-:where(section:not(:first-of-type)) :where(h2 + p) {
-  max-width: 58ch;
-  margin-top: clamp(8px, 1.4vw, 14px);
-}
-
-/* 6. Proof, impact, sponsor cards get tighter product density */
-:where(
-  [class*="impact" i],
-  [class*="proof" i],
-  [class*="sponsor" i],
-  [class*="tier" i],
-  [class*="metric" i],
-  [class*="stat" i],
-  [class*="ledger" i]
-) :where([class*="card" i], [class*="panel" i], article, li) {
-  border-color: var(--ffm1-border);
-}
-
-/* 7. Form / launch intake trust */
-:where(form) :where(input, select, textarea) {
-  min-height: 48px;
-  border-color: var(--ffm1-border-strong);
-}
-
-:where(form) :where(button[type="submit"], button:not([type])) {
-  min-height: 48px;
-  font-weight: 900;
-}
-
-/* 8. Mobile fold precision */
-@media (max-width: 760px) {
-  :where(main > section:first-of-type) {
-    padding-top: clamp(10px, 2.8vw, 18px);
+@media (max-width: 1060px) {
+  .ffTopbar {
+    grid-template-columns: 1fr;
+    border-radius: 28px;
   }
 
-  :where(main > section:first-of-type) :where(h1) {
-    max-width: 8.85ch;
-    font-size: clamp(2.24rem, 9.4vw, 3.34rem);
-    line-height: 0.975;
-    letter-spacing: -0.058em;
+  .ffNav {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 2px;
   }
 
-  :where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type h1, [class*="hero" i] h1) {
-    max-width: 8.2ch;
-    font-size: clamp(2.2rem, 9vw, 3.25rem);
-    line-height: 0.955;
+  .ffTopbar__actions {
+    justify-content: stretch;
   }
 
-  :where(main > section:first-of-type) :where(p) {
-    max-width: 33ch;
-    line-height: 1.48;
+  .ffTopbar__actions > * {
+    flex: 1 1 0;
   }
 
-  :where(main > section:first-of-type) :where(a[href], button) {
-    min-height: 48px;
+  .ffHero,
+  .ffStory,
+  .ffShare,
+  .ffGiving__grid {
+    grid-template-columns: 1fr;
   }
 
-  :where(section:not(:first-of-type)) :where(h2) {
-    max-width: 10.4ch;
-    font-size: clamp(1.84rem, 7.8vw, 2.72rem);
-    line-height: 1.03;
+  .ffHero__story {
+    max-width: none;
   }
 
-  :where(section:not(:first-of-type)) :where(h2 + p) {
+  .ffHero h1 {
+    max-width: 10.6ch;
+    font-size: clamp(2.1rem, 7vw, 3.45rem);
+  }
+
+  .ffMetrics,
+  .ffTrustStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffImpactGrid,
+  .ffPulseGrid,
+  .ffSponsorGrid,
+  .ffLedgerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffQR {
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --ffa-shell: min(100% - 22px, 1180px);
+    --ffa-shell-wide: min(100% - 22px, 1320px);
+  }
+
+  .ffPage {
+    padding-bottom: 92px;
+  }
+
+  .ffTopbar {
+    width: min(100% - 18px, 1240px);
+    margin-top: 9px;
+    padding: 10px;
+    border-radius: 24px;
+  }
+
+  .ffNav {
+    gap: 14px;
+  }
+
+  .ffNav a {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .ffTopbar__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ffHero {
+    padding-top: 30px;
+  }
+
+  .ffHero h1 {
+    max-width: 9.25ch;
+    font-size: clamp(1.92rem, 9.2vw, 2.82rem);
+    line-height: 0.99;
+    letter-spacing: -0.052em;
+  }
+
+  .ffHero__story > p:not(.ffKicker) {
     max-width: 34ch;
+    font-size: 0.88rem;
   }
 
-  :where(section) :where([class*="card" i], [class*="panel" i], article) {
-    border-radius: clamp(18px, 5.2vw, 26px);
+  .ffHero__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .ffMetrics,
+  .ffTrustStrip,
+  .ffImpactGrid,
+  .ffPulseGrid,
+  .ffSponsorGrid,
+  .ffLedgerGrid,
+  .ffCinema__pulse,
+  .ffCinema__thumbs {
+    grid-template-columns: 1fr;
+  }
+
+  .ffCinema__stage {
+    min-height: 240px;
+    margin: 10px;
+    border-radius: 20px;
+  }
+
+  .ffCinema__stage img {
+    height: 260px;
+  }
+
+  .ffSectionHead h2,
+  .ffStory h2,
+  .ffShare h2,
+  .ffFAQ h2 {
+    max-width: 10.8ch;
+    font-size: clamp(1.55rem, 8vw, 2.28rem);
+  }
+
+  .ffDrawer__panel {
+    right: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 24px;
+    padding: 16px;
+  }
+
+  .ffModal__card {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 24px;
+    padding: 16px;
+  }
+
+  .ffMobileDock {
+    display: flex;
   }
 }
 
-@media (max-width: 430px) {
-  :where(main > section:first-of-type) :where(h1) {
-    max-width: 8.65ch;
-    font-size: clamp(2.12rem, 8.8vw, 3.12rem);
-  }
-
-  :where([class*="campaign" i], [data-campaign]) :where(main > section:first-of-type h1, [class*="hero" i] h1) {
-    max-width: 8.05ch;
-    font-size: clamp(2.1rem, 8.7vw, 3.1rem);
-  }
-
-  :where(main > section:first-of-type) :where(p) {
-    max-width: 32ch;
-  }
-}
-
-/* 9. Hover polish stays quiet */
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  :where(section:not(:first-of-type)) :where([class*="card" i], [class*="panel" i], article):hover {
-    transform: translateY(-1.5px);
-    border-color: color-mix(in srgb, var(--ffm1-orange) 24%, var(--ffm1-border));
-  }
-}
+/* End FutureFunded Atlas V1.7 — Shared Component Authority */
