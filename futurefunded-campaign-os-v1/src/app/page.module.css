@@ -1,4 +1,4 @@
-/* FutureFunded homepage authority — Atlas V1.5 Clean Authority
+/* FutureFunded homepage authority — Atlas V1.6 Clean Authority
    Scope: src/app/page.module.css only.
    Product category: Community fundraising infrastructure.
    Primary public product: Premium crowdfunding campaign pages.
@@ -16,7 +16,7 @@
    FF_ATLAS_GATE_MOBILE_FIRST
    FF_ATLAS_GATE_REDUCED_MOTION
    FF_ATLAS_GATE_NO_HORIZONTAL_OVERFLOW
-   FF_ATLAS_GATE_CLEAN_AUTHORITY_V15
+   FF_ATLAS_GATE_CLEAN_AUTHORITY_V16
 */
 
 .page {
@@ -2089,43 +2089,48 @@
 }
 
 
-/* FutureFunded homepage authority — Atlas V1.5 clean calibration
-   Purpose: consolidated flagship rhythm, calmer hero type, mobile compression, and enterprise SaaS polish.
-   This block intentionally replaces the prior V1.1–V1.5 patch stack. */
+/* FutureFunded homepage authority — Atlas V1.6 hierarchy + rhythm hardening
+   Purpose: tighter enterprise hierarchy, calmer hero, stronger section rhythm, better mobile compression.
+   This block intentionally replaces the V1.5 clean calibration block. */
 
 /* Canvas refinement */
 .page {
+  --ff-shell: min(100% - 48px, 1168px);
+  --ff-shell-wide: min(100% - 48px, 1240px);
+
   background:
-    radial-gradient(circle at 13% 4%, rgba(255, 106, 31, 0.085), transparent 27rem),
-    radial-gradient(circle at 88% 0%, rgba(15, 42, 68, 0.105), transparent 30rem),
-    radial-gradient(circle at 54% 35%, rgba(255, 255, 255, 0.96), transparent 34rem),
-    linear-gradient(180deg, #f7f9fc 0%, #f2f6fa 43%, #edf3f8 100%);
+    radial-gradient(circle at 12% 2%, rgba(255, 106, 31, 0.07), transparent 25rem),
+    radial-gradient(circle at 88% 0%, rgba(15, 42, 68, 0.095), transparent 29rem),
+    radial-gradient(circle at 54% 32%, rgba(255, 255, 255, 0.94), transparent 33rem),
+    linear-gradient(180deg, #f8fafc 0%, #f3f7fb 46%, #edf3f8 100%);
 }
 
 .page::before {
-  opacity: 0.32;
+  opacity: 0.24;
+  background-size: 56px 56px;
 }
 
 /* Header / app shell */
 .header {
-  grid-template-columns: minmax(176px, 0.72fr) auto minmax(188px, 0.72fr);
-  min-height: 70px;
-  padding-top: 13px;
-  padding-bottom: 13px;
-  border-bottom-color: rgba(15, 23, 42, 0.065);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045);
+  grid-template-columns: minmax(148px, 0.58fr) auto minmax(170px, 0.58fr);
+  min-height: 66px;
+  gap: 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom-color: rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
 }
 
 .brand {
-  max-width: min(34vw, 310px);
+  max-width: 178px;
   overflow: hidden;
-  gap: 11px;
+  gap: 9px;
 }
 
 .brandMark {
-  width: 34px;
-  height: 34px;
-  box-shadow: 0 10px 22px rgba(15, 42, 68, 0.18);
+  width: 31px;
+  height: 31px;
+  box-shadow: 0 9px 20px rgba(15, 42, 68, 0.16);
 }
 
 .brandText {
@@ -2133,29 +2138,26 @@
 }
 
 .brandText strong {
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   white-space: nowrap;
 }
 
 .brandText span {
-  max-width: 188px;
-  color: color-mix(in srgb, var(--ff-muted-strong) 88%, var(--ff-ink) 12%);
-  font-size: 0.75rem;
-  white-space: nowrap;
+  display: none;
 }
 
 .nav {
-  gap: clamp(18px, 2.35vw, 34px);
+  gap: clamp(16px, 2.15vw, 31px);
 }
 
 .nav,
 .headerActions {
-  font-size: 0.79rem;
+  font-size: 0.75rem;
 }
 
 .nav a,
 .headerActions > a:not(.headerCta) {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .nav a:hover,
@@ -2165,70 +2167,78 @@
 }
 
 .headerActions {
-  gap: 10px;
+  gap: 9px;
 }
 
 .headerCta {
-  padding-inline: 16px;
+  min-height: 40px;
+  padding-inline: 15px;
 }
 
-/* Hero: calmer enterprise SaaS scale */
+/* Hero: enterprise SaaS scale, not poster scale */
 .hero {
-  grid-template-columns: minmax(0, 1fr) minmax(410px, 0.86fr);
-  max-width: 1180px;
-  gap: clamp(34px, 5vw, 68px);
-  padding-top: clamp(52px, 7.5vw, 88px);
-  padding-bottom: clamp(34px, 5.4vw, 62px);
+  grid-template-columns: minmax(0, 1fr) minmax(392px, 0.82fr);
+  max-width: 1168px;
+  gap: clamp(32px, 4.8vw, 62px);
+  padding-top: clamp(46px, 6.6vw, 76px);
+  padding-bottom: clamp(28px, 4.6vw, 50px);
+}
+
+.heroCopy {
+  max-width: 640px;
 }
 
 .hero h1 {
-  max-width: 650px;
-  font-size: clamp(2.14rem, 3.62vw, 3.34rem);
-  line-height: 1.035;
-  letter-spacing: -0.052em;
+  max-width: 600px;
+  font-size: clamp(2rem, 3.25vw, 3.02rem);
+  line-height: 1.055;
+  letter-spacing: -0.047em;
   text-wrap: balance;
 }
 
 .heroLead {
-  max-width: 575px;
-  margin-top: 16px;
-  color: color-mix(in srgb, var(--ff-muted-strong) 86%, var(--ff-ink) 14%);
-  font-size: clamp(0.88rem, 0.84rem + 0.14vw, 0.96rem);
-  line-height: 1.52;
-  letter-spacing: -0.014em;
+  max-width: 545px;
+  margin-top: 14px;
+  color: color-mix(in srgb, var(--ff-muted-strong) 88%, var(--ff-ink) 12%);
+  font-size: clamp(0.84rem, 0.81rem + 0.12vw, 0.92rem);
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
 }
 
 .eyebrow {
-  margin-bottom: 13px;
-  font-size: clamp(0.66rem, 0.63rem + 0.08vw, 0.72rem);
-  letter-spacing: 0.13em;
+  margin-bottom: 12px;
+  font-size: clamp(0.62rem, 0.6rem + 0.06vw, 0.68rem);
+  letter-spacing: 0.12em;
 }
 
 .eyebrow,
 .sectionKicker,
 .darkKicker {
-  letter-spacing: 0.145em;
+  letter-spacing: 0.13em;
 }
 
 .heroActions {
-  gap: 10px;
-  margin-top: 22px;
+  gap: 9px;
+  margin-top: 20px;
 }
 
 .heroActions .primaryCta,
 .heroActions .secondaryCta,
 .heroActions .textCta {
-  min-height: 46px;
+  min-height: 43px;
+  padding-inline: 17px;
+  font-size: 0.78rem;
 }
 
-/* Trust rail */
+/* Trust rail: compact metadata, not a second CTA row */
 .trustStrip {
   display: flex;
   width: max-content;
   max-width: 100%;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 6px;
-  margin-top: 13px;
+  margin-top: 11px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -2238,18 +2248,18 @@
 
 .trustStrip span {
   display: inline-flex;
-  min-height: 31px;
+  min-height: 29px;
   align-items: center;
-  gap: 8px;
-  padding: 0 10px;
-  border: 1px solid rgba(15, 23, 42, 0.085);
+  gap: 7px;
+  padding: 0 9px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: var(--ff-radius-pill);
-  background: rgba(255, 255, 255, 0.78);
-  color: color-mix(in srgb, var(--ff-ink-soft) 86%, var(--ff-muted) 14%);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.045);
-  font-size: 0.71rem;
+  background: rgba(255, 255, 255, 0.76);
+  color: color-mix(in srgb, var(--ff-ink-soft) 84%, var(--ff-muted) 16%);
+  box-shadow: 0 7px 16px rgba(15, 23, 42, 0.038);
+  font-size: 0.68rem;
   font-weight: 820;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.006em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -2257,15 +2267,15 @@
 .trustStrip span::before,
 .trustStrip span + span::before {
   content: "";
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
   flex: 0 0 auto;
   border: 1.5px solid transparent;
   border-radius: var(--ff-radius-pill);
   background:
     linear-gradient(#fff, #fff) padding-box,
     linear-gradient(135deg, var(--ff-brand), #ffbd78) border-box;
-  box-shadow: inset 0 0 0 2.5px rgba(255, 106, 31, 0.08);
+  box-shadow: inset 0 0 0 2px rgba(255, 106, 31, 0.08);
 }
 
 /* Buttons */
@@ -2273,7 +2283,7 @@
 .headerCta,
 .intakeCard button {
   box-shadow:
-    0 14px 30px rgba(255, 106, 31, 0.24),
+    0 12px 26px rgba(255, 106, 31, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
@@ -2281,7 +2291,7 @@
 .textCta,
 .tierCard a {
   box-shadow:
-    0 9px 20px rgba(15, 23, 42, 0.055),
+    0 8px 18px rgba(15, 23, 42, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
@@ -2292,69 +2302,122 @@
 .walkthrough,
 .finalCta {
   background:
-    radial-gradient(circle at 94% 0%, rgba(255, 106, 31, 0.17), transparent 34%),
-    radial-gradient(circle at 8% 100%, rgba(96, 125, 159, 0.12), transparent 36%),
+    radial-gradient(circle at 94% 0%, rgba(255, 106, 31, 0.15), transparent 33%),
+    radial-gradient(circle at 8% 100%, rgba(96, 125, 159, 0.11), transparent 36%),
     linear-gradient(145deg, #172232 0%, #101722 68%, #0b111a 100%);
 }
 
 .commandCenter {
-  min-height: 374px;
-  border-radius: 26px;
+  min-height: 350px;
+  border-radius: 24px;
+  padding: clamp(22px, 2.7vw, 30px);
 }
 
 .commandHeader {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-}
-
-.commandCenter h2 {
-  max-width: 500px;
-  font-size: clamp(1.24rem, 1.72vw, 1.62rem);
-  line-height: 1.08;
-  letter-spacing: -0.044em;
-}
-
-.readiness div {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   letter-spacing: 0.13em;
 }
 
+.commandHeader strong {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+.commandCenter h2 {
+  max-width: 470px;
+  margin-top: 14px;
+  font-size: clamp(1.14rem, 1.55vw, 1.46rem);
+  line-height: 1.1;
+  letter-spacing: -0.038em;
+}
+
+.readiness {
+  margin: 22px 0 15px;
+}
+
+.readiness div {
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+}
+
+.readiness i,
+.previewProgress {
+  height: 7px;
+}
+
+.commandTabs {
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.commandTabs span {
+  min-height: 33px;
+  font-size: 0.64rem;
+}
+
+.commandGrid {
+  gap: 8px;
+}
+
 .commandGrid div {
-  min-height: 84px;
-  padding: 14px;
-  border-radius: 16px;
+  min-height: 76px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 2px 10px;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.commandGrid em {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+
+.commandGrid svg {
+  width: 16px;
+  height: 16px;
+}
+
+.commandGrid strong {
+  font-size: 0.78rem;
+}
+
+.commandGrid span {
+  font-size: 0.7rem;
+  line-height: 1.28;
 }
 
 .architectureLead h2,
 .walkthrough h2,
 .finalCta h2 {
-  letter-spacing: -0.058em;
-  line-height: 1.04;
+  letter-spacing: -0.052em;
+  line-height: 1.055;
 }
 
 .architectureLead h2 {
-  font-size: clamp(1.38rem, 2.14vw, 1.92rem);
+  font-size: clamp(1.28rem, 1.92vw, 1.74rem);
 }
 
 .walkthrough h2 {
-  font-size: clamp(1.34rem, 2.24vw, 1.94rem);
+  font-size: clamp(1.24rem, 2vw, 1.76rem);
 }
 
 .finalCta h2 {
-  font-size: clamp(1.44rem, 2.74vw, 2.08rem);
+  font-size: clamp(1.34rem, 2.38vw, 1.92rem);
 }
 
 .architectureList span {
-  min-height: 48px;
+  min-height: 45px;
   border-color: rgba(255, 255, 255, 0.105);
-  background: rgba(255, 255, 255, 0.065);
+  background: rgba(255, 255, 255, 0.062);
+  font-size: 0.74rem;
 }
 
-/* Cards and sections */
+/* Cards and section rhythm */
 .outcomeGrid {
-  gap: 16px;
-  padding-top: 12px;
-  padding-bottom: clamp(44px, 6.4vw, 70px);
+  gap: 15px;
+  padding-top: 8px;
+  padding-bottom: clamp(38px, 5.6vw, 60px);
 }
 
 .outcomeCard,
@@ -2363,26 +2426,34 @@
 .intakeCard,
 .proofBand article,
 .faq details {
-  border-color: rgba(15, 23, 42, 0.088);
+  border-color: rgba(15, 23, 42, 0.086);
   box-shadow:
-    0 12px 30px rgba(15, 23, 42, 0.055),
+    0 11px 26px rgba(15, 23, 42, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 
 .outcomeCard {
-  min-height: 164px;
+  min-height: 150px;
+  padding: 19px 18px 18px;
 }
 
 .outcomeCard:hover,
 .architectureGrid article:hover,
 .tierCard:hover,
 .liveSurface:hover {
-  border-color: rgba(255, 106, 31, 0.25);
-  box-shadow: var(--ff-shadow-md);
+  border-color: rgba(255, 106, 31, 0.22);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.085);
   transform: translateY(-2px);
 }
 
+.outcomeBadge {
+  font-size: 0.68rem;
+}
+
 .outcomeBadge b {
+  width: 24px;
+  height: 24px;
+  font-size: 0.6rem;
   background:
     radial-gradient(circle at 30% 20%, rgba(255,255,255,0.2), transparent 38%),
     linear-gradient(145deg, var(--ff-prestige), #07111f);
@@ -2393,9 +2464,16 @@
   color: color-mix(in srgb, var(--ff-prestige) 82%, var(--ff-brand) 18%);
 }
 
-.outcomeCard h2,
-.architectureGrid h3 {
-  letter-spacing: -0.034em;
+.outcomeCard h2 {
+  margin-top: 18px;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+}
+
+.outcomeCard p {
+  font-size: 0.76rem;
+  line-height: 1.42;
 }
 
 .outcomeCard p,
@@ -2406,8 +2484,21 @@
 }
 
 .why {
-  padding-top: 8px;
-  padding-bottom: clamp(32px, 5vw, 52px);
+  padding-top: 6px;
+  padding-bottom: clamp(28px, 4.4vw, 44px);
+}
+
+.why h2 {
+  max-width: 620px;
+  font-size: clamp(1.45rem, 2.7vw, 2.32rem);
+  letter-spacing: -0.058em;
+  line-height: 1.04;
+}
+
+.why p:not(.sectionKicker) {
+  max-width: 560px;
+  margin-top: 12px;
+  font-size: 0.88rem;
 }
 
 .architecture,
@@ -2417,131 +2508,285 @@
 .launchSystem,
 .proofBand,
 .faq {
-  margin-bottom: 32px;
+  margin-bottom: 28px;
+}
+
+.architecture {
+  gap: 20px;
+}
+
+.architectureLead {
+  min-height: 300px;
+  padding: 22px;
+}
+
+.architectureGrid {
+  gap: 15px;
 }
 
 .architectureGrid article {
-  min-height: 176px;
+  min-height: 160px;
+  padding: 21px 19px;
 }
 
 .architectureGrid h3 {
-  margin-top: 21px;
+  margin-top: 18px;
+  font-size: 0.86rem;
+  line-height: 1.24;
+  letter-spacing: -0.026em;
+}
+
+.architectureGrid p {
+  font-size: 0.75rem;
+  line-height: 1.42;
 }
 
 /* Live surface */
 .liveSurface {
-  padding: 16px;
+  gap: 18px;
+  padding: 14px;
+}
+
+.previewCopy {
+  padding: 16px 6px 16px 10px;
+}
+
+.previewCopy h2 {
+  max-width: 390px;
+  font-size: clamp(1.38rem, 2.55vw, 2rem);
+  line-height: 1.04;
+  letter-spacing: -0.058em;
+}
+
+.previewCopy p:not(.sectionKicker) {
+  max-width: 390px;
+  margin: 11px 0 16px;
+  font-size: 0.82rem;
 }
 
 .previewFrame {
+  min-height: 218px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 22px;
+  border-radius: 20px;
+}
+
+.pulseCard {
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.pulseCard > span {
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
 }
 
 .pulseCard strong {
-  font-size: 1rem;
+  font-size: 0.9rem;
 }
 
 .pulseCard p {
+  font-size: 0.72rem;
   color: rgba(255, 248, 240, 0.78);
 }
 
 .pulseStats {
-  gap: 12px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
 .pulseStats span {
   padding-right: 4px;
+  font-size: 0.68rem;
+}
+
+.pulseStats b {
+  font-size: 0.88rem;
+}
+
+.previewProgress {
+  margin-top: 18px;
 }
 
 .previewMedia {
+  min-height: 218px;
   border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Workflow */
+.workflow {
+  padding: clamp(24px, 3.5vw, 32px);
+}
+
+.workflow h2 {
+  max-width: 620px;
+  margin-bottom: 22px;
+  font-size: clamp(1.25rem, 2.1vw, 1.68rem);
+}
+
+.workflowGrid {
+  gap: 12px;
+}
+
+.workflowGrid article {
+  min-height: 132px;
+  padding: 17px;
+}
+
+.workflowGrid h3 {
+  margin-top: 14px;
+  font-size: 0.86rem;
+}
+
+.workflowGrid p {
+  font-size: 0.7rem;
+}
+
 /* Sponsor and product surfaces */
+.sponsors {
+  gap: 22px;
+}
+
 .sponsorIntro h2 {
-  max-width: 500px;
+  max-width: 460px;
+  font-size: clamp(1.55rem, 2.9vw, 2.28rem);
+  line-height: 1.02;
+  letter-spacing: -0.058em;
+}
+
+.sponsorIntro p:not(.sectionKicker) {
+  max-width: 400px;
+  font-size: 0.84rem;
+}
+
+.tierGrid {
+  gap: 12px;
 }
 
 .tierCard {
-  min-height: 248px;
+  min-height: 228px;
+  padding: 21px 19px 18px;
 }
 
 .tierCard > span {
   color: color-mix(in srgb, var(--ff-sponsor) 82%, #5c3906 18%);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
 }
 
 .tierCard > strong {
-  font-size: 1.18rem;
+  font-size: 1.08rem;
 }
 
 .tierCard h3 {
-  min-height: 54px;
+  min-height: 48px;
+  font-size: 0.8rem;
+}
+
+.tierCard ul {
+  min-height: 68px;
+  font-size: 0.72rem;
 }
 
 .tierCard a {
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  min-height: 39px;
+  font-size: 0.74rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.055);
 }
 
 .architecture + .architecture {
-  padding-top: 4px;
+  padding-top: 0;
 }
 
 .architecture + .architecture .architectureLead h2 {
-  font-size: clamp(1.34rem, 2.05vw, 1.86rem);
+  font-size: clamp(1.22rem, 1.82vw, 1.62rem);
 }
 
 /* Intake */
+.launchSystem {
+  gap: 22px;
+}
+
+.walkthrough {
+  min-height: 372px;
+}
+
+.walkthrough > span,
+.finalCta > div > span {
+  max-width: 450px;
+  margin-top: 12px;
+  font-size: 0.82rem;
+}
+
 .intakeCard {
+  padding: 21px;
   background:
     linear-gradient(180deg, rgba(255,255,255,0.99), rgba(255,255,255,0.9));
+}
+
+.intakeCard h2 {
+  font-size: 1.12rem;
+}
+
+.intakeCard label {
+  font-size: 0.7rem;
 }
 
 .intakeCard input,
 .intakeCard select,
 .intakeCard textarea {
+  min-height: 42px;
   border-color: rgba(15, 23, 42, 0.115);
   background:
     linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.88));
-}
-
-.intakeCard button {
-  min-height: 50px;
-  font-size: 0.86rem;
-}
-
-/* Proof / FAQ / footer */
-.proofBand article {
-  min-height: 82px;
-}
-
-.proofBand strong {
-  font-size: 0.94rem;
-}
-
-.proofBand span {
   font-size: 0.78rem;
 }
 
+.intakeCard textarea {
+  min-height: 78px;
+}
+
+.intakeCard button {
+  min-height: 47px;
+  font-size: 0.8rem;
+}
+
+/* Proof / FAQ / final / footer */
+.proofBand {
+  gap: 12px;
+}
+
+.proofBand article {
+  min-height: 74px;
+  padding: 16px 18px;
+}
+
+.proofBand strong {
+  font-size: 0.86rem;
+}
+
+.proofBand span {
+  font-size: 0.72rem;
+}
+
 .faq {
-  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(250px, 0.68fr) minmax(0, 1.32fr);
   grid-template-areas:
     "kicker questions"
     "title questions";
   align-items: start;
-  gap: 28px;
-  padding-top: 4px;
+  gap: 24px;
+  padding-top: 2px;
 }
 
 .faq > .sectionKicker {
   grid-area: kicker;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .faq h2 {
   grid-area: title;
-  max-width: 500px;
-  letter-spacing: -0.058em;
+  max-width: 455px;
+  font-size: clamp(1.25rem, 2.15vw, 1.72rem);
+  letter-spacing: -0.05em;
 }
 
 .faq > div {
@@ -2550,41 +2795,43 @@
 }
 
 .faq details {
-  min-height: 58px;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.055);
+  min-height: 52px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
 }
 
 .faq summary {
-  min-height: 54px;
+  min-height: 50px;
   color: var(--ff-ink);
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   line-height: 1.18;
 }
 
 .faq details p {
-  font-size: 0.81rem;
+  font-size: 0.74rem;
 }
 
 .finalCta {
-  min-height: 210px;
+  min-height: 188px;
+  padding: clamp(24px, 3.5vw, 32px);
 }
 
 .finalCta h2 {
-  max-width: 680px;
+  max-width: 620px;
 }
 
 .finalCta > div:last-child {
-  min-width: 260px;
+  min-width: 250px;
 }
 
 .footer {
   align-items: flex-start;
   border-top: 1px solid var(--ff-line-soft);
-  padding-top: 24px;
-  padding-bottom: 38px;
+  padding-top: 22px;
+  padding-bottom: 34px;
 }
 
 .footer > span {
+  max-width: 540px;
   color: color-mix(in srgb, var(--ff-muted-strong) 88%, var(--ff-ink) 12%);
 }
 
@@ -2594,16 +2841,12 @@
 
 /* Desktop compression guard */
 @media (max-width: 1320px) {
-  .brandText span {
-    display: none;
-  }
-
   .brand {
-    max-width: 190px;
+    max-width: 170px;
   }
 
   .header {
-    grid-template-columns: minmax(150px, 0.62fr) auto minmax(172px, 0.62fr);
+    grid-template-columns: minmax(136px, 0.56fr) auto minmax(162px, 0.56fr);
   }
 }
 
@@ -2616,25 +2859,25 @@
   .architectureGrid article:nth-child(1),
   .architectureGrid article:nth-child(2),
   .architectureGrid article:nth-child(3) {
-    min-height: 190px;
+    min-height: 176px;
   }
 
   .architectureGrid article:nth-child(4),
   .architectureGrid article:nth-child(5),
   .architectureGrid article:nth-child(6) {
-    min-height: 180px;
+    min-height: 166px;
   }
 }
 
 /* Tablet */
 @media (max-width: 1120px) {
-  .brandText span {
-    display: inline;
-    max-width: 280px;
-  }
-
   .brand {
     max-width: none;
+  }
+
+  .brandText span {
+    display: inline;
+    max-width: 270px;
   }
 
   .hero {
@@ -2642,42 +2885,45 @@
   }
 
   .hero h1 {
-    max-width: 690px;
-    font-size: clamp(2.08rem, 6.4vw, 3.18rem);
+    max-width: 640px;
+    font-size: clamp(1.95rem, 5.6vw, 2.82rem);
   }
 
   .heroLead {
-    max-width: 620px;
+    max-width: 590px;
   }
 
   .trustStrip {
-    width: min(100%, 760px);
-    flex-wrap: wrap;
+    width: min(100%, 700px);
   }
 
   .commandCenter {
-    max-width: 760px;
+    max-width: 730px;
   }
 
   .architectureLead h2,
   .walkthrough h2 {
-    max-width: 640px;
+    max-width: 610px;
   }
 }
 
 /* Mobile */
 @media (max-width: 820px) {
   .page {
+    --ff-shell: min(100% - 28px, 1180px);
+    --ff-shell-wide: min(100% - 28px, 1280px);
+
     background:
-      radial-gradient(circle at 15% 0%, rgba(255, 106, 31, 0.075), transparent 19rem),
-      radial-gradient(circle at 90% 0%, rgba(15, 42, 68, 0.095), transparent 22rem),
-      linear-gradient(180deg, #f7f9fc 0%, #f1f6fa 52%, #edf3f8 100%);
+      radial-gradient(circle at 15% 0%, rgba(255, 106, 31, 0.065), transparent 18rem),
+      radial-gradient(circle at 90% 0%, rgba(15, 42, 68, 0.085), transparent 21rem),
+      linear-gradient(180deg, #f8fafc 0%, #f2f7fb 52%, #edf3f8 100%);
   }
 
   .header {
     grid-template-columns: 1fr;
-    gap: 10px;
-    padding-inline: 14px;
+    min-height: auto;
+    gap: 9px;
+    padding: 11px 14px;
     border-bottom-color: rgba(15, 23, 42, 0.06);
   }
 
@@ -2687,17 +2933,17 @@
   }
 
   .brandMark {
-    width: 32px;
-    height: 32px;
+    width: 31px;
+    height: 31px;
   }
 
   .brandText strong {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
 
   .brandText span {
     display: inline;
-    max-width: 310px;
+    max-width: 300px;
   }
 
   .headerActions {
@@ -2706,60 +2952,62 @@
   }
 
   .hero {
-    gap: 18px;
-    padding-top: 30px;
-    padding-bottom: 20px;
+    gap: 16px;
+    padding-top: 26px;
+    padding-bottom: 18px;
   }
 
   .hero h1 {
-    max-width: 620px;
-    font-size: clamp(1.86rem, 8.85vw, 2.72rem);
-    line-height: 1.05;
-    letter-spacing: -0.046em;
+    max-width: 560px;
+    font-size: clamp(1.68rem, 7.9vw, 2.36rem);
+    line-height: 1.07;
+    letter-spacing: -0.038em;
   }
 
   .heroLead {
-    margin-top: 14px;
-    font-size: 0.86rem;
+    max-width: 540px;
+    margin-top: 12px;
+    font-size: 0.8rem;
     line-height: 1.48;
   }
 
   .heroActions {
-    margin-top: 20px;
+    grid-template-columns: 1fr;
+    margin-top: 18px;
   }
 
   .heroActions .primaryCta,
   .heroActions .secondaryCta,
   .heroActions .textCta {
-    min-height: 48px;
+    min-height: 45px;
   }
 
   .trustStrip {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 7px;
-    margin-top: 12px;
+    gap: 6px;
+    margin-top: 10px;
   }
 
   .trustStrip span {
     width: 100%;
-    min-height: 38px;
+    min-height: 35px;
     justify-content: flex-start;
     white-space: normal;
-    font-size: 0.73rem;
+    font-size: 0.69rem;
   }
 
   .commandCenter {
     min-height: 0;
-    border-radius: 22px;
+    border-radius: 21px;
   }
 
   .commandCenter h2 {
-    font-size: clamp(1.18rem, 5.3vw, 1.52rem);
+    font-size: clamp(1.08rem, 4.8vw, 1.38rem);
   }
 
   .commandGrid div {
-    min-height: 78px;
+    min-height: 72px;
   }
 
   .outcomeCard,
@@ -2772,7 +3020,7 @@
   .workflow,
   .walkthrough,
   .finalCta {
-    box-shadow: 0 20px 58px rgba(8, 13, 23, 0.22);
+    box-shadow: 0 18px 52px rgba(8, 13, 23, 0.2);
   }
 
   .architectureLead h2,
@@ -2781,17 +3029,22 @@
     line-height: 1.06;
   }
 
+  .previewFrame {
+    min-height: 0;
+  }
+
   .previewMedia {
+    min-height: 174px;
     border-left: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .proofBand {
-    gap: 9px;
+    gap: 8px;
   }
 
   .proofBand article {
-    min-height: 72px;
+    min-height: 66px;
   }
 
   .faq {
@@ -2813,18 +3066,23 @@
 
 /* Narrow mobile */
 @media (max-width: 520px) {
+  .page {
+    --ff-shell: min(100% - 20px, 1180px);
+    --ff-shell-wide: min(100% - 20px, 1280px);
+  }
+
   .header {
-    padding-top: 11px;
-    padding-bottom: 11px;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
   .brandText strong {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
   }
 
   .brandText span {
-    max-width: 230px;
-    font-size: 0.72rem;
+    max-width: 225px;
+    font-size: 0.7rem;
   }
 
   .headerActions {
@@ -2832,21 +3090,21 @@
   }
 
   .hero {
-    padding-top: 24px;
+    padding-top: 22px;
   }
 
   .hero h1 {
-    font-size: clamp(1.72rem, 9.2vw, 2.36rem);
-    line-height: 1.055;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.58rem, 8.3vw, 2.08rem);
+    line-height: 1.075;
+    letter-spacing: -0.034em;
   }
 
   .heroLead {
-    font-size: 0.84rem;
+    font-size: 0.78rem;
   }
 
   .eyebrow {
-    font-size: 0.63rem;
+    font-size: 0.6rem;
   }
 
   .commandHeader,
@@ -2858,14 +3116,14 @@
   .eyebrow,
   .sectionKicker,
   .darkKicker {
-    letter-spacing: 0.12em;
+    letter-spacing: 0.105em;
   }
 
   .outcomeCard,
   .architectureGrid article,
   .tierCard,
   .intakeCard {
-    border-radius: 17px;
+    border-radius: 16px;
   }
 
   .architectureLead,
@@ -2873,32 +3131,32 @@
   .walkthrough,
   .finalCta,
   .liveSurface {
-    border-radius: 20px;
+    border-radius: 19px;
   }
 
   .pulseStats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 7px;
   }
 
   .pulseStats span {
-    font-size: 0.69rem;
+    font-size: 0.64rem;
   }
 
   .pulseStats b {
-    font-size: 0.86rem;
+    font-size: 0.8rem;
   }
 
   .faq {
-    gap: 12px;
+    gap: 11px;
   }
 
   .footer {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
   }
 }
 
-/* End FutureFunded homepage authority — Atlas V1.5 clean calibration */
+/* End FutureFunded homepage authority — Atlas V1.6 hierarchy + rhythm hardening */
 
 @supports not (overflow: clip) {
   .page {
