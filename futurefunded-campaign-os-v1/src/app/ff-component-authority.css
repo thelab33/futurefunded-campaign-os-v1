@@ -1,315 +1,532 @@
-/* FutureFunded Atlas V1.6 — Campaign Component Authority
-   Scope: shared Atlas primitives + public campaign visual system.
-   Direction: Apple-clean canvas + athletic command energy + Stripe-like trust.
-   Source template: src/components/campaign/CampaignOS.tsx
+/* ==========================================================================
+   FutureFunded Atlas V1.7 — Component Authority
+   --------------------------------------------------------------------------
+   Source surface:
+   - src/components/campaign/CampaignOS.tsx
+   - src/components/campaign/CampaignActions.tsx
+   - src/components/campaign/CampaignMedia.tsx
+   - src/components/campaign/CampaignLedger.tsx
+   - src/components/campaign/CampaignVerifiedTotalsBadge.tsx
 
-   Owns:
-   - campaign page class system
-   - campaign hero / media / giving / sponsor / share / FAQ composition
-   - checkout drawer, sponsor modal, toast, mobile dock visual shell
-   - accessible focus states and reduced-motion behavior
+   Visual direction:
+   - Apple-clean app canvas
+   - Stripe-like checkout trust shell
+   - Nike-like CTA energy
+   - Enterprise SaaS restraint
+   - Sponsor-ready local credibility
+   - Mobile-first, no horizontal overflow
 
-   Does not own:
-   - homepage layout authority: src/app/page.module.css
-   - app reset/foundation beyond campaign-safe primitives: src/app/globals.css
-   - checkout endpoint behavior
-   - Stripe/session/sponsor/share/ledger JavaScript behavior
+   Hard boundaries:
+   - Does not modify payment logic
+   - Does not add checkout fetches
+   - Does not change sponsor/share behavior
+   - Does not require new markup
+   - Keeps one shared CSS authority
 
-   FF_ATLAS_GATE_SHARED_COMPONENT_AUTHORITY
-   FF_ATLAS_GATE_CAMPAIGN_HOOKS_PRESERVED
-   FF_ATLAS_GATE_NO_CASCADE_SOUP
-*/
+   FF_ATLAS_V17_AUTHORITY
+   FF_ATLAS_GATE_SINGLE_CSS_IMPORT
+   FF_ATLAS_GATE_PAYMENT_HOOKS_UNTOUCHED
+   FF_ATLAS_GATE_SPONSOR_SHARE_HOOKS_UNTOUCHED
+   ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Atlas tokens
+   1. Atlas foundation tokens
 -------------------------------------------------------------------------- */
 
 :root {
-  --ffa-shell: min(100% - 36px, 1188px);
-  --ffa-shell-wide: min(100% - 36px, 1320px);
+  color-scheme: light;
 
-  --ffa-section-y: clamp(44px, 6.8vw, 88px);
-  --ffa-section-y-tight: clamp(28px, 4.8vw, 58px);
-  --ffa-gap: clamp(14px, 2.15vw, 24px);
-  --ffa-card-pad: clamp(16px, 2.35vw, 26px);
+  /* Layout */
+  --ff-shell: min(100% - 32px, 1180px);
+  --ff-shell-wide: min(100% - 32px, 1320px);
+  --ff-shell-tight: min(100% - 32px, 980px);
+  --ff-section-y: clamp(44px, 7vw, 96px);
+  --ff-section-y-tight: clamp(30px, 5vw, 64px);
+  --ff-gap: clamp(14px, 2.1vw, 24px);
+  --ff-card-pad: clamp(16px, 2.35vw, 28px);
 
-  --ffa-canvas: #f4f8fb;
-  --ffa-canvas-2: #edf4f8;
-  --ffa-porcelain: #ffffff;
-  --ffa-glass: rgba(255, 255, 255, 0.82);
-  --ffa-glass-strong: rgba(255, 255, 255, 0.94);
-  --ffa-warm: #fff8ef;
+  /* Canvas */
+  --ff-color-canvas: #f5f8fc;
+  --ff-color-canvas-2: #edf3f8;
+  --ff-color-canvas-3: #e7eff7;
+  --ff-color-canvas-warm: #fff8ef;
 
-  --ffa-ink: #0b1524;
-  --ffa-ink-2: #172235;
-  --ffa-muted: #627085;
-  --ffa-muted-strong: #435267;
-  --ffa-muted-soft: #8a98aa;
+  /* Surfaces */
+  --ff-color-surface: rgba(255, 255, 255, 0.88);
+  --ff-color-surface-strong: rgba(255, 255, 255, 0.96);
+  --ff-color-surface-solid: #ffffff;
+  --ff-color-card: #fbfcfe;
+  --ff-color-card-raised: #ffffff;
 
-  --ffa-command: #0c1624;
-  --ffa-command-2: #142233;
-  --ffa-command-3: #1e2b3a;
-  --ffa-command-warm: #2a1d19;
+  /* Ink */
+  --ff-color-ink: #0b1220;
+  --ff-color-ink-soft: #1e293b;
+  --ff-color-ink-faint: #334155;
+  --ff-color-muted: #64748b;
+  --ff-color-muted-strong: #475569;
+  --ff-color-muted-soft: #94a3b8;
 
-  --ffa-brand: #ff6a1f;
-  --ffa-brand-strong: #f2550d;
-  --ffa-brand-soft: rgba(255, 106, 31, 0.13);
-  --ffa-brand-ring: rgba(255, 106, 31, 0.28);
+  /* Lines */
+  --ff-color-line: rgba(15, 23, 42, 0.105);
+  --ff-color-line-soft: rgba(15, 23, 42, 0.07);
+  --ff-color-line-strong: rgba(15, 23, 42, 0.18);
+  --ff-color-line-invert: rgba(255, 255, 255, 0.13);
 
-  --ffa-sponsor: #c8942e;
-  --ffa-sponsor-soft: rgba(200, 148, 46, 0.13);
-  --ffa-success: #12805c;
-  --ffa-success-soft: rgba(18, 128, 92, 0.12);
-  --ffa-danger: #b42318;
-  --ffa-danger-soft: rgba(180, 35, 24, 0.12);
+  /* Brand */
+  --ff-color-brand: #ff6a1f;
+  --ff-color-brand-2: #ff9a5a;
+  --ff-color-brand-hover: #f2550d;
+  --ff-color-brand-deep: #c2410c;
+  --ff-color-brand-soft: rgba(255, 106, 31, 0.13);
+  --ff-color-brand-ring: rgba(255, 106, 31, 0.32);
 
-  --ffa-line: rgba(15, 23, 42, 0.105);
-  --ffa-line-soft: rgba(15, 23, 42, 0.07);
-  --ffa-line-strong: rgba(15, 23, 42, 0.18);
-  --ffa-command-line: rgba(255, 255, 255, 0.105);
+  /* Command / prestige */
+  --ff-color-command: #0d1828;
+  --ff-color-command-2: #142337;
+  --ff-color-command-3: #231b1d;
+  --ff-color-command-soft: #1f2d40;
+  --ff-color-command-ink: #f8fafc;
+  --ff-color-command-muted: rgba(226, 232, 240, 0.74);
 
-  --ffa-radius-sm: 12px;
-  --ffa-radius-md: 16px;
-  --ffa-radius-lg: 22px;
-  --ffa-radius-xl: 28px;
-  --ffa-radius-2xl: 34px;
-  --ffa-pill: 999px;
+  /* Sponsor / status */
+  --ff-color-sponsor: #c8942e;
+  --ff-color-sponsor-2: #f1c36a;
+  --ff-color-sponsor-soft: rgba(200, 148, 46, 0.14);
+  --ff-color-success: #12805c;
+  --ff-color-success-soft: rgba(18, 128, 92, 0.12);
+  --ff-color-warning: #b7791f;
+  --ff-color-warning-soft: rgba(183, 121, 31, 0.14);
+  --ff-color-danger: #b42318;
+  --ff-color-danger-soft: rgba(180, 35, 24, 0.12);
 
-  --ffa-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --ffa-shadow-sm: 0 10px 28px rgba(15, 23, 42, 0.07);
-  --ffa-shadow-md: 0 18px 52px rgba(15, 23, 42, 0.105);
-  --ffa-shadow-lg: 0 28px 80px rgba(15, 23, 42, 0.16);
-  --ffa-shadow-command: 0 30px 90px rgba(8, 13, 23, 0.32);
-  --ffa-shadow-cta: 0 16px 34px rgba(255, 106, 31, 0.30);
+  /* Typography */
+  --ff-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ff-text-xs: 0.75rem;
+  --ff-text-sm: 0.875rem;
+  --ff-text-md: 1rem;
+  --ff-text-lg: 1.125rem;
+  --ff-text-xl: 1.25rem;
+  --ff-h1: clamp(2.35rem, 5.4vw, 4.75rem);
+  --ff-h2: clamp(1.85rem, 3.45vw, 3.05rem);
+  --ff-h3: clamp(1.25rem, 2vw, 1.7rem);
+  --ff-leading-tight: 0.96;
+  --ff-leading-title: 1.04;
+  --ff-leading-copy: 1.55;
 
-  --ffa-focus: 0 0 0 4px var(--ffa-brand-ring);
-  --ffa-ease: cubic-bezier(0.2, 0.72, 0.24, 1);
+  /* Spacing */
+  --ff-space-1: 0.25rem;
+  --ff-space-2: 0.5rem;
+  --ff-space-3: 0.75rem;
+  --ff-space-4: 1rem;
+  --ff-space-5: 1.5rem;
+  --ff-space-6: 2rem;
+  --ff-space-7: 3rem;
+  --ff-space-8: 4rem;
+  --ff-space-9: 5rem;
+
+  /* Radius */
+  --ff-radius-xs: 10px;
+  --ff-radius-sm: 14px;
+  --ff-radius-md: 18px;
+  --ff-radius-lg: 24px;
+  --ff-radius-xl: 32px;
+  --ff-radius-2xl: 40px;
+  --ff-radius-pill: 999px;
+
+  /* Elevation */
+  --ff-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ff-shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --ff-shadow-md: 0 18px 48px rgba(15, 23, 42, 0.10);
+  --ff-shadow-lg: 0 28px 80px rgba(15, 23, 42, 0.16);
+  --ff-shadow-command: 0 32px 90px rgba(8, 13, 23, 0.34);
+  --ff-shadow-cta: 0 16px 34px rgba(255, 106, 31, 0.28);
+
+  /* Motion */
+  --ff-ease: cubic-bezier(0.2, 0.72, 0.24, 1);
+  --ff-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ff-motion-fast: 150ms;
+  --ff-motion-med: 260ms;
+  --ff-motion-slow: 700ms;
+
+  /* Interaction */
+  --ff-focus-ring: 0 0 0 4px var(--ff-color-brand-ring);
+  --ff-touch-min: 44px;
+  --ff-dock-space: 96px;
 }
 
 /* --------------------------------------------------------------------------
-   2. Safety primitives
+   2. Global safety primitives
 -------------------------------------------------------------------------- */
 
-:where(html, body) {
-  max-width: 100%;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.94) 0 16rem, transparent 28rem),
+    radial-gradient(circle at 88% 4%, rgba(199, 220, 238, 0.58) 0 15rem, transparent 32rem),
+    linear-gradient(180deg, #fbfdff 0%, var(--ff-color-canvas) 42%, #eef4f9 100%);
+  color: var(--ff-color-ink);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
   overflow-x: clip;
+  background: transparent;
+  color: var(--ff-color-ink);
+  font-family: var(--ff-font-sans);
 }
 
-:where(main, section, article, aside, div, form) {
-  min-width: 0;
-}
-
-:where(img, video, canvas, svg) {
-  display: block;
+img,
+svg,
+video,
+canvas {
   max-width: 100%;
+  height: auto;
 }
 
-:where(img) {
-  object-fit: cover;
-}
-
-:where(button, input, select, textarea) {
+button,
+input,
+select,
+textarea {
   font: inherit;
 }
 
-:where(button, a, input, select, textarea, summary):focus-visible {
-  outline: 3px solid rgba(255, 106, 31, 0.62);
-  outline-offset: 4px;
-  box-shadow: var(--ffa-focus);
-}
-
-:where(a, button, summary) {
-  -webkit-tap-highlight-color: transparent;
-}
-
-:where(button:not(:disabled), summary) {
+button {
   cursor: pointer;
 }
 
-:where(button:disabled, [aria-disabled="true"]) {
-  cursor: not-allowed;
-  opacity: 0.62;
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--ff-focus-ring);
+}
+
+:where([hidden]) {
+  display: none !important;
 }
 
 /* --------------------------------------------------------------------------
-   3. Shared buttons
--------------------------------------------------------------------------- */
-
-.ffBtn,
-.ffBtn:where(button, a),
-.ffCardHit {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid transparent;
-  border-radius: var(--ffa-pill);
-  padding: 0 18px;
-  font-size: 0.82rem;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    transform 180ms var(--ffa-ease),
-    box-shadow 180ms var(--ffa-ease),
-    border-color 180ms var(--ffa-ease),
-    background-color 180ms var(--ffa-ease),
-    color 180ms var(--ffa-ease);
-}
-
-.ffBtn--primary {
-  background:
-    radial-gradient(circle at 30% 0%, rgba(255, 255, 255, 0.28), transparent 40%),
-    linear-gradient(135deg, #ff8749 0%, var(--ffa-brand) 48%, var(--ffa-brand-strong) 100%);
-  color: #ffffff;
-  box-shadow: var(--ffa-shadow-cta);
-}
-
-.ffBtn--light {
-  border-color: var(--ffa-line);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.82));
-  color: var(--ffa-ink);
-  box-shadow: var(--ffa-shadow-xs);
-}
-
-.ffBtn--dark {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: linear-gradient(135deg, var(--ffa-command-2), var(--ffa-command));
-  color: #ffffff;
-  box-shadow: 0 12px 28px rgba(8, 13, 23, 0.2);
-}
-
-.ffBtn--wide {
-  width: 100%;
-}
-
-.ffCardHit {
-  width: 100%;
-  margin-top: auto;
-  border-color: rgba(15, 23, 42, 0.1);
-  background: var(--ffa-command);
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(8, 13, 23, 0.14);
-}
-
-/* --------------------------------------------------------------------------
-   4. Campaign page shell
+   3. Page shell
 -------------------------------------------------------------------------- */
 
 .ffPage {
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
   overflow-x: clip;
+  color: var(--ff-color-ink);
   background:
-    radial-gradient(circle at 10% 0%, rgba(255, 106, 31, 0.1), transparent 30rem),
-    radial-gradient(circle at 92% 4%, rgba(15, 42, 68, 0.15), transparent 36rem),
-    radial-gradient(circle at 45% 38%, rgba(255, 255, 255, 0.7), transparent 32rem),
-    linear-gradient(180deg, #f8fafc 0%, #f3f7fb 45%, #edf4f8 100%);
-  color: var(--ffa-ink);
+    radial-gradient(circle at 18% 4%, rgba(255, 255, 255, 0.96) 0 14rem, transparent 30rem),
+    radial-gradient(circle at 88% 10%, rgba(219, 233, 246, 0.86) 0 16rem, transparent 34rem),
+    linear-gradient(180deg, #fbfdff 0%, #f4f8fc 46%, #eef5fa 100%);
+}
+
+.ffPage::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.026) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.022) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 68%);
+}
+
+.ffPage::after {
+  content: "";
+  position: fixed;
+  inset: auto -10vw -22vw;
+  z-index: -1;
+  height: 42vw;
+  min-height: 360px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 106, 31, 0.10), transparent 28%),
+    radial-gradient(circle at 72% 12%, rgba(14, 165, 233, 0.10), transparent 30%);
+  filter: blur(22px);
 }
 
 .ffShell {
-  width: var(--ffa-shell);
+  width: var(--ff-shell);
   margin-inline: auto;
 }
 
 .ffPage main {
-  padding-bottom: var(--ffa-section-y-tight);
+  width: 100%;
+}
+
+.ffPage main > section {
+  width: var(--ff-shell);
+  margin-inline: auto;
+  padding-block: var(--ff-section-y-tight);
+}
+
+.ffPage main > section:first-child {
+  padding-top: clamp(28px, 6vw, 72px);
 }
 
 .ffPage main > section + section {
-  margin-top: var(--ffa-section-y-tight);
+  margin-top: clamp(4px, 1vw, 14px);
 }
 
 /* --------------------------------------------------------------------------
-   5. Campaign topbar
+   4. Shared buttons / clickable cards
+-------------------------------------------------------------------------- */
+
+.ffBtn,
+.ffButton,
+.ffBtn:where(button, a),
+.ffButton:where(button, a),
+[data-ff-open-checkout],
+[data-ff-payment-trigger],
+[data-ff-donate-trigger],
+[data-ff-open-sponsor],
+[data-ff-share],
+.ffCardHit {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ffBtn,
+.ffButton {
+  position: relative;
+  display: inline-flex;
+  min-height: var(--ff-touch-min);
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.12rem;
+  border: 1px solid transparent;
+  border-radius: var(--ff-radius-pill);
+  font-weight: 850;
+  font-size: 0.875rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    transform var(--ff-motion-fast) var(--ff-ease),
+    box-shadow var(--ff-motion-fast) var(--ff-ease),
+    border-color var(--ff-motion-fast) var(--ff-ease),
+    background var(--ff-motion-fast) var(--ff-ease),
+    color var(--ff-motion-fast) var(--ff-ease),
+    filter var(--ff-motion-fast) var(--ff-ease);
+}
+
+.ffBtn--primary,
+.ffButton--primary {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+  background:
+    linear-gradient(180deg, #ff9c58 0%, var(--ff-color-brand) 52%, var(--ff-color-brand-hover) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    var(--ff-shadow-cta);
+}
+
+.ffBtn--primary::after,
+.ffButton--primary::after {
+  content: "";
+  position: absolute;
+  inset: 1px 16% auto;
+  height: 42%;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), transparent);
+  opacity: 0.78;
+}
+
+.ffBtn--light,
+.ffButton--light,
+.ffBtn--secondary,
+.ffButton--secondary {
+  color: var(--ff-color-ink);
+  border-color: var(--ff-color-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.88));
+  box-shadow: var(--ff-shadow-xs);
+}
+
+.ffBtn--dark,
+.ffButton--dark {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.15);
+  background:
+    linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.96));
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+}
+
+.ffBtn--ghost,
+.ffButton--ghost {
+  color: var(--ff-color-ink-soft);
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.ffBtn--wide,
+.ffButton--wide {
+  width: 100%;
+}
+
+.ffCardHit {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ffBtn:hover,
+  .ffButton:hover,
+  .ffCardHit:hover,
+  .ffTopbar a:hover,
+  .ffAmountGrid button:hover,
+  .ffCinema__thumbs button:hover,
+  .ffSponsorGrid article:hover,
+  .ffImpactCard:hover {
+    transform: translateY(-2px);
+  }
+
+  .ffBtn--primary:hover,
+  .ffButton--primary:hover {
+    filter: saturate(1.06) contrast(1.02);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      0 22px 46px rgba(255, 106, 31, 0.36);
+  }
+}
+
+.ffBtn:active,
+.ffButton:active,
+.ffCardHit:active,
+.ffTopbar a:active,
+.ffAmountGrid button:active,
+.ffCinema__thumbs button:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   5. Topbar
 -------------------------------------------------------------------------- */
 
 .ffTopbar {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 80;
   display: grid;
-  grid-template-columns: minmax(190px, 0.9fr) auto minmax(210px, 0.9fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 18px;
-  width: min(100% - 24px, 1240px);
+  gap: clamp(12px, 2vw, 22px);
+  width: min(100% - 20px, 1320px);
   min-height: 68px;
-  margin: 12px auto 0;
-  padding: 10px 12px;
-  border: 1px solid var(--ffa-line-soft);
-  border-radius: var(--ffa-pill);
+  margin: 10px auto 0;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--ff-radius-pill);
   background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 10px 34px rgba(15, 23, 42, 0.075);
-  backdrop-filter: blur(18px) saturate(1.08);
+  box-shadow:
+    0 16px 46px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(20px) saturate(1.2);
 }
 
 .ffBrand {
   display: inline-flex;
   min-width: 0;
   align-items: center;
-  gap: 10px;
-  color: inherit;
+  gap: 0.62rem;
+  color: var(--ff-color-ink);
   text-decoration: none;
 }
 
-.ffBrand > span {
-  display: grid;
-  width: 36px;
-  height: 36px;
+.ffBrand > span:first-child,
+.ffBrandMark,
+.ffLogo {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 13px;
-  background: linear-gradient(145deg, var(--ffa-command-2), var(--ffa-command));
+  border-radius: 50%;
   color: #ffffff;
-  box-shadow: 0 10px 22px rgba(15, 42, 68, 0.18);
-  font-size: 0.78rem;
-  font-weight: 950;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.38), transparent 34%),
+    linear-gradient(145deg, var(--ff-color-command), #111827);
+  box-shadow:
+    0 10px 22px rgba(15, 23, 42, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 
 .ffBrand strong {
-  display: grid;
-  min-width: 0;
-  gap: 2px;
-  color: var(--ffa-ink);
-  font-size: 0.88rem;
-  letter-spacing: -0.025em;
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 950;
   line-height: 1.05;
+  letter-spacing: -0.045em;
 }
 
 .ffBrand small {
-  overflow: hidden;
-  color: var(--ffa-muted);
+  display: block;
+  margin-top: 0.12rem;
+  color: var(--ff-color-muted);
   font-size: 0.68rem;
   font-weight: 750;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .ffNav {
-  display: flex;
+  display: inline-flex;
+  min-width: 0;
+  justify-self: center;
   align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 2vw, 30px);
+  gap: 0.2rem;
 }
 
 .ffNav a {
   display: inline-flex;
-  min-height: 42px;
+  min-height: 38px;
   align-items: center;
-  color: var(--ffa-muted-strong);
-  font-size: 0.76rem;
-  font-weight: 900;
+  justify-content: center;
+  padding: 0.56rem 0.75rem;
+  border-radius: var(--ff-radius-pill);
+  color: var(--ff-color-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 850;
+  line-height: 1;
   text-decoration: none;
+  transition:
+    background var(--ff-motion-fast) var(--ff-ease),
+    transform var(--ff-motion-fast) var(--ff-ease),
+    color var(--ff-motion-fast) var(--ff-ease);
+}
+
+.ffNav a:hover {
+  color: var(--ff-color-ink);
+  background: rgba(15, 23, 42, 0.055);
 }
 
 .ffTopbar__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -318,78 +535,85 @@
 
 .ffHero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.84fr);
-  gap: clamp(30px, 5vw, 68px);
+  grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr);
   align-items: center;
-  padding-top: clamp(46px, 6.8vw, 82px);
+  gap: clamp(24px, 5vw, 72px);
+  width: var(--ff-shell-wide);
+  padding-top: clamp(36px, 6vw, 82px);
+  padding-bottom: clamp(26px, 5vw, 72px);
 }
 
 .ffHero__story {
-  max-width: 680px;
+  min-width: 0;
 }
 
-.ffVerify {
+.ffVerify,
+.ffKicker {
   display: inline-flex;
-  min-height: 30px;
+  min-height: 28px;
   align-items: center;
-  gap: 8px;
-  padding: 0 11px;
-  border: 1px solid rgba(18, 128, 92, 0.18);
-  border-radius: var(--ffa-pill);
-  background: var(--ffa-success-soft);
-  color: #0f6f51;
+  gap: 0.48rem;
+  width: fit-content;
+  border-radius: var(--ff-radius-pill);
   font-size: 0.72rem;
   font-weight: 950;
-}
-
-.ffKicker {
-  margin: 0 0 10px;
-  color: var(--ffa-muted-strong);
-  font-size: 0.7rem;
-  font-weight: 950;
-  letter-spacing: 0.14em;
+  line-height: 1;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
+.ffKicker {
+  color: var(--ff-color-brand-deep);
+}
+
+.ffVerify {
+  padding: 0.36rem 0.58rem;
+  color: var(--ff-color-success);
+  border: 1px solid rgba(18, 128, 92, 0.18);
+  background: rgba(18, 128, 92, 0.075);
+}
+
 .ffHero .ffKicker {
-  margin-top: 16px;
+  margin-bottom: 0.88rem;
 }
 
 .ffHero h1 {
-  max-width: 9.8ch;
+  max-width: 11.8ch;
   margin: 0;
-  color: var(--ffa-ink);
-  font-size: clamp(2.42rem, 5.5vw, 4.72rem);
-  line-height: 0.96;
-  letter-spacing: -0.061em;
-  text-wrap: balance;
+  color: var(--ff-color-ink);
+  font-size: var(--ff-h1);
+  font-weight: 980;
+  line-height: var(--ff-leading-tight);
+  letter-spacing: -0.074em;
 }
 
 .ffHero h1 span {
-  display: block;
-  color: var(--ffa-brand);
+  color: var(--ff-color-brand);
 }
 
 .ffHero__story > p:not(.ffKicker) {
   max-width: 62ch;
-  margin: 18px 0 0;
-  color: var(--ffa-muted-strong);
-  font-size: clamp(0.96rem, 1.05vw, 1.08rem);
-  line-height: 1.58;
+  margin: 1rem 0 0;
+  color: var(--ff-color-muted-strong);
+  font-size: clamp(1rem, 1.32vw, 1.18rem);
+  font-weight: 560;
+  line-height: 1.62;
+  letter-spacing: -0.018em;
 }
 
 .ffHero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
+  align-items: center;
+  gap: 0.72rem;
+  margin-top: clamp(18px, 2.4vw, 30px);
 }
 
 .ffMetrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.82rem;
+  margin-top: clamp(18px, 2.5vw, 34px);
 }
 
 .ffMetrics article,
@@ -401,255 +625,304 @@
 .ffFAQ details,
 .ffStoryStack span,
 .ffQR {
-  border: 1px solid var(--ffa-line);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ff-color-line-soft);
+  border-radius: var(--ff-radius-lg);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78));
-  box-shadow: var(--ffa-shadow-sm);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 251, 254, 0.88));
+  box-shadow: var(--ff-shadow-sm);
 }
 
 .ffMetrics article {
-  min-height: 78px;
-  padding: 14px;
-  border-radius: var(--ffa-radius-lg);
+  padding: 1rem;
 }
 
 .ffMetrics strong {
   display: block;
-  color: var(--ffa-ink);
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  color: var(--ff-color-ink);
+  font-size: clamp(1.25rem, 2.1vw, 1.8rem);
+  font-weight: 960;
   line-height: 1;
   letter-spacing: -0.045em;
 }
 
 .ffMetrics span {
   display: block;
-  margin-top: 6px;
-  color: var(--ffa-muted);
-  font-size: 0.72rem;
-  font-weight: 850;
+  margin-top: 0.34rem;
+  color: var(--ff-color-muted);
+  font-size: 0.78rem;
+  font-weight: 760;
+  line-height: 1.25;
 }
 
 .ffProgress {
-  margin-top: 18px;
+  position: relative;
+  overflow: hidden;
+  height: 10px;
+  border-radius: var(--ff-radius-pill);
+  background: rgba(15, 23, 42, 0.09);
 }
 
-.ffProgress > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--ffa-muted-strong);
-  font-size: 0.72rem;
-  font-weight: 850;
-}
-
+.ffProgress > div,
 .ffProgress i {
   display: block;
-  height: 9px;
-  margin-top: 8px;
-  overflow: hidden;
-  border-radius: var(--ffa-pill);
-  background: rgba(15, 23, 42, 0.1);
+  width: var(--ff-progress, 62%);
+  height: 100%;
+  max-width: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, var(--ff-color-brand-hover), var(--ff-color-brand-2));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.38) inset;
+  transition: width var(--ff-motion-slow) var(--ff-ease-out);
 }
 
 .ffProgress i::before {
+  content: "";
   display: block;
-  width: var(--ff-progress, 0%);
+  width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--ffa-brand), #ffb071);
-  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-100%);
+  animation: ffAtlasSheen 2.6s var(--ff-ease-out) infinite;
 }
 
 /* --------------------------------------------------------------------------
-   7. Media console
+   7. Cinema / media module
 -------------------------------------------------------------------------- */
 
 .ffCinema {
   position: relative;
+  min-width: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: var(--ffa-radius-2xl);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--ff-radius-2xl);
   background:
-    radial-gradient(circle at 86% 0%, rgba(255, 106, 31, 0.2), transparent 34%),
-    radial-gradient(circle at 10% 95%, rgba(255, 255, 255, 0.08), transparent 34%),
-    linear-gradient(145deg, var(--ffa-command-2), var(--ffa-command));
-  box-shadow: var(--ffa-shadow-command);
-  color: #ffffff;
+    radial-gradient(circle at 82% 8%, rgba(255, 190, 102, 0.28), transparent 20%),
+    radial-gradient(circle at 20% 0%, rgba(255, 106, 31, 0.16), transparent 28%),
+    linear-gradient(145deg, var(--ff-color-command), var(--ff-color-command-3) 64%, #0b1018);
+  box-shadow: var(--ff-shadow-command);
+}
+
+.ffCinema::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.10), transparent 28%),
+    radial-gradient(circle at 16% 86%, rgba(255, 106, 31, 0.12), transparent 28%);
 }
 
 .ffCinema__top {
+  position: relative;
+  z-index: 1;
   display: flex;
-  min-height: 58px;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 16px 18px 0;
+  gap: 0.8rem;
+  padding: clamp(16px, 2vw, 22px);
+  color: #ffffff;
 }
 
 .ffCinema__top span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: rgba(255, 248, 239, 0.78);
-  font-size: 0.7rem;
+  color: var(--ff-color-brand-2);
+  font-size: 0.72rem;
   font-weight: 950;
-  letter-spacing: 0.12em;
+  line-height: 1;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .ffCinema__top i {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--ffa-pill);
-  background: var(--ffa-brand);
-  box-shadow: 0 0 0 4px rgba(255, 106, 31, 0.18);
+  width: min(30%, 180px);
+  height: 7px;
+  border-radius: var(--ff-radius-pill);
+  background:
+    linear-gradient(90deg, var(--ff-color-brand), var(--ff-color-brand-2));
+  box-shadow: 0 10px 28px rgba(255, 106, 31, 0.28);
 }
 
 .ffCinema__top strong {
-  color: rgba(255, 248, 239, 0.84);
-  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.78rem;
+  font-weight: 850;
 }
 
 .ffCinema__stage {
   position: relative;
-  min-height: 310px;
-  margin: 14px;
+  z-index: 1;
+  margin: 0 clamp(12px, 1.5vw, 18px) clamp(12px, 1.5vw, 18px);
   overflow: hidden;
-  border-radius: 24px;
-  background: #0b111a;
+  border: 1px solid var(--ff-color-line-invert);
+  border-radius: calc(var(--ff-radius-2xl) - 12px);
+  background: #111827;
+  aspect-ratio: 16 / 10.2;
 }
 
 .ffCinema__stage img {
   width: 100%;
-  height: clamp(280px, 34vw, 396px);
+  height: 100%;
   object-fit: cover;
+  filter: saturate(1.04) contrast(1.02);
 }
 
 .ffCinema__stage::after {
+  content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background:
-    linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.62)),
-    radial-gradient(circle at 20% 0%, rgba(255, 106, 31, 0.16), transparent 36%);
-  content: "";
+    linear-gradient(180deg, rgba(8, 13, 23, 0.04), rgba(8, 13, 23, 0.78)),
+    radial-gradient(circle at 84% 8%, rgba(255, 196, 112, 0.20), transparent 24%);
 }
 
 .ffCinema__stage figcaption {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
+  right: clamp(12px, 2vw, 20px);
+  bottom: clamp(12px, 2vw, 20px);
+  left: clamp(12px, 2vw, 20px);
   z-index: 1;
-  display: grid;
-  gap: 4px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #ffffff;
 }
 
 .ffCinema__stage figcaption strong {
+  display: block;
   font-size: 1rem;
-  letter-spacing: -0.03em;
+  font-weight: 950;
+  letter-spacing: -0.035em;
 }
 
 .ffCinema__stage figcaption span {
-  color: rgba(255, 248, 239, 0.82);
-  font-size: 0.78rem;
-  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.8rem;
+  font-weight: 760;
 }
 
 .ffCinema__pulse {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  padding: 0 14px 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.62rem;
+  padding: 0 clamp(12px, 1.5vw, 18px) clamp(12px, 1.5vw, 18px);
 }
 
 .ffCinema__pulse article {
-  padding: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 18px;
+  padding: 0.82rem;
+  border: 1px solid var(--ff-color-line-invert);
+  border-radius: var(--ff-radius-md);
   background: rgba(255, 255, 255, 0.07);
 }
 
 .ffCinema__pulse span {
   display: block;
-  color: rgba(255, 248, 239, 0.68);
-  font-size: 0.66rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.68rem;
+  font-weight: 850;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .ffCinema__pulse strong {
   display: block;
-  margin-top: 6px;
-  font-size: 0.82rem;
-  line-height: 1.28;
+  margin-top: 0.22rem;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 960;
+  letter-spacing: -0.04em;
 }
 
 .ffCinema__thumbs {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-  padding: 0 14px 14px;
+  gap: 0.62rem;
+  padding: 0 clamp(12px, 1.5vw, 18px) clamp(16px, 2vw, 22px);
 }
 
 .ffCinema__thumbs button {
-  min-height: 78px;
+  min-height: var(--ff-touch-min);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.075);
-  color: rgba(255, 248, 239, 0.78);
-  text-align: left;
+  padding: 0;
+  border: 1px solid var(--ff-color-line-invert);
+  border-radius: var(--ff-radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transition:
+    transform var(--ff-motion-fast) var(--ff-ease),
+    border-color var(--ff-motion-fast) var(--ff-ease),
+    background var(--ff-motion-fast) var(--ff-ease);
 }
 
 .ffCinema__thumbs button.is-active {
-  border-color: rgba(255, 106, 31, 0.76);
-  background: rgba(255, 106, 31, 0.16);
+  border-color: rgba(255, 154, 90, 0.78);
+  background: rgba(255, 106, 31, 0.14);
 }
 
 .ffCinema__thumbs img {
+  display: block;
   width: 100%;
-  height: 54px;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
 .ffCinema__thumbs span {
   display: block;
-  overflow: hidden;
-  padding: 7px 8px 9px;
-  font-size: 0.68rem;
-  font-weight: 900;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding: 0.5rem 0.55rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.7rem;
+  font-weight: 820;
+  line-height: 1.2;
+  text-align: left;
 }
 
 /* --------------------------------------------------------------------------
-   8. Trust / sections / giving
+   8. Trust strip / section heads
 -------------------------------------------------------------------------- */
 
 .ffTrustStrip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
+  gap: 0.82rem;
+  padding: 0;
 }
 
 .ffTrustStrip span {
-  display: inline-flex;
-  min-height: 42px;
+  display: flex;
+  min-height: 62px;
   align-items: center;
-  justify-content: center;
-  border: 1px solid var(--ffa-line);
-  border-radius: var(--ffa-pill);
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ff-color-line-soft);
+  border-radius: var(--ff-radius-lg);
   background: rgba(255, 255, 255, 0.78);
-  color: var(--ffa-muted-strong);
-  font-size: 0.74rem;
-  font-weight: 900;
-  box-shadow: var(--ffa-shadow-xs);
+  box-shadow: var(--ff-shadow-xs);
+  color: var(--ff-color-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.ffTrustStrip span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ff-color-brand);
+  box-shadow: 0 0 0 5px var(--ff-color-brand-soft);
 }
 
 .ffSectionHead {
-  max-width: 680px;
-  margin-bottom: 22px;
+  max-width: 720px;
+  margin-bottom: clamp(18px, 3vw, 34px);
 }
 
 .ffSectionHead--center {
@@ -663,13 +936,12 @@
 .ffFAQ h2,
 .ffPage [class*="Verified"] h2,
 .ffPage [class*="Totals"] h2 {
-  max-width: 13ch;
   margin: 0;
-  color: var(--ffa-ink);
-  font-size: clamp(1.68rem, 3.15vw, 2.72rem);
-  line-height: 1.03;
-  letter-spacing: -0.055em;
-  text-wrap: balance;
+  color: var(--ff-color-ink);
+  font-size: var(--ff-h2);
+  font-weight: 960;
+  line-height: var(--ff-leading-title);
+  letter-spacing: -0.06em;
 }
 
 .ffSectionHead p:not(.ffKicker),
@@ -678,469 +950,671 @@
 .ffSponsorGrid p,
 .ffPage [class*="Verified"] p,
 .ffPage [class*="Totals"] p {
-  max-width: 64ch;
-  color: var(--ffa-muted-strong);
-  line-height: 1.56;
+  margin: 0.85rem 0 0;
+  color: var(--ff-color-muted-strong);
+  font-size: clamp(0.96rem, 1.2vw, 1.05rem);
+  font-weight: 540;
+  line-height: 1.62;
 }
+
+/* --------------------------------------------------------------------------
+   9. Giving / progress / impact
+-------------------------------------------------------------------------- */
 
 .ffGiving__grid {
   display: grid;
-  grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
-  gap: var(--ffa-gap);
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--ff-gap);
+  align-items: stretch;
 }
 
 .ffProgressCard {
-  border-radius: var(--ffa-radius-xl);
-  padding: var(--ffa-card-pad);
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 1rem;
+  padding: var(--ff-card-pad);
 }
 
 .ffProgressCard > strong {
-  display: block;
-  margin-top: 8px;
-  color: var(--ffa-ink);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 0.92;
-  letter-spacing: -0.065em;
+  color: var(--ff-color-ink);
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 970;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
 }
 
 .ffProgress--light i {
-  background: rgba(15, 23, 42, 0.1);
+  background:
+    linear-gradient(90deg, var(--ff-color-brand-hover), var(--ff-color-brand-2));
 }
 
 .ffProgressCard dl {
   display: grid;
-  gap: 10px;
-  margin: 20px 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: auto 0 0;
 }
 
 .ffProgressCard dl div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--ffa-line-soft);
+  padding: 0.9rem;
+  border: 1px solid var(--ff-color-line-soft);
+  border-radius: var(--ff-radius-md);
+  background: rgba(248, 250, 252, 0.72);
 }
 
 .ffProgressCard dt {
-  color: var(--ffa-muted);
-  font-size: 0.76rem;
+  color: var(--ff-color-muted);
+  font-size: 0.72rem;
   font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .ffProgressCard dd {
-  margin: 0;
-  color: var(--ffa-ink);
+  margin: 0.28rem 0 0;
+  color: var(--ff-color-ink);
+  font-size: 1.12rem;
   font-weight: 950;
+  letter-spacing: -0.04em;
 }
 
 .ffImpactGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ffa-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ff-gap);
 }
 
 .ffImpactCard {
-  position: relative;
-  display: grid;
-  min-height: 178px;
-  gap: 8px;
-  align-content: start;
-  border-radius: var(--ffa-radius-xl);
-  padding: 18px;
+  display: flex;
+  min-height: 176px;
+  flex-direction: column;
+  padding: var(--ff-card-pad);
+}
+
+.ffImpactCard::before,
+.ffSponsorGrid article::before,
+.ffPulseGrid article::before,
+.ffLedgerGrid article::before,
+.ffFAQ details::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
 }
 
 .ffImpactCard > p {
-  margin: 0;
-  color: var(--ffa-brand);
-  font-size: 1.45rem;
-  font-weight: 950;
-  letter-spacing: -0.055em;
+  margin: 0.7rem 0 0;
+  color: var(--ff-color-muted-strong);
+  font-size: 0.94rem;
+  font-weight: 540;
+  line-height: 1.55;
 }
 
 .ffImpactCard strong {
-  color: var(--ffa-ink);
-  font-size: 0.95rem;
-  letter-spacing: -0.025em;
+  color: var(--ff-color-ink);
+  font-size: 1.04rem;
+  font-weight: 920;
+  letter-spacing: -0.035em;
 }
 
 .ffImpactCard > span:not(.ffBadge) {
-  color: var(--ffa-muted-strong);
-  font-size: 0.78rem;
-  line-height: 1.42;
-}
-
-.ffBadge {
   width: fit-content;
-  min-height: 24px;
-  padding: 0 8px;
-  border: 1px solid rgba(255, 106, 31, 0.2);
-  border-radius: var(--ffa-pill);
-  background: var(--ffa-brand-soft);
-  color: var(--ffa-brand-strong);
-  font-size: 0.66rem;
+  margin-bottom: 0.8rem;
+  color: var(--ff-color-brand-deep);
+  font-size: 0.78rem;
   font-weight: 950;
 }
 
+.ffBadge {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.62rem;
+  border: 1px solid var(--ff-color-line);
+  border-radius: var(--ff-radius-pill);
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--ff-color-muted-strong);
+  font-size: 0.72rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
 /* --------------------------------------------------------------------------
-   9. Dashboard / verified totals / ledger
+   10. Dashboard / verified totals / ledger
 -------------------------------------------------------------------------- */
 
 .ffDashboard {
-  padding: clamp(28px, 5vw, 54px) 0;
+  width: var(--ff-shell);
 }
 
 .ffPulseGrid,
 .ffLedgerGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ffa-gap);
+  gap: var(--ff-gap);
 }
 
 .ffPulseGrid article,
 .ffLedgerGrid article {
-  border-radius: var(--ffa-radius-xl);
-  padding: 18px;
+  padding: var(--ff-card-pad);
 }
 
 .ffPulseGrid h3,
 .ffLedgerGrid strong {
   margin: 0;
-  color: var(--ffa-ink);
-  font-size: 0.96rem;
-  letter-spacing: -0.025em;
+  color: var(--ff-color-ink);
+  font-size: 1.05rem;
+  font-weight: 920;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 
 .ffPulseGrid p:not(.ffKicker),
 .ffLedgerGrid p,
 .ffLedgerGrid span {
-  color: var(--ffa-muted-strong);
-  font-size: 0.78rem;
-  line-height: 1.42;
+  color: var(--ff-color-muted-strong);
+  font-size: 0.9rem;
+  font-weight: 540;
+  line-height: 1.52;
 }
 
 .ffPulseGrid article > strong {
   display: block;
-  margin-top: 12px;
-  color: var(--ffa-brand-strong);
-  font-size: 0.78rem;
+  margin-top: 0.75rem;
+  color: var(--ff-color-brand-deep);
+  font-size: 1.35rem;
+  font-weight: 970;
+  letter-spacing: -0.05em;
 }
 
 .ffPage [class*="Verified"],
 .ffPage [class*="Totals"] {
-  color: var(--ffa-ink);
+  display: grid;
+  gap: var(--ff-gap);
 }
 
 .ffPage [class*="Verified"] :where(article, div:not(.ffSectionHead)),
 .ffPage [class*="Totals"] :where(article, div:not(.ffSectionHead)) {
-  border-color: var(--ffa-line);
+  border-radius: var(--ff-radius-lg);
 }
 
 .ffLedgerStatus {
   display: inline-flex;
+  width: fit-content;
   min-height: 32px;
   align-items: center;
-  padding: 0 11px;
-  border: 1px solid var(--ffa-line);
-  border-radius: var(--ffa-pill);
-  background: rgba(255, 255, 255, 0.78);
-  color: var(--ffa-muted-strong);
-  font-size: 0.72rem;
-  font-weight: 950;
+  gap: 0.5rem;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid var(--ff-color-line);
+  border-radius: var(--ff-radius-pill);
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--ff-color-muted-strong);
+  font-size: 0.78rem;
+  font-weight: 850;
 }
 
 .ffLedgerStatus.is-live {
+  color: var(--ff-color-success);
   border-color: rgba(18, 128, 92, 0.22);
-  background: var(--ffa-success-soft);
-  color: #0f6f51;
+  background: var(--ff-color-success-soft);
 }
 
 .ffLedgerGrid article.is-verified {
-  border-color: rgba(18, 128, 92, 0.22);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.82)),
-    var(--ffa-success-soft);
+  border-color: rgba(18, 128, 92, 0.18);
 }
 
 .ffLedgerGrid article b {
-  display: block;
-  margin-top: 12px;
-  color: var(--ffa-brand-strong);
-  font-size: 1rem;
+  color: var(--ff-color-success);
+  font-weight: 920;
 }
 
 /* --------------------------------------------------------------------------
-   10. Story / sponsors / share / FAQ
+   11. Story / share / QR
 -------------------------------------------------------------------------- */
 
 .ffStory,
 .ffShare {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(400px, 0.8fr);
-  gap: var(--ffa-gap);
+  grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.22fr);
+  gap: var(--ff-gap);
   align-items: center;
 }
 
 .ffStoryStack {
   display: grid;
-  gap: 10px;
-  margin-top: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ff-gap);
 }
 
 .ffStoryStack span {
-  display: grid;
-  gap: 3px;
-  border-radius: 18px;
-  padding: 13px 14px;
+  display: block;
+  padding: var(--ff-card-pad);
 }
 
 .ffStoryStack strong {
-  color: var(--ffa-ink);
-  font-size: 0.78rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--ff-color-ink);
+  font-size: 1rem;
+  font-weight: 920;
+  letter-spacing: -0.035em;
 }
 
+.ffQR {
+  display: grid;
+  gap: 1rem;
+  padding: var(--ff-card-pad);
+}
+
+.ffQR__code {
+  display: grid;
+  width: min(100%, 220px);
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--ff-color-line);
+  border-radius: var(--ff-radius-xl);
+  background:
+    linear-gradient(180deg, #ffffff, #f8fafc);
+  box-shadow: inset 0 0 0 10px #ffffff;
+}
+
+.ffQR__code img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+.ffQR__code i {
+  display: block;
+  width: 72%;
+  height: 72%;
+  border-radius: var(--ff-radius-md);
+  background:
+    linear-gradient(90deg, var(--ff-color-ink) 12px, transparent 12px) 0 0 / 24px 24px,
+    linear-gradient(var(--ff-color-ink) 12px, transparent 12px) 0 0 / 24px 24px,
+    #ffffff;
+}
+
+.ffQR strong {
+  color: var(--ff-color-ink);
+  font-size: 1.12rem;
+  font-weight: 930;
+  letter-spacing: -0.04em;
+}
+
+.ffQR span {
+  color: var(--ff-color-muted-strong);
+  font-size: 0.9rem;
+  line-height: 1.52;
+}
+
+/* --------------------------------------------------------------------------
+   12. Sponsors
+-------------------------------------------------------------------------- */
+
 .ffSponsors {
-  padding: clamp(18px, 3vw, 26px) 0;
+  width: var(--ff-shell-wide);
 }
 
 .ffSponsorGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ffa-gap);
+  gap: var(--ff-gap);
 }
 
 .ffSponsorGrid article {
-  display: grid;
-  min-height: 320px;
-  align-content: start;
-  gap: 12px;
-  border-radius: var(--ffa-radius-xl);
-  padding: var(--ffa-card-pad);
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding: var(--ff-card-pad);
 }
 
 .ffSponsorGrid article.is-featured {
-  border-color: rgba(200, 148, 46, 0.3);
+  border-color: rgba(200, 148, 46, 0.32);
   background:
-    radial-gradient(circle at 85% 0%, rgba(200, 148, 46, 0.18), transparent 30%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.84));
+    radial-gradient(circle at 88% 0%, rgba(200, 148, 46, 0.16), transparent 30%),
+    linear-gradient(180deg, #ffffff, #fffdf7);
+  box-shadow:
+    0 20px 54px rgba(200, 148, 46, 0.14),
+    var(--ff-shadow-sm);
 }
 
 .ffSponsorGrid h3 {
   margin: 0;
-  color: var(--ffa-ink);
+  color: var(--ff-color-ink);
   font-size: 1.08rem;
-  letter-spacing: -0.035em;
+  font-weight: 940;
+  letter-spacing: -0.04em;
 }
 
 .ffSponsorGrid article > strong {
-  color: var(--ffa-sponsor);
-  font-size: 1.65rem;
-  letter-spacing: -0.055em;
+  display: block;
+  margin-top: 0.48rem;
+  color: var(--ff-color-sponsor);
+  font-size: 1.35rem;
+  font-weight: 970;
+  letter-spacing: -0.05em;
 }
 
 .ffSponsorGrid ul {
   display: grid;
-  gap: 7px;
-  margin: 0;
-  padding-left: 18px;
-  color: var(--ffa-muted-strong);
-  font-size: 0.78rem;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ffSponsorGrid li {
+  display: flex;
+  gap: 0.45rem;
+  color: var(--ff-color-muted-strong);
+  font-size: 0.86rem;
+  font-weight: 620;
   line-height: 1.42;
 }
 
-.ffQR {
-  justify-self: end;
-  width: min(100%, 360px);
-  border-radius: var(--ffa-radius-2xl);
-  padding: var(--ffa-card-pad);
-  text-align: center;
+.ffSponsorGrid li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: 0.45em;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ff-color-sponsor);
+  box-shadow: 0 0 0 4px var(--ff-color-sponsor-soft);
 }
 
-.ffQR__code {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  width: 188px;
-  height: 188px;
-  margin: 16px auto;
-  padding: 10px;
-  border: 1px solid var(--ffa-line);
-  border-radius: 22px;
-  background: #ffffff;
-}
-
-.ffQR__code i {
-  border-radius: 4px;
-  background: var(--ffa-command);
-}
-
-.ffQR strong {
-  display: block;
-  color: var(--ffa-ink);
-  font-size: 1.08rem;
-}
-
-.ffQR span {
-  display: block;
-  margin-top: 5px;
-  color: var(--ffa-muted);
-  font-size: 0.72rem;
-}
+/* --------------------------------------------------------------------------
+   13. FAQ / footer
+-------------------------------------------------------------------------- */
 
 .ffFAQGrid {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
 }
 
 .ffFAQ details {
-  border-radius: 18px;
-  padding: 0 16px;
+  padding: 0.2rem 1rem;
 }
 
 .ffFAQ summary {
   display: flex;
-  min-height: 52px;
+  min-height: 58px;
   align-items: center;
-  color: var(--ffa-ink);
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ff-color-ink);
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1.2;
+  list-style: none;
   cursor: pointer;
-  font-size: 0.84rem;
-  font-weight: 950;
+}
+
+.ffFAQ summary::-webkit-details-marker {
+  display: none;
+}
+
+.ffFAQ summary::after {
+  content: "+";
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--ff-color-line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ff-color-muted-strong);
+}
+
+.ffFAQ details[open] summary::after {
+  content: "–";
 }
 
 .ffFAQ details p {
-  margin: 0;
-  padding: 0 0 16px;
-  color: var(--ffa-muted-strong);
-  font-size: 0.78rem;
-  line-height: 1.45;
+  margin: 0 0 1rem;
+  color: var(--ff-color-muted-strong);
+  font-size: 0.9rem;
+  line-height: 1.56;
+}
+
+.ffFooter {
+  width: var(--ff-shell-wide);
+  margin: var(--ff-section-y-tight) auto 0;
+  padding: clamp(26px, 4vw, 42px) 0 clamp(28px, 5vw, 56px);
+  color: var(--ff-color-muted-strong);
+}
+
+.ffFooter strong {
+  color: var(--ff-color-ink);
+  font-weight: 920;
+}
+
+.ffFooter p {
+  max-width: 72ch;
+  margin: 0.5rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.58;
 }
 
 /* --------------------------------------------------------------------------
-   11. Drawer / modal / forms / toast / mobile dock
+   14. Drawer / modal / forms
+   --------------------------------------------------------------------------
+   Stripe Payment Element itself remains native. This styles the surrounding
+   trustworthy product shell only.
 -------------------------------------------------------------------------- */
 
 .ffDrawer,
-.ffModal {
+.ffModal,
+[data-ff-checkout-drawer],
+[data-ff-sponsor-modal],
+[data-ff-qr-modal] {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 120;
+  display: grid;
   pointer-events: none;
+  visibility: hidden;
 }
 
 .ffDrawer[data-state="open"],
-.ffModal[data-state="open"] {
+.ffModal[data-state="open"],
+.ffDrawer[data-ff-state="open"],
+.ffModal[data-ff-state="open"],
+[data-ff-checkout-drawer][data-state="open"],
+[data-ff-checkout-drawer][data-ff-state="open"],
+[data-ff-sponsor-modal][data-state="open"],
+[data-ff-sponsor-modal][data-ff-state="open"],
+[data-ff-qr-modal][data-state="open"],
+[data-ff-qr-modal][data-ff-state="open"] {
   pointer-events: auto;
+  visibility: visible;
 }
 
 .ffDrawer__shade,
-.ffModal__shade {
+.ffModal__shade,
+[data-ff-modal-shade],
+[data-ff-drawer-shade] {
   position: absolute;
   inset: 0;
-  width: 100%;
-  border: 0;
-  background: rgba(15, 23, 42, 0.44);
   opacity: 0;
+  background: rgba(8, 13, 23, 0.55);
+  backdrop-filter: blur(10px);
+  transition: opacity var(--ff-motion-med) var(--ff-ease);
 }
 
 .ffDrawer[data-state="open"] .ffDrawer__shade,
-.ffModal[data-state="open"] .ffModal__shade {
+.ffModal[data-state="open"] .ffModal__shade,
+.ffDrawer[data-ff-state="open"] .ffDrawer__shade,
+.ffModal[data-ff-state="open"] .ffModal__shade,
+[data-state="open"] > [data-ff-modal-shade],
+[data-ff-state="open"] > [data-ff-modal-shade],
+[data-state="open"] > [data-ff-drawer-shade],
+[data-ff-state="open"] > [data-ff-drawer-shade] {
   opacity: 1;
 }
 
 .ffDrawer__panel,
-.ffModal__card {
-  position: absolute;
+.ffModal__card,
+[data-ff-checkout-panel],
+[data-ff-modal-card] {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 22px, 560px);
+  max-height: min(90svh, 860px);
   overflow: auto;
-  border: 1px solid var(--ffa-line);
-  background: rgba(255, 255, 255, 0.97);
-  box-shadow: var(--ffa-shadow-lg);
+  overscroll-behavior: contain;
+  border: 1px solid var(--ff-color-line);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 106, 31, 0.08), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 254, 0.96));
+  box-shadow: var(--ff-shadow-lg);
 }
 
-.ffDrawer__panel {
-  right: 14px;
-  bottom: 14px;
-  width: min(460px, calc(100% - 28px));
-  max-height: min(760px, calc(100dvh - 28px));
-  border-radius: 28px;
-  padding: 20px;
+.ffDrawer__panel,
+[data-ff-checkout-panel] {
+  align-self: end;
+  justify-self: end;
+  height: min(100svh - 18px, 900px);
+  margin: 9px;
+  border-radius: var(--ff-radius-2xl);
+  transform: translateX(24px);
   opacity: 0;
-  transform: translateY(18px);
+  transition:
+    opacity var(--ff-motion-med) var(--ff-ease),
+    transform var(--ff-motion-med) var(--ff-ease);
 }
 
-.ffDrawer[data-state="open"] .ffDrawer__panel {
+.ffDrawer[data-state="open"] .ffDrawer__panel,
+.ffDrawer[data-ff-state="open"] .ffDrawer__panel,
+[data-ff-checkout-drawer][data-state="open"] [data-ff-checkout-panel],
+[data-ff-checkout-drawer][data-ff-state="open"] [data-ff-checkout-panel] {
+  transform: translateX(0);
   opacity: 1;
-  transform: translateY(0);
 }
 
-.ffModal__card {
-  top: 50%;
-  left: 50%;
-  width: min(520px, calc(100% - 28px));
-  max-height: min(760px, calc(100dvh - 28px));
-  border-radius: 28px;
-  padding: 20px;
+.ffModal__card,
+[data-ff-modal-card] {
+  align-self: center;
+  justify-self: center;
+  border-radius: var(--ff-radius-2xl);
+  transform: translateY(18px) scale(0.98);
   opacity: 0;
-  transform: translate(-50%, calc(-50% + 18px));
+  transition:
+    opacity var(--ff-motion-med) var(--ff-ease),
+    transform var(--ff-motion-med) var(--ff-ease);
 }
 
-.ffModal[data-state="open"] .ffModal__card {
+.ffModal[data-state="open"] .ffModal__card,
+.ffModal[data-ff-state="open"] .ffModal__card,
+[data-ff-sponsor-modal][data-state="open"] [data-ff-modal-card],
+[data-ff-sponsor-modal][data-ff-state="open"] [data-ff-modal-card],
+[data-ff-qr-modal][data-state="open"] [data-ff-modal-card],
+[data-ff-qr-modal][data-ff-state="open"] [data-ff-modal-card] {
+  transform: translateY(0) scale(1);
   opacity: 1;
-  transform: translate(-50%, -50%);
 }
 
 .ffDrawer__head,
 .ffModal__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
+  min-height: 72px;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 1rem;
+  padding: 1.1rem var(--ff-card-pad);
+  border-bottom: 1px solid var(--ff-color-line-soft);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
 }
 
 .ffDrawer__head span,
 .ffModal__head span {
-  color: var(--ffa-muted-strong);
+  display: block;
+  color: var(--ff-color-muted);
   font-size: 0.72rem;
   font-weight: 950;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
+.ffDrawer__head strong,
+.ffModal__head strong {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ff-color-ink);
+  font-size: 1.08rem;
+  font-weight: 940;
+  letter-spacing: -0.04em;
+}
+
 .ffDrawer__head button,
 .ffModal__head button {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--ffa-line);
-  border-radius: var(--ffa-pill);
-  background: #ffffff;
-  color: var(--ffa-ink);
-  font-size: 1.2rem;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--ff-color-line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ff-color-ink);
+  box-shadow: var(--ff-shadow-xs);
 }
 
 .ffGivingForm,
 .ffSponsorForm {
   display: grid;
-  gap: 14px;
-  margin-top: 18px;
+  gap: 1rem;
+  padding: var(--ff-card-pad);
 }
 
 .ffAmountGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: 0.72rem;
 }
 
 .ffAmountGrid button {
-  min-height: 70px;
-  border: 1px solid var(--ffa-line);
-  border-radius: 18px;
-  background: #ffffff;
-  color: var(--ffa-ink);
-  padding: 12px;
+  display: grid;
+  min-height: 64px;
+  align-content: center;
+  gap: 0.22rem;
+  padding: 0.78rem 0.85rem;
+  border: 1px solid var(--ff-color-line);
+  border-radius: var(--ff-radius-lg);
+  background:
+    linear-gradient(180deg, #ffffff, #f8fafc);
+  color: var(--ff-color-ink);
   text-align: left;
+  box-shadow: var(--ff-shadow-xs);
+  transition:
+    transform var(--ff-motion-fast) var(--ff-ease),
+    border-color var(--ff-motion-fast) var(--ff-ease),
+    background var(--ff-motion-fast) var(--ff-ease),
+    box-shadow var(--ff-motion-fast) var(--ff-ease);
 }
 
-.ffAmountGrid button.is-active {
+.ffAmountGrid button.is-active,
+.ffAmountGrid button[aria-pressed="true"] {
   border-color: rgba(255, 106, 31, 0.45);
-  background: var(--ffa-brand-soft);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 106, 31, 0.14), transparent 40%),
+    linear-gradient(180deg, #ffffff, #fff7ed);
+  box-shadow:
+    0 16px 34px rgba(255, 106, 31, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
 .ffAmountGrid strong,
@@ -1149,25 +1623,28 @@
 }
 
 .ffAmountGrid strong {
-  font-size: 1rem;
+  font-size: 1.05rem;
+  font-weight: 950;
+  letter-spacing: -0.04em;
 }
 
 .ffAmountGrid span {
-  margin-top: 4px;
-  color: var(--ffa-muted);
-  font-size: 0.72rem;
+  color: var(--ff-color-muted);
+  font-size: 0.75rem;
+  font-weight: 740;
+  line-height: 1.25;
 }
 
 .ffField,
 .ffCheck {
   display: grid;
-  gap: 7px;
+  gap: 0.4rem;
 }
 
 .ffField span,
 .ffCheck span {
-  color: var(--ffa-ink-soft);
-  font-size: 0.76rem;
+  color: var(--ff-color-ink-soft);
+  font-size: 0.82rem;
   font-weight: 850;
 }
 
@@ -1175,100 +1652,161 @@
 .ffField select,
 .ffField textarea {
   width: 100%;
-  min-height: 46px;
-  border: 1px solid var(--ffa-line);
-  border-radius: 14px;
-  background: #ffffff;
-  color: var(--ffa-ink);
-  font: inherit;
-  padding: 0 12px;
+  min-height: 48px;
+  border: 1px solid var(--ff-color-line);
+  border-radius: var(--ff-radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ff-color-ink);
+  padding: 0.78rem 0.88rem;
+  box-shadow: var(--ff-shadow-xs);
+  transition:
+    border-color var(--ff-motion-fast) var(--ff-ease),
+    box-shadow var(--ff-motion-fast) var(--ff-ease),
+    background var(--ff-motion-fast) var(--ff-ease);
 }
 
 .ffField textarea {
-  min-height: 94px;
-  padding-top: 12px;
+  min-height: 112px;
   resize: vertical;
 }
 
+.ffField input::placeholder,
+.ffField textarea::placeholder {
+  color: var(--ff-color-muted-soft);
+}
+
+.ffField input:focus,
+.ffField select:focus,
+.ffField textarea:focus {
+  border-color: rgba(255, 106, 31, 0.38);
+  background: #ffffff;
+  outline: none;
+  box-shadow:
+    var(--ff-focus-ring),
+    var(--ff-shadow-xs);
+}
+
 .ffCheck {
-  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
+  padding: 0.82rem;
+  border: 1px solid var(--ff-color-line-soft);
+  border-radius: var(--ff-radius-md);
+  background: rgba(248, 250, 252, 0.76);
 }
 
 .ffCheck input {
-  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.12rem;
+  accent-color: var(--ff-color-brand);
 }
 
 .ffCheck small {
   display: block;
-  margin-top: 3px;
-  color: var(--ffa-muted);
-  font-size: 0.7rem;
+  margin-top: 0.2rem;
+  color: var(--ff-color-muted);
+  font-size: 0.78rem;
+  line-height: 1.42;
 }
 
 .ffGivingSummary,
 .ffSponsorPreview {
   display: grid;
-  gap: 4px;
-  padding: 14px;
-  border: 1px solid var(--ffa-line);
-  border-radius: 18px;
-  background: var(--ffa-warm);
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 1px solid rgba(18, 128, 92, 0.16);
+  border-radius: var(--ff-radius-lg);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(18, 128, 92, 0.10), transparent 34%),
+    rgba(18, 128, 92, 0.055);
 }
 
 .ffGivingSummary span,
 .ffGivingSummary small,
 .ffSponsorPreview span {
-  color: var(--ffa-muted);
-  font-size: 0.72rem;
+  color: var(--ff-color-muted-strong);
+  font-size: 0.82rem;
+  line-height: 1.42;
 }
 
 .ffGivingSummary strong,
 .ffSponsorPreview strong {
-  color: var(--ffa-ink);
-  font-size: 1.28rem;
-  letter-spacing: -0.04em;
+  color: var(--ff-color-ink);
+  font-weight: 920;
 }
 
 .ffPaymentError {
-  margin: 0;
-  color: var(--ffa-danger);
-  font-size: 0.78rem;
-  font-weight: 850;
+  color: var(--ff-color-danger);
+  border: 1px solid rgba(180, 35, 24, 0.16);
+  border-radius: var(--ff-radius-md);
+  background: var(--ff-color-danger-soft);
+  padding: 0.82rem;
+  font-size: 0.85rem;
+  font-weight: 760;
+  line-height: 1.42;
 }
 
-.ffToast {
+/* Payment Element host only */
+#payment-element,
+[data-ff-payment-element] {
+  padding: 0.95rem;
+  border: 1px solid var(--ff-color-line);
+  border-radius: var(--ff-radius-lg);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    var(--ff-shadow-xs);
+}
+
+/* --------------------------------------------------------------------------
+   15. Toast / mobile dock
+-------------------------------------------------------------------------- */
+
+.ffToast,
+[data-ff-toast-host] {
   position: fixed;
   right: 16px;
-  bottom: 90px;
-  z-index: 120;
-  max-width: min(360px, calc(100% - 32px));
-  padding: 13px 15px;
-  border: 1px solid rgba(18, 128, 92, 0.22);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  color: var(--ffa-ink);
-  box-shadow: var(--ffa-shadow-md);
-  font-size: 0.82rem;
-  font-weight: 850;
+  bottom: 16px;
+  z-index: 180;
+  display: grid;
+  gap: 0.6rem;
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+.ffToast > *,
+[data-ff-toast-host] > * {
+  border: 1px solid var(--ff-color-line);
+  border-radius: var(--ff-radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.94));
+  box-shadow: var(--ff-shadow-md);
+  padding: 0.9rem 1rem;
+  color: var(--ff-color-ink);
+  font-size: 0.86rem;
+  font-weight: 760;
+  line-height: 1.42;
 }
 
 .ffMobileDock {
   position: fixed;
-  right: 12px;
-  bottom: 12px;
-  left: 12px;
-  z-index: 80;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 90;
   display: none;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px;
-  border: 1px solid var(--ffa-line);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: var(--ffa-shadow-lg);
-  backdrop-filter: blur(18px) saturate(1.08);
+  gap: 0.9rem;
+  min-height: 70px;
+  padding: 0.7rem;
+  border: 1px solid var(--ff-color-line);
+  border-radius: var(--ff-radius-xl);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 24px 70px rgba(15, 23, 42, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px) saturate(1.2);
 }
 
 .ffMobileDock strong,
@@ -1277,113 +1815,80 @@
 }
 
 .ffMobileDock strong {
-  color: var(--ffa-ink);
-  font-size: 0.9rem;
+  color: var(--ff-color-ink);
+  font-size: 0.92rem;
+  font-weight: 920;
+  letter-spacing: -0.035em;
 }
 
 .ffMobileDock span {
-  color: var(--ffa-muted);
-  font-size: 0.72rem;
+  color: var(--ff-color-muted);
+  font-size: 0.76rem;
+  font-weight: 740;
 }
 
 /* --------------------------------------------------------------------------
-   12. Footer
+   16. Command panel helpers
 -------------------------------------------------------------------------- */
 
-.ffFooter {
-  display: grid;
-  gap: 5px;
-  padding: var(--ffa-section-y-tight) 0;
-  color: var(--ffa-muted);
+.ffCommand,
+.ffCommandPanel,
+.ffDarkPanel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ff-color-line-invert);
+  border-radius: var(--ff-radius-2xl);
+  background:
+    radial-gradient(circle at 88% 6%, rgba(255, 154, 90, 0.22), transparent 26%),
+    radial-gradient(circle at 8% 0%, rgba(148, 163, 184, 0.16), transparent 30%),
+    linear-gradient(145deg, var(--ff-color-command), #111827 62%, #1d171a);
+  color: var(--ff-color-command-ink);
+  box-shadow: var(--ff-shadow-command);
 }
 
-.ffFooter strong {
-  color: var(--ffa-ink);
+.ffCommand :where(h1, h2, h3, strong),
+.ffCommandPanel :where(h1, h2, h3, strong),
+.ffDarkPanel :where(h1, h2, h3, strong) {
+  color: #ffffff;
 }
 
-.ffFooter p {
-  max-width: 680px;
-  margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.5;
+.ffCommand :where(p, span, li),
+.ffCommandPanel :where(p, span, li),
+.ffDarkPanel :where(p, span, li) {
+  color: var(--ff-color-command-muted);
 }
 
 /* --------------------------------------------------------------------------
-   13. Motion
+   17. Animations
 -------------------------------------------------------------------------- */
 
-@media (prefers-reduced-motion: no-preference) {
-  .ffBtn:hover,
-  .ffCardHit:hover,
-  .ffTopbar a:hover,
-  .ffAmountGrid button:hover,
-  .ffCinema__thumbs button:hover,
-  .ffSponsorGrid article:hover,
-  .ffImpactCard:hover {
-    transform: translateY(-1px);
+@keyframes ffAtlasSheen {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
   }
 
-  .ffBtn:active,
-  .ffCardHit:active,
-  .ffTopbar a:active,
-  .ffAmountGrid button:active,
-  .ffCinema__thumbs button:active {
-    transform: translateY(0);
+  24% {
+    opacity: 0.68;
   }
 
-  .ffDrawer__shade,
-  .ffModal__shade,
-  .ffDrawer__panel,
-  .ffModal__card,
-  .ffBtn,
-  .ffCardHit,
-  .ffCinema__thumbs button,
-  .ffAmountGrid button,
-  .ffSponsorGrid article,
-  .ffImpactCard {
-    transition:
-      transform 200ms var(--ffa-ease),
-      opacity 200ms var(--ffa-ease),
-      box-shadow 200ms var(--ffa-ease),
-      border-color 200ms var(--ffa-ease),
-      background-color 200ms var(--ffa-ease),
-      color 200ms var(--ffa-ease);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ffPage *,
-  .ffPage *::before,
-  .ffPage *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
   }
 }
 
 /* --------------------------------------------------------------------------
-   14. Responsive
+   18. Responsive system
 -------------------------------------------------------------------------- */
 
-@media (max-width: 1060px) {
+@media (max-width: 1100px) {
   .ffTopbar {
-    grid-template-columns: 1fr;
-    border-radius: 28px;
+    grid-template-columns: auto 1fr;
   }
 
   .ffNav {
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-
-  .ffTopbar__actions {
-    justify-content: stretch;
-  }
-
-  .ffTopbar__actions > * {
-    flex: 1 1 0;
+    display: none;
   }
 
   .ffHero,
@@ -1393,13 +1898,16 @@
     grid-template-columns: 1fr;
   }
 
+  .ffHero {
+    width: var(--ff-shell);
+  }
+
   .ffHero__story {
-    max-width: none;
+    max-width: 780px;
   }
 
   .ffHero h1 {
-    max-width: 10.8ch;
-    font-size: clamp(2.15rem, 7vw, 3.5rem);
+    max-width: 12ch;
   }
 
   .ffMetrics,
@@ -1407,69 +1915,70 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ffImpactGrid,
   .ffPulseGrid,
-  .ffSponsorGrid,
-  .ffLedgerGrid {
+  .ffLedgerGrid,
+  .ffSponsorGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .ffQR {
-    justify-self: stretch;
-    width: 100%;
+    grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+    align-items: center;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   :root {
-    --ffa-shell: min(100% - 22px, 1188px);
-    --ffa-shell-wide: min(100% - 22px, 1320px);
-    --ffa-section-y-tight: clamp(26px, 8vw, 46px);
+    --ff-shell: min(100% - 24px, 1180px);
+    --ff-shell-wide: min(100% - 24px, 1320px);
+    --ff-section-y: clamp(34px, 8vw, 58px);
+    --ff-section-y-tight: clamp(26px, 6vw, 42px);
+    --ff-card-pad: 16px;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
   }
 
   .ffPage {
-    padding-bottom: 92px;
+    padding-bottom: var(--ff-dock-space);
   }
 
   .ffTopbar {
-    width: min(100% - 18px, 1240px);
-    margin-top: 9px;
-    padding: 10px;
-    border-radius: 24px;
+    width: min(100% - 16px, 1320px);
+    min-height: 62px;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: var(--ff-radius-xl);
   }
 
   .ffBrand small {
-    max-width: 220px;
-  }
-
-  .ffNav {
-    gap: 14px;
-  }
-
-  .ffNav a {
-    font-size: 0.72rem;
-    white-space: nowrap;
+    display: none;
   }
 
   .ffTopbar__actions {
-    display: grid;
-    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .ffTopbar__actions > *:not(:last-child) {
+    display: none;
   }
 
   .ffHero {
-    padding-top: 30px;
+    gap: 22px;
+    padding-top: 28px;
   }
 
   .ffHero h1 {
-    max-width: 9.35ch;
-    font-size: clamp(2rem, 9.45vw, 2.9rem);
-    line-height: 0.99;
-    letter-spacing: -0.052em;
+    max-width: 10.8ch;
+    font-size: clamp(2.26rem, 12vw, 3.8rem);
+    letter-spacing: -0.078em;
   }
 
   .ffHero__story > p:not(.ffKicker) {
-    max-width: 35ch;
-    font-size: 0.9rem;
+    font-size: 0.98rem;
+    line-height: 1.58;
   }
 
   .ffHero__actions {
@@ -1477,29 +1986,42 @@
     grid-template-columns: 1fr;
   }
 
+  .ffHero__actions .ffBtn,
+  .ffHero__actions .ffButton {
+    width: 100%;
+  }
+
   .ffMetrics,
   .ffTrustStrip,
   .ffImpactGrid,
   .ffPulseGrid,
-  .ffSponsorGrid,
   .ffLedgerGrid,
+  .ffSponsorGrid,
+  .ffFAQGrid,
+  .ffStoryStack,
   .ffCinema__pulse,
   .ffCinema__thumbs {
     grid-template-columns: 1fr;
   }
 
+  .ffProgressCard dl {
+    grid-template-columns: 1fr;
+  }
+
   .ffCinema {
-    border-radius: 26px;
+    border-radius: var(--ff-radius-xl);
   }
 
   .ffCinema__stage {
-    min-height: 240px;
-    margin: 10px;
-    border-radius: 20px;
+    aspect-ratio: 4 / 3.15;
   }
 
   .ffCinema__stage img {
-    height: 260px;
+    min-height: 100%;
+  }
+
+  .ffCinema__stage figcaption {
+    display: block;
   }
 
   .ffSectionHead h2,
@@ -1508,28 +2030,45 @@
   .ffFAQ h2,
   .ffPage [class*="Verified"] h2,
   .ffPage [class*="Totals"] h2 {
-    max-width: 11.2ch;
-    font-size: clamp(1.55rem, 8vw, 2.28rem);
+    font-size: clamp(1.72rem, 9vw, 2.5rem);
   }
 
-  .ffDrawer__panel {
-    right: 10px;
-    bottom: 10px;
-    width: calc(100% - 20px);
-    max-height: calc(100dvh - 20px);
-    border-radius: 24px;
-    padding: 16px;
+  .ffDrawer__panel,
+  [data-ff-checkout-panel] {
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: calc(100svh - 10px);
+    margin: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    transform: translateY(24px);
   }
 
-  .ffModal__card {
-    width: calc(100% - 20px);
-    max-height: calc(100dvh - 20px);
-    border-radius: 24px;
-    padding: 16px;
+  .ffDrawer[data-state="open"] .ffDrawer__panel,
+  .ffDrawer[data-ff-state="open"] .ffDrawer__panel,
+  [data-ff-checkout-drawer][data-state="open"] [data-ff-checkout-panel],
+  [data-ff-checkout-drawer][data-ff-state="open"] [data-ff-checkout-panel] {
+    transform: translateY(0);
+  }
+
+  .ffModal__card,
+  [data-ff-modal-card] {
+    width: min(100% - 18px, 560px);
+    max-height: calc(100svh - 18px);
   }
 
   .ffAmountGrid {
     grid-template-columns: 1fr;
+  }
+
+  .ffToast,
+  [data-ff-toast-host] {
+    right: 12px;
+    bottom: calc(var(--ff-dock-space) + 6px);
+    left: 12px;
+    max-width: none;
   }
 
   .ffMobileDock {
@@ -1537,4 +2076,657 @@
   }
 }
 
-/* End FutureFunded Atlas V1.6 — Campaign Component Authority */
+/* --------------------------------------------------------------------------
+   19. Dark-ready support, opt-in only
+-------------------------------------------------------------------------- */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .ffPage {
+  color: #f8fafc;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 106, 31, 0.10), transparent 30rem),
+    radial-gradient(circle at 90% 8%, rgba(59, 130, 246, 0.14), transparent 32rem),
+    linear-gradient(180deg, #07111f 0%, #0b1422 48%, #101827 100%);
+}
+
+[data-theme="dark"] .ffTopbar,
+[data-theme="dark"] .ffMetrics article,
+[data-theme="dark"] .ffProgressCard,
+[data-theme="dark"] .ffImpactCard,
+[data-theme="dark"] .ffPulseGrid article,
+[data-theme="dark"] .ffLedgerGrid article,
+[data-theme="dark"] .ffSponsorGrid article,
+[data-theme="dark"] .ffFAQ details,
+[data-theme="dark"] .ffStoryStack span,
+[data-theme="dark"] .ffQR,
+[data-theme="dark"] .ffMobileDock {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] :where(.ffPage h1, .ffPage h2, .ffPage h3, .ffPage strong, .ffFAQ summary) {
+  color: #ffffff;
+}
+
+[data-theme="dark"] :where(.ffPage p, .ffPage span, .ffPage li, .ffFooter) {
+  color: rgba(226, 232, 240, 0.76);
+}
+
+/* --------------------------------------------------------------------------
+   20. Reduced motion
+-------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ffPage *,
+  .ffPage *::before,
+  .ffPage *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ==========================================================================
+   FutureFunded Atlas V1.8 — Screenshot Hardening
+   --------------------------------------------------------------------------
+   CSS-only refinement pass based on current /c/connect-atx-elite screenshot.
+
+   Fixes:
+   - verified totals section escaping premium card system
+   - ledger / dashboard rhythm
+   - hero/cinema balance
+   - lower page section spacing
+   - sponsor marketplace finish
+   - share/QR composition
+   - footer readability
+   - mobile density and tap target polish
+
+   Does not touch:
+   - checkout/payment logic
+   - sponsor logic
+   - share/QR logic
+   - API routes
+   - SEO/canonical/JSON-LD
+
+   FF_ATLAS_V18_SCREENSHOT_HARDENING_START
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   V1.8: stronger page rhythm
+-------------------------------------------------------------------------- */
+
+.ffPage main {
+  --ff-v18-card-border: rgba(15, 23, 42, 0.082);
+  --ff-v18-card-bg: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,251,254,0.92));
+  --ff-v18-section-gap: clamp(36px, 6vw, 78px);
+}
+
+.ffPage main > section {
+  scroll-margin-top: 92px;
+}
+
+.ffPage main > section + section {
+  margin-top: clamp(12px, 2.3vw, 28px);
+}
+
+.ffSectionHead,
+.ffStory > div:first-child,
+.ffShare > div:first-child,
+.ffFAQ > div:first-child {
+  position: relative;
+}
+
+.ffSectionHead .ffKicker,
+.ffStory .ffKicker,
+.ffShare .ffKicker,
+.ffFAQ .ffKicker,
+.ffHero .ffKicker {
+  color: var(--ff-color-brand-deep);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+}
+
+.ffSectionHead h2,
+.ffStory h2,
+.ffShare h2,
+.ffFAQ h2 {
+  max-width: 13.5ch;
+}
+
+.ffSectionHead--center h2 {
+  margin-inline: auto;
+}
+
+.ffSectionHead--center p {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: topbar polish from screenshot
+-------------------------------------------------------------------------- */
+
+.ffTopbar {
+  min-height: 64px;
+  border-color: rgba(15, 23, 42, 0.072);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.72));
+}
+
+.ffTopbar::before {
+  content: "";
+  position: absolute;
+  inset: 1px 18px auto;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.95), transparent);
+}
+
+.ffNav a {
+  min-height: 40px;
+}
+
+.ffTopbar__actions .ffBtn--primary,
+.ffTopbar__actions .ffButton--primary {
+  min-height: 38px;
+  padding-inline: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: hero + cinema balance
+-------------------------------------------------------------------------- */
+
+.ffHero {
+  grid-template-columns: minmax(0, 0.96fr) minmax(360px, 0.92fr);
+  align-items: center;
+}
+
+.ffHero__story {
+  padding-block: clamp(8px, 2vw, 18px);
+}
+
+.ffHero h1 {
+  max-width: 10.6ch;
+}
+
+.ffHero__story > p:not(.ffKicker) {
+  max-width: 58ch;
+}
+
+.ffHero__actions .ffBtn,
+.ffHero__actions .ffButton {
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255,255,255,0.62);
+}
+
+.ffMetrics {
+  max-width: 560px;
+}
+
+.ffMetrics article {
+  min-height: 82px;
+  border-color: rgba(15, 23, 42, 0.075);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,106,31,0.055), transparent 32%),
+    linear-gradient(180deg, #ffffff, #f8fbfe);
+}
+
+.ffMetrics article:nth-child(4) {
+  grid-column: span 2;
+}
+
+.ffMetrics article:nth-child(5) {
+  grid-column: span 1;
+}
+
+.ffCinema {
+  transform: translateZ(0);
+  box-shadow:
+    0 34px 90px rgba(8, 13, 23, 0.30),
+    0 14px 36px rgba(255, 106, 31, 0.10);
+}
+
+.ffCinema__stage {
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 18px 42px rgba(0,0,0,0.24);
+}
+
+.ffCinema__pulse article,
+.ffCinema__thumbs button {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.105), rgba(255,255,255,0.055));
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: trust strip becomes premium product proof
+-------------------------------------------------------------------------- */
+
+.ffTrustStrip {
+  width: var(--ff-shell);
+  margin-top: clamp(10px, 2vw, 22px);
+}
+
+.ffTrustStrip span {
+  min-height: 54px;
+  border-color: rgba(15, 23, 42, 0.075);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.95), rgba(248,251,254,0.86));
+  box-shadow:
+    0 10px 26px rgba(15,23,42,0.055),
+    inset 0 1px 0 rgba(255,255,255,0.84);
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: choose your impact section
+-------------------------------------------------------------------------- */
+
+.ffGiving__grid {
+  align-items: stretch;
+}
+
+.ffProgressCard {
+  min-height: 100%;
+  border-color: rgba(15, 23, 42, 0.078);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,106,31,0.06), transparent 32%),
+    linear-gradient(180deg, #ffffff, #f9fbfd);
+}
+
+.ffProgressCard > strong {
+  max-width: 12ch;
+}
+
+.ffProgressCard .ffProgress,
+.ffProgressCard > .ffProgress {
+  margin-top: 0.2rem;
+}
+
+.ffProgressCard dl {
+  margin-top: auto;
+}
+
+.ffImpactCard {
+  min-height: 160px;
+  border-color: rgba(15, 23, 42, 0.075);
+}
+
+.ffImpactCard strong {
+  max-width: 20ch;
+}
+
+.ffImpactCard > p {
+  max-width: 36ch;
+}
+
+.ffImpactCard .ffBadge,
+.ffImpactCard > span:not(.ffBadge) {
+  color: var(--ff-color-brand-deep);
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: live dashboard cards
+-------------------------------------------------------------------------- */
+
+.ffDashboard {
+  padding-top: clamp(38px, 7vw, 86px);
+}
+
+.ffPulseGrid article,
+.ffLedgerGrid article {
+  min-height: 148px;
+  border-color: rgba(15, 23, 42, 0.076);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(14,165,233,0.055), transparent 34%),
+    linear-gradient(180deg, #ffffff, #f8fbfe);
+}
+
+.ffPulseGrid article:nth-child(1) {
+  border-color: rgba(255, 106, 31, 0.18);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,106,31,0.10), transparent 34%),
+    linear-gradient(180deg, #ffffff, #fffaf5);
+}
+
+.ffPulseGrid article:nth-child(3) {
+  border-color: rgba(200, 148, 46, 0.20);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(200,148,46,0.11), transparent 34%),
+    linear-gradient(180deg, #ffffff, #fffdf7);
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: verified totals section rescue
+   This catches the plain section immediately after the dashboard.
+-------------------------------------------------------------------------- */
+
+.ffDashboard + section {
+  position: relative;
+  overflow: hidden;
+  width: var(--ff-shell);
+  padding: clamp(22px, 3.5vw, 34px);
+  border: 1px solid rgba(15, 23, 42, 0.082);
+  border-radius: var(--ff-radius-2xl);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(18,128,92,0.08), transparent 34%),
+    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,251,254,0.94));
+  box-shadow:
+    0 22px 62px rgba(15,23,42,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.86);
+}
+
+.ffDashboard + section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.96), transparent);
+}
+
+.ffDashboard + section > :where(p:first-child, .ffKicker, span:first-child) {
+  color: var(--ff-color-muted);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ffDashboard + section > h2,
+.ffDashboard + section :where(h2, h3):first-of-type {
+  max-width: 15ch;
+  margin: 0.5rem 0 0;
+  color: var(--ff-color-ink);
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-weight: 970;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+
+.ffDashboard + section > p,
+.ffDashboard + section :where(h2, h3) + p {
+  max-width: 74ch;
+  color: var(--ff-color-muted-strong);
+  font-size: 0.96rem;
+  font-weight: 540;
+  line-height: 1.6;
+}
+
+.ffDashboard + section :where(dl, ul, ol) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.78rem;
+  margin: clamp(16px, 2.5vw, 24px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ffDashboard + section :where(dl > div, li) {
+  min-height: 86px;
+  padding: 0.9rem;
+  border: 1px solid rgba(15, 23, 42, 0.075);
+  border-radius: var(--ff-radius-lg);
+  background:
+    linear-gradient(180deg, #ffffff, #f8fbfe);
+  box-shadow: var(--ff-shadow-xs);
+}
+
+.ffDashboard + section dt,
+.ffDashboard + section li > span:first-child {
+  color: var(--ff-color-muted);
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ffDashboard + section dd,
+.ffDashboard + section li > strong {
+  margin: 0.24rem 0 0;
+  color: var(--ff-color-ink);
+  font-size: 1.04rem;
+  font-weight: 940;
+  letter-spacing: -0.035em;
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: recent support ledger section header + cards
+-------------------------------------------------------------------------- */
+
+.ffDashboard + section + section {
+  width: var(--ff-shell);
+}
+
+.ffDashboard + section + section > :where(p:first-child, .ffKicker, span:first-child) {
+  color: var(--ff-color-brand-deep);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ffDashboard + section + section > h2,
+.ffDashboard + section + section :where(h2, h3):first-of-type {
+  max-width: 16ch;
+  margin: 0.5rem 0 0;
+  color: var(--ff-color-ink);
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-weight: 970;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+
+.ffDashboard + section + section > p,
+.ffDashboard + section + section :where(h2, h3) + p {
+  max-width: 72ch;
+  color: var(--ff-color-muted-strong);
+  line-height: 1.58;
+}
+
+.ffLedgerGrid {
+  margin-top: clamp(16px, 2.5vw, 24px);
+}
+
+.ffLedgerGrid article {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(18,128,92,0.07), transparent 34%),
+    linear-gradient(180deg, #ffffff, #f8fbfe);
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: media feature rhythm
+-------------------------------------------------------------------------- */
+
+.ffStory {
+  align-items: center;
+  gap: clamp(22px, 5vw, 68px);
+}
+
+.ffStory .ffCinema {
+  max-width: 640px;
+  justify-self: end;
+}
+
+.ffStoryStack span {
+  min-height: 110px;
+  border-color: rgba(15, 23, 42, 0.075);
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: sponsor marketplace feels sponsor-ready
+-------------------------------------------------------------------------- */
+
+.ffSponsors .ffSectionHead,
+.ffSponsors > div:first-child {
+  max-width: 620px;
+}
+
+.ffSponsorGrid article {
+  min-height: 320px;
+  border-color: rgba(15, 23, 42, 0.076);
+}
+
+.ffSponsorGrid article .ffBtn,
+.ffSponsorGrid article .ffButton {
+  margin-top: auto;
+}
+
+.ffSponsorGrid article.is-featured {
+  transform: translateY(-4px);
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: share / QR station
+-------------------------------------------------------------------------- */
+
+.ffShare {
+  align-items: stretch;
+}
+
+.ffShare > div:first-child {
+  align-self: center;
+}
+
+.ffShare .ffQR {
+  min-height: 260px;
+  align-content: center;
+  border-color: rgba(15, 23, 42, 0.075);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(14,165,233,0.065), transparent 32%),
+    linear-gradient(180deg, #ffffff, #f8fbfe);
+}
+
+.ffQR__code {
+  width: min(100%, 184px);
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: FAQ and footer
+-------------------------------------------------------------------------- */
+
+.ffFAQ {
+  padding-bottom: clamp(18px, 4vw, 46px);
+}
+
+.ffFAQ details {
+  border-color: rgba(15, 23, 42, 0.075);
+}
+
+.ffFooter {
+  border-top: 1px solid rgba(15, 23, 42, 0.075);
+}
+
+.ffFooter p,
+.ffFooter a {
+  font-size: 0.84rem;
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: premium responsive tightening
+-------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .ffHero {
+    grid-template-columns: 1fr;
+  }
+
+  .ffHero h1 {
+    max-width: 11ch;
+  }
+
+  .ffMetrics article:nth-child(4),
+  .ffMetrics article:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .ffDashboard + section :where(dl, ul, ol) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffStory .ffCinema {
+    justify-self: stretch;
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ffPage main > section {
+    padding-block: clamp(28px, 7vw, 46px);
+  }
+
+  .ffTopbar {
+    top: 8px;
+  }
+
+  .ffHero {
+    padding-top: 24px;
+  }
+
+  .ffHero h1 {
+    font-size: clamp(2.18rem, 11.4vw, 3.36rem);
+  }
+
+  .ffHero__story > p:not(.ffKicker) {
+    font-size: 0.96rem;
+  }
+
+  .ffMetrics article {
+    min-height: 74px;
+  }
+
+  .ffTrustStrip span {
+    min-height: 52px;
+  }
+
+  .ffDashboard + section {
+    padding: 18px;
+    border-radius: var(--ff-radius-xl);
+  }
+
+  .ffDashboard + section :where(dl, ul, ol) {
+    grid-template-columns: 1fr;
+  }
+
+  .ffDashboard + section > h2,
+  .ffDashboard + section + section > h2,
+  .ffDashboard + section :where(h2, h3):first-of-type,
+  .ffDashboard + section + section :where(h2, h3):first-of-type {
+    max-width: 12ch;
+    font-size: clamp(1.55rem, 8vw, 2.2rem);
+  }
+
+  .ffSponsorGrid article.is-featured {
+    transform: none;
+  }
+
+  .ffShare .ffQR {
+    min-height: 0;
+  }
+
+  .ffQR__code {
+    width: min(100%, 160px);
+  }
+
+  .ffFooter {
+    padding-bottom: calc(var(--ff-dock-space) + 24px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   V1.8: reduced motion remains respected
+-------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ffCinema,
+  .ffSponsorGrid article.is-featured {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   FF_ATLAS_V18_SCREENSHOT_HARDENING_END
+   ========================================================================== */
