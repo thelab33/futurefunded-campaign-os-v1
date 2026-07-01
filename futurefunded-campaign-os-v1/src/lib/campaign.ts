@@ -118,7 +118,7 @@ const connectAtxElite: Campaign = {
   title: "Fund the season.",
   accentTitle: "Back the athletes.",
   description:
-    "A verified youth basketball campaign for families, sponsors, and supporters helping cover gym time, tournament fees, meals, gear, travel, and the moments that keep athletes showing up prepared.",
+    "A verified Austin youth basketball campaign helping families, sponsors, and supporters cover gym time, tournament fees, meals, gear, travel, and the moments that keep athletes prepared.",
   goalCents: 2_000_000,
   raisedCents: 1_185_000,
   supporters: 143,
@@ -134,8 +134,8 @@ const connectAtxElite: Campaign = {
       label: "6th Gold",
       src: `${mediaBase}/6th-grade-gold.svg`,
       fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
-      alt: "6th Grade Gold team campaign photo.",
-      caption: "Young athletes building rhythm, confidence, and team habits.",
+      alt: "6th Grade Gold campaign card for Connect ATX Elite.",
+      caption: "Young athletes building confidence, habits, and team identity.",
     },
     {
       id: "7th-grade-gold",
@@ -144,7 +144,7 @@ const connectAtxElite: Campaign = {
       label: "7th Gold",
       src: `${mediaBase}/7th-grade-gold.svg`,
       fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
-      alt: "7th Grade Gold team campaign photo.",
+      alt: "7th Grade Gold campaign card for Connect ATX Elite.",
       caption: "Featured squad pushing through a championship-season schedule.",
     },
     {
@@ -154,7 +154,7 @@ const connectAtxElite: Campaign = {
       label: "7th Black",
       src: `${mediaBase}/7th-grade-black.svg`,
       fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
-      alt: "7th Grade Black team campaign photo.",
+      alt: "7th Grade Black campaign card for Connect ATX Elite.",
       caption: "Road weekends, practice access, and family-supported competition.",
     },
     {
@@ -164,7 +164,7 @@ const connectAtxElite: Campaign = {
       label: "8th Black",
       src: `${mediaBase}/8th-grade-black.svg`,
       fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
-      alt: "8th Grade Black team campaign photo.",
+      alt: "8th Grade Black campaign card for Connect ATX Elite.",
       caption: "Older athletes modeling preparation and leadership for the program.",
     },
     {
@@ -174,7 +174,7 @@ const connectAtxElite: Campaign = {
       label: "8th Gold",
       src: `${mediaBase}/8th-grade-gold.svg`,
       fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
-      alt: "8th Grade Gold team campaign photo.",
+      alt: "8th Grade Gold campaign card for Connect ATX Elite.",
       caption: "Team support for travel, gear, meals, and tournament weekends.",
     },
     {
@@ -184,7 +184,7 @@ const connectAtxElite: Campaign = {
       label: "Program proof",
       src: `${mediaBase}/media-sponsors.svg`,
       fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
-      alt: "Connect ATX Elite athletes and coaches after a tournament.",
+      alt: "Connect ATX Elite program proof campaign graphic.",
       caption: "Program proof for donors, families, and local sponsors.",
     },
   ],
@@ -314,7 +314,7 @@ const connectAtxElite: Campaign = {
     {
       question: "Is checkout secure?",
       answer:
-        "Yes. Giving opens a secure Stripe-powered checkout flow. FutureFunded does not store card details on the campaign page.",
+        "Yes. Gifts open a secure Stripe-powered checkout flow, and FutureFunded does not store card details on the campaign page.",
     },
     {
       question: "Where does support go?",
@@ -324,12 +324,12 @@ const connectAtxElite: Campaign = {
     {
       question: "Can businesses sponsor?",
       answer:
-        "Yes. Sponsor tiers give local businesses a clear path to support the program and receive reviewed campaign recognition.",
+        "Yes. Local businesses can select a sponsor tier, submit recognition details, and support the program through a clear sponsor path.",
     },
     {
       question: "Will I get a receipt?",
       answer:
-        "Yes. Receipts are handled through the checkout email, while public recognition can still remain anonymous.",
+        "Use your checkout email for receipt and follow-up. Sponsor requests are reviewed before public recognition appears on the campaign.",
     },
   ],
 };

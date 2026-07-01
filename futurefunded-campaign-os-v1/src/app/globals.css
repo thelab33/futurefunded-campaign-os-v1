@@ -252,11 +252,11 @@ html[data-ff-theme="dark"] :focus-visible {
   }
 }
 
-/* FF_ATLAS_CAMPAIGN_CSS_V51_START */
+/* FF_ATLAS_CAMPAIGN_CSS_V5_START */
 /* =========================================================
-   FutureFunded Campaign OS — Atlas V5.1 Flagship CSS Authority
+   FutureFunded Campaign OS — Atlas V5.2 Final Visual Finish CSS Authority
    Single visual source for CampaignOS.tsx + CampaignActions.tsx.
-   Purpose: premium, restrained, mobile-first fundraising SaaS campaign surface.
+   V5.2: premium rhythm, trust polish, gallery finish, and safer responsive proportions.
    ========================================================= */
 
 :root {
@@ -266,23 +266,23 @@ html[data-ff-theme="dark"] :focus-visible {
   --ff-surface-soft: #f8fafc;
   --ff-surface-warm: #fffaf7;
   --ff-ink: #061631;
-  --ff-ink-2: #112540;
-  --ff-muted: #53627a;
-  --ff-muted-2: #758399;
+  --ff-ink-2: #102541;
+  --ff-muted: #56667a;
+  --ff-muted-2: #768498;
   --ff-line: rgba(8, 22, 48, 0.105);
   --ff-line-strong: rgba(8, 22, 48, 0.18);
   --ff-orange: #ff5a1f;
   --ff-orange-2: #ff7a35;
   --ff-orange-3: #ff9b64;
-  --ff-orange-soft: rgba(255, 90, 31, 0.115);
+  --ff-orange-soft: rgba(255, 90, 31, 0.12);
   --ff-navy: #071832;
-  --ff-navy-2: #0b2448;
+  --ff-navy-2: #0b2348;
   --ff-navy-3: #11396d;
-  --ff-blue-soft: rgba(63, 151, 255, 0.115);
-  --ff-green: #18b66b;
-  --ff-green-2: #0b8d54;
-  --ff-green-soft: rgba(24, 182, 107, 0.12);
-  --ff-shell: min(100% - clamp(30px, 5vw, 92px), 1240px);
+  --ff-blue-soft: rgba(63, 151, 255, 0.12);
+  --ff-green: #19b66a;
+  --ff-green-2: #0e8f55;
+  --ff-green-soft: rgba(25, 182, 106, 0.12);
+  --ff-shell: min(100% - clamp(30px, 5vw, 96px), 1280px);
   --ff-radius-xs: 10px;
   --ff-radius-sm: 14px;
   --ff-radius-md: 20px;
@@ -305,12 +305,12 @@ html[data-ff-theme="dark"] :focus-visible {
 html:has(.ffPage),
 body:has(.ffPage) {
   margin: 0;
-  background: #fff;
+  background: #ffffff;
 }
 
 .ffCampaignRoute {
   min-height: 100svh;
-  background: #fff;
+  background: #ffffff;
 }
 
 .ffPage {
@@ -321,9 +321,9 @@ body:has(.ffPage) {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   background:
-    radial-gradient(circle at 7% 0%, rgba(255, 90, 31, 0.11), transparent 31rem),
-    radial-gradient(circle at 88% 0%, rgba(79, 166, 255, 0.145), transparent 38rem),
-    linear-gradient(180deg, #ffffff 0%, #f7f9fc 35%, #ffffff 100%);
+    radial-gradient(circle at 7% 2%, rgba(255, 90, 31, 0.12), transparent 31rem),
+    radial-gradient(circle at 88% 0%, rgba(79, 166, 255, 0.16), transparent 38rem),
+    linear-gradient(180deg, #ffffff 0%, #f7f9fc 36%, #ffffff 100%);
 }
 
 .ffPage img,
@@ -351,29 +351,29 @@ body:has(.ffPage) {
 .ffBtn {
   appearance: none;
   display: inline-flex;
-  min-height: 46px;
   align-items: center;
   justify-content: center;
   gap: 0.48rem;
+  min-height: 46px;
   border: 1px solid transparent;
   border-radius: 14px;
-  background: #fff;
+  padding: 0 18px;
   color: var(--ff-ink);
+  background: #fff;
   font: inherit;
   font-size: 0.86rem;
   font-weight: 900;
   letter-spacing: -0.015em;
   line-height: 1;
-  padding: 0 18px;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 10px 22px rgba(6, 22, 49, 0.08);
+  box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 10px 22px rgba(6, 22, 49, 0.08);
   transition: transform 160ms var(--ff-ease), box-shadow 160ms var(--ff-ease), background 160ms var(--ff-ease), border-color 160ms var(--ff-ease);
 }
 
 .ffBtn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 16px 30px rgba(6, 22, 49, 0.12);
+  box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 16px 30px rgba(6, 22, 49, 0.12);
 }
 
 .ffBtn--primary {
@@ -387,7 +387,7 @@ body:has(.ffPage) {
 .ffBtn--white {
   border-color: rgba(8, 22, 48, 0.1);
   color: var(--ff-ink);
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255,255,255,.97);
 }
 
 .ffBtn--white {
@@ -403,16 +403,16 @@ body:has(.ffPage) {
 .ffBtn--lg {
   min-height: 55px;
   min-width: 174px;
+  padding-inline: 24px;
   border-radius: 16px;
   font-size: 0.92rem;
-  padding-inline: 24px;
 }
 
 .ffBtn--sm {
   min-height: 38px;
   border-radius: 11px;
-  font-size: 0.78rem;
   padding-inline: 14px;
+  font-size: 0.78rem;
 }
 
 .ffBtn--pill {
@@ -541,8 +541,8 @@ body:has(.ffPage) {
 
 .ffHero__copy {
   grid-area: copy;
-  min-width: 0;
   max-width: 580px;
+  min-width: 0;
 }
 
 .ffHero__badges {
@@ -559,9 +559,9 @@ body:has(.ffPage) {
   align-items: center;
   gap: 7px;
   border-radius: 999px;
+  padding: 0 10px;
   font-size: 0.68rem;
   font-weight: 950;
-  padding: 0 10px;
 }
 
 .ffVerifiedPill {
@@ -695,7 +695,7 @@ body:has(.ffPage) {
   left: 14px;
   display: grid;
   gap: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255,255,255,.12);
   border-radius: 20px;
   padding: 17px 18px;
   color: #fff;
@@ -704,7 +704,7 @@ body:has(.ffPage) {
 }
 
 .ffHeroDash__overlay span {
-  color: rgba(255, 255, 255, 0.74);
+  color: rgba(255,255,255,.74);
   font-size: 0.66rem;
   font-weight: 950;
   letter-spacing: 0.14em;
@@ -731,16 +731,16 @@ body:has(.ffPage) {
 }
 
 .ffHeroDash__overlay small {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255,255,255,.84);
   font-size: 0.84rem;
   font-weight: 850;
 }
 
 .ffHeroHub {
   display: grid;
-  min-width: 0;
   align-content: start;
   gap: 11px;
+  min-width: 0;
 }
 
 .ffHeroHub > strong {
@@ -757,9 +757,9 @@ body:has(.ffPage) {
   gap: 9px;
   border: 1px solid var(--ff-line);
   border-radius: 16px;
+  padding: 12px;
   background: #fff;
   box-shadow: var(--ff-shadow-xs);
-  padding: 12px;
 }
 
 .ffHubItem {
@@ -818,8 +818,8 @@ body:has(.ffPage) {
 
 .ffMetrics .ffIcon,
 .ffMetrics article > .ffIcon {
-  border: 0;
   color: #fff;
+  border: 0;
   background: linear-gradient(180deg, var(--ff-orange-2), var(--ff-orange));
   box-shadow: 0 12px 25px rgba(255, 90, 31, 0.25);
 }
@@ -841,9 +841,9 @@ body:has(.ffPage) {
   gap: 15px;
   border: 1px solid var(--ff-line);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: var(--ff-shadow-sm);
   padding: 18px 20px;
+  background: rgba(255,255,255,.98);
+  box-shadow: var(--ff-shadow-sm);
 }
 
 .ffMetrics article.is-featured {
@@ -881,12 +881,12 @@ body:has(.ffPage) {
 
 .ffTrustStrip article {
   display: grid;
-  min-height: 98px;
+  min-height: 100px;
   grid-template-columns: 42px 1fr;
   align-items: center;
-  gap: 13px;
-  padding: 19px;
+  gap: 14px;
   border-left: 1px solid var(--ff-line);
+  padding: 18px 20px;
 }
 
 .ffTrustStrip article:first-child {
@@ -905,7 +905,7 @@ body:has(.ffPage) {
   display: block;
   margin-top: 4px;
   color: var(--ff-muted);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 650;
   line-height: 1.45;
 }
@@ -917,13 +917,13 @@ body:has(.ffPage) {
 .ffStory,
 .ffSponsors,
 .ffFaq {
-  padding-top: clamp(72px, 7.8vw, 112px);
+  padding-top: clamp(74px, 8vw, 112px);
 }
 
 .ffGiving__head,
 .ffSectionHead {
   max-width: 760px;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 .ffSectionHead--center {
@@ -937,7 +937,7 @@ body:has(.ffPage) {
 .ffShare h2 {
   margin: 0;
   color: var(--ff-ink);
-  font-size: clamp(2.22rem, 3.7vw, 3.6rem);
+  font-size: clamp(2.25rem, 3.6vw, 3.6rem);
   font-weight: 950;
   letter-spacing: -0.052em;
   line-height: 0.98;
@@ -956,24 +956,24 @@ body:has(.ffPage) {
 .ffGiving__grid {
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
-  gap: 24px;
   align-items: stretch;
+  gap: 24px;
 }
 
 .ffPulseCard {
   display: flex;
-  min-height: 470px;
+  min-height: 452px;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255,255,255,.12);
   border-radius: 24px;
+  padding: 26px;
   color: #fff;
   background:
-    radial-gradient(circle at 95% 12%, rgba(54, 146, 255, 0.25), transparent 14rem),
+    radial-gradient(circle at 96% 12%, rgba(54,146,255,.26), transparent 14rem),
     linear-gradient(150deg, #06132b 0%, #09224b 60%, #071832 100%);
   box-shadow: var(--ff-shadow-md);
-  padding: 26px;
 }
 
 .ffPulseCard .ffKicker {
@@ -983,7 +983,7 @@ body:has(.ffPage) {
 .ffPulseCard h3 {
   margin: 0;
   color: #fff;
-  font-size: clamp(1.62rem, 2.1vw, 2.18rem);
+  font-size: clamp(1.65rem, 2.08vw, 2.15rem);
   font-weight: 950;
   letter-spacing: -0.06em;
   line-height: 0.98;
@@ -991,24 +991,24 @@ body:has(.ffPage) {
 
 .ffPulseCard p {
   margin: 14px 0 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255,255,255,.78);
   font-size: 0.92rem;
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
 .ffPulseCard > strong {
   display: block;
   margin-top: auto;
   color: #fff;
-  font-size: clamp(2.85rem, 4vw, 4.35rem);
+  font-size: clamp(2.85rem, 4vw, 4.3rem);
   font-weight: 950;
   letter-spacing: -0.07em;
   line-height: 0.9;
 }
 
 .ffPulseCard > span {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.8rem;
+  color: rgba(255,255,255,.8);
+  font-size: 0.82rem;
   font-weight: 850;
 }
 
@@ -1017,15 +1017,15 @@ body:has(.ffPage) {
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   margin: 18px -10px -10px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.08);
   padding: 10px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.08);
 }
 
 .ffPulseCard dl div {
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.07);
   padding: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.07);
 }
 
 .ffPulseCard dt,
@@ -1034,7 +1034,7 @@ body:has(.ffPage) {
 }
 
 .ffPulseCard dt {
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255,255,255,.66);
   font-size: 0.66rem;
   font-weight: 850;
 }
@@ -1070,7 +1070,7 @@ body:has(.ffPage) {
 
 .ffProgress--dark i {
   margin-top: 16px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255,255,255,.18);
 }
 
 .ffImpactGrid {
@@ -1081,20 +1081,13 @@ body:has(.ffPage) {
 
 .ffImpactGrid article {
   display: flex;
-  min-height: 214px;
+  min-height: 210px;
   flex-direction: column;
   border: 1px solid var(--ff-line);
   border-radius: 21px;
+  padding: 22px;
   background: #fff;
   box-shadow: var(--ff-shadow-sm);
-  padding: 22px;
-  transition: transform 160ms var(--ff-ease), border-color 160ms var(--ff-ease), box-shadow 160ms var(--ff-ease);
-}
-
-.ffImpactGrid article:hover {
-  border-color: rgba(255, 90, 31, 0.24);
-  box-shadow: var(--ff-shadow-md);
-  transform: translateY(-2px);
 }
 
 .ffImpactGrid article > span {
@@ -1131,19 +1124,19 @@ body:has(.ffPage) {
 
 .ffProofGrid article {
   display: grid;
-  min-height: 146px;
-  grid-template-columns: 46px 1fr;
-  gap: 15px;
+  min-height: 148px;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
   border: 1px solid var(--ff-line);
   border-radius: 22px;
   background: #fff;
   box-shadow: var(--ff-shadow-sm);
-  padding: 23px;
+  padding: 24px;
 }
 
 .ffProofGrid .ffIcon {
-  border: 0;
   color: #fff;
+  border: 0;
   background: var(--ff-navy);
 }
 
@@ -1158,14 +1151,14 @@ body:has(.ffPage) {
 .ffProofGrid article p:last-child {
   margin: 8px 0 0;
   color: var(--ff-muted);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   line-height: 1.5;
 }
 
 /* Ledger */
 .ffLedgerGrid {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   gap: 24px;
 }
 
@@ -1191,7 +1184,7 @@ body:has(.ffPage) {
 .ffGalleryCard h3 {
   margin: 0;
   color: var(--ff-ink);
-  font-size: 1.14rem;
+  font-size: 1.16rem;
   font-weight: 950;
   letter-spacing: -0.035em;
 }
@@ -1242,14 +1235,14 @@ body:has(.ffPage) {
 .ffTotalsStats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
+  gap: 14px;
   margin-top: 18px;
 }
 
 .ffTotalsStats span {
   display: grid;
   color: var(--ff-muted);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 750;
 }
 
@@ -1269,7 +1262,7 @@ body:has(.ffPage) {
 
 .ffSupportLedger__head a {
   color: var(--ff-ink);
-  font-size: 0.76rem;
+  font-size: 0.77rem;
   font-weight: 950;
   text-decoration: underline;
 }
@@ -1281,10 +1274,10 @@ body:has(.ffPage) {
 
 .ffSupportRows article {
   display: grid;
-  min-height: 52px;
-  grid-template-columns: 32px minmax(108px, 0.82fr) minmax(170px, 1.4fr) 70px 55px;
+  grid-template-columns: 32px minmax(104px, 0.82fr) minmax(180px, 1.45fr) 72px 56px;
   align-items: center;
   gap: 12px;
+  min-height: 52px;
   border-top: 1px solid var(--ff-line);
 }
 
@@ -1294,13 +1287,13 @@ body:has(.ffPage) {
 
 .ffSupportRows article > span {
   display: grid;
-  width: 27px;
-  height: 27px;
+  width: 28px;
+  height: 28px;
   place-items: center;
   border-radius: 999px;
   color: #fff;
   background: var(--ff-navy);
-  font-size: 0.64rem;
+  font-size: 0.66rem;
   font-weight: 950;
 }
 
@@ -1327,9 +1320,9 @@ body:has(.ffPage) {
 /* Story / gallery */
 .ffStory {
   display: grid;
-  grid-template-columns: minmax(292px, 0.55fr) minmax(0, 1.45fr);
-  gap: 24px;
+  grid-template-columns: minmax(290px, 0.54fr) minmax(0, 1.46fr);
   align-items: stretch;
+  gap: 24px;
 }
 
 .ffStoryCard,
@@ -1340,7 +1333,7 @@ body:has(.ffPage) {
 
 .ffProgramList {
   display: grid;
-  gap: 14px;
+  gap: 15px;
   margin-top: 24px;
 }
 
@@ -1377,13 +1370,13 @@ body:has(.ffPage) {
 
 .ffGalleryCard__head > strong {
   color: var(--ff-ink);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 950;
 }
 
 .ffTeamMosaic {
   display: grid;
-  grid-template-columns: 1.18fr 0.82fr 0.82fr;
+  grid-template-columns: 1.18fr 0.84fr 0.84fr;
   grid-auto-rows: 128px;
   gap: 12px;
 }
@@ -1423,8 +1416,8 @@ body:has(.ffPage) {
   border-radius: 11px;
   padding: 8px 10px;
   color: #fff;
-  background: rgba(7, 24, 50, 0.82);
-  font-size: 0.7rem;
+  background: rgba(7, 24, 50, .82);
+  font-size: 0.72rem;
   font-weight: 950;
 }
 
@@ -1432,19 +1425,19 @@ body:has(.ffPage) {
   display: grid;
   align-content: end;
   gap: 4px;
-  padding: 14px;
   color: #fff;
+  padding: 14px;
 }
 
 .ffGalleryTile span {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.72rem;
+  color: rgba(255,255,255,.75);
+  font-size: 0.74rem;
   font-weight: 850;
 }
 
 .ffGalleryTile strong {
   color: #fff;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 950;
   line-height: 1.1;
 }
@@ -1469,10 +1462,10 @@ body:has(.ffPage) {
 .ffSponsorGrid article {
   position: relative;
   display: flex;
-  min-height: 314px;
+  min-height: 310px;
   flex-direction: column;
   border-radius: 24px;
-  padding: 25px;
+  padding: 26px;
 }
 
 .ffSponsorGrid article.is-featured {
@@ -1506,7 +1499,7 @@ body:has(.ffPage) {
 .ffSponsorGrid article > strong {
   margin-top: 4px;
   color: var(--ff-orange);
-  font-size: 1.5rem;
+  font-size: 1.48rem;
   font-weight: 950;
 }
 
@@ -1540,10 +1533,10 @@ body:has(.ffPage) {
 /* Share */
 .ffShare {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) auto auto 128px;
+  grid-template-columns: minmax(0, 1.15fr) auto auto 130px;
   align-items: center;
   gap: clamp(20px, 3vw, 36px);
-  margin-top: clamp(76px, 8vw, 120px);
+  margin-top: clamp(76px, 8vw, 118px);
   border-radius: 28px;
   color: #fff;
   background:
@@ -1573,7 +1566,7 @@ body:has(.ffPage) {
   width: 56px;
   gap: 6px;
   justify-items: center;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255,255,255,.86);
   font-size: 0.68rem;
   font-weight: 850;
   text-align: center;
@@ -1581,17 +1574,17 @@ body:has(.ffPage) {
 
 .ffShareTool i {
   display: block;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.18);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255,255,255,.08);
 }
 
 .ffShare__actions {
   display: grid;
+  min-width: 148px;
   gap: 10px;
-  min-width: 142px;
 }
 
 .ffQrCard {
@@ -1603,7 +1596,7 @@ body:has(.ffPage) {
 }
 
 .ffQrCard__code {
-  width: 92px;
+  width: 96px;
   aspect-ratio: 1;
   border: 8px solid #fff;
   border-radius: 13px;
@@ -1611,19 +1604,19 @@ body:has(.ffPage) {
     linear-gradient(90deg, #fff 10%, transparent 10% 20%, #fff 20% 30%, transparent 30% 40%, #fff 40% 50%, transparent 50% 60%, #fff 60% 70%, transparent 70% 80%, #fff 80% 90%, transparent 90%),
     linear-gradient(#061631 0 0);
   background-size: 12px 12px, 100% 100%;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
 }
 
 .ffQrCard strong {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 950;
 }
 
 .ffQrCard span {
-  max-width: 118px;
+  max-width: 122px;
   overflow: hidden;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.66rem;
+  color: rgba(255,255,255,.68);
+  font-size: 0.68rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1650,8 +1643,8 @@ body:has(.ffPage) {
   color: var(--ff-ink);
   font-size: 0.84rem;
   font-weight: 950;
-  list-style: none;
   cursor: pointer;
+  list-style: none;
 }
 
 .ffFaq summary::-webkit-details-marker {
@@ -1686,10 +1679,10 @@ body:has(.ffPage) {
   grid-template-columns: minmax(160px, 0.55fr) minmax(280px, 1fr) auto;
   align-items: center;
   gap: 26px;
-  margin-top: 64px;
   border-top: 1px solid var(--ff-line);
-  padding: 44px 0 72px;
+  margin-top: 64px;
   color: var(--ff-muted);
+  padding: 44px 0 72px;
 }
 
 .ffFooter strong,
@@ -1699,7 +1692,7 @@ body:has(.ffPage) {
 
 .ffFooter strong {
   color: var(--ff-ink);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 950;
 }
 
@@ -1727,7 +1720,7 @@ body:has(.ffPage) {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 180ms ease, visibility 180ms ease;
+  transition: opacity 180ms var(--ff-ease), visibility 180ms var(--ff-ease);
 }
 
 .ffDrawer[data-state="open"],
@@ -1787,13 +1780,15 @@ body:has(.ffPage) {
 
 .ffDrawer__head button,
 .ffModal__head button {
+  display: grid;
   width: 38px;
   height: 38px;
+  place-items: center;
   border: 1px solid var(--ff-line);
   border-radius: 999px;
   background: #fff;
   color: var(--ff-ink);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -1801,72 +1796,68 @@ body:has(.ffPage) {
 .ffGivingForm,
 .ffSponsorForm {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .ffGivingForm h2,
+.ffSponsorForm h2,
 .ffModal__card h2 {
   margin: 0;
   color: var(--ff-ink);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 950;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.055em;
   line-height: 0.98;
 }
 
 .ffGivingForm p,
-.ffModal__card > p {
-  margin: 10px 0 0;
+.ffModal__card p {
   color: var(--ff-muted);
-  font-size: 0.94rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.58;
 }
 
 .ffAmountGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .ffAmountGrid button {
   display: grid;
-  min-height: 82px;
-  gap: 6px;
+  min-height: 76px;
+  justify-items: start;
   border: 1px solid var(--ff-line);
   border-radius: 16px;
   background: var(--ff-surface-soft);
   color: var(--ff-ink);
-  text-align: left;
   padding: 14px;
+  cursor: pointer;
 }
 
 .ffAmountGrid button.is-active {
-  border-color: rgba(255, 90, 31, 0.48);
+  border-color: rgba(255, 90, 31, 0.52);
   background: var(--ff-orange-soft);
 }
 
 .ffAmountGrid strong {
   color: var(--ff-ink);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 950;
 }
 
 .ffAmountGrid span {
   color: var(--ff-muted);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 800;
 }
 
 .ffField,
 .ffCheck {
   display: grid;
-  gap: 8px;
-}
-
-.ffField span,
-.ffCheck span {
+  gap: 7px;
   color: var(--ff-ink);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 900;
 }
 
@@ -1883,60 +1874,58 @@ body:has(.ffPage) {
 }
 
 .ffField textarea {
-  min-height: 118px;
+  min-height: 104px;
+  padding-block: 12px;
   resize: vertical;
-  padding-top: 13px;
 }
 
 .ffCheck {
-  grid-template-columns: 20px 1fr;
-  align-items: start;
-}
-
-.ffCheck input {
-  margin-top: 4px;
-  accent-color: var(--ff-orange);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--ff-line);
+  border-radius: 14px;
+  background: var(--ff-surface-soft);
+  padding: 13px;
 }
 
 .ffCheck small {
   display: block;
   color: var(--ff-muted);
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .ffGivingSummary,
 .ffSponsorPreview {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  border: 1px solid var(--ff-line);
+  display: grid;
+  gap: 4px;
   border-radius: 16px;
-  background: var(--ff-surface-soft);
+  background: linear-gradient(135deg, var(--ff-surface-soft), #fff);
   padding: 16px;
 }
 
 .ffGivingSummary span,
-.ffGivingSummary small,
 .ffSponsorPreview span {
   color: var(--ff-muted);
-  font-size: 0.76rem;
-  font-weight: 800;
+  font-size: 0.78rem;
+  font-weight: 850;
 }
 
 .ffGivingSummary strong,
 .ffSponsorPreview strong {
   color: var(--ff-ink);
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 950;
+  letter-spacing: -0.05em;
 }
 
 .ffPaymentError {
+  margin: 0;
   border-radius: 14px;
-  color: #991b1b !important;
-  background: #fff1f2;
+  background: #fff1f0;
+  color: #a53324 !important;
   padding: 12px 14px;
+  font-weight: 850;
 }
 
 .ffToast {
@@ -1944,11 +1933,10 @@ body:has(.ffPage) {
   right: 18px;
   bottom: 18px;
   z-index: 120;
-  max-width: min(360px, calc(100vw - 36px));
-  border: 1px solid rgba(255,255,255,.22);
-  border-radius: 18px;
+  max-width: min(380px, calc(100vw - 36px));
+  border-radius: 16px;
+  background: var(--ff-navy);
   color: #fff;
-  background: rgba(7, 24, 50, 0.95);
   box-shadow: var(--ff-shadow-lg);
   padding: 14px 16px;
   font-size: 0.88rem;
@@ -1957,19 +1945,20 @@ body:has(.ffPage) {
 
 .ffMobileDock {
   position: fixed;
-  right: 14px;
-  bottom: 14px;
-  left: 14px;
-  z-index: 80;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 70;
   display: none;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   border: 1px solid var(--ff-line);
   border-radius: 18px;
-  background: rgba(255,255,255,.96);
+  background: rgba(255,255,255,.94);
   box-shadow: var(--ff-shadow-lg);
-  padding: 10px;
+  backdrop-filter: blur(18px);
+  padding: 10px 10px 10px 14px;
 }
 
 .ffMobileDock strong,
@@ -1979,21 +1968,38 @@ body:has(.ffPage) {
 
 .ffMobileDock strong {
   color: var(--ff-ink);
-  font-size: 1.05rem;
   font-weight: 950;
 }
 
 .ffMobileDock span {
   color: var(--ff-muted);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ffMediaFallback {
+  display: grid;
+  min-height: 240px;
+  place-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--ff-navy), var(--ff-navy-3));
+  color: #fff;
+  text-align: center;
+}
+
+.ffMediaFallback strong {
+  font-size: 1.4rem;
+  font-weight: 950;
+}
+
+.ffMediaFallback small {
+  color: rgba(255,255,255,.72);
   font-weight: 800;
 }
 
 /* Responsive */
 @media (max-width: 1180px) {
-  :root {
-    --ff-shell: min(100% - 30px, 980px);
-  }
+  :root { --ff-shell: min(100% - 30px, 980px); }
 
   .ffHero {
     grid-template-columns: 1fr;
@@ -2011,12 +2017,12 @@ body:has(.ffPage) {
 
   .ffHero h1 {
     max-width: 720px;
-    font-size: clamp(4rem, 9vw, 6.4rem);
+    font-size: clamp(4rem, 9vw, 6.3rem);
   }
 
   .ffHeroDash {
-    width: 100%;
     justify-self: stretch;
+    width: 100%;
   }
 
   .ffGiving__grid,
@@ -2026,7 +2032,7 @@ body:has(.ffPage) {
   }
 
   .ffPulseCard {
-    min-height: 350px;
+    min-height: 360px;
   }
 
   .ffShare {
@@ -2040,16 +2046,12 @@ body:has(.ffPage) {
 }
 
 @media (max-width: 900px) {
-  :root {
-    --ff-shell: min(100% - 24px, 720px);
-  }
+  :root { --ff-shell: min(100% - 24px, 720px); }
 
-  .ffNav {
-    display: none;
-  }
+  .ffNav { display: none; }
 
   .ffHero h1 {
-    font-size: clamp(3.4rem, 13vw, 5.5rem);
+    font-size: clamp(3.4rem, 13vw, 5.45rem);
   }
 
   .ffHeroDash {
@@ -2101,9 +2103,7 @@ body:has(.ffPage) {
 }
 
 @media (max-width: 620px) {
-  :root {
-    --ff-shell: min(100% - 18px, 430px);
-  }
+  :root { --ff-shell: min(100% - 18px, 430px); }
 
   .ffTopbar__actions .ffSecureMini,
   .ffPoweredPill {
@@ -2123,7 +2123,7 @@ body:has(.ffPage) {
   }
 
   .ffHero h1 {
-    font-size: clamp(3.05rem, 16vw, 4.5rem);
+    font-size: clamp(3.05rem, 16vw, 4.45rem);
     letter-spacing: -0.058em;
   }
 
@@ -2149,8 +2149,8 @@ body:has(.ffPage) {
 
   .ffTrustStrip article,
   .ffTrustStrip article:nth-child(odd) {
-    border-top: 1px solid var(--ff-line);
     border-left: 0;
+    border-top: 1px solid var(--ff-line);
   }
 
   .ffTrustStrip article:first-child {
@@ -2163,7 +2163,7 @@ body:has(.ffPage) {
   }
 
   .ffImpactGrid article {
-    min-height: 198px;
+    min-height: 200px;
   }
 
   .ffSupportRows article {
@@ -2186,8 +2186,8 @@ body:has(.ffPage) {
 
   .ffShare__tools {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
     width: 100%;
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .ffShareTool {
@@ -2204,7 +2204,6 @@ body:has(.ffPage) {
 
   .ffMobileDock {
     display: grid;
-    grid-template-columns: 1fr auto;
   }
 
   .ffFooter {
@@ -2222,5 +2221,376 @@ body:has(.ffPage) {
     animation-iteration-count: 1 !important;
   }
 }
-/* FF_ATLAS_CAMPAIGN_CSS_V51_END */
 
+
+/* V5 production finish pass: richer premium rhythm without changing the DOM contract. */
+.ffHero__copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 999px;
+  background: rgba(255, 90, 31, 0.08);
+  filter: blur(24px);
+  transform: translate(-32%, -22%);
+}
+
+.ffHero__copy { position: relative; }
+
+.ffHeroDash {
+  border-color: rgba(8, 22, 48, 0.13);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 28px 78px rgba(6, 22, 49, 0.12),
+    0 22px 70px rgba(255, 90, 31, 0.08);
+}
+
+.ffMetrics article,
+.ffTrustStrip,
+.ffImpactGrid article,
+.ffProofGrid article,
+.ffTotalsCard,
+.ffSupportLedger,
+.ffStoryCard,
+.ffGalleryCard,
+.ffSponsorGrid article,
+.ffFaq details {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 16px 42px rgba(6, 22, 49, 0.07);
+}
+
+.ffImpactGrid article:hover,
+.ffSponsorGrid article:hover,
+.ffProofGrid article:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 90, 31, 0.24);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 26px 72px rgba(6, 22, 49, 0.105),
+    0 20px 54px rgba(255, 90, 31, 0.10);
+}
+
+.ffImpactGrid article,
+.ffSponsorGrid article,
+.ffProofGrid article {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ffTeamMosaic figure .ffMediaAsset--image {
+  position: absolute;
+  inset: 0;
+}
+
+.ffTeamMosaic figure::after {
+  content: "";
+  position: absolute;
+  inset: 48% 0 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent, rgba(5, 17, 35, 0.86));
+  pointer-events: none;
+}
+
+.ffTeamMosaic figcaption { z-index: 2; }
+
+.ffGalleryTile--dark {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255, 90, 31, 0.22), transparent 9rem),
+    linear-gradient(145deg, #071832, #0b2852);
+}
+
+.ffShare {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 42px 120px rgba(6, 22, 49, 0.18),
+    0 22px 64px rgba(255, 90, 31, 0.08);
+}
+
+@media (min-width: 1181px) {
+  .ffHero {
+    min-height: 680px;
+  }
+
+  .ffHeroDash {
+    transform: translateY(4px);
+  }
+}
+
+
+
+/* ---------------------------------------------------------
+   Atlas V5.2 Final Visual Finish
+   Polishes the V5 contract without introducing new selectors.
+   --------------------------------------------------------- */
+.ffPage {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 90, 31, 0.115), transparent 30rem),
+    radial-gradient(circle at 89% 0%, rgba(74, 159, 255, 0.17), transparent 39rem),
+    linear-gradient(180deg, #ffffff 0%, #f6f8fb 35%, #ffffff 100%);
+}
+
+.ffTopbar {
+  box-shadow: 0 1px 0 rgba(255,255,255,.82) inset, 0 10px 32px rgba(6, 22, 49, 0.035);
+}
+
+.ffBrand__mark {
+  background:
+    linear-gradient(145deg, #ffffff, #f2f6fb),
+    #fff;
+}
+
+.ffVerifiedPill,
+.ffPoweredPill {
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset;
+}
+
+.ffHeroDash {
+  position: relative;
+  isolation: isolate;
+}
+
+.ffHeroDash::before {
+  content: "";
+  position: absolute;
+  inset: -34px -28px auto auto;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 90, 31, 0.14), transparent 66%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.ffHeroDash::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -40px 12%;
+  z-index: -1;
+  width: 260px;
+  height: 120px;
+  border-radius: 999px;
+  background: rgba(7, 24, 50, 0.08);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.ffHeroDash__media {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+}
+
+.ffHeroDash__overlay {
+  backdrop-filter: blur(12px) saturate(1.1);
+}
+
+.ffHeroHub > strong,
+.ffGalleryCard__head > strong {
+  letter-spacing: -0.03em;
+}
+
+.ffHubItem,
+.ffHeroHub__progress,
+.ffMetrics article,
+.ffTrustStrip,
+.ffImpactGrid article,
+.ffProofGrid article,
+.ffTotalsCard,
+.ffSupportLedger,
+.ffStoryCard,
+.ffGalleryCard,
+.ffSponsorGrid article,
+.ffFaq details {
+  box-shadow: 0 1px 0 rgba(255,255,255,.92) inset, var(--ff-shadow-sm);
+}
+
+.ffMetrics article,
+.ffImpactGrid article,
+.ffSponsorGrid article {
+  transition: transform 170ms var(--ff-ease), box-shadow 170ms var(--ff-ease), border-color 170ms var(--ff-ease);
+}
+
+.ffMetrics article:hover,
+.ffImpactGrid article:hover,
+.ffSponsorGrid article:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 90, 31, 0.22);
+  box-shadow: 0 1px 0 rgba(255,255,255,.92) inset, 0 20px 52px rgba(6, 22, 49, 0.105);
+}
+
+.ffMetrics article.is-featured:hover,
+.ffSponsorGrid article.is-featured:hover {
+  border-color: rgba(255, 90, 31, 0.48);
+  box-shadow: 0 1px 0 rgba(255,255,255,.92) inset, 0 24px 68px rgba(255, 90, 31, 0.14), var(--ff-shadow-sm);
+}
+
+.ffImpactGrid article {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.99), rgba(255,255,255,.94)),
+    radial-gradient(circle at 82% 0%, rgba(255,90,31,.08), transparent 9rem);
+}
+
+.ffPulseCard {
+  box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 28px 78px rgba(7, 24, 50, 0.18);
+}
+
+.ffPulseCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.055), transparent 38%);
+}
+
+.ffProofGrid article {
+  align-items: start;
+}
+
+.ffSupportRows article {
+  transition: background 160ms var(--ff-ease);
+}
+
+.ffSupportRows article:hover {
+  background: rgba(248, 250, 252, 0.8);
+}
+
+.ffTeamMosaic figure,
+.ffGalleryTile {
+  box-shadow: 0 14px 34px rgba(6, 22, 49, 0.12);
+}
+
+.ffTeamMosaic figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(7,24,50,0) 36%, rgba(7,24,50,.72) 100%),
+    radial-gradient(circle at 15% 0%, rgba(255,90,31,.18), transparent 11rem);
+  pointer-events: none;
+}
+
+.ffTeamMosaic figcaption {
+  z-index: 2;
+  background: rgba(7, 24, 50, 0.72);
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 10px 26px rgba(0,0,0,.18);
+}
+
+.ffGalleryTile--dark {
+  background:
+    radial-gradient(circle at 85% 8%, rgba(255, 122, 53, 0.3), transparent 8rem),
+    linear-gradient(145deg, #071832, #0b2b59);
+}
+
+.ffGalleryTile--progress {
+  background:
+    linear-gradient(180deg, #ffffff, #f8fafc),
+    radial-gradient(circle at 90% 0%, rgba(255, 90, 31, 0.12), transparent 8rem);
+}
+
+.ffSponsorRibbon {
+  box-shadow: 0 12px 28px rgba(255, 90, 31, 0.24);
+}
+
+.ffShare {
+  isolation: isolate;
+}
+
+.ffShare::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -44% 34%;
+  z-index: -1;
+  height: 180px;
+  border-radius: 999px;
+  background: rgba(255, 90, 31, 0.18);
+  filter: blur(42px);
+}
+
+.ffQrCard__code {
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 20px 48px rgba(0,0,0,.26);
+}
+
+@media (min-width: 1181px) {
+  .ffHero {
+    grid-template-columns: minmax(400px, 0.88fr) minmax(600px, 1.12fr);
+    gap: clamp(40px, 5vw, 82px) clamp(52px, 5.8vw, 96px);
+    padding-top: clamp(64px, 7vw, 108px);
+  }
+
+  .ffHero h1 {
+    font-size: clamp(4.55rem, 5.55vw, 6.5rem);
+    line-height: 0.89;
+    letter-spacing: -0.062em;
+  }
+
+  .ffHeroDash {
+    width: min(100%, 730px);
+    grid-template-columns: minmax(0, 1fr) 208px;
+  }
+
+  .ffHeroDash__media {
+    min-height: clamp(360px, 28vw, 430px);
+  }
+
+  .ffGiving__grid {
+    grid-template-columns: 346px minmax(0, 1fr);
+  }
+
+  .ffPulseCard {
+    min-height: 496px;
+  }
+
+  .ffTeamMosaic {
+    grid-auto-rows: 140px;
+  }
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .ffHero h1 {
+    font-size: clamp(3.8rem, 8.4vw, 5.75rem);
+    line-height: .9;
+  }
+
+  .ffHeroDash {
+    max-width: 860px;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .ffHeroDash::before,
+  .ffHeroDash::after,
+  .ffShare::after {
+    display: none;
+  }
+
+  .ffTeamMosaic figcaption {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .ffPage {
+    background:
+      radial-gradient(circle at 8% 0%, rgba(255, 90, 31, 0.09), transparent 20rem),
+      linear-gradient(180deg, #ffffff 0%, #f7f9fc 40%, #ffffff 100%);
+  }
+
+  .ffHero h1 {
+    line-height: .91;
+    letter-spacing: -0.07em;
+  }
+
+  .ffHeroDash__overlay {
+    padding: 14px;
+  }
+
+  .ffMetrics article,
+  .ffTrustStrip article {
+    box-shadow: 0 1px 0 rgba(255,255,255,.92) inset, 0 10px 26px rgba(6,22,49,.06);
+  }
+}
+
+/* FF_ATLAS_CAMPAIGN_CSS_V5_END */
