@@ -252,7 +252,7 @@ html[data-ff-theme="dark"] :focus-visible {
   }
 }
 
-/* FF_ATLAS_CAMPAIGN_CSS_V5_START */
+/* FF_ATLAS_CAMPAIGN_CSS_V53_START */
 /* =========================================================
    FutureFunded Campaign OS — Atlas V5.2 Final Visual Finish CSS Authority
    Single visual source for CampaignOS.tsx + CampaignActions.tsx.
@@ -2593,4 +2593,304 @@ body:has(.ffPage) {
   }
 }
 
-/* FF_ATLAS_CAMPAIGN_CSS_V5_END */
+
+
+/* FF_ATLAS_V53_PREMIUM_WAVE_START
+   Final visual calibration: premium desktop presence, clearer card hierarchy,
+   gallery/media fallbacks, donor trust polish, and mobile-safe rhythm.
+   This stays inside the single campaign CSS authority block.
+*/
+.ffPage {
+  background:
+    radial-gradient(circle at 9% 1%, rgba(255, 90, 31, 0.125), transparent 31rem),
+    radial-gradient(circle at 88% 0%, rgba(79, 166, 255, 0.17), transparent 40rem),
+    radial-gradient(circle at 48% 18%, rgba(255, 255, 255, 0.82), transparent 26rem),
+    linear-gradient(180deg, #ffffff 0%, #f6f8fb 36%, #ffffff 100%);
+}
+
+.ffHero h1,
+.ffGiving__head h2,
+.ffSectionHead h2,
+.ffStoryCard h2,
+.ffShare h2 {
+  text-wrap: balance;
+}
+
+.ffHero__lede,
+.ffGiving__head p:not(.ffKicker),
+.ffSectionHead p:not(.ffKicker),
+.ffStoryCard > p {
+  text-wrap: pretty;
+}
+
+.ffHeroDash,
+.ffMetrics article,
+.ffTrustStrip,
+.ffPulseCard,
+.ffImpactGrid article,
+.ffProofGrid article,
+.ffTotalsCard,
+.ffSupportLedger,
+.ffStoryCard,
+.ffGalleryCard,
+.ffSponsorGrid article,
+.ffFaq details {
+  will-change: transform;
+}
+
+.ffHeroDash,
+.ffMetrics article,
+.ffTrustStrip,
+.ffImpactGrid article,
+.ffProofGrid article,
+.ffTotalsCard,
+.ffSupportLedger,
+.ffStoryCard,
+.ffGalleryCard,
+.ffSponsorGrid article,
+.ffFaq details {
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.99), rgba(255,255,255,0.94));
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.92) inset,
+    0 18px 46px rgba(6, 22, 49, 0.072);
+}
+
+.ffImpactGrid article:hover,
+.ffProofGrid article:hover,
+.ffSponsorGrid article:hover,
+.ffFaq details:hover {
+  border-color: rgba(255, 90, 31, 0.22);
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.94) inset,
+    0 24px 64px rgba(6, 22, 49, 0.096),
+    0 18px 54px rgba(255, 90, 31, 0.075);
+}
+
+.ffHeroDash__media,
+.ffTeamMosaic figure,
+.ffGalleryTile {
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 18px 46px rgba(6, 22, 49, 0.18);
+}
+
+.ffHeroDash__media .ffMediaAsset,
+.ffTeamMosaic figure .ffMediaAsset {
+  filter: saturate(1.05) contrast(1.02);
+}
+
+.ffHeroDash__overlay {
+  backdrop-filter: blur(14px) saturate(1.12);
+}
+
+.ffHeroHub__progress,
+.ffGalleryTile--progress {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.99), rgba(248,250,252,0.94));
+}
+
+.ffGiving__head,
+.ffSectionHead {
+  position: relative;
+}
+
+.ffGiving__head::after,
+.ffSectionHead:not(.ffSectionHead--center)::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ff-orange), rgba(255,90,31,0));
+}
+
+.ffSectionHead--center::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255,90,31,0), var(--ff-orange), rgba(255,90,31,0));
+}
+
+.ffPulseCard {
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.12) inset,
+    0 28px 80px rgba(7, 24, 50, 0.22),
+    0 16px 48px rgba(255, 90, 31, 0.08);
+}
+
+.ffPulseCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.10), transparent 34%),
+    radial-gradient(circle at 18% 8%, rgba(255,255,255,0.08), transparent 12rem);
+}
+
+.ffPulseCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ffImpactGrid article {
+  min-height: 212px;
+}
+
+.ffProofGrid article {
+  min-height: 158px;
+}
+
+.ffSupportRows article {
+  border-radius: 14px;
+  padding-inline: 8px;
+}
+
+.ffSupportRows article:hover {
+  background: rgba(248, 250, 252, 0.82);
+}
+
+.ffGalleryCard {
+  overflow: hidden;
+}
+
+.ffGalleryCard::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  top: -120px;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  background: rgba(255, 90, 31, 0.08);
+  pointer-events: none;
+  filter: blur(4px);
+}
+
+.ffGalleryCard {
+  position: relative;
+}
+
+.ffTeamMosaic {
+  position: relative;
+  z-index: 1;
+}
+
+.ffSponsorGrid article.is-featured {
+  transform: translateY(-4px);
+}
+
+.ffSponsorGrid article.is-featured:hover {
+  transform: translateY(-6px);
+}
+
+.ffShare {
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.14) inset,
+    0 34px 110px rgba(6, 22, 49, 0.20),
+    0 22px 76px rgba(255, 90, 31, 0.08);
+}
+
+.ffShare__tools .ffShareTool,
+.ffShareTool {
+  transition: transform 160ms var(--ff-ease), background 160ms var(--ff-ease), border-color 160ms var(--ff-ease);
+}
+
+.ffShareTool:hover {
+  transform: translateY(-2px);
+}
+
+@media (min-width: 1181px) {
+  :root {
+    --ff-shell: min(100% - clamp(36px, 5vw, 104px), 1304px);
+  }
+
+  .ffHero {
+    grid-template-columns: minmax(410px, 0.84fr) minmax(610px, 1.16fr);
+    gap: clamp(44px, 5vw, 84px) clamp(56px, 5.8vw, 104px);
+    padding-top: clamp(68px, 7vw, 112px);
+  }
+
+  .ffHero__copy {
+    max-width: 620px;
+  }
+
+  .ffHero h1 {
+    font-size: clamp(4.75rem, 6.05vw, 7rem);
+    line-height: 0.86;
+  }
+
+  .ffHeroDash {
+    width: min(100%, 760px);
+    grid-template-columns: minmax(0, 1fr) 214px;
+    transform: translateY(2px);
+  }
+
+  .ffHeroDash__media {
+    min-height: clamp(382px, 30vw, 452px);
+  }
+
+  .ffMetrics {
+    gap: 22px;
+  }
+
+  .ffGiving__grid {
+    grid-template-columns: 370px minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .ffTeamMosaic {
+    grid-auto-rows: 142px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .ffHeroDash__media {
+    min-height: clamp(330px, 44vw, 430px);
+  }
+
+  .ffHero h1 {
+    max-width: 760px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ffHero,
+  .ffGiving,
+  .ffProof,
+  .ffLedgerBlock,
+  .ffStory,
+  .ffSponsors,
+  .ffFaq {
+    scroll-margin-top: 82px;
+  }
+
+  .ffHero h1 {
+    font-size: clamp(3.05rem, 15.6vw, 4.42rem);
+  }
+
+  .ffHeroDash__media {
+    min-height: clamp(276px, 67vw, 370px);
+  }
+
+  .ffMetrics article {
+    min-height: 92px;
+  }
+
+  .ffImpactGrid article {
+    min-height: auto;
+  }
+
+  .ffSponsorGrid article.is-featured,
+  .ffSponsorGrid article.is-featured:hover {
+    transform: none;
+  }
+}
+/* FF_ATLAS_V53_PREMIUM_WAVE_END */
+
+/* FF_ATLAS_CAMPAIGN_CSS_V53_END */
