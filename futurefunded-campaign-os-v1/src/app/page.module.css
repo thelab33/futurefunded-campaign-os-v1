@@ -1,8 +1,13 @@
-/* FutureFunded homepage authority — Atlas V1
+/* FutureFunded homepage authority — Atlas V1.5 Clean Authority
    Scope: src/app/page.module.css only.
    Product category: Community fundraising infrastructure.
    Primary public product: Premium crowdfunding campaign pages.
    Direction: Apple-like glass + Stripe-like trust + Nike-like CTA energy + enterprise SaaS discipline.
+
+   This is the single homepage visual authority.
+   No stacked patch blocks.
+   Page-level visuals live here.
+   Global browser/reset foundation lives in src/app/globals.css.
 
    FF_ATLAS_GATE_HOMEPAGE_AUTHORITY
    FF_ATLAS_GATE_LIGHT_FIRST
@@ -11,6 +16,7 @@
    FF_ATLAS_GATE_MOBILE_FIRST
    FF_ATLAS_GATE_REDUCED_MOTION
    FF_ATLAS_GATE_NO_HORIZONTAL_OVERFLOW
+   FF_ATLAS_GATE_CLEAN_AUTHORITY_V15
 */
 
 .page {
@@ -2082,828 +2088,12 @@
   }
 }
 
-@supports not (overflow: clip) {
-  .page {
-    overflow-x: hidden;
-  }
-}
 
-@media (forced-colors: active) {
-  .page :where(a, button, input, select, textarea, summary):focus-visible {
-    outline: 3px solid CanvasText;
-    box-shadow: none;
-  }
-}
+/* FutureFunded homepage authority — Atlas V1.5 clean calibration
+   Purpose: consolidated flagship rhythm, calmer hero type, mobile compression, and enterprise SaaS polish.
+   This block intentionally replaces the prior V1.1–V1.5 patch stack. */
 
-@media (prefers-reduced-motion: reduce) {
-  .page *,
-  .page *::before,
-  .page *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-
-  .commandCenter::before,
-  .readiness i::before,
-  .previewProgress::before {
-    animation: none !important;
-  }
-
-  .headerCta:hover,
-  .primaryCta:hover,
-  .secondaryCta:hover,
-  .textCta:hover,
-  .darkButton:hover,
-  .tierCard a:hover,
-  .intakeCard button:hover,
-  .outcomeCard:hover,
-  .architectureGrid article:hover,
-  .tierCard:hover,
-  .liveSurface:hover {
-    transform: none !important;
-  }
-}
-
-/* End FutureFunded homepage authority — Atlas V1 */
-
-/* FutureFunded homepage authority — Atlas V1.1 structure polish
-   Purpose: tighten homepage rhythm after visual QA screenshot.
-   Scope: page.module.css only.
-   No campaign CSS. No payment CSS. */
-
-/* Header refinement */
-.header {
-  min-height: 72px;
-}
-
-.brandText span {
-  max-width: 340px;
-}
-
-.headerActions {
-  gap: 14px;
-}
-
-.nav {
-  gap: clamp(20px, 3vw, 42px);
-}
-
-/* Hero rhythm refinement */
-.hero {
-  align-items: center;
-  padding-top: clamp(58px, 8.2vw, 98px);
-}
-
-.hero h1 {
-  max-width: 690px;
-  font-size: clamp(2.55rem, 4.8vw, 4.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.068em;
-}
-
-.heroLead {
-  max-width: 620px;
-  margin-top: 20px;
-}
-
-.heroActions {
-  margin-top: 28px;
-}
-
-.trustStrip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  width: fit-content;
-  max-width: 100%;
-  gap: 10px 18px;
-  padding: 12px 15px;
-}
-
-.trustStrip span {
-  white-space: nowrap;
-}
-
-.trustStrip span + span::before {
-  width: 16px;
-  height: 16px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(135deg, var(--ff-brand), #ffbd78) border-box;
-  box-shadow: inset 0 0 0 4px rgba(255, 106, 31, 0.08);
-}
-
-/* Make the hero command panel feel more like software */
-.commandCenter {
-  min-height: 392px;
-}
-
-.commandGrid div {
-  min-height: 92px;
-}
-
-.commandGrid strong {
-  font-size: 0.86rem;
-}
-
-.commandGrid span {
-  font-size: 0.78rem;
-}
-
-/* Better product section rhythm */
-.outcomeGrid {
-  padding-top: 12px;
-}
-
-.why {
-  padding-top: 8px;
-}
-
-.architecture,
-.liveSurface,
-.workflow,
-.sponsors,
-.launchSystem,
-.proofBand,
-.faq,
-.finalCta {
-  margin-top: 0;
-}
-
-/* FAQ repair: headline left, questions right */
-.faq {
-  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
-  grid-template-areas:
-    "kicker questions"
-    "title questions";
-  align-items: start;
-}
-
-.faq > .sectionKicker {
-  grid-area: kicker;
-  margin-bottom: 10px;
-}
-
-.faq h2 {
-  grid-area: title;
-  max-width: 460px;
-}
-
-.faq > div {
-  grid-area: questions;
-  align-self: stretch;
-}
-
-.faq details {
-  min-height: 58px;
-}
-
-.faq summary {
-  font-size: 0.84rem;
-  line-height: 1.18;
-}
-
-.faq details p {
-  font-size: 0.81rem;
-}
-
-/* Final CTA: more enterprise, less cramped */
-.finalCta {
-  min-height: 210px;
-}
-
-.finalCta h2 {
-  max-width: 680px;
-}
-
-.finalCta > div:last-child {
-  min-width: 260px;
-}
-
-/* Footer polish */
-.footer {
-  border-top: 1px solid var(--ff-line-soft);
-  padding-top: 24px;
-}
-
-/* Mobile refinement */
-@media (max-width: 820px) {
-  .header {
-    min-height: auto;
-  }
-
-  .brandText span {
-    max-width: 280px;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.34rem, 11.6vw, 3.72rem);
-    line-height: 1;
-  }
-
-  .trustStrip {
-    width: 100%;
-    grid-template-columns: 1fr;
-  }
-
-  .trustStrip span {
-    white-space: normal;
-  }
-
-  .commandCenter {
-    min-height: 0;
-  }
-
-  .faq {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "kicker"
-      "title"
-      "questions";
-  }
-
-  .faq h2 {
-    max-width: none;
-  }
-
-  .finalCta > div:last-child {
-    min-width: 0;
-  }
-}
-
-@media (max-width: 520px) {
-  .brand {
-    justify-self: start;
-    width: 100%;
-  }
-
-  .brandText span {
-    max-width: 230px;
-  }
-
-  .hero {
-    padding-top: 30px;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.18rem, 12.4vw, 3.18rem);
-    letter-spacing: -0.058em;
-  }
-
-  .heroLead {
-    font-size: 0.95rem;
-  }
-
-  .commandTabs span {
-    min-height: 42px;
-  }
-
-  .footer {
-    padding-bottom: 34px;
-  }
-}
-
-/* End FutureFunded homepage authority — Atlas V1.1 */
-
-/* FutureFunded homepage authority — Atlas V1.2 premium rhythm polish
-   Purpose: repair hero trust strip, header compression, card readability, and section rhythm.
-   Scope: page.module.css only.
-   No campaign CSS. No payment CSS. */
-
-/* Header: make the app shell feel less cramped */
-.header {
-  min-height: 74px;
-  padding-top: 13px;
-  padding-bottom: 13px;
-}
-
-.brand {
-  gap: 11px;
-}
-
-.brandMark {
-  width: 34px;
-  height: 34px;
-}
-
-.brandText strong {
-  font-size: 0.94rem;
-}
-
-.brandText span {
-  max-width: 360px;
-  font-size: 0.75rem;
-  color: color-mix(in srgb, var(--ff-muted-strong) 88%, var(--ff-ink) 12%);
-}
-
-.nav,
-.headerActions {
-  font-size: 0.79rem;
-}
-
-/* Hero: more software-grade, less crushed */
-.hero {
-  grid-template-columns: minmax(0, 1fr) minmax(410px, 0.86fr);
-  gap: clamp(34px, 5vw, 68px);
-}
-
-.hero h1 {
-  max-width: 710px;
-  font-size: clamp(2.55rem, 4.65vw, 4.08rem);
-  line-height: 1;
-  letter-spacing: -0.064em;
-}
-
-.heroLead {
-  max-width: 650px;
-  color: color-mix(in srgb, var(--ff-muted-strong) 86%, var(--ff-ink) 14%);
-  font-size: clamp(0.96rem, 0.9rem + 0.25vw, 1.08rem);
-}
-
-/* Trust strip: convert to real SaaS trust pills */
-.trustStrip {
-  display: flex;
-  width: min(100%, 650px);
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.trustStrip span {
-  display: inline-flex;
-  min-height: 34px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 12px;
-  border: 1px solid var(--ff-line);
-  border-radius: var(--ff-radius-pill);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.78));
-  color: color-mix(in srgb, var(--ff-ink-soft) 86%, var(--ff-muted) 14%);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.055);
-  font-size: 0.75rem;
-  font-weight: 850;
-  letter-spacing: -0.018em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.trustStrip span::before,
-.trustStrip span + span::before {
-  width: 13px;
-  height: 13px;
-  border: 1.5px solid transparent;
-  border-radius: var(--ff-radius-pill);
-  background:
-    linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(135deg, var(--ff-brand), #ffbd78) border-box;
-  box-shadow: inset 0 0 0 3px rgba(255, 106, 31, 0.08);
-}
-
-/* Command panel: slightly calmer and more enterprise */
-.commandCenter {
-  min-height: 382px;
-  border-radius: 26px;
-}
-
-.commandCenter h2 {
-  max-width: 540px;
-}
-
-.commandGrid div {
-  min-height: 88px;
-  border-radius: 16px;
-}
-
-/* Outcome cards: improve readability */
-.outcomeGrid {
-  gap: 16px;
-}
-
-.outcomeCard {
-  min-height: 164px;
-}
-
-.outcomeCard h2,
-.architectureGrid h3 {
-  letter-spacing: -0.034em;
-}
-
-.outcomeCard p,
-.architectureGrid p,
-.tierCard ul,
-.faq details p {
-  color: color-mix(in srgb, var(--ff-muted-strong) 90%, var(--ff-ink) 10%);
-}
-
-/* Architecture cards: more balanced card proportions */
-.architectureGrid article {
-  min-height: 176px;
-}
-
-.architectureGrid h3 {
-  margin-top: 21px;
-}
-
-/* Live preview: make stats feel more intentional */
-.pulseStats {
-  gap: 12px;
-}
-
-.pulseStats span {
-  padding-right: 4px;
-}
-
-.previewFrame {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-/* Sponsor row: stronger business-card polish */
-.tierCard {
-  min-height: 248px;
-}
-
-.tierCard > span {
-  color: color-mix(in srgb, var(--ff-sponsor) 82%, #5c3906 18%);
-}
-
-.tierCard a {
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-}
-
-/* Product surfaces section: keep cards from feeling too low-density */
-.architecture + .architecture {
-  padding-top: 4px;
-}
-
-/* Launch intake: improve form field clarity */
-.intakeCard input,
-.intakeCard select,
-.intakeCard textarea {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.88));
-}
-
-.intakeCard button {
-  font-size: 0.86rem;
-}
-
-/* FAQ: better buyer confidence rhythm */
-.faq {
-  padding-top: 4px;
-}
-
-.faq details {
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.055);
-}
-
-.faq summary {
-  color: var(--ff-ink);
-}
-
-/* Footer: more platform-like */
-.footer {
-  padding-bottom: 38px;
-}
-
-.footer > span {
-  color: color-mix(in srgb, var(--ff-muted-strong) 88%, var(--ff-ink) 12%);
-}
-
-/* Tablet / mobile */
-@media (max-width: 1120px) {
-  .hero {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 {
-    max-width: 760px;
-  }
-
-  .trustStrip {
-    width: min(100%, 760px);
-  }
-}
-
-@media (max-width: 820px) {
-  .header {
-    padding-inline: 14px;
-  }
-
-  .brand {
-    justify-self: start;
-    width: 100%;
-  }
-
-  .headerActions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.26rem, 11.2vw, 3.58rem);
-    letter-spacing: -0.058em;
-  }
-
-  .trustStrip {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .trustStrip span {
-    width: 100%;
-    min-height: 42px;
-    justify-content: flex-start;
-    white-space: normal;
-  }
-
-  .outcomeCard {
-    min-height: 0;
-  }
-
-  .architectureGrid article {
-    min-height: 0;
-  }
-
-  .tierCard {
-    min-height: 0;
-  }
-}
-
-@media (max-width: 520px) {
-  .brandText strong {
-    font-size: 0.9rem;
-  }
-
-  .brandText span {
-    max-width: 250px;
-    font-size: 0.72rem;
-  }
-
-  .headerActions {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding-top: 28px;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.08rem, 12vw, 3.05rem);
-  }
-
-  .heroActions {
-    gap: 9px;
-  }
-
-  .trustStrip span {
-    min-height: 40px;
-  }
-
-  .commandCenter {
-    border-radius: 22px;
-  }
-
-  .commandGrid div {
-    min-height: 82px;
-  }
-}
-
-/* End FutureFunded homepage authority — Atlas V1.2 */
-
-/* FutureFunded homepage authority — Atlas V1.3 app-shell polish
-   Purpose: fix header brand crowding, tighten hero trust pills, and improve desktop rhythm.
-   Scope: page.module.css only.
-   No campaign CSS. No payment CSS. */
-
-/* Header: stop brand subtitle/nav crowding */
-.header {
-  grid-template-columns: minmax(176px, 0.72fr) auto minmax(188px, 0.72fr);
-  min-height: 70px;
-}
-
-.brand {
-  max-width: min(34vw, 310px);
-  overflow: hidden;
-}
-
-.brandText {
-  min-width: 0;
-}
-
-.brandText strong {
-  white-space: nowrap;
-}
-
-.brandText span {
-  max-width: 188px;
-  white-space: nowrap;
-}
-
-.nav {
-  gap: clamp(18px, 2.35vw, 34px);
-}
-
-.headerActions {
-  gap: 10px;
-}
-
-.headerCta {
-  padding-inline: 16px;
-}
-
-/* Hero: cleaner enterprise scale */
-.hero {
-  padding-top: clamp(52px, 7.5vw, 88px);
-  padding-bottom: clamp(34px, 5.4vw, 62px);
-}
-
-.hero h1 {
-  max-width: 700px;
-  font-size: clamp(2.48rem, 4.45vw, 3.96rem);
-  line-height: 1.01;
-}
-
-.heroLead {
-  max-width: 610px;
-  margin-top: 18px;
-  font-size: clamp(0.95rem, 0.9rem + 0.18vw, 1.04rem);
-}
-
-/* Hero actions: more premium button cluster */
-.heroActions {
-  gap: 10px;
-  margin-top: 26px;
-}
-
-.heroActions .primaryCta,
-.heroActions .secondaryCta,
-.heroActions .textCta {
-  min-height: 46px;
-}
-
-/* Trust pills: lighter, cleaner, less visually noisy */
-.trustStrip {
-  width: min(100%, 680px);
-  margin-top: 16px;
-  gap: 7px;
-}
-
-.trustStrip span {
-  min-height: 32px;
-  padding-inline: 11px;
-  border-color: rgba(15, 23, 42, 0.085);
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.045);
-  font-size: 0.735rem;
-  font-weight: 820;
-}
-
-.trustStrip span::before,
-.trustStrip span + span::before {
-  width: 11px;
-  height: 11px;
-  box-shadow: inset 0 0 0 2.5px rgba(255, 106, 31, 0.08);
-}
-
-/* Command card: align with cleaner hero */
-.commandCenter {
-  min-height: 374px;
-}
-
-.commandCenter h2 {
-  font-size: clamp(1.42rem, 2.05vw, 1.96rem);
-}
-
-.commandGrid div {
-  min-height: 84px;
-  padding: 14px;
-}
-
-/* More refined section spacing */
-.outcomeGrid {
-  padding-bottom: clamp(44px, 6.4vw, 70px);
-}
-
-.why {
-  padding-bottom: clamp(32px, 5vw, 52px);
-}
-
-.architecture,
-.liveSurface,
-.workflow,
-.sponsors,
-.launchSystem,
-.proofBand,
-.faq {
-  margin-bottom: 32px;
-}
-
-/* Keep FAQ polished after previous repair */
-.faq {
-  gap: 28px;
-}
-
-.faq h2 {
-  max-width: 500px;
-}
-
-/* Footer alignment */
-.footer {
-  align-items: flex-start;
-}
-
-.footer nav {
-  row-gap: 8px;
-}
-
-/* Desktop compression guard */
-@media (max-width: 1320px) {
-  .brandText span {
-    display: none;
-  }
-
-  .brand {
-    max-width: 190px;
-  }
-
-  .header {
-    grid-template-columns: minmax(150px, 0.62fr) auto minmax(172px, 0.62fr);
-  }
-}
-
-/* Tablet */
-@media (max-width: 1120px) {
-  .brandText span {
-    display: inline;
-    max-width: 280px;
-  }
-
-  .brand {
-    max-width: none;
-  }
-}
-
-/* Mobile */
-@media (max-width: 820px) {
-  .header {
-    grid-template-columns: 1fr;
-  }
-
-  .brandText span {
-    display: inline;
-    max-width: 270px;
-  }
-
-  .hero {
-    padding-top: 30px;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.18rem, 10.8vw, 3.46rem);
-    line-height: 1.01;
-  }
-
-  .heroActions .primaryCta,
-  .heroActions .secondaryCta,
-  .heroActions .textCta {
-    min-height: 48px;
-  }
-}
-
-@media (max-width: 520px) {
-  .brandText span {
-    max-width: 230px;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.02rem, 11.2vw, 2.92rem);
-  }
-
-  .trustStrip {
-    margin-top: 14px;
-  }
-
-  .trustStrip span {
-    min-height: 39px;
-  }
-}
-
-/* End FutureFunded homepage authority — Atlas V1.3 */
-
-/* FutureFunded homepage authority — Atlas V1.4 flagship finish
-   Purpose: final enterprise polish before campaign-page work.
-   Scope: page.module.css only.
-   No campaign CSS. No payment CSS. */
-
-/* Canvas: slightly calmer enterprise surface */
+/* Canvas refinement */
 .page {
   background:
     radial-gradient(circle at 13% 4%, rgba(255, 106, 31, 0.085), transparent 27rem),
@@ -2916,14 +2106,51 @@
   opacity: 0.32;
 }
 
-/* Header: more flagship app-shell spacing */
+/* Header / app shell */
 .header {
+  grid-template-columns: minmax(176px, 0.72fr) auto minmax(188px, 0.72fr);
+  min-height: 70px;
+  padding-top: 13px;
+  padding-bottom: 13px;
   border-bottom-color: rgba(15, 23, 42, 0.065);
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045);
 }
 
+.brand {
+  max-width: min(34vw, 310px);
+  overflow: hidden;
+  gap: 11px;
+}
+
 .brandMark {
+  width: 34px;
+  height: 34px;
   box-shadow: 0 10px 22px rgba(15, 42, 68, 0.18);
+}
+
+.brandText {
+  min-width: 0;
+}
+
+.brandText strong {
+  font-size: 0.94rem;
+  white-space: nowrap;
+}
+
+.brandText span {
+  max-width: 188px;
+  color: color-mix(in srgb, var(--ff-muted-strong) 88%, var(--ff-ink) 12%);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.nav {
+  gap: clamp(18px, 2.35vw, 34px);
+}
+
+.nav,
+.headerActions {
+  font-size: 0.79rem;
 }
 
 .nav a,
@@ -2937,9 +2164,44 @@
   color: var(--ff-ink);
 }
 
-/* Hero: premium but less heavy */
+.headerActions {
+  gap: 10px;
+}
+
+.headerCta {
+  padding-inline: 16px;
+}
+
+/* Hero: calmer enterprise SaaS scale */
 .hero {
+  grid-template-columns: minmax(0, 1fr) minmax(410px, 0.86fr);
   max-width: 1180px;
+  gap: clamp(34px, 5vw, 68px);
+  padding-top: clamp(52px, 7.5vw, 88px);
+  padding-bottom: clamp(34px, 5.4vw, 62px);
+}
+
+.hero h1 {
+  max-width: 650px;
+  font-size: clamp(2.14rem, 3.62vw, 3.34rem);
+  line-height: 1.035;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.heroLead {
+  max-width: 575px;
+  margin-top: 16px;
+  color: color-mix(in srgb, var(--ff-muted-strong) 86%, var(--ff-ink) 14%);
+  font-size: clamp(0.88rem, 0.84rem + 0.14vw, 0.96rem);
+  line-height: 1.52;
+  letter-spacing: -0.014em;
+}
+
+.eyebrow {
+  margin-bottom: 13px;
+  font-size: clamp(0.66rem, 0.63rem + 0.08vw, 0.72rem);
+  letter-spacing: 0.13em;
 }
 
 .eyebrow,
@@ -2948,31 +2210,65 @@
   letter-spacing: 0.145em;
 }
 
-.hero h1 {
-  text-wrap: balance;
+.heroActions {
+  gap: 10px;
+  margin-top: 22px;
 }
 
-.heroLead {
-  max-width: 625px;
-  line-height: 1.5;
+.heroActions .primaryCta,
+.heroActions .secondaryCta,
+.heroActions .textCta {
+  min-height: 46px;
 }
 
-/* Trust strip: force clean desktop row, compact fallback later */
+/* Trust rail */
 .trustStrip {
-  flex-wrap: nowrap;
+  display: flex;
   width: max-content;
   max-width: 100%;
+  flex-wrap: nowrap;
   gap: 6px;
+  margin-top: 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .trustStrip span {
+  display: inline-flex;
   min-height: 31px;
-  padding-inline: 10px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  border-radius: var(--ff-radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  color: color-mix(in srgb, var(--ff-ink-soft) 86%, var(--ff-muted) 14%);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.045);
   font-size: 0.71rem;
+  font-weight: 820;
   letter-spacing: -0.012em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-/* CTA polish */
+.trustStrip span::before,
+.trustStrip span + span::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  border: 1.5px solid transparent;
+  border-radius: var(--ff-radius-pill);
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, var(--ff-brand), #ffbd78) border-box;
+  box-shadow: inset 0 0 0 2.5px rgba(255, 106, 31, 0.08);
+}
+
+/* Buttons */
 .primaryCta,
 .headerCta,
 .intakeCard button {
@@ -2989,7 +2285,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
-/* Dark command modules: reduce cramped poster feel */
+/* Dark command modules */
 .commandCenter,
 .architectureLead,
 .workflow,
@@ -3001,8 +2297,32 @@
     linear-gradient(145deg, #172232 0%, #101722 68%, #0b111a 100%);
 }
 
+.commandCenter {
+  min-height: 374px;
+  border-radius: 26px;
+}
+
+.commandHeader {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
 .commandCenter h2 {
-  letter-spacing: -0.052em;
+  max-width: 500px;
+  font-size: clamp(1.24rem, 1.72vw, 1.62rem);
+  line-height: 1.08;
+  letter-spacing: -0.044em;
+}
+
+.readiness div {
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+}
+
+.commandGrid div {
+  min-height: 84px;
+  padding: 14px;
+  border-radius: 16px;
 }
 
 .architectureLead h2,
@@ -3024,18 +2344,19 @@
   font-size: clamp(1.44rem, 2.74vw, 2.08rem);
 }
 
-/* Dark internal pills/lists: sharper and quieter */
 .architectureList span {
   min-height: 48px;
   border-color: rgba(255, 255, 255, 0.105);
   background: rgba(255, 255, 255, 0.065);
 }
 
-.workflowGrid article {
-  min-height: 142px;
+/* Cards and sections */
+.outcomeGrid {
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: clamp(44px, 6.4vw, 70px);
 }
 
-/* Cards: more consistent SaaS rhythm */
 .outcomeCard,
 .architectureGrid article,
 .tierCard,
@@ -3048,14 +2369,19 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 
+.outcomeCard {
+  min-height: 164px;
+}
+
 .outcomeCard:hover,
 .architectureGrid article:hover,
 .tierCard:hover,
 .liveSurface:hover {
+  border-color: rgba(255, 106, 31, 0.25);
+  box-shadow: var(--ff-shadow-md);
   transform: translateY(-2px);
 }
 
-/* Outcome cards: slightly more premium hierarchy */
 .outcomeBadge b {
   background:
     radial-gradient(circle at 30% 20%, rgba(255,255,255,0.2), transparent 38%),
@@ -3067,12 +2393,48 @@
   color: color-mix(in srgb, var(--ff-prestige) 82%, var(--ff-brand) 18%);
 }
 
-/* Live preview: make campaign preview feel less synthetic */
+.outcomeCard h2,
+.architectureGrid h3 {
+  letter-spacing: -0.034em;
+}
+
+.outcomeCard p,
+.architectureGrid p,
+.tierCard ul,
+.faq details p {
+  color: color-mix(in srgb, var(--ff-muted-strong) 90%, var(--ff-ink) 10%);
+}
+
+.why {
+  padding-top: 8px;
+  padding-bottom: clamp(32px, 5vw, 52px);
+}
+
+.architecture,
+.liveSurface,
+.workflow,
+.sponsors,
+.launchSystem,
+.proofBand,
+.faq {
+  margin-bottom: 32px;
+}
+
+.architectureGrid article {
+  min-height: 176px;
+}
+
+.architectureGrid h3 {
+  margin-top: 21px;
+}
+
+/* Live surface */
 .liveSurface {
   padding: 16px;
 }
 
 .previewFrame {
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 22px;
 }
 
@@ -3084,13 +2446,29 @@
   color: rgba(255, 248, 240, 0.78);
 }
 
+.pulseStats {
+  gap: 12px;
+}
+
+.pulseStats span {
+  padding-right: 4px;
+}
+
 .previewMedia {
   border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Sponsor section: improve business approval feel */
+/* Sponsor and product surfaces */
 .sponsorIntro h2 {
   max-width: 500px;
+}
+
+.tierCard {
+  min-height: 248px;
+}
+
+.tierCard > span {
+  color: color-mix(in srgb, var(--ff-sponsor) 82%, #5c3906 18%);
 }
 
 .tierCard > strong {
@@ -3101,12 +2479,19 @@
   min-height: 54px;
 }
 
-/* Product surface section */
+.tierCard a {
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.architecture + .architecture {
+  padding-top: 4px;
+}
+
 .architecture + .architecture .architectureLead h2 {
   font-size: clamp(1.34rem, 2.05vw, 1.86rem);
 }
 
-/* Intake form: cleaner conversion panel */
+/* Intake */
 .intakeCard {
   background:
     linear-gradient(180deg, rgba(255,255,255,0.99), rgba(255,255,255,0.9));
@@ -3116,13 +2501,16 @@
 .intakeCard select,
 .intakeCard textarea {
   border-color: rgba(15, 23, 42, 0.115);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.88));
 }
 
 .intakeCard button {
   min-height: 50px;
+  font-size: 0.86rem;
 }
 
-/* Proof band: less tiny, more product-like */
+/* Proof / FAQ / footer */
 .proofBand article {
   min-height: 82px;
 }
@@ -3135,13 +2523,88 @@
   font-size: 0.78rem;
 }
 
-/* FAQ: stronger buyer confidence block */
+.faq {
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  grid-template-areas:
+    "kicker questions"
+    "title questions";
+  align-items: start;
+  gap: 28px;
+  padding-top: 4px;
+}
+
+.faq > .sectionKicker {
+  grid-area: kicker;
+  margin-bottom: 10px;
+}
+
 .faq h2 {
+  grid-area: title;
+  max-width: 500px;
   letter-spacing: -0.058em;
+}
+
+.faq > div {
+  grid-area: questions;
+  align-self: stretch;
+}
+
+.faq details {
+  min-height: 58px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.055);
 }
 
 .faq summary {
   min-height: 54px;
+  color: var(--ff-ink);
+  font-size: 0.84rem;
+  line-height: 1.18;
+}
+
+.faq details p {
+  font-size: 0.81rem;
+}
+
+.finalCta {
+  min-height: 210px;
+}
+
+.finalCta h2 {
+  max-width: 680px;
+}
+
+.finalCta > div:last-child {
+  min-width: 260px;
+}
+
+.footer {
+  align-items: flex-start;
+  border-top: 1px solid var(--ff-line-soft);
+  padding-top: 24px;
+  padding-bottom: 38px;
+}
+
+.footer > span {
+  color: color-mix(in srgb, var(--ff-muted-strong) 88%, var(--ff-ink) 12%);
+}
+
+.footer nav {
+  row-gap: 8px;
+}
+
+/* Desktop compression guard */
+@media (max-width: 1320px) {
+  .brandText span {
+    display: none;
+  }
+
+  .brand {
+    max-width: 190px;
+  }
+
+  .header {
+    grid-template-columns: minmax(150px, 0.62fr) auto minmax(172px, 0.62fr);
+  }
 }
 
 /* Desktop layout fine-tuning */
@@ -3163,8 +2626,30 @@
   }
 }
 
-/* Tablet refinement */
+/* Tablet */
 @media (max-width: 1120px) {
+  .brandText span {
+    display: inline;
+    max-width: 280px;
+  }
+
+  .brand {
+    max-width: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    max-width: 690px;
+    font-size: clamp(2.08rem, 6.4vw, 3.18rem);
+  }
+
+  .heroLead {
+    max-width: 620px;
+  }
+
   .trustStrip {
     width: min(100%, 760px);
     flex-wrap: wrap;
@@ -3180,7 +2665,7 @@
   }
 }
 
-/* Mobile flagship pass */
+/* Mobile */
 @media (max-width: 820px) {
   .page {
     background:
@@ -3190,8 +2675,15 @@
   }
 
   .header {
+    grid-template-columns: 1fr;
     gap: 10px;
+    padding-inline: 14px;
     border-bottom-color: rgba(15, 23, 42, 0.06);
+  }
+
+  .brand {
+    justify-self: start;
+    width: 100%;
   }
 
   .brandMark {
@@ -3204,46 +2696,76 @@
   }
 
   .brandText span {
+    display: inline;
     max-width: 310px;
+  }
+
+  .headerActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   .hero {
     gap: 18px;
+    padding-top: 30px;
     padding-bottom: 20px;
   }
 
   .hero h1 {
     max-width: 620px;
-    font-size: clamp(2.05rem, 10.8vw, 3.18rem);
-    letter-spacing: -0.052em;
+    font-size: clamp(1.86rem, 8.85vw, 2.72rem);
+    line-height: 1.05;
+    letter-spacing: -0.046em;
   }
 
   .heroLead {
     margin-top: 14px;
-    font-size: 0.93rem;
-    line-height: 1.46;
+    font-size: 0.86rem;
+    line-height: 1.48;
   }
 
   .heroActions {
     margin-top: 20px;
   }
 
+  .heroActions .primaryCta,
+  .heroActions .secondaryCta,
+  .heroActions .textCta {
+    min-height: 48px;
+  }
+
   .trustStrip {
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 7px;
     margin-top: 12px;
   }
 
   .trustStrip span {
+    width: 100%;
     min-height: 38px;
+    justify-content: flex-start;
+    white-space: normal;
     font-size: 0.73rem;
   }
 
+  .commandCenter {
+    min-height: 0;
+    border-radius: 22px;
+  }
+
   .commandCenter h2 {
-    font-size: clamp(1.28rem, 6vw, 1.74rem);
+    font-size: clamp(1.18rem, 5.3vw, 1.52rem);
   }
 
   .commandGrid div {
     min-height: 78px;
+  }
+
+  .outcomeCard,
+  .architectureGrid article,
+  .tierCard {
+    min-height: 0;
   }
 
   .architectureLead,
@@ -3271,13 +2793,42 @@
   .proofBand article {
     min-height: 72px;
   }
+
+  .faq {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "kicker"
+      "title"
+      "questions";
+  }
+
+  .faq h2 {
+    max-width: none;
+  }
+
+  .finalCta > div:last-child {
+    min-width: 0;
+  }
 }
 
-/* Narrow mobile compression */
+/* Narrow mobile */
 @media (max-width: 520px) {
   .header {
     padding-top: 11px;
     padding-bottom: 11px;
+  }
+
+  .brandText strong {
+    font-size: 0.9rem;
+  }
+
+  .brandText span {
+    max-width: 230px;
+    font-size: 0.72rem;
+  }
+
+  .headerActions {
+    grid-template-columns: 1fr;
   }
 
   .hero {
@@ -3285,11 +2836,17 @@
   }
 
   .hero h1 {
-    font-size: clamp(1.98rem, 10.9vw, 2.72rem);
+    font-size: clamp(1.72rem, 9.2vw, 2.36rem);
+    line-height: 1.055;
+    letter-spacing: -0.04em;
   }
 
   .heroLead {
-    font-size: 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .eyebrow {
+    font-size: 0.63rem;
   }
 
   .commandHeader,
@@ -3341,104 +2898,50 @@
   }
 }
 
-/* End FutureFunded homepage authority — Atlas V1.4 */
+/* End FutureFunded homepage authority — Atlas V1.5 clean calibration */
 
-/* FutureFunded homepage authority — Atlas V1.5 hero type calibration
-   Purpose: reduce oversized hero copy and make the homepage feel more enterprise SaaS.
-   Scope: page.module.css only.
-   No campaign CSS. No payment CSS. */
-
-.hero h1 {
-  max-width: 650px;
-  font-size: clamp(2.14rem, 3.62vw, 3.34rem);
-  line-height: 1.035;
-  letter-spacing: -0.052em;
-}
-
-.heroLead {
-  max-width: 575px;
-  margin-top: 16px;
-  font-size: clamp(0.88rem, 0.84rem + 0.14vw, 0.96rem);
-  line-height: 1.52;
-  letter-spacing: -0.014em;
-}
-
-.eyebrow {
-  margin-bottom: 13px;
-  font-size: clamp(0.66rem, 0.63rem + 0.08vw, 0.72rem);
-  letter-spacing: 0.13em;
-}
-
-.heroActions {
-  margin-top: 22px;
-}
-
-.trustStrip {
-  margin-top: 13px;
-}
-
-.commandCenter h2 {
-  max-width: 500px;
-  font-size: clamp(1.24rem, 1.72vw, 1.62rem);
-  line-height: 1.08;
-  letter-spacing: -0.044em;
-}
-
-.commandHeader {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-}
-
-.readiness div {
-  font-size: 0.68rem;
-  letter-spacing: 0.13em;
-}
-
-/* Tablet */
-@media (max-width: 1120px) {
-  .hero h1 {
-    max-width: 690px;
-    font-size: clamp(2.08rem, 6.4vw, 3.18rem);
-  }
-
-  .heroLead {
-    max-width: 620px;
+@supports not (overflow: clip) {
+  .page {
+    overflow-x: hidden;
   }
 }
 
-/* Mobile */
-@media (max-width: 820px) {
-  .hero h1 {
-    font-size: clamp(1.86rem, 8.85vw, 2.72rem);
-    line-height: 1.05;
-    letter-spacing: -0.046em;
-  }
-
-  .heroLead {
-    font-size: 0.86rem;
-    line-height: 1.48;
-  }
-
-  .commandCenter h2 {
-    font-size: clamp(1.18rem, 5.3vw, 1.52rem);
+@media (forced-colors: active) {
+  .page :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid CanvasText;
+    box-shadow: none;
   }
 }
 
-/* Narrow mobile */
-@media (max-width: 520px) {
-  .hero h1 {
-    font-size: clamp(1.72rem, 9.2vw, 2.36rem);
-    line-height: 1.055;
-    letter-spacing: -0.04em;
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 
-  .heroLead {
-    font-size: 0.84rem;
+  .commandCenter::before,
+  .readiness i::before,
+  .previewProgress::before {
+    animation: none !important;
   }
 
-  .eyebrow {
-    font-size: 0.63rem;
+  .headerCta:hover,
+  .primaryCta:hover,
+  .secondaryCta:hover,
+  .textCta:hover,
+  .darkButton:hover,
+  .tierCard a:hover,
+  .intakeCard button:hover,
+  .outcomeCard:hover,
+  .architectureGrid article:hover,
+  .tierCard:hover,
+  .liveSurface:hover {
+    transform: none !important;
   }
 }
 
-/* End FutureFunded homepage authority — Atlas V1.5 */
+/* End FutureFunded homepage authority — Atlas V1 */
