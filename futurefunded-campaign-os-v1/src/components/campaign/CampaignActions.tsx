@@ -4,12 +4,16 @@ import {
   createContext,
   type FormEvent,
   type ReactNode,
+  useCallback,
   useContext,
   useMemo,
   useState,
 } from "react";
 import type { Campaign, CampaignSponsorTier } from "../../lib/campaign";
 import { formatMoney } from "../../lib/campaign";
+
+const defaultGiftAmountCents = 5_000;
+const checkoutEndpoint = "/api/checkout/session";
 
 type GiftState = {
   open: boolean;
@@ -34,16 +38,71 @@ type CampaignUIContextValue = {
   shareCampaign: () => Promise<void>;
 };
 
+type GiveButtonProps = {
+  label?: string;
+  amountCents?: number;
+  className?: string;
+};
+
+type SponsorButtonProps = {
+  tier?: CampaignSponsorTier;
+  label?: string;
+  className?: string;
+};
+
+type ShareCampaignButtonProps = {
+  label?: string;
+  className?: string;
+};
+
+type CheckoutResponse = {
+  ok?: boolean;
+  checkoutUrl?: string;
+  error?: string;
+};
+
 const CampaignUIContext = createContext<CampaignUIContextValue | null>(null);
 
 function useCampaignUI(): CampaignUIContextValue {
-  const ctx = useContext(CampaignUIContext);
+  const context = useContext(CampaignUIContext);
 
-  if (!ctx) {
+  if (!context) {
     throw new Error("Campaign action used outside CampaignUIProvider");
   }
 
-  return ctx;
+  return context;
+}
+
+function normalizeCheckoutError(error: unknown) {
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+
+  return "Unable to start secure checkout.";
+}
+
+function defaultSponsorTier(campaign: Campaign) {
+  return campaign.sponsorTiers[1] ?? campaign.sponsorTiers[0];
+}
+
+function uniqueGiftAmounts(campaign: Campaign) {
+  return [...new Set(campaign.impact.map((item) => item.amountCents))];
+}
+
+function impactTitleForAmount(campaign: Campaign, amountCents: number) {
+  return campaign.impact.find((item) => item.amountCents === amountCents)?.title ?? "Season support";
+}
+
+function canUseNativeShare() {
+  return typeof navigator !== "undefined" && typeof navigator.share === "function";
+}
+
+function canUseClipboard() {
+  return (
+    typeof navigator !== "undefined" &&
+    typeof navigator.clipboard !== "undefined" &&
+    typeof navigator.clipboard.writeText === "function"
+  );
 }
 
 export function CampaignUIProvider({
@@ -55,7 +114,7 @@ export function CampaignUIProvider({
 }) {
   const [gift, setGift] = useState<GiftState>({
     open: false,
-    amountCents: 5_000,
+    amountCents: defaultGiftAmountCents,
   });
 
   const [sponsor, setSponsor] = useState<SponsorState>({
@@ -64,51 +123,79 @@ export function CampaignUIProvider({
 
   const [notice, setNotice] = useState("");
 
+  const openGift = useCallback((amountCents = gift.amountCents) => {
+    setGift({ open: true, amountCents });
+    setNotice("");
+  }, [gift.amountCents]);
+
+  const closeGift = useCallback(() => {
+    setGift((current) => ({ ...current, open: false }));
+  }, []);
+
+  const setGiftAmount = useCallback((amountCents: number) => {
+    setGift((current) => ({ ...current, amountCents }));
+  }, []);
+
+  const openSponsor = useCallback((tier?: CampaignSponsorTier) => {
+    setSponsor({ open: true, tier });
+    setNotice("");
+  }, []);
+
+  const closeSponsor = useCallback(() => {
+    setSponsor({ open: false });
+  }, []);
+
+  const shareCampaign = useCallback(async () => {
+    const shareData = {
+      title: `${campaign.teamName} — FutureFunded`,
+      text: `Support ${campaign.teamName} this season.`,
+      url: campaign.publicUrl,
+    };
+
+    try {
+      if (canUseNativeShare()) {
+        await navigator.share(shareData);
+        setNotice("Campaign shared. Thank you for moving it forward.");
+        return;
+      }
+
+      if (canUseClipboard()) {
+        await navigator.clipboard.writeText(campaign.publicUrl);
+        setNotice("Campaign link copied.");
+        return;
+      }
+
+      setNotice("Copy the campaign link from the share station to send it manually.");
+    } catch {
+      setNotice("Share was canceled. The campaign link is still available in the share station.");
+    }
+  }, [campaign.publicUrl, campaign.teamName]);
+
   const value = useMemo<CampaignUIContextValue>(() => {
     return {
       campaign,
       gift,
       sponsor,
       notice,
-      openGift(amountCents = gift.amountCents) {
-        setGift({ open: true, amountCents });
-        setNotice("");
-      },
-      closeGift() {
-        setGift((current) => ({ ...current, open: false }));
-      },
-      setGiftAmount(amountCents: number) {
-        setGift((current) => ({ ...current, amountCents }));
-      },
-      openSponsor(tier) {
-        setSponsor({ open: true, tier });
-        setNotice("");
-      },
-      closeSponsor() {
-        setSponsor({ open: false });
-      },
-      async shareCampaign() {
-        const shareData = {
-          title: `${campaign.teamName} — FutureFunded`,
-          text: `Support ${campaign.teamName} this season.`,
-          url: campaign.publicUrl,
-        };
-
-        try {
-          if (navigator.share) {
-            await navigator.share(shareData);
-            setNotice("Campaign shared. Thank you for moving it forward.");
-            return;
-          }
-
-          await navigator.clipboard.writeText(campaign.publicUrl);
-          setNotice("Campaign link copied.");
-        } catch {
-          setNotice("Share was canceled. The campaign link is still available in the share station.");
-        }
-      },
+      openGift,
+      closeGift,
+      setGiftAmount,
+      openSponsor,
+      closeSponsor,
+      shareCampaign,
     };
-  }, [campaign, gift, sponsor, notice]);
+  }, [
+    campaign,
+    gift,
+    sponsor,
+    notice,
+    openGift,
+    closeGift,
+    setGiftAmount,
+    openSponsor,
+    closeSponsor,
+    shareCampaign,
+  ]);
 
   return (
     <CampaignUIContext.Provider value={value}>
@@ -124,15 +211,17 @@ export function GiveButton({
   label = "Give securely",
   amountCents,
   className = "ffBtn ffBtn--primary",
-}: {
-  label?: string;
-  amountCents?: number;
-  className?: string;
-}) {
+}: GiveButtonProps) {
   const { openGift } = useCampaignUI();
 
   return (
-    <button className={className} type="button" onClick={() => openGift(amountCents)}>
+    <button
+      className={className}
+      type="button"
+      onClick={() => openGift(amountCents)}
+      data-ff-open-checkout
+      data-ff-donate-trigger
+    >
       {label}
     </button>
   );
@@ -142,15 +231,16 @@ export function SponsorButton({
   tier,
   label = "Select tier",
   className = "ffBtn ffBtn--dark",
-}: {
-  tier?: CampaignSponsorTier;
-  label?: string;
-  className?: string;
-}) {
+}: SponsorButtonProps) {
   const { openSponsor } = useCampaignUI();
 
   return (
-    <button className={className} type="button" onClick={() => openSponsor(tier)}>
+    <button
+      className={className}
+      type="button"
+      onClick={() => openSponsor(tier)}
+      data-ff-open-sponsor
+    >
       {label}
     </button>
   );
@@ -159,14 +249,16 @@ export function SponsorButton({
 export function ShareCampaignButton({
   label = "Share campaign",
   className = "ffBtn ffBtn--light",
-}: {
-  label?: string;
-  className?: string;
-}) {
+}: ShareCampaignButtonProps) {
   const { shareCampaign } = useCampaignUI();
 
   return (
-    <button className={className} type="button" onClick={() => void shareCampaign()}>
+    <button
+      className={className}
+      type="button"
+      onClick={() => void shareCampaign()}
+      data-ff-share
+    >
       {label}
     </button>
   );
@@ -174,7 +266,8 @@ export function ShareCampaignButton({
 
 function GivingDrawer() {
   const { campaign, gift, closeGift, setGiftAmount } = useCampaignUI();
-  const amounts = campaign.impact.map((item) => item.amountCents);
+  const amounts = uniqueGiftAmounts(campaign);
+
   const [email, setEmail] = useState("");
   const [donorName, setDonorName] = useState("");
   const [anonymous, setAnonymous] = useState(false);
@@ -188,7 +281,7 @@ function GivingDrawer() {
     setCheckoutLoading(true);
 
     try {
-      const response = await fetch("/api/checkout/session", {
+      const response = await fetch(checkoutEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -201,11 +294,7 @@ function GivingDrawer() {
         }),
       });
 
-      const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        checkoutUrl?: string;
-        error?: string;
-      };
+      const data = (await response.json().catch(() => ({}))) as CheckoutResponse;
 
       if (!response.ok || !data.ok || !data.checkoutUrl) {
         throw new Error(data.error || "Unable to start secure checkout.");
@@ -213,12 +302,7 @@ function GivingDrawer() {
 
       window.location.assign(data.checkoutUrl);
     } catch (error) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : "Unable to start secure checkout.";
-
-      setCheckoutError(message);
+      setCheckoutError(normalizeCheckoutError(error));
     } finally {
       setCheckoutLoading(false);
     }
@@ -230,13 +314,18 @@ function GivingDrawer() {
       data-state={gift.open ? "open" : "closed"}
       aria-hidden={!gift.open}
     >
-      <button className="ffDrawer__shade" type="button" onClick={closeGift} aria-label="Close giving panel" />
+      <button
+        className="ffDrawer__shade"
+        type="button"
+        onClick={closeGift}
+        aria-label="Close giving panel"
+      />
 
       <aside
         className="ffDrawer__panel"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="giving-title"
+        aria-labelledby="giving-drawer-title"
       >
         <div className="ffDrawer__head">
           <span>Secure giving preview</span>
@@ -245,13 +334,18 @@ function GivingDrawer() {
           </button>
         </div>
 
-        <form className="ffGivingForm" onSubmit={submitCheckout}>
+        <form
+          id="donationForm"
+          className="ffGivingForm"
+          onSubmit={submitCheckout}
+          data-ff-checkout-form
+        >
           <div>
             <p className="ffKicker">FutureFunded giving system</p>
-            <h2 id="giving-title">Choose an amount to support the season.</h2>
+            <h2 id="giving-drawer-title">Choose an amount to support the season.</h2>
             <p>
-              Your gift opens secure Stripe Checkout. FutureFunded does not store card
-              details, and supporter recognition can stay anonymous.
+              Your gift opens secure Stripe Checkout. FutureFunded does not store card details,
+              and supporter recognition can stay anonymous.
             </p>
           </div>
 
@@ -262,9 +356,11 @@ function GivingDrawer() {
                 type="button"
                 className={amount === gift.amountCents ? "is-active" : ""}
                 onClick={() => setGiftAmount(amount)}
+                aria-pressed={amount === gift.amountCents}
+                data-ff-donate-trigger
               >
                 <strong>{formatMoney(amount)}</strong>
-                <span>{campaign.impact.find((item) => item.amountCents === amount)?.title}</span>
+                <span>{impactTitleForAmount(campaign, amount)}</span>
               </button>
             ))}
           </div>
@@ -275,6 +371,7 @@ function GivingDrawer() {
               type="email"
               placeholder="name@example.com"
               value={email}
+              autoComplete="email"
               onChange={(event) => setEmail(event.target.value)}
             />
           </label>
@@ -284,6 +381,7 @@ function GivingDrawer() {
             <input
               placeholder="Family, business, or supporter name"
               value={donorName}
+              autoComplete="name"
               onChange={(event) => setDonorName(event.target.value)}
             />
           </label>
@@ -326,6 +424,8 @@ function GivingDrawer() {
             className="ffBtn ffBtn--primary ffBtn--wide"
             type="submit"
             disabled={checkoutLoading}
+            aria-busy={checkoutLoading}
+            data-ff-payment-trigger
           >
             {checkoutLoading ? "Opening secure checkout..." : "Continue to secure checkout"}
           </button>
@@ -337,15 +437,25 @@ function GivingDrawer() {
 
 function SponsorModal() {
   const { sponsor, closeSponsor, campaign } = useCampaignUI();
-  const tier = sponsor.tier ?? campaign.sponsorTiers[1];
+  const tier = sponsor.tier ?? defaultSponsorTier(campaign);
+
+  if (!tier) {
+    return null;
+  }
 
   return (
     <div
       className="ffModal"
       data-state={sponsor.open ? "open" : "closed"}
       aria-hidden={!sponsor.open}
+      data-ff-sponsor-modal
     >
-      <button className="ffModal__shade" type="button" onClick={closeSponsor} aria-label="Close sponsor request" />
+      <button
+        className="ffModal__shade"
+        type="button"
+        onClick={closeSponsor}
+        aria-label="Close sponsor request"
+      />
 
       <section
         className="ffModal__card"
@@ -369,15 +479,15 @@ function SponsorModal() {
           <span>Reviewed sponsor recognition</span>
         </div>
 
-        <form className="ffSponsorForm">
+        <form className="ffSponsorForm" data-ff-sponsor-form>
           <label className="ffField">
             <span>Business or family name</span>
-            <input placeholder="Example: River City Dental" />
+            <input placeholder="Example: River City Dental" autoComplete="organization" />
           </label>
 
           <label className="ffField">
             <span>Contact email</span>
-            <input type="email" placeholder="sponsor@example.com" />
+            <input type="email" placeholder="sponsor@example.com" autoComplete="email" />
           </label>
 
           <label className="ffField">
@@ -413,7 +523,11 @@ export function MobileDonateDock() {
         <strong>{formatMoney(campaign.raisedCents, true)}</strong>
         <span>{campaign.progress}% funded</span>
       </div>
-      <GiveButton label="Give now" amountCents={5_000} className="ffBtn ffBtn--primary" />
+      <GiveButton
+        label="Give now"
+        amountCents={defaultGiftAmountCents}
+        className="ffBtn ffBtn--primary"
+      />
     </div>
   );
 }
