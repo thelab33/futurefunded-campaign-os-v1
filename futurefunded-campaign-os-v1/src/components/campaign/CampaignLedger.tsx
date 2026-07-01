@@ -63,7 +63,7 @@ function verifiedRecordToVisible(record: VerifiedLedgerRecord): VisibleLedgerIte
     displayName: record.anonymous ? "Anonymous supporter" : record.donorDisplayName,
     amountCents: record.amountCents,
     focus: record.supportFocus || "season",
-    when: "Verified by Stripe",
+    when: "Secure checkout confirmed",
     note: `Stored from ${
       record.stripeEventTypes.join(" + ") || "webhook"
     } for ${record.impactId}.`,
@@ -87,14 +87,14 @@ function ledgerStatusLabel({
   }
 
   if (loadState === "loading") {
-    return "Checking local ledger";
+    return "Checking campaign ledger";
   }
 
   if (loadState === "error") {
-    return "Ledger preview fallback active";
+    return "Recent support preview active";
   }
 
-  return "Awaiting verified test donations";
+  return "Awaiting confirmed support";
 }
 
 export function CampaignLedger({ campaign }: { campaign: Campaign }) {
@@ -156,16 +156,16 @@ export function CampaignLedger({ campaign }: { campaign: Campaign }) {
   return (
     <section className="ffLedger ffShell" aria-labelledby="ledger-title">
       <div className="ffSectionHead">
-        <p className="ffKicker">Verified support ledger</p>
+        <p className="ffKicker">Recent support ledger</p>
         <h2 id="ledger-title">
           {hasVerifiedRecords
-            ? "Recent support verified by Stripe webhooks."
-            : "Recent support, ready for verified webhooks."}
+            ? "Recent support, checked for secure checkout activity."
+            : "Recent support, ready for checkout confirmation."}
         </h2>
         <p>
           {hasVerifiedRecords
-            ? "These local test donations were written only after Stripe sent a verified webhook. Campaign totals stay unchanged until the totals layer is ready."
-            : "FutureFunded keeps recent support visible while the verified ledger checks for Stripe-confirmed donations."}
+            ? "Support appears here after secure checkout activity is confirmed by the campaign ledger."
+            : "FutureFunded keeps supporter activity organized while the campaign ledger checks for confirmed checkout activity."}
         </p>
 
         <span

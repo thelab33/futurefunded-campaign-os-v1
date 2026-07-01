@@ -38,11 +38,11 @@ export function CampaignVerifiedTotalsBadge({ campaign }: { campaign: Campaign }
       aria-label="Verified local campaign totals"
     >
       <div className="ffVerifiedTotals__copy">
-        <p className="ffKicker">Verified local totals</p>
+        <p className="ffKicker">Verified campaign totals</p>
         <h2>
           {hasVerifiedSupport
             ? "Stripe-verified support is now reflected in the campaign."
-            : "Campaign totals are ready for verified support."}
+            : "Campaign totals are ready for confirmed support."}
         </h2>
         <p>
           {hasVerifiedSupport
@@ -57,7 +57,7 @@ export function CampaignVerifiedTotalsBadge({ campaign }: { campaign: Campaign }
           <strong>{formatMoney(totals.baseRaisedCents)}</strong>
         </article>
         <article className="is-accent">
-          <span>Verified local ledger</span>
+          <span>Verified campaign ledger</span>
           <strong>+{formatMoney(totals.verifiedRaisedCents)}</strong>
         </article>
         <article>
