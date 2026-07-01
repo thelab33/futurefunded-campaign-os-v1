@@ -99,7 +99,7 @@ export default function RootLayout({
       data-ff-app="futurefunded"
       data-ff-layout-authority="v22a-apple-glass-light-root-layout"
       data-ff-visual-authority="page-module-homepage"
-    >
+     data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );
