@@ -555,8 +555,8 @@ export function CampaignOS({ campaign }: CampaignOSProps) {
     <CampaignUIProvider campaign={campaign}>
       <div
         className="ffPage"
-        data-ff-campaign-os="atlas-v59-hero-parity-lock"
-        data-ff-campaign-os-version="v5.9.0"
+        data-ff-campaign-os="atlas-v61-hero-fit-share-polish"
+        data-ff-campaign-os-version="v6.1.0"
       >
         <CampaignTopbar campaign={campaign} />
 
@@ -1007,7 +1007,7 @@ function SponsorSection({ campaign }: CampaignOSProps) {
 
 function ShareSection({ campaign }: CampaignOSProps) {
   return (
-    <section className="ffShare ffShell" id="share" aria-labelledby="share-title">
+    <section className="ffShare ffShare--calibrated ffShell" id="share" aria-labelledby="share-title">
       <div className="ffShare__copy">
         <p className="ffKicker">Share the mission</p>
         <h2 id="share-title">Share it with someone who believes in these kids.</h2>
@@ -1029,7 +1029,7 @@ function ShareSection({ campaign }: CampaignOSProps) {
         <ShareCampaignButton label="Share campaign" className="ffBtn ffBtn--white ffBtn--sm" />
       </div>
 
-      <aside className="ffQrCard" aria-label="Campaign QR preview">
+      <aside className="ffQrCard ffQrCard--share" aria-label="Campaign QR preview">
         <div aria-hidden="true" className="ffQrCard__code" />
         <strong>Scan to share</strong>
         <span>{publicUrlLabelFor(campaign.publicUrl)}</span>

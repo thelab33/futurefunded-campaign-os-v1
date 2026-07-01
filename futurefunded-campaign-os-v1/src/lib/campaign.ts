@@ -105,7 +105,7 @@ const heroTeamMedia: CampaignMediaItem = {
   src: `${mediaBase}/hero-team.jpg`,
   fallbackSrc: `${mediaBase}/campaign-illustration.svg`,
   alt: "Connect ATX Elite athletes standing together in uniform inside a basketball gym.",
-  caption: "Live season status · verified campaign surface",
+  caption: "Live season status · verified campaign",
 };
 
 const connectAtxElite: Campaign = {
@@ -118,7 +118,7 @@ const connectAtxElite: Campaign = {
   title: "Fund the season.",
   accentTitle: "Back the athletes.",
   description:
-    "A verified Austin youth basketball campaign built for families, local sponsors, alumni, and neighbors helping cover gym access, tournament fees, meals, gear, travel, and the support that keeps athletes prepared.",
+    "A verified Austin youth basketball campaign for families, local sponsors, alumni, and neighbors helping cover gym time, tournament fees, meals, gear, and travel.",
   goalCents: 2_000_000,
   raisedCents: 1_185_000,
   supporters: 143,
