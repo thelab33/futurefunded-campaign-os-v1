@@ -3197,4 +3197,352 @@ body:has(.ffPage) {
   }
 }
 
-/* FF_ATLAS_CAMPAIGN_CSS_V55_END */
+/* V5.6 Drawer + Sponsor Modal QA --------------------------------------- */
+.ffDrawer__panel,
+.ffModal__card {
+  color: var(--ff-ink);
+}
+
+.ffDrawer__panel {
+  width: min(100%, 588px);
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.ffGivingForm {
+  gap: 18px;
+}
+
+.ffGivingIntro h2,
+.ffSponsorModalHero h2 {
+  max-width: 11ch;
+}
+
+.ffGivingIntro p:not(.ffKicker),
+.ffSponsorModalHero p:not(.ffKicker) {
+  max-width: 58ch;
+  color: color-mix(in srgb, var(--ff-muted) 88%, #071832 12%);
+  font-weight: 650;
+}
+
+.ffGivingAssurance--v56 {
+  position: relative;
+  padding: 8px;
+  border: 1px solid rgba(8, 22, 48, 0.075);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 14px 30px rgba(6, 22, 49, 0.045);
+}
+
+.ffConversionRail--v56 {
+  border-radius: 23px;
+  padding: 18px;
+}
+
+.ffConversionRail--v56 strong {
+  text-shadow: 0 10px 30px rgba(255, 90, 31, 0.12);
+}
+
+.ffAmountGrid--v56 {
+  gap: 12px;
+}
+
+.ffAmountGrid--v56 .ffAmountOption {
+  position: relative;
+  overflow: hidden;
+  min-height: 116px;
+  border-radius: 18px;
+}
+
+.ffAmountGrid--v56 .ffAmountOption::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 12px 14px;
+  height: 3px;
+  border-radius: 999px;
+  opacity: 0;
+  background: linear-gradient(90deg, var(--ff-orange), var(--ff-orange-2));
+  transition: opacity 160ms var(--ff-ease);
+}
+
+.ffAmountGrid--v56 .ffAmountOption.is-active::after {
+  opacity: 1;
+}
+
+.ffAmountGrid--v56 .ffAmountOption strong {
+  color: var(--ff-orange);
+  font-size: 1.14rem;
+}
+
+.ffAmountGrid--v56 .ffAmountOption span {
+  margin-top: 2px;
+  color: var(--ff-ink);
+  font-size: 0.86rem;
+  font-weight: 950;
+}
+
+.ffFormGrid--v56 {
+  align-items: start;
+}
+
+.ffField span,
+.ffCheck > span {
+  letter-spacing: -0.01em;
+}
+
+.ffField input,
+.ffField select,
+.ffField textarea {
+  color: var(--ff-ink);
+  font-weight: 760;
+}
+
+.ffCheck--v56 {
+  grid-template-columns: 20px 1fr;
+  align-items: start;
+  border: 1px solid rgba(8, 22, 48, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 13px 14px;
+}
+
+.ffCheck--v56 input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--ff-orange);
+}
+
+.ffCheck--v56 small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ff-muted);
+  font-size: 0.75rem;
+  font-weight: 680;
+}
+
+.ffGivingSummary--v56 {
+  display: grid;
+  gap: 4px;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.ffGivingSummary--v56 > span {
+  color: var(--ff-muted);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ffGivingSummary--v56 > strong {
+  color: var(--ff-ink);
+  font-size: 1.62rem;
+  font-weight: 950;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.ffCheckoutFooter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ffCheckoutFooter span {
+  min-height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(8, 22, 48, 0.08);
+  border-radius: 999px;
+  background: var(--ff-surface-soft);
+  color: var(--ff-muted);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.1;
+  padding: 8px 10px;
+}
+
+.ffSponsorBridge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(8, 22, 48, 0.09);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 94% 0%, rgba(255, 90, 31, 0.11), transparent 12rem),
+    #fff;
+  box-shadow: var(--ff-shadow-xs);
+  padding: 16px;
+}
+
+.ffSponsorBridge span,
+.ffSponsorBridge small {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 0.76rem;
+  font-weight: 760;
+}
+
+.ffSponsorBridge strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--ff-ink);
+  font-size: 1rem;
+  font-weight: 950;
+}
+
+.ffSponsorBridge button,
+.ffSponsorModalGiftLink {
+  appearance: none;
+  border: 1px solid rgba(8, 22, 48, 0.12);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ff-ink);
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 950;
+  padding: 10px 13px;
+  white-space: nowrap;
+  box-shadow: 0 10px 20px rgba(6, 22, 49, 0.055);
+}
+
+.ffModal__card--sponsorV56 {
+  width: min(100% - 28px, 620px);
+}
+
+.ffSponsorModalHero--v56 h2 {
+  font-size: clamp(2.2rem, 4.7vw, 3.35rem);
+}
+
+.ffSponsorPreview--v56 {
+  display: grid;
+  gap: 3px;
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.ffSponsorPreview--v56 > span {
+  color: var(--ff-muted);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ffSponsorPreview--v56 > strong {
+  color: var(--ff-orange);
+  font-size: clamp(2.5rem, 5vw, 3.65rem);
+  font-weight: 950;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+
+.ffSponsorConfidence {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffSponsorConfidence article {
+  border: 1px solid rgba(8, 22, 48, 0.08);
+  border-radius: 16px;
+  background: #fff;
+  padding: 13px;
+  box-shadow: 0 10px 22px rgba(6, 22, 49, 0.045);
+}
+
+.ffSponsorConfidence strong,
+.ffSponsorConfidence span {
+  display: block;
+}
+
+.ffSponsorConfidence strong {
+  color: var(--ff-ink);
+  font-size: 0.78rem;
+  font-weight: 950;
+}
+
+.ffSponsorConfidence span {
+  margin-top: 4px;
+  color: var(--ff-muted);
+  font-size: 0.72rem;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.ffSponsorSaved {
+  margin: 0;
+  border: 1px solid rgba(25, 182, 106, 0.22);
+  border-radius: 14px;
+  background: rgba(25, 182, 106, 0.09);
+  color: #0d7548 !important;
+  font-size: 0.8rem !important;
+  font-weight: 850;
+  padding: 12px 13px;
+}
+
+.ffSponsorModalGiftLink {
+  justify-self: center;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ffPaymentError {
+  margin: 0;
+  border: 1px solid rgba(180, 35, 24, 0.18);
+  border-radius: 14px;
+  background: rgba(180, 35, 24, 0.08);
+  color: #9f1f16 !important;
+  font-size: 0.82rem !important;
+  font-weight: 850;
+  padding: 12px 13px;
+}
+
+@media (max-width: 760px) {
+  .ffDrawer__panel {
+    width: 100%;
+  }
+
+  .ffAmountGrid--v56,
+  .ffSponsorConfidence,
+  .ffCheckoutFooter,
+  .ffSponsorBridge {
+    grid-template-columns: 1fr;
+  }
+
+  .ffSponsorBridge button {
+    width: 100%;
+  }
+
+  .ffAmountGrid--v56 .ffAmountOption {
+    min-height: 96px;
+  }
+
+  .ffGivingIntro h2,
+  .ffSponsorModalHero h2 {
+    max-width: 12ch;
+  }
+}
+
+@media (max-width: 430px) {
+  .ffDrawer__panel,
+  .ffModal__card {
+    padding-inline: 18px;
+  }
+
+  .ffDrawer__head,
+  .ffModal__head {
+    margin-inline: -18px;
+    padding-inline: 18px;
+  }
+
+  .ffGivingIntro h2,
+  .ffSponsorModalHero h2 {
+    font-size: clamp(2rem, 10vw, 2.55rem);
+  }
+}
+
+/* FF_ATLAS_CAMPAIGN_CSS_V56_END */
