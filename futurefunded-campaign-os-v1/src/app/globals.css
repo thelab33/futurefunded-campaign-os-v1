@@ -252,11 +252,11 @@ html[data-ff-theme="dark"] :focus-visible {
   }
 }
 
-/* FF_ATLAS_CAMPAIGN_CSS_V53_START */
+/* FF_ATLAS_CAMPAIGN_CSS_V54_START */
 /* =========================================================
-   FutureFunded Campaign OS — Atlas V5.2 Final Visual Finish CSS Authority
+   FutureFunded Campaign OS — Atlas V5.4 Media + Trust Finish CSS Authority
    Single visual source for CampaignOS.tsx + CampaignActions.tsx.
-   V5.2: premium rhythm, trust polish, gallery finish, and safer responsive proportions.
+   V5.4: richer media fallback cards, donor confidence polish, and sponsor trust finish.
    ========================================================= */
 
 :root {
@@ -2595,7 +2595,7 @@ body:has(.ffPage) {
 
 
 
-/* FF_ATLAS_V53_PREMIUM_WAVE_START
+/* FF_ATLAS_V54_MEDIA_TRUST_FINISH_START
    Final visual calibration: premium desktop presence, clearer card hierarchy,
    gallery/media fallbacks, donor trust polish, and mobile-safe rhythm.
    This stays inside the single campaign CSS authority block.
@@ -2891,6 +2891,251 @@ body:has(.ffPage) {
     transform: none;
   }
 }
-/* FF_ATLAS_V53_PREMIUM_WAVE_END */
 
-/* FF_ATLAS_CAMPAIGN_CSS_V53_END */
+/* V5.4 media + trust finish layer */
+.ffPage {
+  background:
+    radial-gradient(circle at 9% 2%, rgba(255, 90, 31, 0.125), transparent 32rem),
+    radial-gradient(circle at 91% 0%, rgba(62, 153, 255, 0.18), transparent 40rem),
+    radial-gradient(circle at 48% 24%, rgba(12, 44, 83, 0.035), transparent 36rem),
+    linear-gradient(180deg, #ffffff 0%, #f7f9fc 38%, #ffffff 100%);
+}
+
+.ffHeroDash {
+  position: relative;
+  border-color: rgba(8, 22, 48, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.93)),
+    radial-gradient(circle at 16% 0%, rgba(255, 90, 31, 0.14), transparent 18rem);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.95) inset,
+    0 30px 86px rgba(6, 22, 49, 0.13),
+    0 22px 64px rgba(255, 90, 31, 0.08);
+}
+
+.ffHeroDash::before {
+  content: "";
+  position: absolute;
+  inset: -22px -20px auto auto;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 90, 31, 0.18), transparent 68%);
+  filter: blur(6px);
+}
+
+.ffHeroDash__media {
+  box-shadow: 0 20px 48px rgba(6, 22, 49, 0.16);
+}
+
+.ffHeroDash__overlay {
+  border-color: rgba(255,255,255,.18);
+  background:
+    linear-gradient(180deg, rgba(12, 31, 61, 0.78), rgba(5, 16, 35, 0.96)),
+    radial-gradient(circle at 88% 0%, rgba(255, 90, 31, 0.18), transparent 12rem);
+}
+
+.ffTrustStrip {
+  border-color: rgba(8, 22, 48, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.96) inset,
+    0 16px 42px rgba(6, 22, 49, 0.07);
+}
+
+.ffTrustStrip article,
+.ffProofGrid article,
+.ffSponsorGrid article,
+.ffTotalsCard,
+.ffSupportLedger,
+.ffGalleryCard,
+.ffStoryCard {
+  transition:
+    transform 180ms var(--ff-ease),
+    box-shadow 180ms var(--ff-ease),
+    border-color 180ms var(--ff-ease);
+}
+
+.ffTrustStrip article:hover,
+.ffProofGrid article:hover,
+.ffTotalsCard:hover,
+.ffSupportLedger:hover,
+.ffGalleryCard:hover,
+.ffStoryCard:hover {
+  border-color: rgba(8, 22, 48, 0.16);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.95) inset,
+    0 22px 58px rgba(6, 22, 49, 0.095);
+  transform: translateY(-1px);
+}
+
+.ffProofGrid article {
+  position: relative;
+  overflow: hidden;
+}
+
+.ffProofGrid article::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ff-orange), rgba(255, 90, 31, 0.12));
+  opacity: 0.74;
+}
+
+.ffGalleryCard {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(255, 90, 31, 0.09), transparent 18rem),
+    linear-gradient(180deg, #ffffff, rgba(248,250,252,0.94));
+}
+
+.ffGalleryCard__head {
+  align-items: start;
+}
+
+.ffGalleryCard__head > strong {
+  border: 1px solid rgba(25, 182, 106, 0.18);
+  border-radius: 999px;
+  background: rgba(25, 182, 106, 0.08);
+  color: #087545;
+  padding: 6px 10px;
+}
+
+.ffTeamMosaic figure,
+.ffGalleryTile {
+  border-color: rgba(255,255,255,0.08);
+  background:
+    radial-gradient(circle at 26% 18%, rgba(255, 90, 31, 0.2), transparent 12rem),
+    linear-gradient(145deg, #06162f, #0a254d 58%, #061326);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.10) inset,
+    0 14px 28px rgba(6, 22, 49, 0.13);
+}
+
+.ffTeamMosaic figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08), transparent 24%),
+    radial-gradient(circle at 84% 18%, rgba(255,255,255,0.10), transparent 10rem);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.ffTeamMosaic figure::after {
+  background:
+    linear-gradient(180deg, transparent 32%, rgba(4, 14, 30, 0.34) 62%, rgba(4, 14, 30, 0.9));
+}
+
+.ffTeamMosaic figcaption {
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  padding-top: 22px;
+}
+
+.ffMediaAsset--image {
+  filter: saturate(1.05) contrast(1.02);
+}
+
+.ffGalleryTile--dark {
+  border-color: rgba(255,255,255,.10);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(255, 90, 31, 0.20), transparent 12rem),
+    linear-gradient(145deg, #061631, #0a2449);
+}
+
+.ffGalleryTile--progress {
+  background:
+    linear-gradient(180deg, #ffffff, #f8fafc);
+  border-color: rgba(8, 22, 48, 0.11);
+}
+
+.ffSponsorGrid article {
+  background:
+    linear-gradient(180deg, #fff, rgba(255,255,255,.96)),
+    radial-gradient(circle at 84% 0%, rgba(255, 90, 31, 0.09), transparent 14rem);
+}
+
+.ffSponsorGrid article.is-featured {
+  border-color: rgba(255, 90, 31, 0.58);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.98) inset,
+    0 28px 70px rgba(255, 90, 31, 0.14),
+    0 24px 64px rgba(6, 22, 49, 0.10);
+}
+
+.ffSponsorGrid article:hover {
+  border-color: rgba(255, 90, 31, 0.26);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.98) inset,
+    0 24px 62px rgba(6, 22, 49, 0.10);
+  transform: translateY(-2px);
+}
+
+.ffShare {
+  background:
+    radial-gradient(circle at 84% 12%, rgba(255, 90, 31, 0.24), transparent 17rem),
+    radial-gradient(circle at 54% 102%, rgba(136, 95, 255, 0.18), transparent 24rem),
+    linear-gradient(145deg, #07162c, #09224b 58%, #051225);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.10) inset,
+    0 34px 90px rgba(6, 22, 49, 0.18);
+}
+
+.ffFaq details:hover {
+  border-color: rgba(255, 90, 31, 0.16);
+  box-shadow: 0 14px 36px rgba(6, 22, 49, 0.075);
+}
+
+@media (min-width: 1280px) {
+  .ffHero {
+    padding-top: clamp(66px, 7.4vw, 112px);
+  }
+
+  .ffHeroDash {
+    width: min(100%, 728px);
+  }
+
+  .ffHeroDash__media {
+    min-height: clamp(390px, 30vw, 466px);
+  }
+
+  .ffTeamMosaic {
+    grid-auto-rows: 150px;
+  }
+}
+
+@media (max-width: 920px) {
+  .ffHeroDash::before {
+    opacity: 0.5;
+  }
+
+  .ffGalleryCard__head > strong {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 680px) {
+  .ffTrustStrip article:hover,
+  .ffProofGrid article:hover,
+  .ffTotalsCard:hover,
+  .ffSupportLedger:hover,
+  .ffGalleryCard:hover,
+  .ffStoryCard:hover,
+  .ffSponsorGrid article:hover {
+    transform: none;
+  }
+
+  .ffTeamMosaic figure,
+  .ffGalleryTile {
+    box-shadow: 0 10px 22px rgba(6, 22, 49, 0.10);
+  }
+}
+
+/* FF_ATLAS_V54_MEDIA_TRUST_FINISH_END */
+
+/* FF_ATLAS_CAMPAIGN_CSS_V54_END */
