@@ -2,4 +2,255 @@
 @import "./ff-component-authority.css";
 @import "./ff-hero-composition.css";
 
+/* FutureFunded global foundation — V22A Apple Glass Light
+   Scope: app-wide browser/reset foundation only.
+   FF_V21Q_GATE_GLOBAL_FOUNDATION
+   FF_V21Q_GATE_IMPORTS_PRESERVED
+   FF_V21Q_GATE_LIGHT_DEFAULT_DARK_OPT_IN
+   FF_V21Q_GATE_NO_AUTO_OS_DARK_OVERRIDE
+   FF_V21Q_GATE_ACCESSIBLE_BROWSER_CHROME
+   FF_V22A_GATE_APPLE_GLASS_GLOBAL_CANVAS
+   Page-level visuals remain owned by src/app/page.module.css. */
 
+:root {
+  color-scheme: light;
+
+  --ff-app-bg: #f4f7fb;
+  --ff-app-bg-elevated: #ffffff;
+  --ff-app-surface: #ffffff;
+  --ff-app-surface-soft: rgba(255, 255, 255, 0.78);
+  --ff-app-ink: #111827;
+  --ff-app-ink-soft: #1f2937;
+  --ff-app-muted: #526070;
+  --ff-app-muted-2: #748091;
+  --ff-app-line: rgba(15, 23, 42, 0.105);
+  --ff-app-line-strong: rgba(15, 23, 42, 0.18);
+  --ff-app-brand: #ff5f1f;
+  --ff-app-brand-2: #ff9b5f;
+  --ff-app-brand-soft: rgba(255, 95, 31, 0.14);
+  --ff-app-success: #16784f;
+  --ff-app-danger: #b42318;
+
+  --ff-app-font:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ff-app-radius: 16px;
+  --ff-app-focus: 0 0 0 4px rgba(255, 95, 31, 0.2);
+  --ff-app-shadow: 0 18px 56px rgba(15, 23, 42, 0.09);
+  --ff-app-ease: cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+
+html[data-ff-theme="dark"] {
+  color-scheme: dark;
+
+  --ff-app-bg: #100d0b;
+  --ff-app-bg-elevated: #17120f;
+  --ff-app-surface: #1c1713;
+  --ff-app-surface-soft: rgba(255, 248, 239, 0.08);
+  --ff-app-ink: #fff7ed;
+  --ff-app-ink-soft: #f6eadc;
+  --ff-app-muted: rgba(255, 248, 239, 0.74);
+  --ff-app-muted-2: rgba(255, 248, 239, 0.62);
+  --ff-app-line: rgba(255, 255, 255, 0.12);
+  --ff-app-line-strong: rgba(255, 255, 255, 0.22);
+  --ff-app-brand: #ff7a2b;
+  --ff-app-brand-2: #ffa05d;
+  --ff-app-brand-soft: rgba(255, 122, 43, 0.18);
+  --ff-app-shadow: 0 18px 52px rgba(0, 0, 0, 0.34);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--ff-app-bg);
+  color: var(--ff-app-ink);
+  font-family: var(--ff-app-font);
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 95, 31, 0.075), transparent 30rem),
+    radial-gradient(circle at 88% 0%, rgba(125, 147, 178, 0.13), transparent 32rem),
+    linear-gradient(180deg, var(--ff-app-bg), var(--ff-app-bg-elevated));
+  color: var(--ff-app-ink);
+  font-family: var(--ff-app-font);
+  font-synthesis-weight: none;
+  line-height: 1.5;
+  text-rendering: geometricPrecision;
+}
+
+body::backdrop {
+  background: var(--ff-app-bg);
+}
+
+#__next,
+main {
+  min-width: 0;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+button,
+a,
+summary,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+button {
+  border: 0;
+  background: none;
+}
+
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+input,
+textarea,
+select {
+  border-radius: 12px;
+}
+
+::selection {
+  background: rgba(255, 100, 34, 0.22);
+  color: var(--ff-app-ink);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(255, 100, 34, 0.58);
+  outline-offset: 4px;
+  box-shadow: var(--ff-app-focus);
+}
+
+html[data-ff-theme="dark"] :focus-visible {
+  outline-color: rgba(255, 139, 74, 0.72);
+  box-shadow: 0 0 0 4px rgba(255, 139, 74, 0.22);
+}
+
+::placeholder {
+  color: color-mix(in srgb, var(--ff-app-muted) 68%, transparent);
+  opacity: 1;
+}
+
+:disabled::placeholder {
+  color: color-mix(in srgb, var(--ff-app-muted) 44%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--ff-app-bg) 86%, #ffffff 14%);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid color-mix(in srgb, var(--ff-app-bg) 86%, #ffffff 14%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ff-app-muted) 58%, transparent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ff-app-muted) 78%, transparent);
+}
+
+@supports (scrollbar-color: auto) {
+  html {
+    scrollbar-color:
+      color-mix(in srgb, var(--ff-app-muted) 58%, transparent)
+      color-mix(in srgb, var(--ff-app-bg) 86%, #ffffff 14%);
+    scrollbar-width: thin;
+  }
+}
+
+@supports (height: 100dvh) {
+  body {
+    min-height: 100dvh;
+  }
+}
+
+@supports not (overflow: clip) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid CanvasText;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
