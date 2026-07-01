@@ -6,7 +6,6 @@ import {
   type ReactNode,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -15,7 +14,6 @@ import { formatMoney } from "../../lib/campaign";
 
 const defaultGiftAmountCents = 5_000;
 const checkoutEndpoint = "/api/checkout/session";
-const noticeTimeoutMs = 4_500;
 
 type GiftState = {
   open: boolean;
@@ -44,20 +42,17 @@ type GiveButtonProps = {
   label?: string;
   amountCents?: number;
   className?: string;
-  ariaLabel?: string;
 };
 
 type SponsorButtonProps = {
   tier?: CampaignSponsorTier;
   label?: string;
   className?: string;
-  ariaLabel?: string;
 };
 
 type ShareCampaignButtonProps = {
   label?: string;
   className?: string;
-  ariaLabel?: string;
 };
 
 type CheckoutResponse = {
@@ -91,15 +86,19 @@ function defaultSponsorTier(campaign: Campaign) {
 }
 
 function uniqueGiftAmounts(campaign: Campaign) {
-  const amounts = [...new Set(campaign.impact.map((item) => item.amountCents))]
-    .filter((amount) => Number.isFinite(amount) && amount > 0)
-    .sort((a, b) => a - b);
+  return [...new Set(campaign.impact.map((item) => item.amountCents))];
+}
 
-  return amounts.length ? amounts : [2_500, 5_000, 10_000, 25_000, 50_000];
+function impactForAmount(campaign: Campaign, amountCents: number) {
+  return campaign.impact.find((item) => item.amountCents === amountCents);
 }
 
 function impactTitleForAmount(campaign: Campaign, amountCents: number) {
-  return campaign.impact.find((item) => item.amountCents === amountCents)?.title ?? "Season support";
+  return impactForAmount(campaign, amountCents)?.title ?? "Season support";
+}
+
+function impactDescriptionForAmount(campaign: Campaign, amountCents: number) {
+  return impactForAmount(campaign, amountCents)?.description ?? "Helps cover a real season need.";
 }
 
 function canUseNativeShare() {
@@ -112,14 +111,6 @@ function canUseClipboard() {
     typeof navigator.clipboard !== "undefined" &&
     typeof navigator.clipboard.writeText === "function"
   );
-}
-
-function compactProgress(value: number) {
-  if (!Number.isFinite(value)) {
-    return 0;
-  }
-
-  return Math.max(0, Math.min(100, Math.round(value)));
 }
 
 export function CampaignUIProvider({
@@ -139,11 +130,9 @@ export function CampaignUIProvider({
   });
 
   const [notice, setNotice] = useState("");
-  const anyOverlayOpen = gift.open || sponsor.open;
 
   const openGift = useCallback((amountCents = defaultGiftAmountCents) => {
     setGift({ open: true, amountCents });
-    setSponsor({ open: false });
     setNotice("");
   }, []);
 
@@ -157,7 +146,6 @@ export function CampaignUIProvider({
 
   const openSponsor = useCallback((tier?: CampaignSponsorTier) => {
     setSponsor({ open: true, tier });
-    setGift((current) => ({ ...current, open: false }));
     setNotice("");
   }, []);
 
@@ -168,7 +156,7 @@ export function CampaignUIProvider({
   const shareCampaign = useCallback(async () => {
     const shareData = {
       title: `${campaign.teamName} — FutureFunded`,
-      text: `Support ${campaign.teamName} this season.`,
+      text: `Support ${campaign.teamName} this season. Every gift helps cover gym time, travel, meals, gear, and tournament needs.`,
       url: campaign.publicUrl,
     };
 
@@ -190,38 +178,6 @@ export function CampaignUIProvider({
       setNotice("Share was canceled. The campaign link is still available in the share station.");
     }
   }, [campaign.publicUrl, campaign.teamName]);
-
-  useEffect(() => {
-    if (!notice) {
-      return;
-    }
-
-    const timeout = window.setTimeout(() => setNotice(""), noticeTimeoutMs);
-    return () => window.clearTimeout(timeout);
-  }, [notice]);
-
-  useEffect(() => {
-    if (!anyOverlayOpen) {
-      return;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        closeGift();
-        closeSponsor();
-      }
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [anyOverlayOpen, closeGift, closeSponsor]);
 
   const value = useMemo<CampaignUIContextValue>(() => {
     return {
@@ -252,7 +208,6 @@ export function GiveButton({
   label = "Give securely",
   amountCents,
   className = "ffBtn ffBtn--primary",
-  ariaLabel,
 }: GiveButtonProps) {
   const { openGift } = useCampaignUI();
 
@@ -261,7 +216,6 @@ export function GiveButton({
       className={className}
       type="button"
       onClick={() => openGift(amountCents)}
-      aria-label={ariaLabel ?? label}
       data-ff-open-checkout
       data-ff-donate-trigger
     >
@@ -274,18 +228,11 @@ export function SponsorButton({
   tier,
   label = "Select tier",
   className = "ffBtn ffBtn--dark",
-  ariaLabel,
 }: SponsorButtonProps) {
   const { openSponsor } = useCampaignUI();
 
   return (
-    <button
-      className={className}
-      type="button"
-      onClick={() => openSponsor(tier)}
-      aria-label={ariaLabel ?? (tier ? `${label}: ${tier.name}` : label)}
-      data-ff-open-sponsor
-    >
+    <button className={className} type="button" onClick={() => openSponsor(tier)} data-ff-open-sponsor>
       {label}
     </button>
   );
@@ -293,19 +240,12 @@ export function SponsorButton({
 
 export function ShareCampaignButton({
   label = "Share campaign",
-  className = "ffBtn ffBtn--secondary",
-  ariaLabel,
+  className = "ffBtn ffBtn--light",
 }: ShareCampaignButtonProps) {
   const { shareCampaign } = useCampaignUI();
 
   return (
-    <button
-      className={className}
-      type="button"
-      onClick={() => void shareCampaign()}
-      aria-label={ariaLabel ?? label}
-      data-ff-share
-    >
+    <button className={className} type="button" onClick={() => void shareCampaign()} data-ff-share>
       {label}
     </button>
   );
@@ -314,6 +254,7 @@ export function ShareCampaignButton({
 function GivingDrawer() {
   const { campaign, gift, closeGift, setGiftAmount } = useCampaignUI();
   const amounts = uniqueGiftAmounts(campaign);
+  const currentImpact = impactForAmount(campaign, gift.amountCents);
 
   const [email, setEmail] = useState("");
   const [donorName, setDonorName] = useState("");
@@ -321,10 +262,6 @@ function GivingDrawer() {
   const [focus, setFocus] = useState("season");
   const [checkoutError, setCheckoutError] = useState("");
   const [checkoutLoading, setCheckoutLoading] = useState(false);
-
-  if (!gift.open) {
-    return null;
-  }
 
   async function submitCheckout(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -360,71 +297,83 @@ function GivingDrawer() {
   }
 
   return (
-    <div className="ffDrawer" data-state="open" data-ff-giving-drawer>
+    <div className="ffDrawer" data-state={gift.open ? "open" : "closed"} aria-hidden={!gift.open}>
       <button className="ffDrawer__shade" type="button" onClick={closeGift} aria-label="Close giving panel" />
 
       <aside className="ffDrawer__panel" role="dialog" aria-modal="true" aria-labelledby="giving-drawer-title">
         <div className="ffDrawer__head">
-          <span>Secure giving preview</span>
-          <button className="ffDrawer__close" type="button" onClick={closeGift} aria-label="Close giving panel">
+          <span>Secure giving flow</span>
+          <button type="button" onClick={closeGift} aria-label="Close giving panel">
             ×
           </button>
         </div>
 
         <form id="donationForm" className="ffGivingForm" onSubmit={submitCheckout} data-ff-checkout-form>
-          <header className="ffGivingForm__intro">
+          <section className="ffGivingIntro" aria-labelledby="giving-drawer-title">
             <p className="ffKicker">FutureFunded giving system</p>
-            <h2 id="giving-drawer-title">Choose an amount to support the season.</h2>
+            <h2 id="giving-drawer-title">Choose the season support that fits.</h2>
             <p>
-              Your gift opens secure Stripe Checkout. FutureFunded does not store card details, and
-              supporter recognition can stay anonymous.
+              Your gift opens secure Stripe Checkout. FutureFunded does not store card details, and public recognition can stay anonymous.
             </p>
-          </header>
+          </section>
+
+          <section className="ffGivingAssurance" aria-label="Giving trust signals">
+            <span>Secure Stripe checkout</span>
+            <span>Email receipt</span>
+            <span>No account required</span>
+          </section>
+
+          <section className="ffConversionRail" aria-label="Selected support summary">
+            <div>
+              <span>Selected gift</span>
+              <strong>{formatMoney(gift.amountCents)}</strong>
+              <small>{currentImpact?.title ?? "Season support"}</small>
+            </div>
+            <p>{currentImpact?.description ?? "Helps cover a real season need."}</p>
+          </section>
 
           <div className="ffAmountGrid" aria-label="Donation amounts">
             {amounts.map((amount) => (
               <button
                 key={amount}
                 type="button"
-                className={amount === gift.amountCents ? "is-active" : ""}
+                className={`ffAmountOption${amount === gift.amountCents ? " is-active" : ""}`}
                 onClick={() => setGiftAmount(amount)}
                 aria-pressed={amount === gift.amountCents}
                 data-ff-donate-trigger
               >
                 <strong>{formatMoney(amount)}</strong>
                 <span>{impactTitleForAmount(campaign, amount)}</span>
+                <small>{impactDescriptionForAmount(campaign, amount)}</small>
               </button>
             ))}
           </div>
 
-          <label className="ffField">
-            <span>Email for receipt</span>
-            <input
-              type="email"
-              placeholder="name@example.com"
-              value={email}
-              autoComplete="email"
-              required
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </label>
+          <div className="ffFormGrid">
+            <label className="ffField">
+              <span>Email for receipt</span>
+              <input
+                type="email"
+                placeholder="name@example.com"
+                value={email}
+                autoComplete="email"
+                onChange={(event) => setEmail(event.target.value)}
+              />
+            </label>
 
-          <label className="ffField">
-            <span>Donor name</span>
-            <input
-              placeholder="Family, business, or supporter name"
-              value={donorName}
-              autoComplete="name"
-              onChange={(event) => setDonorName(event.target.value)}
-            />
-          </label>
+            <label className="ffField">
+              <span>Donor name</span>
+              <input
+                placeholder="Family, business, or supporter name"
+                value={donorName}
+                autoComplete="name"
+                onChange={(event) => setDonorName(event.target.value)}
+              />
+            </label>
+          </div>
 
           <label className="ffCheck">
-            <input
-              type="checkbox"
-              checked={anonymous}
-              onChange={(event) => setAnonymous(event.target.checked)}
-            />
+            <input type="checkbox" checked={anonymous} onChange={(event) => setAnonymous(event.target.checked)} />
             <span>
               Keep my public recognition anonymous
               <small>Receipts still use the checkout email.</small>
@@ -442,9 +391,9 @@ function GivingDrawer() {
           </label>
 
           <div className="ffGivingSummary">
-            <span>Selected amount</span>
+            <span>Checkout step</span>
             <strong>{formatMoney(gift.amountCents)}</strong>
-            <small>Secure Stripe Checkout opens next.</small>
+            <small>Secure Stripe Checkout opens next. Your card details stay with Stripe.</small>
           </div>
 
           {checkoutError ? (
@@ -453,14 +402,8 @@ function GivingDrawer() {
             </p>
           ) : null}
 
-          <button
-            className="ffBtn ffBtn--primary ffBtn--wide"
-            type="submit"
-            disabled={checkoutLoading}
-            aria-busy={checkoutLoading}
-            data-ff-payment-trigger
-          >
-            {checkoutLoading ? "Opening secure checkout..." : "Continue to secure checkout"}
+          <button className="ffBtn ffBtn--primary ffBtn--wide" type="submit" disabled={checkoutLoading} aria-busy={checkoutLoading} data-ff-payment-trigger>
+            {checkoutLoading ? "Opening secure checkout..." : `Continue with ${formatMoney(gift.amountCents)}`}
           </button>
         </form>
       </aside>
@@ -472,29 +415,32 @@ function SponsorModal() {
   const { sponsor, closeSponsor, campaign } = useCampaignUI();
   const tier = sponsor.tier ?? defaultSponsorTier(campaign);
 
-  if (!sponsor.open || !tier) {
+  if (!tier) {
     return null;
   }
 
   return (
-    <div className="ffModal" data-state="open" data-ff-sponsor-modal>
+    <div className="ffModal" data-state={sponsor.open ? "open" : "closed"} aria-hidden={!sponsor.open} data-ff-sponsor-modal>
       <button className="ffModal__shade" type="button" onClick={closeSponsor} aria-label="Close sponsor request" />
 
       <section className="ffModal__card" role="dialog" aria-modal="true" aria-labelledby="sponsor-title">
         <div className="ffModal__head">
-          <span>Sponsor request preview</span>
-          <button className="ffModal__close" type="button" onClick={closeSponsor} aria-label="Close sponsor request">
+          <span>Sponsor package preview</span>
+          <button type="button" onClick={closeSponsor} aria-label="Close sponsor request">
             ×
           </button>
         </div>
 
-        <p className="ffKicker">{tier.eyebrow}</p>
-        <h2 id="sponsor-title">{tier.name}</h2>
-        <p>{tier.description}</p>
+        <div className="ffSponsorModalHero">
+          <p className="ffKicker">{tier.eyebrow}</p>
+          <h2 id="sponsor-title">{tier.name}</h2>
+          <p>{tier.description}</p>
+        </div>
 
         <div className="ffSponsorPreview">
+          <span>Package amount</span>
           <strong>{formatMoney(tier.amountCents)}</strong>
-          <span>Reviewed sponsor recognition</span>
+          <small>Reviewed, family-safe sponsor recognition</small>
         </div>
 
         <ul className="ffSponsorBenefits" aria-label={`${tier.name} benefits`}>
@@ -504,20 +450,27 @@ function SponsorModal() {
         </ul>
 
         <form className="ffSponsorForm" data-ff-sponsor-form>
-          <label className="ffField">
-            <span>Business or family name</span>
-            <input placeholder="Example: River City Dental" autoComplete="organization" />
-          </label>
+          <div className="ffFormGrid">
+            <label className="ffField">
+              <span>Business or family name</span>
+              <input placeholder="Example: River City Dental" autoComplete="organization" />
+            </label>
 
-          <label className="ffField">
-            <span>Contact email</span>
-            <input type="email" placeholder="sponsor@example.com" autoComplete="email" />
-          </label>
+            <label className="ffField">
+              <span>Contact email</span>
+              <input type="email" placeholder="sponsor@example.com" autoComplete="email" />
+            </label>
+          </div>
 
           <label className="ffField">
             <span>Recognition note</span>
             <textarea placeholder="Tell the organizer how you want to be recognized." />
           </label>
+
+          <div className="ffSponsorNext">
+            <strong>What happens next?</strong>
+            <span>The organizer reviews the details before anything appears publicly.</span>
+          </div>
 
           <button className="ffBtn ffBtn--primary ffBtn--wide" type="button">
             Save sponsor request flow
@@ -532,7 +485,7 @@ function LiveNotice({ message }: { message: string }) {
   if (!message) return null;
 
   return (
-    <div className="ffToast" role="status" aria-live="polite">
+    <div className="ffToast" role="status">
       {message}
     </div>
   );
@@ -543,9 +496,9 @@ export function MobileDonateDock() {
 
   return (
     <div className="ffMobileDock" data-ff-mobile-donate-dock>
-      <div>
+      <div className="ffMobileDock__meta">
         <strong>{formatMoney(campaign.raisedCents, true)}</strong>
-        <span>{compactProgress(campaign.progress)}% funded</span>
+        <span>{campaign.progress}% funded · secure checkout</span>
       </div>
       <GiveButton label="Give now" amountCents={defaultGiftAmountCents} className="ffBtn ffBtn--primary" />
     </div>
