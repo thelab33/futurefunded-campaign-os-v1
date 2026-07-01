@@ -3,18 +3,23 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import styles from "./page.module.css";
 
+const siteUrl = "https://getfuturefunded.com";
+const liveCampaignHref = "/c/connect-atx-elite";
+
+const productDescription =
+  "FutureFunded gives teams, schools, clubs, nonprofits, and community organizers premium crowdfunding campaign pages, sponsor-ready packages, donor-grade checkout, QR/share tools, reporting, and launch workflows in one trusted platform.";
+
 export const metadata: Metadata = {
   title: "FutureFunded | Community Fundraising Infrastructure",
-  description:
-    "FutureFunded gives teams, schools, clubs, nonprofits, and community organizers premium crowdfunding campaign pages, sponsor-ready packages, donor-grade checkout, QR/share tools, reporting, and launch workflows in one trusted platform.",
+  description: productDescription,
   alternates: {
-    canonical: "https://getfuturefunded.com/",
+    canonical: siteUrl,
   },
   openGraph: {
     title: "FutureFunded | Community Fundraising Infrastructure",
     description:
       "Premium crowdfunding campaign pages, sponsor packages, donor checkout, QR/share tools, reporting, and launch workflows for teams, schools, clubs, nonprofits, and community programs.",
-    url: "https://getfuturefunded.com/",
+    url: siteUrl,
     siteName: "FutureFunded",
     type: "website",
   },
@@ -50,6 +55,11 @@ type IconName =
   | "lock"
   | "wallet";
 
+type NavigationLink = {
+  label: string;
+  href: string;
+};
+
 type Outcome = {
   id: string;
   number: string;
@@ -79,6 +89,8 @@ type SponsorTier = {
   price: string;
   title: string;
   points: string[];
+  cta: string;
+  ariaLabel: string;
 };
 
 type Surface = {
@@ -100,6 +112,35 @@ type Faq = {
   question: string;
   answer: string;
 };
+
+type CommandCard = {
+  id: string;
+  icon: IconName;
+  title: string;
+  text: string;
+};
+
+const primaryNavigation: NavigationLink[] = [
+  { label: "Platform", href: "#platform" },
+  { label: "Campaigns", href: "#campaigns" },
+  { label: "Sponsors", href: "#sponsors" },
+  { label: "Workflow", href: "#workflow" },
+  { label: "Live demo", href: liveCampaignHref },
+];
+
+const footerNavigation: NavigationLink[] = [
+  { label: "Platform", href: "#platform" },
+  { label: "Campaigns", href: "#campaigns" },
+  { label: "Sponsors", href: "#sponsors" },
+  { label: "Live example", href: liveCampaignHref },
+  { label: "Contact", href: "#launch" },
+];
+
+const trustHighlights = [
+  "Premium crowdfunding",
+  "Sponsor-ready packages",
+  "Donor-grade checkout",
+];
 
 const outcomes: Outcome[] = [
   {
@@ -136,38 +177,38 @@ const architectureCards: ArchitectureCard[] = [
   {
     id: "story-engine",
     icon: "image",
-    title: "Story, proof, and goal clarity before anyone reaches the button.",
+    title: "Story, proof, and goal clarity before the button.",
     text: "Campaign pages package the why, what, who, and impact into a supporter-ready experience.",
   },
   {
     id: "crowdfunding-engine",
     icon: "heart",
-    title: "Crowdfunding built in, without becoming a generic marketplace.",
-    text: "FutureFunded keeps the familiar public fundraising motion while elevating trust, sponsor context, and reporting.",
+    title: "Crowdfunding built in, without becoming generic.",
+    text: "FutureFunded keeps the familiar fundraising motion while elevating trust, sponsor context, and reporting.",
   },
   {
     id: "sponsor-engine",
     icon: "building",
-    title: "Sponsorship becomes a clear business offer, not a loose donation ask.",
+    title: "Sponsorship becomes a clear business offer.",
     text: "Tiers, recognition, local value, and approval language help partners understand the opportunity quickly.",
   },
   {
     id: "checkout-engine",
     icon: "wallet",
-    title: "Donor checkout stays simple, secure, and connected to campaign impact.",
+    title: "Donor checkout stays simple, secure, and connected.",
     text: "The giving path is framed by clear amounts, campaign context, receipt confidence, and mobile-first actions.",
   },
   {
     id: "sharing-engine",
     icon: "share",
-    title: "Families, coaches, and organizers get share tools that feel polished.",
-    text: "QR cards, links, social copy, and campaign updates help supporters move the campaign without extra design work.",
+    title: "Families, coaches, and organizers get polished share tools.",
+    text: "QR cards, links, social copy, and campaign updates help supporters move the campaign without extra work.",
   },
   {
     id: "admin-engine",
     icon: "chart",
     title: "Operators can track readiness, activity, reporting, and follow-up.",
-    text: "The platform is built to grow into dashboards, ledgers, sponsor CRM, donor records, and white-label themes.",
+    text: "The platform grows into dashboards, ledgers, sponsor CRM, donor records, and white-label themes.",
   },
 ];
 
@@ -209,6 +250,8 @@ const sponsorTiers: SponsorTier[] = [
     price: "$250+",
     title: "Local recognition for families, alumni, and small businesses.",
     points: ["Campaign recognition", "Sponsor-ready wording", "Simple follow-up path"],
+    cta: "View sponsor flow",
+    ariaLabel: "View Community sponsor flow",
   },
   {
     id: "featured",
@@ -216,6 +259,8 @@ const sponsorTiers: SponsorTier[] = [
     price: "$500+",
     title: "Higher-visibility sponsor placement with campaign context.",
     points: ["Featured sponsor card", "Campaign placement", "Share-ready recognition"],
+    cta: "View sponsor flow",
+    ariaLabel: "View Featured sponsor flow",
   },
   {
     id: "season",
@@ -223,6 +268,8 @@ const sponsorTiers: SponsorTier[] = [
     price: "$1,000+",
     title: "Premium sponsor position for partners backing the full season.",
     points: ["Season-level placement", "Approval-friendly benefits", "Follow-up workflow"],
+    cta: "View sponsor flow",
+    ariaLabel: "View Season sponsor flow",
   },
 ];
 
@@ -285,44 +332,44 @@ const faqs: Faq[] = [
     id: "crowdfunding",
     question: "Is FutureFunded a crowdfunding platform?",
     answer:
-      "Yes. Crowdfunding is the public campaign engine. The difference is that FutureFunded also adds sponsor packages, QR/share tools, donor checkout, reporting, readiness checks, and follow-up workflows.",
+      "Yes. Crowdfunding is the public campaign engine. The platform adds sponsor packages, QR/share tools, donor checkout, reporting, readiness checks, and follow-up workflows.",
   },
   {
     id: "sponsors",
     question: "Can sponsors use FutureFunded?",
     answer:
-      "Yes. Sponsor tiers, recognition, approval-friendly language, and follow-up paths are part of the platform so local businesses can understand and support a campaign quickly.",
+      "Yes. Sponsor tiers, recognition, approval-friendly language, and follow-up paths help local businesses understand and support a campaign quickly.",
   },
   {
     id: "campaign-separate",
     question: "Is each campaign page separate?",
     answer:
-      "Yes. Each organization can have its own public campaign page while the platform keeps giving, sponsor, sharing, reporting, and operator workflows connected.",
+      "Yes. Each organization can have its own public campaign page while giving, sponsor, sharing, reporting, and operator workflows stay connected.",
   },
 ];
 
-const commandCards = [
+const commandCards: CommandCard[] = [
   {
     id: "public-page",
-    icon: "page" as IconName,
+    icon: "page",
     title: "Campaign",
     text: "Story, goal, impact, proof, and giving path.",
   },
   {
     id: "sponsors",
-    icon: "badge" as IconName,
+    icon: "badge",
     title: "Sponsors",
     text: "Packages, benefits, recognition, and follow-up.",
   },
   {
     id: "donors",
-    icon: "heart" as IconName,
+    icon: "heart",
     title: "Donors",
     text: "Checkout, receipts, updates, and give-again flows.",
   },
   {
     id: "admin",
-    icon: "chart" as IconName,
+    icon: "chart",
     title: "Admin",
     text: "Readiness, ledger, reporting, and launch notes.",
   },
@@ -475,7 +522,7 @@ const homepageJsonLd = {
   name: "FutureFunded",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
-  url: "https://getfuturefunded.com/",
+  url: siteUrl,
   description:
     "Community fundraising infrastructure with premium crowdfunding campaign pages, sponsor packages, donor checkout, QR/share tools, reporting, and launch workflows.",
   offers: {
@@ -488,6 +535,8 @@ const homepageJsonLd = {
       "Youth teams, schools, clubs, nonprofits, booster groups, sponsors, and community organizers",
   },
 };
+
+const homepageJsonLdString = JSON.stringify(homepageJsonLd).replace(/</g, "\\u003c");
 
 function Icon({ name }: { name: IconName }) {
   return (
@@ -508,6 +557,519 @@ function Icon({ name }: { name: IconName }) {
   );
 }
 
+function SmartLink({
+  href,
+  children,
+  className,
+  ariaLabel,
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+  ariaLabel?: string;
+}) {
+  if (href.startsWith("/")) {
+    return (
+      <Link className={className} href={href} aria-label={ariaLabel}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <a className={className} href={href} aria-label={ariaLabel}>
+      {children}
+    </a>
+  );
+}
+
+function Header() {
+  return (
+    <header className={styles.header}>
+      <Link className={styles.brand} href="/" aria-label="FutureFunded homepage">
+        <span className={styles.brandMark} aria-hidden="true">
+          FF
+        </span>
+        <span className={styles.brandText}>
+          <strong>FutureFunded</strong>
+          <span>Community fundraising infrastructure</span>
+        </span>
+      </Link>
+
+      <nav className={styles.nav} aria-label="Primary navigation">
+        {primaryNavigation.map((item) => (
+          <SmartLink key={item.href} href={item.href}>
+            {item.label}
+          </SmartLink>
+        ))}
+      </nav>
+
+      <div className={styles.headerActions}>
+        <a href="#launch">Plan launch</a>
+        <Link className={styles.headerCta} href={liveCampaignHref}>
+          View campaign
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className={styles.hero} id="platform" aria-labelledby="homepage-hero-title">
+      <div className={styles.heroCopy}>
+        <p className={styles.eyebrow}>Community fundraising infrastructure</p>
+        <h1 id="homepage-hero-title">
+          Premium crowdfunding campaigns with the operating system built in.
+        </h1>
+        <p className={styles.heroLead}>
+          FutureFunded gives teams, schools, clubs, nonprofits, and local organizers a trusted
+          system for campaign pages, sponsor packages, donor checkout, QR/share tools, reporting,
+          and launch workflows.
+        </p>
+
+        <div className={styles.heroActions} aria-label="Primary homepage actions">
+          <Link className={styles.primaryCta} href={liveCampaignHref}>
+            View live campaign
+          </Link>
+          <a className={styles.secondaryCta} href="#campaigns">
+            See the platform
+          </a>
+          <a className={styles.textCta} href="#launch">
+            Plan your launch
+          </a>
+        </div>
+
+        <div className={styles.trustStrip} aria-label="Platform trust highlights">
+          {trustHighlights.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+      </div>
+
+      <CommandCenter />
+    </section>
+  );
+}
+
+function CommandCenter() {
+  return (
+    <aside className={styles.commandCenter} aria-labelledby="command-title">
+      <div className={styles.commandGlow} aria-hidden="true" />
+      <div className={styles.commandHeader}>
+        <span>Atlas operating layer</span>
+        <strong>Launch-ready</strong>
+      </div>
+
+      <h2 id="command-title">One system for campaign pages, sponsors, donors, sharing, and follow-up.</h2>
+
+      <div className={styles.readiness} aria-label="Launch system readiness is 99 percent">
+        <div>
+          <span>System readiness</span>
+          <strong>99%</strong>
+        </div>
+        <i aria-hidden="true" />
+      </div>
+
+      <div className={styles.commandTabs} aria-label="Operating layer areas">
+        <span>Campaign</span>
+        <span>Sponsor</span>
+        <span>Donor</span>
+        <span>Admin</span>
+      </div>
+
+      <div className={styles.commandGrid} role="list" aria-label="Operating layer preview cards">
+        {commandCards.map((card) => (
+          <div key={card.id} role="listitem">
+            <em aria-hidden="true">
+              <Icon name={card.icon} />
+            </em>
+            <strong>{card.title}</strong>
+            <span>{card.text}</span>
+          </div>
+        ))}
+      </div>
+    </aside>
+  );
+}
+
+function OutcomeSection() {
+  return (
+    <section className={styles.outcomeGrid} aria-label="Platform outcomes">
+      {outcomes.map((card) => (
+        <article key={card.id} className={styles.outcomeCard}>
+          <div className={styles.outcomeTop}>
+            <span className={styles.outcomeBadge}>
+              <b>{card.number.slice(1)}</b>
+              {card.number}
+            </span>
+            <i className={styles.outcomeIcon} aria-hidden="true">
+              <Icon name={card.icon} />
+            </i>
+          </div>
+          <h2>{card.title}</h2>
+          <p>{card.text}</p>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function WhySection() {
+  return (
+    <section className={styles.why} aria-labelledby="why-title">
+      <p className={styles.sectionKicker}>Why this exists</p>
+      <h2 id="why-title">Fundraising loses trust when it feels scattered.</h2>
+      <p>
+        A regular crowdfunding page can collect donations. FutureFunded turns the whole launch into
+        software: story, sponsor offer, donor checkout, sharing, reporting, and follow-up.
+      </p>
+    </section>
+  );
+}
+
+function ArchitectureSection() {
+  return (
+    <section className={styles.architecture} id="campaigns" aria-labelledby="architecture-title">
+      <article className={styles.architectureLead}>
+        <p>Platform architecture</p>
+        <h2 id="architecture-title">
+          Crowdfunding is the campaign engine. The platform is the operating system.
+        </h2>
+        <div className={styles.architectureList} aria-label="Core platform layers">
+          <span>
+            <Icon name="page" /> Premium campaign pages: story, goal, proof, impact, giving path
+          </span>
+          <span>
+            <Icon name="badge" /> Sponsor systems: tiers, recognition, local value, approval copy
+          </span>
+          <span>
+            <Icon name="chart" /> Operator workflow: readiness, ledger, reporting, follow-up
+          </span>
+        </div>
+      </article>
+
+      <div className={styles.architectureGrid} role="list" aria-label="Platform architecture cards">
+        {architectureCards.map((card) => (
+          <article key={card.id} role="listitem">
+            <span className={styles.architectureIcon} aria-hidden="true">
+              <Icon name={card.icon} />
+            </span>
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function LiveCampaignSurface() {
+  return (
+    <section className={styles.liveSurface} aria-labelledby="live-surface-title">
+      <div className={styles.previewCopy}>
+        <p className={styles.sectionKicker}>Live campaign surface</p>
+        <h2 id="live-surface-title">The public campaign becomes the flagship product surface.</h2>
+        <p>
+          Families need a clear story. Sponsors need a credible package. Donors need confidence.
+          Organizers need a page they can share without explaining around it.
+        </p>
+        <Link className={styles.primaryCta} href={liveCampaignHref}>
+          Open live campaign
+        </Link>
+      </div>
+
+      <div className={styles.livePreview} aria-label="Live campaign preview card">
+        <div className={styles.previewFrame}>
+          <div className={styles.pulseCard}>
+            <span>Live season pulse</span>
+            <strong>Families are helping close the gap.</strong>
+            <p>
+              The fund is already covering pieces of the season. The next wave helps protect the
+              schedule so athletes can show up prepared, supported, and focused.
+            </p>
+            <div className={styles.pulseStats} aria-label="Campaign progress">
+              <span>
+                <b>$11,850</b> raised so far
+              </span>
+              <span>
+                <b>$8,150</b> still needed
+              </span>
+              <span>
+                <b>59%</b> funded
+              </span>
+            </div>
+            <i className={styles.previewProgress} aria-hidden="true" />
+          </div>
+
+          <div className={styles.previewMedia}>
+            <span>Connect ATX Elite</span>
+            <strong>Season support campaign</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WorkflowSection() {
+  return (
+    <section className={styles.workflow} id="workflow" aria-labelledby="workflow-title">
+      <p className={styles.darkKicker}>Launch workflow</p>
+      <h2 id="workflow-title">From rough fundraiser to public-ready launch system.</h2>
+      <div className={styles.workflowGrid} role="list" aria-label="Launch workflow steps">
+        {workflow.map((item) => (
+          <article key={item.id} role="listitem">
+            <span>{item.step}</span>
+            <i className={styles.workflowIcon} aria-hidden="true">
+              <Icon name={item.icon} />
+            </i>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SponsorMarketplace() {
+  return (
+    <section className={styles.sponsors} id="sponsors" aria-labelledby="sponsors-title">
+      <div className={styles.sponsorIntro}>
+        <p className={styles.sectionKicker}>Sponsor marketplace</p>
+        <h2 id="sponsors-title">Turn sponsorship into a package businesses can approve.</h2>
+        <p>
+          FutureFunded separates sponsor intent from donor intent. Businesses get clear tiers,
+          recognition, and local context instead of a vague “please donate” ask.
+        </p>
+      </div>
+
+      <div className={styles.tierGrid} role="list" aria-label="Sponsor tiers">
+        {sponsorTiers.map((tier) => (
+          <article key={tier.id} className={styles.tierCard} role="listitem">
+            <span>{tier.tier}</span>
+            <strong>{tier.price}</strong>
+            <h3>{tier.title}</h3>
+            <ul>
+              {tier.points.map((point) => (
+                <li key={`${tier.id}-${point}`}>{point}</li>
+              ))}
+            </ul>
+            <Link href={liveCampaignHref} aria-label={tier.ariaLabel}>
+              {tier.cta}
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProductSurfaces() {
+  return (
+    <section className={styles.architecture} aria-labelledby="surface-map-title">
+      <article className={styles.architectureLead}>
+        <p>Product surfaces</p>
+        <h2 id="surface-map-title">Built to grow beyond one campaign page.</h2>
+        <div className={styles.architectureList} aria-label="FutureFunded surface strategy">
+          <span>
+            <Icon name="spark" /> Homepage sells the platform as real fundraising software
+          </span>
+          <span>
+            <Icon name="heart" /> Campaign pages convert donors, sponsors, and family shares
+          </span>
+          <span>
+            <Icon name="shield" /> Portals and dashboards build trust after launch
+          </span>
+        </div>
+      </article>
+
+      <div className={styles.architectureGrid} role="list" aria-label="FutureFunded product surfaces">
+        {platformSurfaces.map((surface) => (
+          <article key={surface.id} role="listitem">
+            <span className={styles.architectureIcon} aria-hidden="true">
+              <Icon name={surface.icon} />
+            </span>
+            <h3>{surface.title}</h3>
+            <p>{surface.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function LaunchSystem() {
+  return (
+    <section className={styles.launchSystem} id="launch" aria-labelledby="launch-title">
+      <article className={styles.walkthrough}>
+        <p>Launch intake</p>
+        <h2 id="launch-title">Bring the campaign. FutureFunded turns it into a launch-ready system.</h2>
+        <span>
+          Start with the organization, goal, support needs, and sponsor path. The platform packages
+          the page, giving flow, share tools, sponsor offer, and operator checklist.
+        </span>
+        <div className={styles.walkthroughActions} aria-label="Launch walkthrough actions">
+          <Link className={styles.primaryCta} href={liveCampaignHref}>
+            View campaign
+          </Link>
+          <a className={styles.darkButton} href="#sponsors">
+            Discuss sponsors
+          </a>
+        </div>
+      </article>
+
+      <form
+        className={styles.intakeCard}
+        aria-labelledby="intake-title"
+        action="mailto:hello@getfuturefunded.com"
+        method="post"
+        encType="text/plain"
+      >
+        <p className={styles.sectionKicker}>Plan a launch</p>
+        <h2 id="intake-title">Tell us what you are raising for.</h2>
+
+        <div className={styles.formGrid}>
+          <label htmlFor="launch-name">
+            Name
+            <input
+              id="launch-name"
+              name="name"
+              autoComplete="name"
+              placeholder="Your name"
+              required
+            />
+          </label>
+
+          <label htmlFor="launch-email">
+            Email
+            <input
+              id="launch-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+
+          <label htmlFor="launch-organization">
+            Organization
+            <input
+              id="launch-organization"
+              name="organization"
+              autoComplete="organization"
+              placeholder="Team, school, club, nonprofit"
+              required
+            />
+          </label>
+
+          <label htmlFor="launch-timeline">
+            Launch timeline
+            <select id="launch-timeline" name="timeline" defaultValue="" required>
+              <option value="" disabled>
+                Select one
+              </option>
+              <option value="this-week">This week</option>
+              <option value="this-month">This month</option>
+              <option value="exploring">Exploring options</option>
+            </select>
+          </label>
+        </div>
+
+        <label htmlFor="launch-goal">
+          What are you trying to fund?
+          <textarea
+            id="launch-goal"
+            name="goal"
+            rows={4}
+            placeholder="Share the campaign goal, sponsor needs, launch date, or organization type."
+          />
+        </label>
+
+        <button type="submit" aria-describedby="intake-title">
+          Start launch plan
+        </button>
+      </form>
+    </section>
+  );
+}
+
+function ProofBand() {
+  return (
+    <section className={styles.proofBand} aria-label="Platform proof metrics">
+      {proofStats.map((item) => (
+        <article key={item.id}>
+          <strong>
+            <Icon name={item.icon} /> {item.value}
+          </strong>
+          <span>{item.label}</span>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function FaqSection() {
+  return (
+    <section className={styles.faq} aria-labelledby="faq-title">
+      <p className={styles.sectionKicker}>Buyer confidence</p>
+      <h2 id="faq-title">Questions serious organizers ask before choosing a fundraising platform.</h2>
+      <div>
+        {faqs.map((faq) => (
+          <details key={faq.id}>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FinalCta() {
+  return (
+    <section className={styles.finalCta} aria-labelledby="final-cta-title">
+      <div>
+        <p>Launch with trust</p>
+        <h2 id="final-cta-title">Launch campaigns with product-level credibility.</h2>
+        <span>
+          FutureFunded helps organizers replace scattered links with a campaign experience families,
+          sponsors, donors, and administrators can trust instantly.
+        </span>
+      </div>
+      <div aria-label="Final homepage actions">
+        <Link className={styles.primaryCta} href={liveCampaignHref}>
+          View campaign
+        </Link>
+        <a className={styles.darkButton} href="#launch">
+          Plan launch
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <strong>FutureFunded</strong>
+      <span>
+        Community fundraising infrastructure with premium crowdfunding campaign pages, sponsor-ready
+        packages, donor checkout, QR/share tools, reporting, and launch workflows.
+      </span>
+      <nav aria-label="Footer navigation">
+        {footerNavigation.map((item) => (
+          <SmartLink key={`${item.label}-${item.href}`} href={item.href}>
+            {item.label}
+          </SmartLink>
+        ))}
+      </nav>
+    </footer>
+  );
+}
+
 export default function Home() {
   return (
     <main
@@ -519,438 +1081,31 @@ export default function Home() {
       data-ff-homepage-source-v17s="true"
       data-ff-homepage-source-v18m="atlas-platform"
       data-ff-homepage-source-v23a="community-fundraising-infrastructure"
+      data-ff-homepage-source-v17-template="atlas-semantic-homepage"
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: homepageJsonLdString }}
       />
 
       <a className={styles.skipLink} href="#homepage-hero-title">
         Skip to content
       </a>
 
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="FutureFunded homepage">
-          <span className={styles.brandMark} aria-hidden="true">
-            FF
-          </span>
-          <span className={styles.brandText}>
-            <strong>FutureFunded</strong>
-            <span>Community fundraising infrastructure</span>
-          </span>
-        </Link>
-
-        <nav className={styles.nav} aria-label="Primary navigation">
-          <a href="#platform">Platform</a>
-          <a href="#campaigns">Campaigns</a>
-          <a href="#sponsors">Sponsors</a>
-          <a href="#workflow">Workflow</a>
-          <Link href="/c/connect-atx-elite">Live demo</Link>
-        </nav>
-
-        <div className={styles.headerActions}>
-          <a href="#launch">Plan launch</a>
-          <Link className={styles.headerCta} href="/c/connect-atx-elite">
-            View campaign
-          </Link>
-        </div>
-      </header>
-
-      <section className={styles.hero} id="platform" aria-labelledby="homepage-hero-title">
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>Community fundraising infrastructure</p>
-          <h1 id="homepage-hero-title">
-            Premium crowdfunding campaigns with the operating system built in.
-          </h1>
-          <p className={styles.heroLead}>
-            FutureFunded gives teams, schools, clubs, nonprofits, and local organizers branded
-            campaign pages, sponsor-ready packages, donor-grade checkout, QR/share tools,
-            reporting, and launch workflows in one trusted platform.
-          </p>
-
-          <div className={styles.heroActions} aria-label="Primary homepage actions">
-            <Link className={styles.primaryCta} href="/c/connect-atx-elite">
-              View live campaign
-            </Link>
-            <a className={styles.secondaryCta} href="#campaigns">
-              See the platform
-            </a>
-            <a className={styles.textCta} href="#launch">
-              Plan your launch
-            </a>
-          </div>
-
-          <div className={styles.trustStrip} aria-label="Platform trust highlights">
-            <span>Premium crowdfunding</span>
-            <span>Sponsor-ready packages</span>
-            <span>Donor-grade checkout</span>
-          </div>
-        </div>
-
-        <aside className={styles.commandCenter} aria-labelledby="command-title">
-          <div className={styles.commandGlow} aria-hidden="true" />
-          <div className={styles.commandHeader}>
-            <span>Atlas operating layer</span>
-            <strong>Launch-ready</strong>
-          </div>
-
-          <h2 id="command-title">
-            One system for campaign pages, sponsors, donors, sharing, and follow-up.
-          </h2>
-
-          <div className={styles.readiness} aria-label="Launch system readiness is 99 percent">
-            <div>
-              <span>System readiness</span>
-              <strong>99%</strong>
-            </div>
-            <i aria-hidden="true" />
-          </div>
-
-          <div className={styles.commandTabs} aria-label="Operating layer areas">
-            <span>Campaign</span>
-            <span>Sponsor</span>
-            <span>Donor</span>
-            <span>Admin</span>
-          </div>
-
-          <div className={styles.commandGrid}>
-            {commandCards.map((card) => (
-              <div key={card.id}>
-                <em aria-hidden="true">
-                  <Icon name={card.icon} />
-                </em>
-                <strong>{card.title}</strong>
-                <span>{card.text}</span>
-              </div>
-            ))}
-          </div>
-        </aside>
-      </section>
-
-      <section className={styles.outcomeGrid} aria-label="Platform outcomes">
-        {outcomes.map((card) => (
-          <article key={card.id} className={styles.outcomeCard}>
-            <div className={styles.outcomeTop}>
-              <span className={styles.outcomeBadge}>
-                <b>{card.number.slice(1)}</b>
-                {card.number}
-              </span>
-              <i className={styles.outcomeIcon} aria-hidden="true">
-                <Icon name={card.icon} />
-              </i>
-            </div>
-            <h2>{card.title}</h2>
-            <p>{card.text}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className={styles.why} aria-labelledby="why-title">
-        <p className={styles.sectionKicker}>Why this exists</p>
-        <h2 id="why-title">Fundraising loses trust when it feels scattered.</h2>
-        <p>
-          A regular crowdfunding page can collect donations. FutureFunded turns the whole launch
-          into software: story, sponsor offer, donor checkout, sharing, reporting, and follow-up.
-        </p>
-      </section>
-
-      <section className={styles.architecture} id="campaigns" aria-labelledby="architecture-title">
-        <article className={styles.architectureLead}>
-          <p>Platform architecture</p>
-          <h2 id="architecture-title">
-            Crowdfunding is the campaign engine. The platform is the operating system.
-          </h2>
-          <div className={styles.architectureList} aria-label="Core platform layers">
-            <span>
-              <Icon name="page" /> Premium campaign pages: story, goal, proof, impact, giving path
-            </span>
-            <span>
-              <Icon name="badge" /> Sponsor systems: tiers, recognition, local value, approval copy
-            </span>
-            <span>
-              <Icon name="chart" /> Operator workflow: readiness, ledger, reporting, follow-up
-            </span>
-          </div>
-        </article>
-
-        <div className={styles.architectureGrid}>
-          {architectureCards.map((card) => (
-            <article key={card.id}>
-              <span className={styles.architectureIcon} aria-hidden="true">
-                <Icon name={card.icon} />
-              </span>
-              <h3>{card.title}</h3>
-              <p>{card.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.liveSurface} aria-labelledby="live-surface-title">
-        <div className={styles.previewCopy}>
-          <p className={styles.sectionKicker}>Live campaign surface</p>
-          <h2 id="live-surface-title">The public campaign becomes the flagship product surface.</h2>
-          <p>
-            Families need a clear story. Sponsors need a credible package. Donors need confidence.
-            Organizers need a page they can share without explaining around it.
-          </p>
-          <Link className={styles.primaryCta} href="/c/connect-atx-elite">
-            Open live campaign
-          </Link>
-        </div>
-
-        <div className={styles.livePreview} aria-label="Live campaign preview card">
-          <div className={styles.previewFrame}>
-            <div className={styles.pulseCard}>
-              <span>Live season pulse</span>
-              <strong>Families are helping close the gap.</strong>
-              <p>
-                The fund is already covering pieces of the season. The next wave helps protect the
-                schedule so athletes can show up prepared, supported, and focused.
-              </p>
-              <div className={styles.pulseStats} aria-label="Campaign progress">
-                <span>
-                  <b>$11,850</b> raised so far
-                </span>
-                <span>
-                  <b>$8,150</b> still needed
-                </span>
-                <span>
-                  <b>59%</b> funded
-                </span>
-              </div>
-              <i className={styles.previewProgress} aria-hidden="true" />
-            </div>
-
-            <div className={styles.previewMedia}>
-              <span>Connect ATX Elite</span>
-              <strong>Season support campaign</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.workflow} id="workflow" aria-labelledby="workflow-title">
-        <p className={styles.darkKicker}>Launch workflow</p>
-        <h2 id="workflow-title">From rough fundraiser to public-ready launch system.</h2>
-        <div className={styles.workflowGrid}>
-          {workflow.map((item) => (
-            <article key={item.id}>
-              <span>{item.step}</span>
-              <i className={styles.workflowIcon} aria-hidden="true">
-                <Icon name={item.icon} />
-              </i>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.sponsors} id="sponsors" aria-labelledby="sponsors-title">
-        <div className={styles.sponsorIntro}>
-          <p className={styles.sectionKicker}>Sponsor marketplace</p>
-          <h2 id="sponsors-title">Turn sponsorship into a package businesses can approve.</h2>
-          <p>
-            FutureFunded separates sponsor intent from donor intent. Businesses get clear tiers,
-            recognition, and local context instead of a vague “please donate” ask.
-          </p>
-        </div>
-
-        <div className={styles.tierGrid} aria-label="Sponsor tiers">
-          {sponsorTiers.map((tier) => (
-            <article key={tier.id} className={styles.tierCard}>
-              <span>{tier.tier}</span>
-              <strong>{tier.price}</strong>
-              <h3>{tier.title}</h3>
-              <ul>
-                {tier.points.map((point) => (
-                  <li key={`${tier.id}-${point}`}>{point}</li>
-                ))}
-              </ul>
-              <Link href="/c/connect-atx-elite" aria-label={`View ${tier.tier} sponsor flow`}>
-                View sponsor flow
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.architecture} aria-labelledby="surface-map-title">
-        <article className={styles.architectureLead}>
-          <p>Product surfaces</p>
-          <h2 id="surface-map-title">Built to grow beyond one campaign page.</h2>
-          <div className={styles.architectureList} aria-label="FutureFunded surface strategy">
-            <span>
-              <Icon name="spark" /> Homepage sells the platform as real fundraising software
-            </span>
-            <span>
-              <Icon name="heart" /> Campaign pages convert donors, sponsors, and family shares
-            </span>
-            <span>
-              <Icon name="shield" /> Portals and dashboards build trust after launch
-            </span>
-          </div>
-        </article>
-
-        <div className={styles.architectureGrid}>
-          {platformSurfaces.map((surface) => (
-            <article key={surface.id}>
-              <span className={styles.architectureIcon} aria-hidden="true">
-                <Icon name={surface.icon} />
-              </span>
-              <h3>{surface.title}</h3>
-              <p>{surface.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.launchSystem} id="launch" aria-labelledby="launch-title">
-        <article className={styles.walkthrough}>
-          <p>Launch intake</p>
-          <h2 id="launch-title">
-            Bring the campaign. FutureFunded turns it into a launch-ready system.
-          </h2>
-          <span>
-            Start with the organization, goal, support needs, and sponsor path. The platform
-            packages the page, giving flow, share tools, sponsor offer, and operator checklist.
-          </span>
-          <div className={styles.walkthroughActions} aria-label="Launch walkthrough actions">
-            <Link className={styles.primaryCta} href="/c/connect-atx-elite">
-              View campaign
-            </Link>
-            <a className={styles.darkButton} href="#sponsors">
-              Discuss sponsors
-            </a>
-          </div>
-        </article>
-
-        <form
-          className={styles.intakeCard}
-          aria-labelledby="intake-title"
-          action="mailto:hello@getfuturefunded.com"
-          method="post"
-          encType="text/plain"
-        >
-          <p className={styles.sectionKicker}>Plan a launch</p>
-          <h2 id="intake-title">Tell us what you are raising for.</h2>
-
-          <div className={styles.formGrid}>
-            <label htmlFor="launch-name">
-              Name
-              <input id="launch-name" name="name" autoComplete="name" placeholder="Your name" />
-            </label>
-
-            <label htmlFor="launch-email">
-              Email
-              <input
-                id="launch-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-              />
-            </label>
-
-            <label htmlFor="launch-organization">
-              Organization
-              <input
-                id="launch-organization"
-                name="organization"
-                autoComplete="organization"
-                placeholder="Team, school, club, nonprofit"
-              />
-            </label>
-
-            <label htmlFor="launch-timeline">
-              Launch timeline
-              <select id="launch-timeline" name="timeline" defaultValue="">
-                <option value="" disabled>
-                  Select one
-                </option>
-                <option value="this-week">This week</option>
-                <option value="this-month">This month</option>
-                <option value="exploring">Exploring options</option>
-              </select>
-            </label>
-          </div>
-
-          <label htmlFor="launch-goal">
-            What are you trying to fund?
-            <textarea
-              id="launch-goal"
-              name="goal"
-              rows={4}
-              placeholder="Share the campaign goal, sponsor needs, launch date, or organization type."
-            />
-          </label>
-
-          <button type="submit" aria-describedby="intake-title">
-            Start launch plan
-          </button>
-        </form>
-      </section>
-
-      <section className={styles.proofBand} aria-label="Platform proof metrics">
-        {proofStats.map((item) => (
-          <article key={item.id}>
-            <strong>
-              <Icon name={item.icon} /> {item.value}
-            </strong>
-            <span>{item.label}</span>
-          </article>
-        ))}
-      </section>
-
-      <section className={styles.faq} aria-labelledby="faq-title">
-        <p className={styles.sectionKicker}>Buyer confidence</p>
-        <h2 id="faq-title">
-          Questions serious organizers ask before choosing a fundraising platform.
-        </h2>
-        <div>
-          {faqs.map((faq) => (
-            <details key={faq.id}>
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.finalCta} aria-labelledby="final-cta-title">
-        <div>
-          <p>Launch with trust</p>
-          <h2 id="final-cta-title">Launch campaigns with product-level credibility.</h2>
-          <span>
-            FutureFunded helps organizers replace scattered links with a campaign experience
-            families, sponsors, donors, and administrators can trust instantly.
-          </span>
-        </div>
-        <div aria-label="Final homepage actions">
-          <Link className={styles.primaryCta} href="/c/connect-atx-elite">
-            View campaign
-          </Link>
-          <a className={styles.darkButton} href="#launch">
-            Plan launch
-          </a>
-        </div>
-      </section>
-
-      <footer className={styles.footer}>
-        <strong>FutureFunded</strong>
-        <span>
-          Community fundraising infrastructure with premium crowdfunding campaign pages,
-          sponsor-ready packages, donor checkout, QR/share tools, reporting, and launch workflows.
-        </span>
-        <nav aria-label="Footer navigation">
-          <a href="#platform">Platform</a>
-          <a href="#campaigns">Campaigns</a>
-          <a href="#sponsors">Sponsors</a>
-          <Link href="/c/connect-atx-elite">Live example</Link>
-          <a href="#launch">Contact</a>
-        </nav>
-      </footer>
+      <Header />
+      <Hero />
+      <OutcomeSection />
+      <WhySection />
+      <ArchitectureSection />
+      <LiveCampaignSurface />
+      <WorkflowSection />
+      <SponsorMarketplace />
+      <ProductSurfaces />
+      <LaunchSystem />
+      <ProofBand />
+      <FaqSection />
+      <FinalCta />
+      <Footer />
     </main>
   );
 }
