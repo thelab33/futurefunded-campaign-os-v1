@@ -2386,3 +2386,794 @@ video.ffMediaAsset {
   }
 }
 
+
+/* =========================================================
+   FutureFunded Campaign OS — Official CSS Authority V1.1
+   Flagship visual tightening
+   Scope:
+   - CSS only.
+   - No checkout logic.
+   - No API behavior.
+   - No JS event changes.
+   - Tightens the official CampaignOS v1 class map.
+   ========================================================= */
+
+/* ---------- CV1 page rhythm ---------- */
+
+:root {
+  --ff-shell: min(100% - 48px, 1168px);
+  --ff-shadow-xs: 0 7px 18px rgba(7, 20, 45, 0.045);
+  --ff-shadow-sm: 0 16px 34px rgba(7, 20, 45, 0.068);
+  --ff-shadow-md: 0 22px 52px rgba(7, 20, 45, 0.095);
+  --ff-shadow-lg: 0 28px 78px rgba(7, 20, 45, 0.145);
+}
+
+.ffMain {
+  padding-bottom: clamp(42px, 6vw, 74px);
+}
+
+.ffGiving,
+.ffProof,
+.ffLedgerBlock,
+.ffStory,
+.ffSponsors,
+.ffFaq {
+  margin-top: clamp(52px, 6.4vw, 84px);
+}
+
+.ffSectionHead,
+.ffGiving__head {
+  margin-bottom: clamp(14px, 2vw, 22px);
+}
+
+.ffSectionHead h2,
+.ffGiving__head h2 {
+  max-width: 720px;
+  font-size: clamp(2rem, 3.8vw, 3.8rem);
+  letter-spacing: -0.066em;
+}
+
+.ffSectionHead p:not(.ffKicker),
+.ffGiving__head p:not(.ffKicker) {
+  max-width: 650px;
+  font-size: 0.94rem;
+}
+
+/* ---------- CV1 topbar ---------- */
+
+.ffTopbar {
+  height: 62px;
+}
+
+.ffTopbar__inner {
+  height: 62px;
+}
+
+.ffBrand__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+}
+
+.ffBrand strong {
+  font-size: 0.78rem;
+}
+
+.ffBrand small,
+.ffSecureMini {
+  font-size: 0.63rem;
+}
+
+.ffNav {
+  gap: clamp(16px, 2.5vw, 34px);
+}
+
+.ffNav a {
+  font-size: 0.7rem;
+}
+
+/* ---------- CV1 hero composition ---------- */
+
+.ffHero--founder.ffShell {
+  width: min(100% - 64px, 1128px);
+  grid-template-columns:
+    minmax(292px, 0.91fr)
+    minmax(440px, 1.15fr)
+    minmax(168px, 0.48fr);
+  grid-template-areas: "content media hub";
+  column-gap: clamp(22px, 2.6vw, 36px);
+  align-items: center;
+  min-height: clamp(440px, 39vw, 548px);
+  padding-top: clamp(38px, 4.8vw, 58px);
+  padding-bottom: clamp(30px, 4vw, 50px);
+}
+
+.ffHero h1 {
+  max-width: 9.1ch;
+  font-size: clamp(3.65rem, 5.35vw, 5.85rem);
+  line-height: 0.875;
+  letter-spacing: -0.08em;
+}
+
+.ffHero__lede {
+  max-width: 420px;
+  margin-top: 14px;
+  font-size: 0.96rem;
+  line-height: 1.62;
+}
+
+.ffHero__actions {
+  margin-top: 20px;
+}
+
+.ffHero__media {
+  height: clamp(306px, 27vw, 360px);
+  border-radius: 22px;
+}
+
+.ffHero__overlay {
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  padding: 13px 15px;
+  border-radius: 16px;
+}
+
+.ffHero__overlay span {
+  font-size: 0.62rem;
+}
+
+.ffHero__overlay strong {
+  font-size: 1.04rem;
+}
+
+.ffHero__overlay small {
+  font-size: 0.72rem;
+}
+
+.ffHero__hub {
+  align-self: center;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 19px;
+}
+
+.ffHero__hub > strong {
+  font-size: 0.8rem;
+}
+
+.ffHero__hub article {
+  grid-template-columns: 32px minmax(0, 1fr);
+  min-height: 58px;
+  gap: 9px;
+  padding: 9px;
+  border-radius: 14px;
+}
+
+.ffHero__hub article .ffIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+}
+
+.ffHero__hub article b {
+  font-size: 0.7rem;
+}
+
+.ffHero__hub article small {
+  font-size: 0.62rem;
+}
+
+.ffHero__hubProgress i {
+  height: 6px;
+  margin-top: 7px;
+}
+
+/* ---------- CV1 metrics + trust ---------- */
+
+.ffMetricsRail {
+  margin-top: clamp(18px, 3vw, 28px);
+  gap: 14px;
+}
+
+.ffMetrics--hero {
+  gap: 12px;
+}
+
+.ffMetrics--hero article {
+  min-height: 78px;
+  padding: 12px;
+  border-radius: 17px;
+}
+
+.ffMetrics--hero .ffIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+}
+
+.ffMetrics--hero strong {
+  font-size: clamp(0.98rem, 1.35vw, 1.22rem);
+}
+
+.ffMetrics--hero span {
+  font-size: 0.64rem;
+}
+
+.ffHeroProgress div {
+  font-size: 0.72rem;
+}
+
+.ffTrustStrip {
+  margin-top: clamp(22px, 4vw, 36px);
+  border-radius: 20px;
+}
+
+.ffTrustStrip article {
+  grid-template-columns: 32px minmax(0, 1fr);
+  padding: 15px 16px;
+}
+
+.ffTrustStrip .ffIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+}
+
+.ffTrustStrip strong {
+  font-size: 0.74rem;
+}
+
+.ffTrustStrip small {
+  font-size: 0.68rem;
+}
+
+/* ---------- CV1 cards ---------- */
+
+.ffPulseCard,
+.ffTotalsCard,
+.ffSupportLedger,
+.ffStoryCard,
+.ffGalleryCard,
+.ffSponsorGrid article,
+.ffImpactGrid article,
+.ffProofGrid article,
+.ffFaq details {
+  box-shadow: var(--ff-shadow-sm);
+}
+
+.ffGiving__grid {
+  grid-template-columns: 318px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.ffPulseCard {
+  padding: 22px;
+  border-radius: 22px;
+}
+
+.ffPulseCard h3 {
+  font-size: clamp(1.38rem, 2.1vw, 1.86rem);
+}
+
+.ffPulseCard p:not(.ffKicker) {
+  font-size: 0.82rem;
+}
+
+.ffPulseCard > strong {
+  font-size: clamp(2.18rem, 3.5vw, 2.85rem);
+}
+
+.ffImpactGrid {
+  gap: 12px;
+}
+
+.ffImpactGrid article {
+  min-height: 162px;
+  padding: 18px;
+  border-radius: 18px;
+}
+
+.ffImpactGrid h3 {
+  font-size: 0.96rem;
+}
+
+.ffImpactGrid p {
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+
+.ffImpactGrid .ffBtn {
+  min-height: 34px;
+}
+
+/* ---------- CV1 proof + ledger ---------- */
+
+.ffProofGrid {
+  gap: 16px;
+}
+
+.ffProofGrid article {
+  min-height: 136px;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px;
+  border-radius: 19px;
+}
+
+.ffProofGrid .ffIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+}
+
+.ffProofGrid h3 {
+  font-size: 0.94rem;
+}
+
+.ffProofGrid p:not(.ffKicker) {
+  font-size: 0.78rem;
+}
+
+.ffLedgerGrid {
+  grid-template-columns: 0.68fr 1.32fr;
+  gap: 16px;
+}
+
+.ffTotalsCard,
+.ffSupportLedger,
+.ffStoryCard {
+  padding: 22px;
+}
+
+.ffSupportRows article {
+  grid-template-columns: 32px 0.8fr minmax(0, 1.45fr) auto auto;
+  min-height: 42px;
+}
+
+.ffSupportRows span {
+  width: 28px;
+  height: 28px;
+}
+
+.ffSupportRows strong,
+.ffSupportRows b {
+  font-size: 0.76rem;
+}
+
+.ffSupportRows p {
+  font-size: 0.72rem;
+}
+
+.ffSupportRows small {
+  font-size: 0.66rem;
+}
+
+/* ---------- CV1 story/gallery ---------- */
+
+.ffStory {
+  grid-template-columns: 308px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.ffStoryCard h2 {
+  font-size: clamp(1.78rem, 2.7vw, 2.75rem);
+}
+
+.ffStoryCard > p:not(.ffKicker) {
+  font-size: 0.84rem;
+}
+
+.ffProgramList {
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ffGalleryCard {
+  padding: 20px;
+}
+
+.ffTeamMosaic {
+  grid-auto-rows: 96px;
+  gap: 9px;
+}
+
+.ffTeamMosaic figure,
+.ffGalleryTile {
+  border-radius: 15px;
+}
+
+/* ---------- CV1 sponsors ---------- */
+
+.ffSponsors .ffSectionHead {
+  max-width: 720px;
+}
+
+.ffSponsorGrid {
+  gap: 16px;
+}
+
+.ffSponsorGrid article {
+  min-height: 344px;
+  padding: 24px;
+  border-radius: 20px;
+}
+
+.ffSponsorRibbon {
+  top: -12px;
+  min-width: 150px;
+  padding: 6px 14px;
+  font-size: 0.62rem;
+}
+
+.ffSponsorGrid h3 {
+  font-size: 1.05rem;
+}
+
+.ffSponsorGrid article > strong {
+  font-size: 1.22rem;
+}
+
+.ffSponsorGrid article > p:not(.ffKicker) {
+  margin-top: 13px;
+  font-size: 0.78rem;
+}
+
+.ffSponsorGrid ul {
+  gap: 7px;
+  margin: 16px 0 20px;
+}
+
+.ffSponsorGrid li {
+  font-size: 0.75rem;
+}
+
+/* ---------- CV1 share + footer ---------- */
+
+.ffShare {
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 18px;
+  min-height: 232px;
+  margin-top: clamp(56px, 7vw, 88px);
+  padding: clamp(24px, 3.4vw, 36px);
+  border-radius: 24px;
+}
+
+.ffShare h2 {
+  max-width: 500px;
+  font-size: clamp(2rem, 3.6vw, 3.55rem);
+}
+
+.ffShare__tools {
+  gap: 8px;
+}
+
+.ffShareTool {
+  width: 50px;
+  height: 50px;
+  font-size: 0.62rem;
+}
+
+.ffShare__actions .ffBtn {
+  min-height: 36px;
+}
+
+.ffQrCard {
+  width: 108px;
+}
+
+.ffQrCard__code {
+  width: 88px;
+  height: 88px;
+  border-width: 6px;
+}
+
+.ffFooter {
+  padding: 34px 0 38px;
+}
+
+.ffFooter p {
+  font-size: 0.72rem;
+}
+
+/* ---------- CV1 drawer/modal polish ---------- */
+
+.ffDrawer__panel {
+  width: min(100%, 536px);
+}
+
+.ffGivingForm {
+  gap: 16px;
+  padding: 22px;
+}
+
+.ffAmountGrid {
+  gap: 10px;
+}
+
+.ffAmountOption {
+  padding: 14px;
+}
+
+.ffModal__card {
+  border-radius: 24px;
+}
+
+.ffToast {
+  right: 22px;
+  bottom: 22px;
+}
+
+/* ---------- CV1 tablet ---------- */
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  :root {
+    --ff-shell: min(100% - 36px, 940px);
+  }
+
+  .ffHero--founder.ffShell {
+    width: var(--ff-shell);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "content media"
+      "hub hub";
+    min-height: auto;
+    gap: 18px;
+    padding-top: 36px;
+    padding-bottom: 38px;
+  }
+
+  .ffHero__media {
+    height: 318px;
+  }
+
+  .ffHero__hub {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .ffHero__hub > strong {
+    grid-column: 1 / -1;
+  }
+
+  .ffHero__hub article {
+    min-height: 68px;
+  }
+
+  .ffMetrics--hero,
+  .ffTrustStrip,
+  .ffImpactGrid,
+  .ffProofGrid,
+  .ffSponsorGrid,
+  .ffFaqGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffGiving__grid,
+  .ffLedgerGrid,
+  .ffStory {
+    grid-template-columns: 1fr;
+  }
+
+  .ffShare {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ffShare__actions,
+  .ffQrCard {
+    justify-self: end;
+  }
+}
+
+/* ---------- CV1 mobile ---------- */
+
+@media (max-width: 760px) {
+  :root {
+    --ff-shell: min(100% - 24px, 430px);
+  }
+
+  .ffTopbar {
+    height: 58px;
+  }
+
+  .ffTopbar__inner {
+    height: 58px;
+    grid-template-columns: 1fr auto;
+  }
+
+  .ffTopbar__actions {
+    gap: 8px;
+  }
+
+  .ffNav,
+  .ffSecureMini {
+    display: none;
+  }
+
+  .ffTopbar__actions .ffBtn {
+    min-height: 34px;
+    padding-inline: 12px;
+    font-size: 0.68rem;
+  }
+
+  .ffHero--founder.ffShell {
+    width: var(--ff-shell);
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "content"
+      "media"
+      "hub";
+    min-height: auto;
+    gap: 14px;
+    padding-top: 26px;
+    padding-bottom: 30px;
+  }
+
+  .ffHero h1 {
+    font-size: clamp(3rem, 14vw, 3.75rem);
+    letter-spacing: -0.078em;
+  }
+
+  .ffHero__lede {
+    max-width: 100%;
+    font-size: 0.92rem;
+  }
+
+  .ffHero__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .ffHero__media {
+    height: 278px;
+    border-radius: 19px;
+  }
+
+  .ffHero__hub {
+    gap: 10px;
+  }
+
+  .ffHero__hub article {
+    min-height: 58px;
+  }
+
+  .ffMetrics--hero,
+  .ffTrustStrip,
+  .ffGiving__grid,
+  .ffImpactGrid,
+  .ffProofGrid,
+  .ffLedgerGrid,
+  .ffStory,
+  .ffSponsorGrid,
+  .ffFaqGrid,
+  .ffShare,
+  .ffFooter {
+    grid-template-columns: 1fr;
+  }
+
+  .ffMetrics--hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffTrustStrip {
+    gap: 10px;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .ffTrustStrip article {
+    border: 1px solid var(--ff-line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--ff-shadow-xs);
+  }
+
+  .ffGiving,
+  .ffProof,
+  .ffLedgerBlock,
+  .ffStory,
+  .ffSponsors,
+  .ffFaq {
+    margin-top: 52px;
+  }
+
+  .ffPulseCard,
+  .ffTotalsCard,
+  .ffSupportLedger,
+  .ffStoryCard,
+  .ffGalleryCard,
+  .ffSponsorGrid article {
+    padding: 20px;
+  }
+
+  .ffSupportRows article {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+
+  .ffSupportRows p,
+  .ffSupportRows small {
+    grid-column: 2 / -1;
+  }
+
+  .ffTeamMosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 110px;
+  }
+
+  .ffTeamMosaic figure.is-large {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+  }
+
+  .ffShare {
+    min-height: auto;
+    gap: 18px;
+  }
+
+  .ffShare__tools {
+    flex-wrap: wrap;
+  }
+
+  .ffShare__actions {
+    width: 100%;
+  }
+
+  .ffQrCard {
+    width: 100%;
+    display: grid;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .ffMobileDock {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --ff-shell: min(100% - 20px, 390px);
+  }
+
+  .ffBrand strong {
+    max-width: 156px;
+  }
+
+  .ffHero__media {
+    height: 246px;
+  }
+
+  .ffHero__overlay {
+    position: static;
+    border-radius: 0;
+  }
+
+  .ffMetrics--hero {
+    gap: 10px;
+  }
+
+  .ffMetrics--hero article {
+    min-height: 74px;
+    grid-template-columns: 30px minmax(0, 1fr);
+    padding: 11px;
+  }
+
+  .ffMetrics--hero .ffIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ffPulseCard dl {
+    grid-template-columns: 1fr;
+  }
+
+  .ffTeamMosaic {
+    grid-auto-rows: 98px;
+  }
+}
+
+/* =========================================================
+   End FutureFunded Campaign OS — Official CSS Authority V1.1
+   ========================================================= */
