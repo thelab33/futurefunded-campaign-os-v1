@@ -1,0 +1,16 @@
+.next
+coverage
+node_modules
+out
+pnpm-lock.yaml
+
+docs/archive/**
+docs/qa/**
+
+public/**/*.png
+public/**/*.jpg
+public/**/*.jpeg
+public/**/*.webp
+public/**/*.gif
+public/**/*.mp4
+public/**/*.webm

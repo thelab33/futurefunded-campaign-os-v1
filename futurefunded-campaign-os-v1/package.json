@@ -3,35 +3,81 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
-    "launch:gate": "node scripts/release/production-launch-gate.mjs",
-    "deploy:readiness": "node scripts/release/deployment-readiness-summary.mjs",
+    "check:flagship": "node scripts/qa/run-flagship-checks.mjs",
+    "deadcode": "knip",
     "deploy:bootstrap": "node scripts/release/production-deploy-bootstrap-summary.mjs",
-    "qa:source": "node docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs",
+    "deploy:readiness": "node scripts/release/deployment-readiness-summary.mjs",
+    "dev": "next dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "launch:gate": "node scripts/release/production-launch-gate.mjs",
+    "lint": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:css:fix": "stylelint \"src/**/*.css\" --fix",
+    "lint:fix": "eslint . --fix",
+    "qa:campaign-composition": "node docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs",
+    "qa:core": "pnpm typecheck && pnpm lint && pnpm lint:css && pnpm format:check && pnpm spellcheck",
+    "qa:dark-containers": "node docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs",
     "qa:flagship": "node scripts/qa/flagship-system-audit.mjs",
     "qa:series-c": "node docs/qa/v1.7a-series-c-flagship-skin/audit-series-c.mjs",
-    "qa:campaign-composition": "node docs/qa/v1.7b-campaign-card-composition/audit-v17b.mjs",
-    "qa:dark-containers": "node docs/qa/v1.7c-homepage-dark-container-only/audit-dark-container-only.mjs",
-    "check:flagship": "node scripts/qa/run-flagship-checks.mjs",
-    "qa:v17e": "node scripts/qa/flagship-v17e-visual-audit.mjs"
+    "qa:ship": "pnpm qa:core && pnpm build && pnpm test:e2e",
+    "qa:source": "node docs/qa/v1.7d-homepage-source-contract/audit-source-contract.mjs",
+    "qa:v17e": "node scripts/qa/flagship-v17e-visual-audit.mjs",
+    "smoke:internal-admin": "node scripts/smoke/internal-admin-smoke.mjs",
+    "sort:package": "sort-package-json package.json",
+    "spellcheck": "cspell \"src/**/*.{ts,tsx,css,md}\" \"docs/**/*.{md,mjs}\"",
+    "start": "next start",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.css": [
+      "stylelint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,mjs}": [
+      "prettier --write"
+    ]
   },
   "dependencies": {
     "next": "latest",
     "postgres": "^3.4.9",
     "react": "latest",
     "react-dom": "latest",
-    "stripe": "^22.3.0"
+    "stripe": "^22.3.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@next/bundle-analyzer": "^16.2.10",
     "@playwright/test": "^1.61.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "cspell": "^10.0.1",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.10",
+    "husky": "^9.1.7",
+    "jsdom": "^29.1.1",
+    "knip": "^6.23.0",
+    "lighthouse": "^13.4.0",
+    "lint-staged": "^17.0.8",
     "pngjs": "^7.0.0",
-    "typescript": "latest"
+    "prettier": "^3.9.4",
+    "sort-package-json": "^4.0.0",
+    "stylelint": "^17.14.0",
+    "stylelint-config-standard": "^40.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "latest",
+    "vitest": "^4.1.9"
   }
 }

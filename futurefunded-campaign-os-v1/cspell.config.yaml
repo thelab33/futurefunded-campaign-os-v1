@@ -1,0 +1,54 @@
+version: "0.2"
+language: en
+
+ignorePaths:
+  - .next/**
+  - coverage/**
+  - node_modules/**
+  - out/**
+  - pnpm-lock.yaml
+  - docs/archive/**
+  - docs/qa/**
+  - public/**
+
+words:
+  - affordances
+  - appdir
+  - ATX
+  - Austin
+  - Canva
+  - classname
+  - classnames
+  - codegen
+  - ConnectATX
+  - Cortez
+  - dotenv
+  - fontsource
+  - FutureFunded
+  - geometricPrecision
+  - geolocation
+  - getfuturefunded
+  - hookform
+  - idempotency
+  - lede
+  - mjs
+  - negotiables
+  - nextjs
+  - nosniff
+  - pngjs
+  - postgres
+  - Predeploy
+  - predeploy
+  - supabase
+  - thelab
+  - timestamptz
+  - Topbar
+  - tsx
+  - Turbopack
+  - typecheck
+  - uidx
+  - uiux
+  - viewports
+  - webhook
+  - webhooks
+  - whsec
