@@ -2888,3 +2888,429 @@
 }
 
 /* FF_ATLAS_V7_6_MOBILE_DOM_LOCK_END */
+
+/* FF_ATLAS_V7_7_DESKTOP_TABLET_EDGE_LOCK_START */
+
+/*
+  Atlas V7.7 — Desktop / Tablet Edge Lock
+  CSS authority only.
+  Fixes 1024/desktop-edge horizontal crop while keeping 1280+ premium.
+*/
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  html,
+  body,
+  body .ffCampaignRoute,
+  body .ffPage {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+
+  body .ffShell,
+  body .ffHero,
+  body .ffMetricsRail,
+  body .ffTrustStrip,
+  body .ffGiving,
+  body .ffLedger,
+  body .ffStory,
+  body .ffSponsors,
+  body .ffShare,
+  body .ffFaq,
+  body .ffFooter {
+    width: min(100% - 40px, 960px) !important;
+    max-width: min(100% - 40px, 960px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body .ffHero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: clamp(28px, 4vw, 44px) !important;
+    overflow: visible !important;
+  }
+
+  body .ffHero__copy {
+    width: 100% !important;
+    max-width: 780px !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+
+  body .ffHero h1 {
+    max-width: 760px !important;
+    font-size: clamp(4.1rem, 8.4vw, 5.65rem) !important;
+    line-height: 0.9 !important;
+  }
+
+  body .ffHero__lede {
+    max-width: 670px !important;
+    font-size: 1.04rem !important;
+    line-height: 1.68 !important;
+  }
+
+  body .ffHeroDash--command {
+    width: 100% !important;
+    max-width: 960px !important;
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    overflow: hidden !important;
+  }
+
+  body .ffHeroDash__media {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body .ffCampaignHub {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  body .ffCampaignHub > strong,
+  body .ffCampaignHub__progress {
+    grid-column: 1 / -1 !important;
+  }
+
+  body .ffCampaignHub article {
+    min-width: 0 !important;
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 14px !important;
+  }
+
+  body .ffCampaignHub article b,
+  body .ffCampaignHub article small {
+    display: block !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.22 !important;
+  }
+
+  body .ffMetricsRail .ffMetrics,
+  body .ffMetricsRail .ffMetrics--hero,
+  body .ffMetrics--hero {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  body .ffTrustStrip {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  body .ffGiving__grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+
+  body .ffImpactGrid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  body .ffLedgerGrid,
+  body .ffStoryGrid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body .ffSponsorGrid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  body .ffSponsorGrid > article.is-featured {
+    grid-column: 1 / -1 !important;
+    max-width: 560px !important;
+    justify-self: center !important;
+  }
+
+  body .ffShare,
+  body .ffShare--calibrated {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 190px) !important;
+    gap: 22px !important;
+    overflow: hidden !important;
+  }
+
+  body .ffQrCard {
+    min-width: 0 !important;
+  }
+}
+
+@media (min-width: 1181px) {
+  html,
+  body,
+  body .ffCampaignRoute,
+  body .ffPage {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+
+  body .ffShell,
+  body .ffHero,
+  body .ffMetricsRail,
+  body .ffTrustStrip,
+  body .ffGiving,
+  body .ffLedger,
+  body .ffStory,
+  body .ffSponsors,
+  body .ffShare,
+  body .ffFaq,
+  body .ffFooter {
+    width: min(100% - 48px, 1260px) !important;
+    max-width: min(100% - 48px, 1260px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body .ffHero {
+    display: grid !important;
+    grid-template-columns: minmax(360px, 0.82fr) minmax(0, 1.18fr) !important;
+    align-items: center !important;
+    gap: clamp(34px, 5vw, 76px) !important;
+    overflow: visible !important;
+  }
+
+  body .ffHeroDash--command {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(420px, 1fr) minmax(220px, 280px) !important;
+    gap: 18px !important;
+    overflow: visible !important;
+  }
+
+  body .ffHeroDash__media,
+  body .ffCampaignHub {
+    min-width: 0 !important;
+  }
+
+  body .ffCampaignHub article {
+    min-width: 0 !important;
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+  }
+
+  body .ffCampaignHub article b,
+  body .ffCampaignHub article small {
+    display: block !important;
+    overflow-wrap: break-word !important;
+  }
+
+  body .ffShare,
+  body .ffShare--calibrated {
+    overflow: hidden !important;
+  }
+}
+
+/* FF_ATLAS_V7_7_DESKTOP_TABLET_EDGE_LOCK_END */
+
+/* FF_ATLAS_V7_8_DESKTOP_HUB_TEXT_LOCK_START */
+
+/*
+  Atlas V7.8 — Desktop Hub Text Lock
+  CSS authority only.
+  Fixes desktop/tablet-edge hero campaign hub labels breaking vertically.
+  Keeps V7.6 mobile metrics + drawer behavior untouched.
+*/
+
+@media (min-width: 761px) {
+  body .ffCampaignHub {
+    align-content: start !important;
+  }
+
+  body .ffCampaignHub article,
+  body .ffCampaignHub__progress {
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body .ffCampaignHub article span:not(.ffIcon),
+  body .ffCampaignHub__progress span:not(.ffIcon) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  body .ffCampaignHub article b,
+  body .ffCampaignHub article small,
+  body .ffCampaignHub__progress b,
+  body .ffCampaignHub__progress small {
+    display: block !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+    white-space: normal !important;
+    text-wrap: balance !important;
+  }
+
+  body .ffCampaignHub article b,
+  body .ffCampaignHub__progress b {
+    font-size: clamp(0.76rem, 0.72vw, 0.86rem) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  body .ffCampaignHub article small,
+  body .ffCampaignHub__progress small {
+    margin-top: 3px !important;
+    font-size: clamp(0.64rem, 0.62vw, 0.72rem) !important;
+    line-height: 1.28 !important;
+  }
+}
+
+@media (min-width: 1181px) {
+  body .ffHeroDash--command {
+    grid-template-columns: minmax(430px, 1fr) minmax(250px, 300px) !important;
+    gap: 18px !important;
+  }
+
+  body .ffCampaignHub {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 18px !important;
+  }
+
+  body .ffCampaignHub article,
+  body .ffCampaignHub__progress {
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    gap: 11px !important;
+    min-height: 74px !important;
+    padding: 13px !important;
+  }
+
+  body .ffCampaignHub > strong {
+    font-size: 0.86rem !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  body .ffCampaignHub {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  body .ffCampaignHub > strong,
+  body .ffCampaignHub__progress {
+    grid-column: 1 / -1 !important;
+  }
+
+  body .ffCampaignHub__progress {
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    min-height: 72px !important;
+  }
+}
+
+/* FF_ATLAS_V7_8_DESKTOP_HUB_TEXT_LOCK_END */
+
+/* FF_ATLAS_V7_9_SPONSOR_LAYOUT_LOCK_START */
+
+/*
+  Atlas V7.9 — Sponsor Layout Lock
+  CSS authority only.
+  Fixes awkward tablet / desktop-edge sponsor card staggering.
+  Keeps mobile single-column and desktop three-card rhythm.
+*/
+
+@media (min-width: 1181px) {
+  body .ffSponsorGrid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+  }
+
+  body .ffSponsorGrid > article,
+  body .ffSponsorGrid > article.is-featured {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    grid-column: auto !important;
+    order: 0 !important;
+    justify-self: stretch !important;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1180px) {
+  body .ffSponsorGrid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+
+  body .ffSponsorGrid > article,
+  body .ffSponsorGrid > article.is-featured {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    grid-column: auto !important;
+    order: 0 !important;
+    justify-self: stretch !important;
+  }
+
+  body .ffSponsorGrid > article {
+    padding: 18px !important;
+  }
+
+  body .ffSponsorGrid .ffBtn {
+    min-height: 46px !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 899px) {
+  body .ffSponsorGrid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+
+  body .ffSponsorGrid > article {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    justify-self: stretch !important;
+  }
+
+  body .ffSponsorGrid > article.is-featured {
+    order: -1 !important;
+    grid-column: 1 / -1 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  body .ffSponsorGrid > article:not(.is-featured) {
+    order: 0 !important;
+    grid-column: auto !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body .ffSponsorGrid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px !important;
+  }
+
+  body .ffSponsorGrid > article,
+  body .ffSponsorGrid > article.is-featured {
+    width: 100% !important;
+    max-width: none !important;
+    grid-column: auto !important;
+    order: 0 !important;
+    justify-self: stretch !important;
+  }
+}
+
+/* FF_ATLAS_V7_9_SPONSOR_LAYOUT_LOCK_END */
