@@ -1,5 +1,5 @@
 /* =========================================================
-   FutureFunded Campaign OS — Atlas V5 Production DOM Contract
+   FutureFunded Campaign OS — Official CampaignOS V1.1
    Drop-in replacement for src/components/campaign/CampaignOS.tsx
 
    Purpose:
@@ -7,6 +7,7 @@
    - One selector family for the CSS authority.
    - No external ledger/proof widgets or legacy hero/gallery naming.
    - Checkout/share/sponsor behavior stays delegated to CampaignActions.tsx.
+   - Hero/topbar DOM is explicit, stable, and production-safe.
    ========================================================= */
 
 import type { CSSProperties } from "react";
@@ -69,6 +70,7 @@ const fallbackMediaAssets: MediaAsset[] = [
     id: "hero-team",
     kind: "image",
     src: "/images/campaign/connect-atx-elite/hero-team.jpg",
+    fallbackSrc: "/images/campaign/connect-atx-elite/campaign-illustration.svg",
     alt: "Connect ATX Elite team standing together after a game.",
     title: "7th Grade Gold",
     caption: "Live season status",
@@ -77,6 +79,7 @@ const fallbackMediaAssets: MediaAsset[] = [
     id: "6th-grade-gold",
     kind: "image",
     src: "/images/campaign/connect-atx-elite/6th-grade-gold.jpg",
+    fallbackSrc: "/images/campaign/connect-atx-elite/6th-grade-gold.svg",
     alt: "6th Grade Gold team campaign photo.",
     title: "6th Grade Gold",
     caption: "Team support",
@@ -85,6 +88,7 @@ const fallbackMediaAssets: MediaAsset[] = [
     id: "7th-grade-gold",
     kind: "image",
     src: "/images/campaign/connect-atx-elite/7th-grade-gold.jpg",
+    fallbackSrc: "/images/campaign/connect-atx-elite/7th-grade-gold.svg",
     alt: "7th Grade Gold team campaign photo.",
     title: "7th Grade Gold",
     caption: "Team support",
@@ -93,6 +97,7 @@ const fallbackMediaAssets: MediaAsset[] = [
     id: "7th-grade-black",
     kind: "image",
     src: "/images/campaign/connect-atx-elite/7th-grade-black.jpg",
+    fallbackSrc: "/images/campaign/connect-atx-elite/7th-grade-black.svg",
     alt: "7th Grade Black team campaign photo.",
     title: "7th Grade Black",
     caption: "Team support",
@@ -101,6 +106,7 @@ const fallbackMediaAssets: MediaAsset[] = [
     id: "8th-grade-black",
     kind: "image",
     src: "/images/campaign/connect-atx-elite/8th-grade-black.jpg",
+    fallbackSrc: "/images/campaign/connect-atx-elite/8th-grade-black.svg",
     alt: "8th Grade Black team campaign photo.",
     title: "8th Grade Black",
     caption: "Team support",
@@ -109,6 +115,7 @@ const fallbackMediaAssets: MediaAsset[] = [
     id: "8th-grade-gold",
     kind: "image",
     src: "/images/campaign/connect-atx-elite/8th-grade-gold.jpg",
+    fallbackSrc: "/images/campaign/connect-atx-elite/8th-grade-gold.svg",
     alt: "8th Grade Gold team campaign photo.",
     title: "8th Grade Gold",
     caption: "Team support",
@@ -117,6 +124,7 @@ const fallbackMediaAssets: MediaAsset[] = [
     id: "season-story",
     kind: "image",
     src: "/images/campaign/connect-atx-elite/season-story.jpg",
+    fallbackSrc: "/images/campaign/connect-atx-elite/media-sponsors.svg",
     alt: "Connect ATX Elite athletes and coaches after a tournament.",
     title: "Season story",
     caption: "Program proof",
@@ -126,23 +134,23 @@ const fallbackMediaAssets: MediaAsset[] = [
 const trustSignals = [
   {
     icon: "shield",
-    label: "Secure & encrypted checkout",
-    detail: "Stripe-powered giving flow. Donations are protected and easy to complete.",
+    label: "Secure checkout",
+    detail: "Stripe-powered giving with protected payment flow.",
   },
   {
     icon: "ledger",
     label: "Verified support ledger",
-    detail: "Every gift is recorded, visible, and tied back to campaign progress.",
+    detail: "Every gift is organized and tied to campaign progress.",
   },
   {
     icon: "sponsor",
     label: "Sponsor-ready packages",
-    detail: "Built for local businesses that want a clear way to help.",
+    detail: "Clear sponsor paths for local businesses and families.",
   },
   {
     icon: "mobile",
     label: "Mobile share tools",
-    detail: "QR, copy, text, and fast distribution for families and supporters.",
+    detail: "QR, copy, text, and fast sharing for supporters.",
   },
 ];
 
@@ -193,43 +201,27 @@ const programSignals: ProgramSignal[] = [
 const fallbackSupportRows: SupportRow[] = [
   {
     id: "support-1",
-    initials: "JS",
-    name: "Jordan Smith",
-    note: "Cheering from the sidelines!",
-    amountCents: 10_000,
-    time: "2h ago",
+    initials: "AF",
+    name: "ATX family",
+    note: "Helping keep athletes equipped for the season.",
+    amountCents: 5_000,
+    time: "recent",
   },
   {
     id: "support-2",
-    initials: "MC",
-    name: "Maria Cortez",
-    note: "Let’s go Connect ATX Elite!",
-    amountCents: 5_000,
-    time: "4h ago",
+    initials: "CS",
+    name: "Community sponsor",
+    note: "Supporting road weekends, meals, and tournament logistics.",
+    amountCents: 25_000,
+    time: "recent",
   },
   {
     id: "support-3",
-    initials: "TD",
-    name: "The Davis Family",
-    note: "Proud of this team!",
-    amountCents: 25_000,
-    time: "6h ago",
-  },
-  {
-    id: "support-4",
-    initials: "BK",
-    name: "Ben K.",
-    note: "Keep grinding!",
-    amountCents: 2_500,
-    time: "7h ago",
-  },
-  {
-    id: "support-5",
-    initials: "LW",
-    name: "Lindsay Wilson",
-    note: "Go get it this weekend!",
-    amountCents: 7_500,
-    time: "9h ago",
+    initials: "PS",
+    name: "Program supporter",
+    note: "Backing practice access and court time.",
+    amountCents: 10_000,
+    time: "recent",
   },
 ];
 
@@ -359,7 +351,13 @@ function assetFromRecord(record: Record<string, unknown>, index: number): MediaA
     kind: isVideoSource(src, explicitType) ? "video" : "image",
     src,
     poster: firstString(record, ["poster", "posterUrl", "thumbnail", "thumbnailUrl"]),
-    fallbackSrc: firstString(record, ["fallbackSrc", "fallback", "fallbackUrl", "placeholder", "placeholderUrl"]),
+    fallbackSrc: firstString(record, [
+      "fallbackSrc",
+      "fallback",
+      "fallbackUrl",
+      "placeholder",
+      "placeholderUrl",
+    ]),
     alt,
     title,
     caption,
@@ -555,12 +553,12 @@ export function CampaignOS({ campaign }: CampaignOSProps) {
     <CampaignUIProvider campaign={campaign}>
       <div
         className="ffPage"
-        data-ff-campaign-os="atlas-v61-hero-fit-share-polish"
-        data-ff-campaign-os-version="v6.1.0"
+        data-ff-campaign-os="official-v1-1"
+        data-ff-campaign-os-version="1.1.0"
       >
         <CampaignTopbar campaign={campaign} />
 
-        <main className="ffMain" data-ff-campaign-main="atlas-v4">
+        <main className="ffMain" data-ff-campaign-main="official">
           <CampaignHero campaign={campaign} mediaAssets={mediaAssets} progressStyle={progressStyle} />
           <HeroMetricsBar campaign={campaign} progressStyle={progressStyle} />
           <TrustStrip />
@@ -582,7 +580,7 @@ export function CampaignOS({ campaign }: CampaignOSProps) {
 
 function CampaignTopbar({ campaign }: CampaignOSProps) {
   return (
-    <header className="ffTopbar">
+    <header className="ffTopbar" data-ff-campaign-topbar>
       <div className="ffTopbar__inner ffShell">
         <a className="ffBrand" href={`/c/${campaign.slug}`} aria-label={`${campaign.teamName} campaign home`}>
           <span className="ffBrand__mark" aria-hidden="true">
@@ -623,128 +621,213 @@ function CampaignHero({
   mediaAssets: MediaAsset[];
   progressStyle: ProgressStyle;
 }) {
+  const heroAsset = mediaAssets[0];
+
   return (
-    <section className="ffHero ffHero--founder ffShell" aria-labelledby="hero-title">
-      <div className="ffHero__content">
-        <div className="ffHero__badges">
-          <span className="ffVerifiedPill">Verified season campaign</span>
-          <span className="ffHeroMicro">Powered by FutureFunded</span>
+    <section className="ffV9Hero ffShell" aria-labelledby="hero-title">
+      <div className="ffV9Hero__halo" aria-hidden="true" />
+
+      <div className="ffV9Hero__grid">
+        <div className="ffV9Hero__copy">
+          <div className="ffV9Hero__proofRow" aria-label="Campaign verification badges">
+            <span>Verified season campaign</span>
+            <span>Stripe checkout ready</span>
+            <span>FutureFunded OS</span>
+          </div>
+
+          <p className="ffV9Hero__eyebrow">Premium youth sports fundraising</p>
+
+          <h1 id="hero-title">
+            {campaign.title}
+            <span>{campaign.accentTitle}</span>
+          </h1>
+
+          <p className="ffV9Hero__lede">{campaign.description}</p>
+
+          <div className="ffV9Hero__actions" aria-label="Primary campaign actions">
+            <GiveButton
+              label="Give securely"
+              amountCents={defaultGiveAmountCents}
+              className="ffBtn ffBtn--primary ffBtn--lg"
+            />
+            <ShareCampaignButton label="Share campaign" className="ffBtn ffBtn--white ffBtn--lg" />
+          </div>
+
+          <div className="ffV9Hero__miniStats" aria-label="Campaign progress summary">
+            <span>
+              <strong>{formatMoney(campaign.raisedCents, true)}</strong>
+              Raised
+            </span>
+            <span>
+              <strong>{formatMoney(campaign.stillNeededCents, true)}</strong>
+              Still needed
+            </span>
+            <span>
+              <strong>{clampPercent(campaign.progress)}%</strong>
+              Funded
+            </span>
+          </div>
         </div>
 
-        <p className="ffKicker">Campaign Operating System</p>
+        <figure className="ffV9Hero__media" aria-label="Campaign media preview">
+          {heroAsset ? <MediaAssetView asset={heroAsset} priority /> : <MediaFallback title={campaign.teamName} />}
+          <figcaption>
+            <span>Live season proof</span>
+            <strong>{heroAsset?.title ?? campaign.teamName}</strong>
+            <small>{campaign.location} · {campaign.season}</small>
+          </figcaption>
+        </figure>
 
-        <h1 id="hero-title">
-          {campaign.title}
-          <span>{campaign.accentTitle}</span>
-        </h1>
+        <aside className="ffV9Hero__panel" aria-label="Campaign command panel">
+          <div className="ffV9Hero__panelTop">
+            <span>Campaign command</span>
+            <strong>{clampPercent(campaign.progress)}% funded</strong>
+          </div>
 
-        <p className="ffHero__lede">{campaign.description}</p>
+          <div className="ffV9Hero__meter" style={progressStyle}>
+            <i aria-hidden="true" />
+          </div>
 
-        <div className="ffHero__actions" aria-label="Primary campaign actions">
-          <GiveButton
-            label="Give securely"
-            amountCents={defaultGiveAmountCents}
-            className="ffBtn ffBtn--primary ffBtn--lg"
-          />
-          <ShareCampaignButton label="Share campaign" className="ffBtn ffBtn--secondary ffBtn--lg" />
-        </div>
+          <dl className="ffV9Hero__money">
+            <div>
+              <dt>Raised</dt>
+              <dd>{formatMoney(campaign.raisedCents)}</dd>
+            </div>
+            <div>
+              <dt>Goal</dt>
+              <dd>{formatMoney(campaign.goalCents)}</dd>
+            </div>
+            <div>
+              <dt>Supporters</dt>
+              <dd>{campaign.supporters}</dd>
+            </div>
+          </dl>
+
+          <div className="ffV9Hero__needs">
+            <article>
+              <Icon name="team" />
+              <span>
+                <b>Practice access</b>
+                <small>Gym time and development</small>
+              </span>
+            </article>
+            <article>
+              <Icon name="mobile" />
+              <span>
+                <b>Road weekends</b>
+                <small>Travel, meals, and tournaments</small>
+              </span>
+            </article>
+            <article>
+              <Icon name="sponsor" />
+              <span>
+                <b>Sponsor lane</b>
+                <small>Business-ready packages</small>
+              </span>
+            </article>
+          </div>
+        </aside>
       </div>
-
-      <HeroDashboard campaign={campaign} mediaAssets={mediaAssets} progressStyle={progressStyle} />
     </section>
   );
 }
 
-function HeroMetricsBar({
-  campaign,
-  progressStyle,
-}: CampaignOSProps & {
-  progressStyle: ProgressStyle;
-}) {
-  return (
-    <section className="ffMetricsRail ffShell" aria-label="Campaign progress metrics">
-      <div className="ffMetrics ffMetrics--hero">
-        {metricItemsFor(campaign).map((metric, index) => (
-          <Metric
-            key={metric.label}
-            icon={metric.icon}
-            value={metric.value}
-            label={metric.label}
-            featured={index === 3}
-          />
-        ))}
-      </div>
-
-      <div className="ffHeroProgress" style={progressStyle} aria-label="Campaign funding progress">
-        <div>
-          <span>{formatMoney(campaign.raisedCents)} raised</span>
-          <span>{formatMoney(campaign.goalCents)} goal</span>
-        </div>
-        <i aria-hidden="true" />
-      </div>
-    </section>
-  );
-}
-
-function HeroDashboard({
+function HeroMediaCard({
   campaign,
   mediaAssets,
-  progressStyle,
 }: CampaignOSProps & {
   mediaAssets: MediaAsset[];
-  progressStyle: ProgressStyle;
 }) {
   const heroAsset = mediaAssets[0];
-  const percentFunded = Math.round((campaign.raisedCents / campaign.goalCents) * 100);
 
   return (
-    <>
-      <figure className="ffHero__media" aria-label="Campaign media preview">
-        {heroAsset ? <MediaAssetView asset={heroAsset} priority /> : <MediaFallback title={campaign.teamName} />}
-        <figcaption className="ffHero__overlay">
-          <span>Live season status</span>
-          <strong>We&rsquo;re in season</strong>
-          <small>{heroAsset?.title ?? campaign.teamName}</small>
-        </figcaption>
-      </figure>
+    <figure className="ffHero__media" aria-label="Campaign media preview">
+      {heroAsset ? <MediaAssetView asset={heroAsset} priority /> : <MediaFallback title={campaign.teamName} />}
 
-      <aside className="ffHero__hub" aria-label="Campaign hub">
-        <strong>Campaign hub</strong>
+      <figcaption className="ffHero__overlay">
+        <span>Live season status</span>
+        <strong>We&rsquo;re in season</strong>
+        <small>{heroAsset?.title ?? campaign.teamName}</small>
+      </figcaption>
+    </figure>
+  );
+}
 
-        <article>
-          <Icon name="team" />
-          <span><b>Preparation</b><small>Equip & train</small></span>
+function HeroHub({
+  campaign,
+  progressStyle,
+}: CampaignOSProps & {
+  progressStyle: ProgressStyle;
+}) {
+  const percentFunded = clampPercent(campaign.progress);
+
+  return (
+    <aside className="ffHero__hub" aria-label="Campaign hub">
+      <strong>Campaign hub</strong>
+
+      <article>
+        <Icon name="team" />
+        <span>
+          <b>Preparation</b>
+          <small>Equip & train</small>
+        </span>
+      </article>
+
+      <article>
+        <Icon name="mobile" />
+        <span>
+          <b>Road weekends</b>
+          <small>Travel & compete</small>
+        </span>
+      </article>
+
+      <article>
+        <Icon name="heart" />
+        <span>
+          <b>Community backing</b>
+          <small>Local support</small>
+        </span>
+      </article>
+
+      <article className="ffHero__hubProgress" style={progressStyle}>
+        <span>
+          <b>Funding progress</b>
+          <small>{percentFunded}% funded</small>
+        </span>
+        <i aria-hidden="true" />
+      </article>
+    </aside>
+  );
+}
+
+function HeroMetricsBar({ campaign }: CampaignOSProps & {
+  progressStyle: ProgressStyle;
+}) {
+  return (
+    <section className="ffV9MetricsRail ffShell" aria-label="Campaign progress metrics">
+      {metricItemsFor(campaign).map((metric, index) => (
+        <article key={metric.label} className={index === 3 ? "is-featured" : ""}>
+          <Icon name={metric.icon} />
+          <span>
+            <strong>{metric.value}</strong>
+            <small>{metric.label}</small>
+          </span>
         </article>
-
-        <article>
-          <Icon name="mobile" />
-          <span><b>Road weekends</b><small>Travel & compete</small></span>
-        </article>
-
-        <article>
-          <Icon name="heart" />
-          <span><b>Community backing</b><small>Local support</small></span>
-        </article>
-
-        <article className="ffHero__hubProgress" style={progressStyle}>
-          <span><b>Funding progress</b><small>{percentFunded}% funded</small></span>
-          <i aria-hidden="true" />
-        </article>
-      </aside>
-    </>
+      ))}
+    </section>
   );
 }
 
 function TrustStrip() {
   return (
-    <section className="ffTrustStrip ffShell" aria-label="Campaign trust signals">
+    <section className="ffV9Trust ffShell" aria-label="Campaign trust signals">
       {trustSignals.map((signal) => (
         <article key={signal.label}>
           <Icon name={signal.icon} />
-          <div>
+          <span>
             <strong>{signal.label}</strong>
             <small>{signal.detail}</small>
-          </div>
+          </span>
         </article>
       ))}
     </section>
