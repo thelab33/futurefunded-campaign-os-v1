@@ -27,3 +27,10 @@ data/*.corrupt-before-*.local.json
 .env*
 backups/
 futurefunded-next-live-audit-*.txt
+
+# FutureFunded local visual QA artifacts
+docs/qa/**/screenshots/
+docs/qa/**/*screenshots*.zip
+docs/qa/v7-5-mobile-dom-audit/
+docs/qa/v7-7-hydration-audit/
+docs/qa/v8-0-flagship-finish/key-screenshots/
