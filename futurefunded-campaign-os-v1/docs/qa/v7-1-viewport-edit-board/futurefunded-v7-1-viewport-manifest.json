@@ -1,0 +1,47 @@
+{
+  "name": "FutureFunded Atlas V7.1 Viewport Precision Edit Board",
+  "route": "/c/connect-atx-elite",
+  "cssAuthority": "src/app/ff-component-authority.css",
+  "rules": [
+    "No new sections",
+    "No payment logic changes",
+    "No checkout endpoint edits",
+    "No class drift",
+    "No append-only override file"
+  ],
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 1200
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1400
+    },
+    {
+      "name": "tablet-desktop-edge",
+      "width": 1024,
+      "height": 1400
+    },
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 1800
+    },
+    {
+      "name": "wide-desktop",
+      "width": 1440,
+      "height": 2000
+    }
+  ],
+  "captureStates": [
+    "page-top-hero",
+    "giving-proof",
+    "ledger-story",
+    "sponsors-share-faq-footer",
+    "drawer-open",
+    "sponsor-modal-open"
+  ]
+}
