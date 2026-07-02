@@ -1,0 +1,5460 @@
+:root {
+  color-scheme: light;
+  --ff-bg: #f6fbff;
+  --ff-bg-2: #fff8f0;
+  --ff-paper: #ffffff;
+  --ff-ink: #07111f;
+  --ff-ink-2: #152237;
+  --ff-muted: #607086;
+  --ff-soft: #edf4fb;
+  --ff-line: rgba(15, 23, 42, 0.105);
+  --ff-line-strong: rgba(15, 23, 42, 0.18);
+  --ff-orange: #ff6422;
+  --ff-orange-2: #ff7a3d;
+  --ff-navy: #07111f;
+  --ff-navy-2: #101b2d;
+  --ff-mint: #eafff8;
+  --ff-blue-soft: #eaf7ff;
+  --ff-shell: min(100% - clamp(20px, 5vw, 72px), 1180px);
+  --ff-radius-sm: 14px;
+  --ff-radius: 22px;
+  --ff-radius-lg: 32px;
+  --ff-radius-xl: 44px;
+  --ff-pill: 999px;
+  --ff-shadow-sm: 0 10px 24px rgba(15, 23, 42, .075);
+  --ff-shadow: 0 24px 70px rgba(15, 23, 42, .12);
+  --ff-shadow-dark: 0 34px 90px rgba(3, 7, 18, .28);
+  --ff-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ff-ink);
+  background:
+    radial-gradient(circle at 0 4%, rgba(191, 255, 236, .82), transparent 26rem),
+    radial-gradient(circle at 100% 10%, rgba(255, 219, 203, .92), transparent 30rem),
+    linear-gradient(180deg, #f8fcff 0%, #fff9f1 42%, #f7fbff 100%);
+  font-family: var(--ff-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.ffPage {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  padding-bottom: 84px;
+}
+
+.ffShell {
+  width: var(--ff-shell);
+  margin-inline: auto;
+}
+
+.ffTopbar {
+  position: sticky;
+  top: max(10px, env(safe-area-inset-top));
+  z-index: 60;
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) auto minmax(210px, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: var(--ff-shell);
+  min-height: 62px;
+  margin: 12px auto 34px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: var(--ff-pill);
+  background: rgba(255, 255, 255, .86);
+  padding: 8px 10px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, .1);
+  backdrop-filter: blur(22px) saturate(1.2);
+}
+
+.ffBrand {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.ffBrand > span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--ff-navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 950;
+  box-shadow: 0 10px 22px rgba(7, 17, 31, .2);
+}
+
+.ffBrand strong {
+  display: grid;
+  min-width: 0;
+  color: var(--ff-ink);
+  font-size: 13px;
+  font-weight: 950;
+  letter-spacing: -.035em;
+}
+
+.ffBrand small {
+  overflow: hidden;
+  color: var(--ff-muted);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ffNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--ff-pill);
+  background: rgba(241, 246, 252, .86);
+  padding: 4px;
+}
+
+.ffNav a {
+  border-radius: var(--ff-pill);
+  color: #526075;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ffNav a:hover {
+  background: #fff;
+  color: var(--ff-ink);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, .06);
+}
+
+.ffTopbar__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ffBtn {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--ff-pill);
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: -.015em;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.ffBtn:hover {
+  transform: translateY(-1px);
+}
+
+.ffBtn--primary {
+  background: linear-gradient(135deg, var(--ff-orange), var(--ff-orange-2));
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(255, 100, 34, .24);
+}
+
+.ffBtn--light {
+  background: #fff;
+  color: var(--ff-ink);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, .08);
+}
+
+.ffBtn--dark {
+  background: var(--ff-navy);
+  color: #fff;
+}
+
+.ffBtn--wide {
+  width: 100%;
+}
+
+.ffHero {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(440px, 1.18fr);
+  gap: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 100, 34, .18), transparent 24rem),
+    radial-gradient(circle at 92% 18%, rgba(116, 214, 255, .13), transparent 24rem),
+    linear-gradient(135deg, #07111f, #101b2d 55%, #121e31);
+  padding: 18px;
+  box-shadow: var(--ff-shadow-dark);
+}
+
+.ffHero__story {
+  display: flex;
+  min-height: 560px;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 28px;
+  background: rgba(255,255,255,.045);
+  padding: clamp(24px, 3vw, 42px);
+}
+
+.ffVerify {
+  width: fit-content;
+  border: 1px solid rgba(186, 255, 231, .18);
+  border-radius: var(--ff-pill);
+  background: rgba(234, 255, 248, .08);
+  color: #dffcf3;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ffKicker {
+  margin: 0 0 8px;
+  color: var(--ff-orange);
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .18em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.ffHero h1,
+.ffSectionHead h2,
+.ffStory h2,
+.ffShare h2,
+.ffFAQ h2 {
+  margin: 0;
+  color: var(--ff-ink);
+  font-size: clamp(2rem, 4vw, 4.35rem);
+  font-weight: 950;
+  letter-spacing: -.075em;
+  line-height: .9;
+}
+
+.ffHero h1 {
+  max-width: 9ch;
+  color: #fff;
+  font-size: clamp(3.45rem, 6vw, 5.55rem);
+}
+
+.ffHero h1 span {
+  display: block;
+  color: var(--ff-orange-2);
+}
+
+.ffHero p {
+  max-width: 42rem;
+  margin: 16px 0 0;
+  color: #c9d8ee;
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 1.55;
+}
+
+.ffHero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.ffMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.ffMetrics article {
+  min-width: 0;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 18px;
+  background: rgba(255,255,255,.08);
+  padding: 14px;
+}
+
+.ffMetrics strong {
+  display: block;
+  color: #fff;
+  font-size: clamp(1.15rem, 1.5vw, 1.55rem);
+  font-weight: 950;
+  line-height: 1;
+}
+
+.ffMetrics span {
+  display: block;
+  margin-top: 5px;
+  color: #aac0df;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.ffProgress {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.ffProgress div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #eaf3ff;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.ffProgress i {
+  position: relative;
+  display: block;
+  height: 9px;
+  overflow: hidden;
+  border-radius: var(--ff-pill);
+  background: rgba(255,255,255,.16);
+}
+
+.ffProgress i::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--ff-progress, 0%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffc46b, var(--ff-orange), var(--ff-orange-2));
+}
+
+.ffProgress--light {
+  margin-top: 14px;
+}
+
+.ffProgress--light i {
+  background: #e7edf5;
+}
+
+.ffCinema {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  min-height: 560px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 28px;
+  background: rgba(255,255,255,.055);
+  padding: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.ffCinema__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #eaf3ff;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ffCinema__top span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ff-orange-2);
+}
+
+.ffCinema__top i {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--ff-orange);
+}
+
+.ffCinema__stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 310px;
+  margin: 0;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 24px;
+  background: #132137;
+}
+
+.ffCinema__stage img,
+.ffCinema__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ffCinema__stage figcaption {
+  position: absolute;
+  inset-inline: 14px;
+  bottom: 14px;
+  display: grid;
+  gap: 3px;
+  border-radius: 16px;
+  background: rgba(7, 17, 31, .76);
+  color: #fff;
+  padding: 10px 12px;
+  backdrop-filter: blur(14px);
+}
+
+.ffCinema__stage strong {
+  font-size: 18px;
+  font-weight: 950;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+
+.ffCinema__stage span {
+  color: #cbd8ea;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.ffCinema__pulse {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ffCinema__pulse article {
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px;
+  background: rgba(255,255,255,.07);
+  padding: 12px;
+}
+
+.ffCinema__pulse span {
+  display: block;
+  color: #aac0df;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.ffCinema__pulse strong {
+  display: block;
+  margin-top: 4px;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.ffCinema__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ffCinema__thumbs button {
+  position: relative;
+  overflow: hidden;
+  min-height: 78px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  background: #1a2a43;
+  padding: 0;
+}
+
+.ffCinema__thumbs button.is-active {
+  border-color: rgba(255, 122, 61, .65);
+  box-shadow: 0 0 0 3px rgba(255, 100, 34, .16);
+}
+
+.ffCinema__thumbs span {
+  position: absolute;
+  inset-inline: 6px;
+  bottom: 6px;
+  overflow: hidden;
+  border-radius: var(--ff-pill);
+  background: rgba(7,17,31,.78);
+  color: #fff;
+  padding: 4px 7px;
+  font-size: 10px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ffTrustStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ffTrustStrip span {
+  border: 1px solid var(--ff-line);
+  border-radius: 15px;
+  background: rgba(255,255,255,.86);
+  color: #47556a;
+  padding: 13px 16px;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: var(--ff-shadow-sm);
+}
+
+.ffGiving,
+.ffDashboard,
+.ffStory,
+.ffSponsors,
+.ffShare,
+.ffFAQ {
+  margin-top: clamp(56px, 7vw, 92px);
+}
+
+.ffSectionHead {
+  max-width: 710px;
+}
+
+.ffSectionHead--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ffSectionHead p:not(.ffKicker),
+.ffShare p,
+.ffStory p,
+.ffSponsors p,
+.ffFAQ p {
+  margin: 12px 0 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ffGiving__grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.ffProgressCard,
+.ffImpactCard,
+.ffPulseGrid article,
+.ffStory__copy,
+.ffSponsors,
+.ffSponsorGrid article,
+.ffShare,
+.ffFAQ details,
+.ffDrawer__panel,
+.ffModal__card {
+  border: 1px solid var(--ff-line);
+  background: rgba(255,255,255,.88);
+  box-shadow: var(--ff-shadow-sm);
+}
+
+.ffProgressCard {
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.ffProgressCard strong {
+  display: block;
+  font-size: 30px;
+  font-weight: 950;
+  letter-spacing: -.06em;
+}
+
+.ffProgressCard dl {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+
+.ffProgressCard div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ffProgressCard dt,
+.ffProgressCard dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.ffProgressCard dt {
+  color: var(--ff-muted);
+}
+
+.ffImpactGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffImpactCard {
+  position: relative;
+  min-height: 130px;
+  border-radius: 17px;
+  padding: 18px;
+}
+
+.ffImpactCard p {
+  margin: 0;
+  color: var(--ff-orange);
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.ffImpactCard strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 950;
+}
+
+.ffImpactCard span:not(.ffBadge) {
+  display: block;
+  margin-top: 7px;
+  color: var(--ff-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ffBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border-radius: var(--ff-pill);
+  background: var(--ff-navy);
+  color: #fff;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.ffCardHit {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: transparent;
+}
+
+.ffDashboard {
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(191,255,236,.6), transparent 22rem),
+    linear-gradient(180deg, rgba(234,255,248,.82), rgba(255,255,255,.66));
+  padding: clamp(34px, 5vw, 58px);
+}
+
+.ffPulseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.ffPulseGrid article {
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.ffPulseGrid h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 950;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+
+.ffPulseGrid strong {
+  display: block;
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+.ffStory {
+  display: grid;
+  grid-template-columns: .72fr 1.28fr;
+  gap: 16px;
+  overflow: hidden;
+  border-radius: 34px;
+  background: var(--ff-navy);
+  padding: 18px;
+  box-shadow: var(--ff-shadow-dark);
+}
+
+.ffStory__copy {
+  border-color: rgba(255,255,255,.08);
+  border-radius: 24px;
+  background: rgba(255,255,255,.045);
+  padding: clamp(24px, 3vw, 38px);
+}
+
+.ffStory h2 {
+  max-width: 8ch;
+  color: #fff;
+}
+
+.ffStory p {
+  color: #c9d8ee;
+}
+
+.ffStoryStack {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.ffStoryStack span {
+  display: grid;
+  gap: 4px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.075);
+  color: #c9d8ee;
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ffStoryStack strong {
+  color: #fff;
+  font-size: 13px;
+}
+
+.ffSponsors {
+  border-radius: 34px;
+  padding: clamp(26px, 4vw, 42px);
+}
+
+.ffSponsorGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.ffSponsorGrid article {
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.ffSponsorGrid article.is-featured {
+  border-color: rgba(255, 100, 34, .52);
+  background: linear-gradient(135deg, var(--ff-orange), #ff4f1c);
+  color: #fff;
+  transform: translateY(-6px);
+}
+
+.ffSponsorGrid h3,
+.ffSponsorGrid strong {
+  display: block;
+  margin: 0;
+}
+
+.ffSponsorGrid h3 {
+  font-size: 16px;
+  font-weight: 950;
+}
+
+.ffSponsorGrid article > strong {
+  margin-top: 16px;
+  font-size: 34px;
+  font-weight: 950;
+  letter-spacing: -.06em;
+}
+
+.ffSponsorGrid ul {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ffSponsorGrid li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.ffSponsorGrid li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: currentColor;
+}
+
+.ffShare {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  align-items: center;
+  gap: 34px;
+  border: 1px solid var(--ff-line);
+  border-radius: 34px;
+  background: rgba(255,255,255,.86);
+  padding: clamp(26px, 4vw, 42px);
+  box-shadow: var(--ff-shadow-sm);
+}
+
+.ffShare h2 {
+  max-width: 12ch;
+}
+
+.ffQR {
+  display: grid;
+  justify-items: center;
+  border: 1px solid var(--ff-line);
+  border-radius: 24px;
+  background: #fff;
+  padding: 22px;
+  box-shadow: var(--ff-shadow-sm);
+  text-align: center;
+}
+
+.ffQR__code {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  width: 138px;
+  height: 138px;
+  border-radius: 18px;
+  background: #f8fafc;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px var(--ff-line);
+}
+
+.ffQR__code i {
+  border-radius: 3px;
+  background: #0b1627;
+}
+
+.ffQR__code i:nth-child(3n) {
+  opacity: .12;
+}
+
+.ffQR strong {
+  margin-top: 16px;
+  color: var(--ff-orange);
+  font-size: 12px;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.ffQR span {
+  margin-top: 4px;
+  color: var(--ff-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ffFAQ {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.ffFAQ h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.ffFAQGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffFAQ details {
+  border-radius: 15px;
+  padding: 0;
+}
+
+.ffFAQ summary {
+  list-style: none;
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.ffFAQ summary::-webkit-details-marker {
+  display: none;
+}
+
+.ffFAQ summary::after {
+  content: "+";
+  float: right;
+  color: var(--ff-orange);
+}
+
+.ffFAQ details[open] summary::after {
+  content: "–";
+}
+
+.ffFAQ details p {
+  margin: 0;
+  border-top: 1px solid var(--ff-line);
+  padding: 0 16px 16px;
+  color: var(--ff-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ffFooter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 22px;
+  margin-top: 56px;
+  border-top: 1px solid var(--ff-line);
+  padding-block: 28px 42px;
+  color: var(--ff-muted);
+  font-size: 12px;
+}
+
+.ffFooter strong {
+  display: block;
+  color: var(--ff-ink);
+}
+
+.ffFooter p {
+  max-width: 420px;
+  margin: 0;
+  text-align: right;
+}
+
+.ffDrawer,
+.ffModal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.ffDrawer[data-state="open"],
+.ffModal[data-state="open"] {
+  pointer-events: auto;
+}
+
+.ffDrawer__shade,
+.ffModal__shade {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(7,17,31,.34);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+
+.ffDrawer[data-state="open"] .ffDrawer__shade,
+.ffModal[data-state="open"] .ffModal__shade {
+  opacity: 1;
+}
+
+.ffDrawer__panel {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  width: min(460px, calc(100vw - 28px));
+  overflow: auto;
+  border-radius: 28px;
+  padding: 18px;
+  transform: translateX(calc(100% + 30px));
+  transition: transform .24s ease;
+}
+
+.ffDrawer[data-state="open"] .ffDrawer__panel {
+  transform: translateX(0);
+}
+
+.ffDrawer__head,
+.ffModal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.ffDrawer__head span,
+.ffModal__head span {
+  color: var(--ff-muted);
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.ffDrawer__head button,
+.ffModal__head button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ff-soft);
+  color: var(--ff-ink);
+  font-size: 22px;
+}
+
+.ffGivingForm {
+  display: grid;
+  gap: 16px;
+}
+
+.ffGivingForm h2,
+.ffModal__card h2 {
+  margin: 0;
+  color: var(--ff-ink);
+  font-size: 32px;
+  font-weight: 950;
+  letter-spacing: -.06em;
+  line-height: .95;
+}
+
+.ffGivingForm p,
+.ffModal__card p {
+  color: var(--ff-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ffAmountGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ffAmountGrid button {
+  min-height: 74px;
+  border: 1px solid var(--ff-line);
+  border-radius: 16px;
+  background: #fff;
+  padding: 12px;
+  text-align: left;
+}
+
+.ffAmountGrid button.is-active {
+  border-color: rgba(255,100,34,.5);
+  box-shadow: 0 0 0 4px rgba(255,100,34,.12);
+}
+
+.ffAmountGrid strong {
+  display: block;
+  color: var(--ff-orange);
+  font-size: 18px;
+}
+
+.ffAmountGrid span {
+  color: var(--ff-muted);
+  font-size: 12px;
+}
+
+.ffField {
+  display: grid;
+  gap: 7px;
+  color: var(--ff-ink);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ffField input,
+.ffField select,
+.ffField textarea {
+  width: 100%;
+  border: 1px solid var(--ff-line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ff-ink);
+  padding: 13px 14px;
+  outline: none;
+}
+
+.ffField textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.ffGivingSummary,
+.ffSponsorPreview {
+  border: 1px solid var(--ff-line);
+  border-radius: 18px;
+  background: #f8fbff;
+  padding: 16px;
+}
+
+.ffGivingSummary span,
+.ffSponsorPreview span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.ffGivingSummary strong,
+.ffSponsorPreview strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--ff-ink);
+  font-size: 28px;
+  font-weight: 950;
+  letter-spacing: -.06em;
+}
+
+.ffGivingSummary small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ff-orange);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.ffModal__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(520px, calc(100vw - 28px));
+  max-height: calc(100svh - 28px);
+  overflow: auto;
+  border-radius: 28px;
+  padding: 20px;
+  opacity: 0;
+  transform: translate(-50%, -48%) scale(.98);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.ffModal[data-state="open"] .ffModal__card {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ffSponsorForm {
+  display: grid;
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.ffToast {
+  position: fixed;
+  right: 18px;
+  bottom: 92px;
+  z-index: 140;
+  max-width: 340px;
+  border: 1px solid var(--ff-line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ff-ink);
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 850;
+  box-shadow: var(--ff-shadow);
+}
+
+.ffMobileDock {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 70;
+  display: none;
+  width: min(430px, calc(100vw - 24px));
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid var(--ff-line);
+  border-radius: var(--ff-pill);
+  background: rgba(255,255,255,.92);
+  padding: 8px;
+  box-shadow: var(--ff-shadow);
+  transform: translateX(-50%);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+
+.ffMobileDock div {
+  display: grid;
+  padding-left: 10px;
+}
+
+.ffMobileDock strong {
+  font-size: 14px;
+  font-weight: 950;
+}
+
+.ffMobileDock span {
+  color: var(--ff-muted);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+@media (max-width: 1080px) {
+  .ffTopbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ffNav {
+    display: none;
+  }
+
+  .ffHero,
+  .ffStory,
+  .ffGiving__grid,
+  .ffShare,
+  .ffFAQ {
+    grid-template-columns: 1fr;
+  }
+
+  .ffHero__story,
+  .ffCinema {
+    min-height: auto;
+  }
+
+  .ffCinema__stage {
+    min-height: 360px;
+  }
+
+  .ffProgressCard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .ffProgressCard dl {
+    margin: 0;
+  }
+
+  .ffFooter {
+    grid-template-columns: 1fr;
+  }
+
+  .ffFooter p {
+    text-align: left;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --ff-shell: min(100% - 20px, 1180px);
+  }
+
+  .ffPage {
+    padding-bottom: 96px;
+  }
+
+  .ffTopbar {
+    min-height: 58px;
+    margin-bottom: 16px;
+    padding: 7px;
+  }
+
+  .ffTopbar__actions .ffBtn--light {
+    display: none;
+  }
+
+  .ffBrand strong {
+    max-width: 152px;
+  }
+
+  .ffHero {
+    border-radius: 28px;
+    padding: 10px;
+  }
+
+  .ffHero__story {
+    border-radius: 22px;
+    padding: 22px;
+  }
+
+  .ffHero h1 {
+    font-size: clamp(3rem, 15vw, 4.3rem);
+  }
+
+  .ffMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffCinema {
+    border-radius: 22px;
+  }
+
+  .ffCinema__stage {
+    min-height: 240px;
+  }
+
+  .ffCinema__pulse,
+  .ffImpactGrid,
+  .ffPulseGrid,
+  .ffSponsorGrid,
+  .ffFAQGrid,
+  .ffTrustStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .ffCinema__thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ffCinema__thumbs button {
+    min-height: 58px;
+  }
+
+  .ffTrustStrip {
+    gap: 8px;
+  }
+
+  .ffGiving,
+  .ffDashboard,
+  .ffStory,
+  .ffSponsors,
+  .ffShare,
+  .ffFAQ {
+    margin-top: 42px;
+  }
+
+  .ffSectionHead h2,
+  .ffStory h2,
+  .ffShare h2,
+  .ffFAQ h2 {
+    font-size: clamp(2.15rem, 10vw, 3rem);
+  }
+
+  .ffDashboard,
+  .ffStory,
+  .ffSponsors,
+  .ffShare {
+    border-radius: 26px;
+    padding: 18px;
+  }
+
+  .ffProgressCard {
+    grid-template-columns: 1fr;
+  }
+
+  .ffQR {
+    width: 100%;
+  }
+
+  .ffDrawer__panel {
+    inset: auto 10px 10px;
+    width: calc(100vw - 20px);
+    max-height: calc(100svh - 28px);
+    border-radius: 26px;
+    transform: translateY(calc(100% + 30px));
+  }
+
+  .ffDrawer[data-state="open"] .ffDrawer__panel {
+    transform: translateY(0);
+  }
+
+  .ffMobileDock {
+    display: flex;
+  }
+}
+
+@media (max-width: 430px) {
+  .ffTopbar__actions {
+    display: none;
+  }
+
+  .ffTopbar {
+    grid-template-columns: 1fr;
+  }
+
+  .ffHero__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ffBtn {
+    padding-inline: 13px;
+  }
+
+  .ffCinema__thumbs span {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.1A
+   Visual QA + Mobile Tightening
+   Purpose:
+   - Refines V1.1 without changing product architecture.
+   - Improves desktop density, mobile rhythm, hero crop, giving drawer,
+     sponsor modal, share station, QR, footer, and tap-target polish.
+   - No Stripe. No database. No payment logic.
+============================================================================ */
+
+/* 1) Global density and page rhythm */
+:root {
+  --ff-shell: min(100% - clamp(20px, 5vw, 76px), 1128px);
+  --ff-shadow-sm: 0 10px 24px rgba(15, 23, 42, .065);
+  --ff-shadow: 0 22px 58px rgba(15, 23, 42, .105);
+  --ff-shadow-dark: 0 30px 78px rgba(3, 7, 18, .28);
+}
+
+.ffPage {
+  padding-bottom: 72px;
+}
+
+.ffGiving,
+.ffDashboard,
+.ffStory,
+.ffSponsors,
+.ffShare,
+.ffFAQ {
+  margin-top: clamp(48px, 6.2vw, 78px);
+}
+
+.ffSectionHead p:not(.ffKicker),
+.ffShare p,
+.ffStory p,
+.ffSponsors p,
+.ffFAQ p {
+  max-width: 64ch;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* 2) Header: more enterprise, less pill-heavy */
+.ffTopbar {
+  min-height: 58px;
+  margin-top: 10px;
+  margin-bottom: 26px;
+  padding: 7px 9px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .085);
+}
+
+.ffBrand > span {
+  width: 34px;
+  height: 34px;
+  border-radius: 13px;
+}
+
+.ffBrand strong {
+  font-size: 12.5px;
+}
+
+.ffBrand small {
+  font-size: 10.5px;
+}
+
+.ffNav a {
+  padding: 8px 11px;
+  font-size: 11.5px;
+}
+
+.ffBtn {
+  min-height: 36px;
+  padding-inline: 15px;
+}
+
+/* 3) Hero: compact command-center refinement */
+.ffHero {
+  grid-template-columns: minmax(0, .76fr) minmax(460px, 1.24fr);
+  gap: 14px;
+  border-radius: 34px;
+  padding: 14px;
+}
+
+.ffHero__story,
+.ffCinema {
+  min-height: 520px;
+}
+
+.ffHero__story {
+  border-radius: 25px;
+  padding: clamp(24px, 2.7vw, 36px);
+}
+
+.ffVerify {
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+.ffHero h1 {
+  max-width: 8.8ch;
+  font-size: clamp(3.18rem, 5.55vw, 5.05rem);
+  line-height: .895;
+  letter-spacing: -.078em;
+}
+
+.ffHero p {
+  max-width: 35rem;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ffHero__actions {
+  margin-top: 18px;
+}
+
+.ffMetrics {
+  gap: 7px;
+  margin-top: 24px;
+}
+
+.ffMetrics article {
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.ffMetrics strong {
+  font-size: clamp(1.05rem, 1.28vw, 1.36rem);
+}
+
+.ffMetrics span {
+  font-size: 10.5px;
+}
+
+.ffProgress {
+  margin-top: 15px;
+}
+
+.ffProgress i {
+  height: 8px;
+}
+
+/* 4) Real media system: better photo crop and caption polish */
+.ffCinema {
+  gap: 10px;
+  border-radius: 25px;
+  padding: 10px;
+}
+
+.ffCinema__stage {
+  min-height: 298px;
+  border-radius: 22px;
+}
+
+.ffCinema__stage img,
+.ffCinema__thumbs img {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.ffStory .ffCinema__stage img {
+  object-position: center 44%;
+}
+
+.ffCinema__stage figcaption {
+  inset-inline: 12px;
+  bottom: 12px;
+  border-radius: 15px;
+  padding: 9px 11px;
+}
+
+.ffCinema__stage strong {
+  font-size: 16px;
+}
+
+.ffCinema__stage span {
+  font-size: 11.5px;
+}
+
+.ffCinema__pulse {
+  gap: 7px;
+}
+
+.ffCinema__pulse article {
+  border-radius: 15px;
+  padding: 10px 11px;
+}
+
+.ffCinema__thumbs {
+  gap: 7px;
+}
+
+.ffCinema__thumbs button {
+  min-height: 70px;
+  border-radius: 14px;
+}
+
+/* 5) Trust strip: dashboard chip style */
+.ffTrustStrip {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ffTrustStrip span {
+  border-radius: 13px;
+  padding: 11px 14px;
+  font-size: 10.5px;
+}
+
+/* 6) Giving system: tighter checkout-like cards */
+.ffGiving__grid {
+  grid-template-columns: 250px 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ffProgressCard {
+  border-radius: 17px;
+  padding: 18px;
+}
+
+.ffProgressCard strong {
+  font-size: 28px;
+}
+
+.ffImpactGrid {
+  gap: 9px;
+}
+
+.ffImpactCard {
+  min-height: 122px;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.ffImpactCard strong {
+  margin-top: 7px;
+}
+
+.ffImpactCard span:not(.ffBadge) {
+  font-size: 11.7px;
+  line-height: 1.42;
+}
+
+/* 7) Dashboard: lighter, more SaaS */
+.ffDashboard {
+  border-radius: 30px;
+  padding: clamp(30px, 4.4vw, 50px);
+}
+
+.ffDashboard .ffSectionHead h2 {
+  font-size: clamp(2.35rem, 4.1vw, 3.7rem);
+}
+
+.ffPulseGrid {
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.ffPulseGrid article {
+  border-radius: 17px;
+  padding: 18px;
+}
+
+.ffPulseGrid h3 {
+  font-size: 16px;
+}
+
+/* 8) Story: reduce heavy block feeling */
+.ffStory {
+  grid-template-columns: .7fr 1.3fr;
+  gap: 14px;
+  border-radius: 31px;
+  padding: 14px;
+}
+
+.ffStory__copy {
+  border-radius: 22px;
+  padding: clamp(24px, 2.7vw, 34px);
+}
+
+.ffStory h2 {
+  font-size: clamp(2.32rem, 4.25vw, 3.82rem);
+}
+
+.ffStoryStack {
+  gap: 7px;
+  margin-top: 22px;
+}
+
+.ffStoryStack span {
+  border-radius: 13px;
+  padding: 12px 13px;
+}
+
+/* 9) Sponsor marketplace: more pricing-table discipline */
+.ffSponsors {
+  border-radius: 30px;
+  padding: clamp(24px, 3.5vw, 38px);
+}
+
+.ffSponsorGrid {
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ffSponsorGrid article {
+  border-radius: 17px;
+  padding: 20px;
+}
+
+.ffSponsorGrid article.is-featured {
+  transform: translateY(-4px);
+}
+
+.ffSponsorGrid article > strong {
+  margin-top: 14px;
+  font-size: 31px;
+}
+
+.ffSponsorGrid ul {
+  margin: 18px 0;
+}
+
+/* 10) Share + QR: tighter conversion station */
+.ffShare {
+  grid-template-columns: 1fr 245px;
+  gap: 28px;
+  border-radius: 30px;
+  padding: clamp(24px, 3.5vw, 38px);
+}
+
+.ffShare h2 {
+  max-width: 11.2ch;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+}
+
+.ffQR {
+  border-radius: 22px;
+  padding: 20px;
+}
+
+.ffQR__code {
+  width: 124px;
+  height: 124px;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+/* 11) FAQ/footer: compact closeout */
+.ffFAQ {
+  grid-template-columns: 225px 1fr;
+  gap: 20px;
+  margin-top: clamp(42px, 5vw, 64px);
+}
+
+.ffFAQ h2 {
+  font-size: clamp(1.92rem, 2.65vw, 2.65rem);
+}
+
+.ffFAQGrid {
+  gap: 9px;
+}
+
+.ffFAQ summary {
+  padding: 14px 15px;
+  font-size: 12.5px;
+}
+
+.ffFAQ details p {
+  padding: 0 15px 15px;
+}
+
+.ffFooter {
+  margin-top: 42px;
+  padding-block: 24px 34px;
+}
+
+/* 12) Drawer and modal polish */
+.ffDrawer__panel,
+.ffModal__card {
+  box-shadow: 0 30px 80px rgba(7, 17, 31, .2);
+}
+
+.ffDrawer__panel {
+  width: min(430px, calc(100vw - 28px));
+  border-radius: 26px;
+  padding: 16px;
+}
+
+.ffGivingForm {
+  gap: 14px;
+}
+
+.ffGivingForm h2,
+.ffModal__card h2 {
+  font-size: clamp(1.82rem, 5vw, 2.05rem);
+}
+
+.ffAmountGrid {
+  gap: 7px;
+}
+
+.ffAmountGrid button {
+  min-height: 68px;
+  border-radius: 15px;
+}
+
+.ffField input,
+.ffField select,
+.ffField textarea {
+  min-height: 44px;
+  border-radius: 13px;
+  padding: 12px 13px;
+}
+
+.ffGivingSummary,
+.ffSponsorPreview {
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.ffModal__card {
+  border-radius: 26px;
+}
+
+/* 13) Better keyboard states */
+.ffBtn:focus-visible,
+.ffNav a:focus-visible,
+.ffBrand:focus-visible,
+.ffImpactCard:focus-within,
+.ffAmountGrid button:focus-visible,
+.ffSponsorGrid button:focus-visible,
+.ffFAQ summary:focus-visible,
+.ffDrawer__head button:focus-visible,
+.ffModal__head button:focus-visible {
+  outline: 3px solid rgba(255, 100, 34, .34);
+  outline-offset: 3px;
+}
+
+/* 14) Mobile tightening */
+@media (max-width: 1080px) {
+  .ffHero {
+    grid-template-columns: 1fr;
+  }
+
+  .ffHero__story,
+  .ffCinema {
+    min-height: auto;
+  }
+
+  .ffCinema__stage {
+    min-height: clamp(280px, 45vw, 400px);
+  }
+
+  .ffGiving__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ffProgressCard {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ffStory {
+    grid-template-columns: 1fr;
+  }
+
+  .ffShare,
+  .ffFAQ {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --ff-shell: min(100% - 18px, 1128px);
+  }
+
+  .ffPage {
+    padding-bottom: 92px;
+  }
+
+  .ffTopbar {
+    top: max(8px, env(safe-area-inset-top));
+    min-height: 56px;
+    margin-top: 8px;
+    margin-bottom: 14px;
+    border-radius: 24px;
+  }
+
+  .ffBrand strong {
+    max-width: 160px;
+  }
+
+  .ffHero {
+    border-radius: 26px;
+    padding: 9px;
+  }
+
+  .ffHero__story {
+    border-radius: 21px;
+    padding: 20px;
+  }
+
+  .ffHero h1 {
+    font-size: clamp(2.78rem, 13.8vw, 4rem);
+    letter-spacing: -.076em;
+  }
+
+  .ffHero p {
+    font-size: 13px;
+    line-height: 1.46;
+  }
+
+  .ffHero__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ffMetrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .ffMetrics article {
+    border-radius: 14px;
+    padding: 10px 8px;
+  }
+
+  .ffMetrics strong {
+    font-size: clamp(.92rem, 4.5vw, 1.12rem);
+  }
+
+  .ffMetrics span {
+    font-size: 9.5px;
+  }
+
+  .ffCinema {
+    border-radius: 21px;
+    padding: 8px;
+  }
+
+  .ffCinema__top {
+    font-size: 10.5px;
+  }
+
+  .ffCinema__stage {
+    min-height: 230px;
+    border-radius: 18px;
+  }
+
+  .ffCinema__stage figcaption {
+    inset-inline: 9px;
+    bottom: 9px;
+    border-radius: 13px;
+    padding: 8px 9px;
+  }
+
+  .ffCinema__stage strong {
+    font-size: 13px;
+  }
+
+  .ffCinema__stage span {
+    font-size: 10.5px;
+  }
+
+  .ffCinema__pulse {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ffCinema__pulse article {
+    padding: 9px;
+  }
+
+  .ffCinema__pulse span {
+    font-size: 9.5px;
+  }
+
+  .ffCinema__pulse strong {
+    font-size: 11px;
+  }
+
+  .ffCinema__thumbs button {
+    min-height: 54px;
+  }
+
+  .ffTrustStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffTrustStrip span {
+    padding: 10px 11px;
+    font-size: 10px;
+  }
+
+  .ffGiving,
+  .ffDashboard,
+  .ffStory,
+  .ffSponsors,
+  .ffShare,
+  .ffFAQ {
+    margin-top: 36px;
+  }
+
+  .ffSectionHead h2,
+  .ffStory h2,
+  .ffShare h2,
+  .ffFAQ h2 {
+    font-size: clamp(1.95rem, 9vw, 2.72rem);
+  }
+
+  .ffImpactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ffImpactCard {
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .ffDashboard,
+  .ffStory,
+  .ffSponsors,
+  .ffShare {
+    border-radius: 24px;
+    padding: 16px;
+  }
+
+  .ffPulseGrid,
+  .ffSponsorGrid,
+  .ffFAQGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ffSponsorGrid article.is-featured {
+    transform: none;
+  }
+
+  .ffShare {
+    gap: 20px;
+  }
+
+  .ffQR {
+    width: min(100%, 280px);
+    justify-self: center;
+  }
+
+  .ffFooter {
+    gap: 12px;
+    margin-top: 34px;
+    padding-block: 22px 30px;
+  }
+
+  .ffDrawer__panel {
+    inset: auto 8px 8px;
+    width: calc(100vw - 16px);
+    max-height: calc(100svh - 24px);
+    border-radius: 24px;
+    padding: 15px;
+  }
+
+  .ffAmountGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffAmountGrid button {
+    min-height: 64px;
+  }
+
+  .ffMobileDock {
+    width: min(420px, calc(100vw - 18px));
+  }
+}
+
+@media (max-width: 430px) {
+  .ffTopbar {
+    grid-template-columns: 1fr;
+  }
+
+  .ffTopbar__actions {
+    display: none;
+  }
+
+  .ffBrand {
+    justify-content: center;
+  }
+
+  .ffBrand strong {
+    max-width: 220px;
+  }
+
+  .ffHero__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ffMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffCinema__pulse {
+    grid-template-columns: 1fr;
+  }
+
+  .ffCinema__thumbs {
+    gap: 6px;
+  }
+
+  .ffCinema__thumbs span {
+    inset-inline: 4px;
+    bottom: 4px;
+    padding: 3px 5px;
+    font-size: 8.5px;
+  }
+
+  .ffTrustStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .ffProgressCard {
+    grid-template-columns: 1fr;
+  }
+
+  .ffAmountGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ffFAQ summary {
+    padding: 13px 14px;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.1B
+   Screenshot-Calibrated Polish
+   Purpose:
+   - Locks the V1.1A direction and tightens the screenshots.
+   - Improves hero density, real-photo framing, sponsor card contrast,
+     drawer ergonomics, mobile rhythm, QR/share polish, and footer closeout.
+   - No Stripe. No database. No payment logic.
+============================================================================ */
+
+/* 1) Slightly tighter premium page rhythm */
+:root {
+  --ff-shell: min(100% - clamp(18px, 5vw, 70px), 1104px);
+}
+
+.ffTopbar {
+  margin-bottom: 22px;
+}
+
+.ffGiving,
+.ffDashboard,
+.ffStory,
+.ffSponsors,
+.ffShare,
+.ffFAQ {
+  margin-top: clamp(42px, 5.6vw, 70px);
+}
+
+/* 2) Hero: less billboard, more compact command center */
+.ffHero {
+  grid-template-columns: minmax(0, .74fr) minmax(450px, 1.26fr);
+  border-radius: 32px;
+  padding: 12px;
+}
+
+.ffHero__story,
+.ffCinema {
+  min-height: 492px;
+}
+
+.ffHero__story {
+  padding: clamp(22px, 2.45vw, 32px);
+}
+
+.ffHero h1 {
+  font-size: clamp(3rem, 5.25vw, 4.78rem);
+  line-height: .9;
+}
+
+.ffHero p {
+  font-size: 13.5px;
+}
+
+.ffMetrics {
+  margin-top: 21px;
+}
+
+.ffMetrics article {
+  padding: 11px 10px;
+}
+
+.ffMetrics strong {
+  font-size: clamp(1rem, 1.18vw, 1.28rem);
+}
+
+.ffMetrics span {
+  font-size: 10px;
+}
+
+/* 3) Media console: stronger photo presentation */
+.ffCinema {
+  min-height: 492px;
+}
+
+.ffCinema__stage {
+  min-height: 286px;
+  background: #0b1627;
+}
+
+.ffCinema__stage img {
+  object-position: center 40%;
+}
+
+.ffStory .ffCinema__stage {
+  min-height: 300px;
+}
+
+.ffStory .ffCinema__stage img {
+  object-position: center 41%;
+}
+
+.ffCinema__stage figcaption {
+  background: rgba(7, 17, 31, .8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.ffCinema__thumbs button {
+  min-height: 66px;
+}
+
+/* 4) Giving system: more checkout-like */
+.ffGiving__grid {
+  grid-template-columns: 238px 1fr;
+}
+
+.ffProgressCard,
+.ffImpactCard,
+.ffPulseGrid article,
+.ffSponsorGrid article,
+.ffFAQ details {
+  box-shadow: 0 8px 22px rgba(15, 23, 42, .06);
+}
+
+.ffImpactCard {
+  min-height: 116px;
+}
+
+.ffImpactCard:hover,
+.ffSponsorGrid article:hover,
+.ffFAQ details:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, .085);
+}
+
+.ffImpactCard,
+.ffSponsorGrid article,
+.ffFAQ details {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+/* 5) Dashboard: reduce visual mass */
+.ffDashboard {
+  padding-block: clamp(28px, 4vw, 44px);
+}
+
+.ffDashboard .ffSectionHead h2 {
+  font-size: clamp(2.15rem, 3.8vw, 3.45rem);
+}
+
+.ffPulseGrid {
+  margin-top: 26px;
+}
+
+/* 6) Program story: tighten and preserve real-photo authority */
+.ffStory {
+  border-radius: 29px;
+  padding: 12px;
+}
+
+.ffStory__copy {
+  padding: clamp(22px, 2.45vw, 31px);
+}
+
+.ffStory h2 {
+  font-size: clamp(2.14rem, 3.9vw, 3.55rem);
+}
+
+.ffStoryStack span {
+  background: rgba(255,255,255,.085);
+}
+
+/* 7) Sponsor marketplace: fix orange card readability */
+.ffSponsorGrid article.is-featured {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(255,255,255,.16), transparent 12rem),
+    linear-gradient(135deg, #ff6422, #ff4f1c);
+}
+
+.ffSponsorGrid article.is-featured .ffKicker,
+.ffSponsorGrid article.is-featured h3,
+.ffSponsorGrid article.is-featured strong,
+.ffSponsorGrid article.is-featured li {
+  color: #fff;
+}
+
+.ffSponsorGrid article.is-featured p:not(.ffKicker) {
+  color: rgba(255,255,255,.82);
+}
+
+.ffSponsorGrid article.is-featured .ffBtn {
+  background: #fff;
+  color: #07111f;
+  box-shadow: 0 10px 24px rgba(7, 17, 31, .14);
+}
+
+.ffSponsorGrid article > strong {
+  font-size: 29px;
+}
+
+.ffSponsorGrid li {
+  font-size: 11.6px;
+}
+
+/* 8) Share station: cleaner enterprise CTA */
+.ffShare {
+  grid-template-columns: 1fr 230px;
+  border-radius: 28px;
+}
+
+.ffShare h2 {
+  font-size: clamp(2.05rem, 3.65vw, 3.42rem);
+}
+
+.ffQR {
+  padding: 18px;
+}
+
+.ffQR__code {
+  width: 114px;
+  height: 114px;
+  gap: 4px;
+}
+
+/* 9) FAQ/footer closeout */
+.ffFAQ {
+  grid-template-columns: 210px 1fr;
+}
+
+.ffFAQ h2 {
+  font-size: clamp(1.82rem, 2.45vw, 2.45rem);
+}
+
+.ffFAQ summary {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ffFAQ summary::after {
+  float: none;
+}
+
+.ffFooter {
+  color: #718096;
+}
+
+.ffFooter p {
+  max-width: 390px;
+}
+
+/* 10) Drawer and modal: stronger production ergonomics */
+.ffDrawer__shade,
+.ffModal__shade {
+  background: rgba(7, 17, 31, .42);
+  backdrop-filter: blur(4px);
+}
+
+.ffDrawer__panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.ffDrawer__head,
+.ffModal__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: -2px -2px 14px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.88);
+  padding: 2px;
+  backdrop-filter: blur(18px);
+}
+
+.ffGivingForm {
+  padding-bottom: 4px;
+}
+
+.ffGivingForm .ffBtn--wide,
+.ffSponsorForm .ffBtn--wide {
+  min-height: 44px;
+}
+
+.ffAmountGrid button {
+  background:
+    linear-gradient(180deg, #fff, #fbfdff);
+}
+
+.ffAmountGrid button.is-active {
+  background:
+    linear-gradient(180deg, #fff7f1, #ffffff);
+}
+
+.ffGivingSummary {
+  background:
+    linear-gradient(180deg, #f8fbff, #fff);
+}
+
+/* 11) Mobile screenshot calibration */
+@media (max-width: 760px) {
+  :root {
+    --ff-shell: min(100% - 16px, 1104px);
+  }
+
+  .ffTopbar {
+    width: min(100% - 12px, 1104px);
+    margin-bottom: 10px;
+  }
+
+  .ffBrand > span {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ffBrand strong {
+    font-size: 11.5px;
+  }
+
+  .ffBrand small {
+    font-size: 10px;
+  }
+
+  .ffHero {
+    border-radius: 24px;
+    padding: 8px;
+  }
+
+  .ffHero__story {
+    padding: 18px;
+  }
+
+  .ffVerify {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .ffKicker {
+    font-size: 9.8px;
+    letter-spacing: .16em;
+  }
+
+  .ffHero h1 {
+    max-width: 8.5ch;
+    font-size: clamp(2.6rem, 12.8vw, 3.65rem);
+    line-height: .905;
+  }
+
+  .ffHero p {
+    margin-top: 12px;
+    font-size: 12.5px;
+  }
+
+  .ffHero__actions {
+    margin-top: 14px;
+  }
+
+  .ffMetrics {
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .ffMetrics article {
+    min-height: 58px;
+    padding: 9px 8px;
+  }
+
+  .ffProgress {
+    margin-top: 13px;
+  }
+
+  .ffCinema__stage {
+    min-height: 214px;
+  }
+
+  .ffCinema__stage img {
+    object-position: center 38%;
+  }
+
+  .ffCinema__pulse {
+    gap: 6px;
+  }
+
+  .ffCinema__thumbs {
+    gap: 6px;
+  }
+
+  .ffTrustStrip {
+    margin-top: 8px;
+  }
+
+  .ffGiving,
+  .ffDashboard,
+  .ffStory,
+  .ffSponsors,
+  .ffShare,
+  .ffFAQ {
+    margin-top: 32px;
+  }
+
+  .ffSectionHead p:not(.ffKicker),
+  .ffShare p,
+  .ffStory p,
+  .ffSponsors p,
+  .ffFAQ p {
+    font-size: 12px;
+  }
+
+  .ffSectionHead h2,
+  .ffStory h2,
+  .ffShare h2,
+  .ffFAQ h2 {
+    font-size: clamp(1.82rem, 8.4vw, 2.48rem);
+    line-height: .94;
+  }
+
+  .ffGiving__grid {
+    margin-top: 18px;
+  }
+
+  .ffProgressCard {
+    padding: 15px;
+  }
+
+  .ffImpactCard {
+    padding: 14px;
+  }
+
+  .ffDashboard,
+  .ffStory,
+  .ffSponsors,
+  .ffShare {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .ffDashboard .ffSectionHead h2 {
+    font-size: clamp(1.92rem, 8.7vw, 2.58rem);
+  }
+
+  .ffPulseGrid {
+    margin-top: 20px;
+  }
+
+  .ffStory__copy {
+    padding: 18px;
+  }
+
+  .ffSponsorGrid article {
+    padding: 18px;
+  }
+
+  .ffShare h2 {
+    max-width: 10.5ch;
+  }
+
+  .ffQR {
+    width: min(100%, 250px);
+  }
+
+  .ffQR__code {
+    width: 108px;
+    height: 108px;
+  }
+
+  .ffFAQ {
+    gap: 14px;
+  }
+
+  .ffFAQGrid {
+    gap: 7px;
+  }
+
+  .ffFAQ summary {
+    min-height: 40px;
+    padding: 12px 13px;
+    font-size: 12px;
+  }
+
+  .ffFooter {
+    font-size: 11px;
+  }
+
+  .ffDrawer__panel {
+    max-height: calc(100svh - 16px);
+  }
+
+  .ffGivingForm {
+    gap: 12px;
+  }
+
+  .ffGivingForm h2,
+  .ffModal__card h2 {
+    font-size: clamp(1.65rem, 8vw, 1.95rem);
+  }
+
+  .ffGivingForm p,
+  .ffModal__card p {
+    font-size: 12px;
+  }
+
+  .ffAmountGrid button {
+    min-height: 60px;
+  }
+
+  .ffAmountGrid strong {
+    font-size: 16px;
+  }
+
+  .ffAmountGrid span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 430px) {
+  .ffTopbar {
+    border-radius: 20px;
+  }
+
+  .ffBrand {
+    justify-content: space-between;
+  }
+
+  .ffTopbar__actions {
+    display: flex;
+  }
+
+  .ffTopbar__actions .ffBtn--light {
+    display: none;
+  }
+
+  .ffTopbar__actions .ffBtn--primary {
+    min-height: 32px;
+    padding-inline: 12px;
+    font-size: 10.5px;
+  }
+
+  .ffHero h1 {
+    font-size: clamp(2.35rem, 12.6vw, 3.38rem);
+  }
+
+  .ffHero__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ffMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffCinema__stage {
+    min-height: 196px;
+  }
+
+  .ffCinema__thumbs button {
+    min-height: 48px;
+  }
+
+  .ffDrawer__panel {
+    inset: auto 6px 6px;
+    width: calc(100vw - 12px);
+    border-radius: 22px;
+    padding: 13px;
+  }
+
+  .ffModal__card {
+    width: calc(100vw - 12px);
+    border-radius: 22px;
+    padding: 16px;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.1C
+   Mobile Cascade Lock
+   Purpose:
+   - Repairs V1.1B desktop grid overrides winning after earlier mobile rules.
+   - Locks hero, giving, story, share, FAQ, cards, drawer, and modal into true
+     single-column mobile behavior.
+   - No Stripe. No database. No payment logic.
+============================================================================ */
+
+@media (max-width: 1080px) {
+  .ffHero,
+  .ffStory,
+  .ffGiving__grid,
+  .ffShare,
+  .ffFAQ {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffHero__story,
+  .ffCinema {
+    min-height: auto !important;
+  }
+
+  .ffCinema__stage {
+    min-height: clamp(260px, 44vw, 390px) !important;
+  }
+
+  .ffProgressCard {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --ff-shell: min(100% - 16px, 1104px);
+  }
+
+  .ffTopbar {
+    grid-template-columns: 1fr auto !important;
+    width: min(100% - 12px, 1104px);
+  }
+
+  .ffHero,
+  .ffStory,
+  .ffSponsors,
+  .ffShare,
+  .ffDashboard {
+    width: min(100% - 16px, 1104px);
+  }
+
+  .ffHero {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffHero__story {
+    min-height: auto !important;
+  }
+
+  .ffHero h1 {
+    max-width: 8.7ch;
+  }
+
+  .ffCinema {
+    min-height: auto !important;
+  }
+
+  .ffCinema__stage {
+    min-height: 220px !important;
+  }
+
+  .ffCinema__pulse,
+  .ffImpactGrid,
+  .ffPulseGrid,
+  .ffSponsorGrid,
+  .ffFAQGrid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .ffTrustStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .ffGiving__grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffProgressCard {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffImpactCard {
+    min-height: auto !important;
+  }
+
+  .ffStory {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffShare {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .ffQR {
+    width: min(100%, 250px);
+    justify-self: center;
+  }
+
+  .ffFAQ {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffFAQGrid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffFooter {
+    grid-template-columns: 1fr !important;
+    text-align: left;
+  }
+
+  .ffFooter p {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .ffDrawer__panel {
+    inset: auto 8px 8px !important;
+    width: calc(100vw - 16px) !important;
+    max-height: min(86svh, 760px) !important;
+    border-radius: 24px !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ffModal__card {
+    width: calc(100vw - 16px) !important;
+    max-height: calc(100svh - 18px) !important;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 430px) {
+  .ffTopbar {
+    grid-template-columns: 1fr auto !important;
+    border-radius: 20px;
+  }
+
+  .ffBrand {
+    justify-content: flex-start !important;
+  }
+
+  .ffBrand strong {
+    max-width: 160px;
+  }
+
+  .ffTopbar__actions {
+    display: flex !important;
+  }
+
+  .ffTopbar__actions .ffBtn--light {
+    display: none !important;
+  }
+
+  .ffTopbar__actions .ffBtn--primary {
+    min-height: 32px;
+    padding-inline: 11px;
+    font-size: 10px;
+  }
+
+  .ffHero__actions {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffCinema__stage {
+    min-height: 196px !important;
+  }
+
+  .ffTrustStrip {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffAmountGrid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ffShare .ffHero__actions {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .ffQR {
+    width: 100%;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.1D
+   Mobile Legibility Lock
+   Purpose:
+   - Final mobile readability and drawer ergonomics pass.
+   - Tightens mobile hero media, form drawer, card typography, sponsor cards,
+     share station, FAQ, and footer.
+   - No Stripe. No database. No payment logic.
+============================================================================ */
+
+@media (max-width: 760px) {
+  body {
+    background:
+      radial-gradient(circle at 0 2%, rgba(191, 255, 236, .74), transparent 20rem),
+      radial-gradient(circle at 100% 8%, rgba(255, 219, 203, .78), transparent 22rem),
+      linear-gradient(180deg, #f8fcff 0%, #fffaf4 44%, #f7fbff 100%);
+  }
+
+  .ffPage {
+    padding-bottom: 104px;
+  }
+
+  .ffTopbar {
+    min-height: 52px;
+  }
+
+  .ffHero {
+    box-shadow: 0 22px 54px rgba(3, 7, 18, .24);
+  }
+
+  .ffHero__story {
+    padding: 17px;
+  }
+
+  .ffHero h1 {
+    font-size: clamp(2.28rem, 12vw, 3.22rem);
+    max-width: 8.9ch;
+  }
+
+  .ffHero p {
+    max-width: 34ch;
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .ffMetrics article {
+    min-height: 56px;
+  }
+
+  .ffMetrics strong {
+    font-size: 1rem;
+  }
+
+  .ffMetrics span {
+    font-size: 9.25px;
+    line-height: 1.15;
+  }
+
+  .ffProgress div {
+    font-size: 10.5px;
+  }
+
+  .ffCinema__stage {
+    min-height: 205px !important;
+  }
+
+  .ffCinema__stage img {
+    object-position: center 35%;
+  }
+
+  .ffCinema__stage figcaption {
+    padding: 7px 8px;
+  }
+
+  .ffCinema__stage strong {
+    font-size: 12px;
+  }
+
+  .ffCinema__stage span {
+    font-size: 10px;
+  }
+
+  .ffCinema__pulse article {
+    border-radius: 13px;
+  }
+
+  .ffCinema__thumbs button {
+    min-height: 46px;
+  }
+
+  .ffTrustStrip span {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    font-size: 9.75px;
+  }
+
+  .ffSectionHead {
+    max-width: 100%;
+  }
+
+  .ffSectionHead h2,
+  .ffStory h2,
+  .ffShare h2,
+  .ffFAQ h2 {
+    letter-spacing: -.068em;
+  }
+
+  .ffSectionHead p:not(.ffKicker),
+  .ffShare p,
+  .ffStory p,
+  .ffSponsors p,
+  .ffFAQ p {
+    max-width: 38ch;
+    font-size: 11.8px;
+    line-height: 1.48;
+  }
+
+  .ffProgressCard strong {
+    font-size: 24px;
+  }
+
+  .ffProgressCard dt,
+  .ffProgressCard dd {
+    font-size: 11px;
+  }
+
+  .ffImpactCard p,
+  .ffImpactCard strong,
+  .ffPulseGrid h3,
+  .ffSponsorGrid h3 {
+    line-height: 1.12;
+  }
+
+  .ffImpactCard span:not(.ffBadge),
+  .ffPulseGrid p,
+  .ffSponsorGrid p {
+    font-size: 11.25px;
+    line-height: 1.42;
+  }
+
+  .ffBadge {
+    top: 10px;
+    right: 10px;
+    font-size: 9.5px;
+  }
+
+  .ffDashboard .ffSectionHead {
+    text-align: left;
+  }
+
+  .ffDashboard .ffSectionHead h2 {
+    max-width: 9.8ch;
+  }
+
+  .ffPulseGrid article {
+    padding: 15px;
+  }
+
+  .ffStory__copy {
+    padding: 17px;
+  }
+
+  .ffStoryStack span {
+    font-size: 11px;
+  }
+
+  .ffSponsorGrid article {
+    padding: 17px;
+  }
+
+  .ffSponsorGrid article > strong {
+    font-size: 27px;
+  }
+
+  .ffSponsorGrid li {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .ffSponsorGrid article.is-featured {
+    background:
+      radial-gradient(circle at 88% 0%, rgba(255,255,255,.18), transparent 11rem),
+      linear-gradient(135deg, #ff6422, #f4511d);
+  }
+
+  .ffShare {
+    align-items: start;
+  }
+
+  .ffShare h2 {
+    max-width: 10.8ch;
+  }
+
+  .ffQR {
+    width: min(100%, 238px);
+    padding: 16px;
+  }
+
+  .ffQR__code {
+    width: 98px;
+    height: 98px;
+    padding: 12px;
+  }
+
+  .ffQR span {
+    max-width: 20ch;
+    font-size: 10.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .ffFAQ {
+    margin-top: 30px;
+  }
+
+  .ffFAQGrid {
+    width: 100%;
+  }
+
+  .ffFAQ summary {
+    font-size: 11.6px;
+  }
+
+  .ffFAQ details p {
+    font-size: 11px;
+  }
+
+  .ffFooter {
+    font-size: 10.5px;
+  }
+
+  .ffFooter span,
+  .ffFooter p {
+    line-height: 1.45;
+  }
+}
+
+/* Drawer: mobile bottom sheet must feel intentionally designed */
+@media (max-width: 760px) {
+  .ffDrawer__panel {
+    display: block;
+    padding: 13px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.98), rgba(249,252,255,.98));
+  }
+
+  .ffDrawer__head {
+    margin: -3px -3px 12px;
+    padding: 4px;
+    border: 1px solid rgba(15, 23, 42, .06);
+  }
+
+  .ffDrawer__head span {
+    font-size: 10px;
+    letter-spacing: .1em;
+  }
+
+  .ffGivingForm {
+    gap: 10px;
+  }
+
+  .ffGivingForm h2 {
+    max-width: 13ch;
+    font-size: clamp(1.45rem, 7.4vw, 1.82rem);
+    line-height: .96;
+  }
+
+  .ffGivingForm p {
+    margin: 6px 0 0;
+    font-size: 11.2px;
+    line-height: 1.4;
+  }
+
+  .ffAmountGrid {
+    gap: 6px;
+  }
+
+  .ffAmountGrid button {
+    min-height: 54px;
+    padding: 10px;
+  }
+
+  .ffAmountGrid strong {
+    font-size: 14.5px;
+  }
+
+  .ffAmountGrid span {
+    font-size: 10.5px;
+  }
+
+  .ffField {
+    gap: 5px;
+    font-size: 10.8px;
+  }
+
+  .ffField input,
+  .ffField select,
+  .ffField textarea {
+    min-height: 40px;
+    padding: 10px 11px;
+    font-size: 12px;
+  }
+
+  .ffGivingSummary {
+    padding: 12px;
+  }
+
+  .ffGivingSummary strong {
+    font-size: 22px;
+  }
+
+  .ffGivingSummary small {
+    font-size: 10.5px;
+  }
+
+  .ffGivingForm .ffBtn--wide {
+    min-height: 42px;
+    font-size: 11.5px;
+  }
+
+  .ffMobileDock {
+    min-height: 56px;
+    padding: 7px;
+  }
+
+  .ffMobileDock strong {
+    font-size: 13px;
+  }
+
+  .ffMobileDock span {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 430px) {
+  .ffHero h1 {
+    font-size: clamp(2.22rem, 12vw, 3.12rem);
+  }
+
+  .ffHero p {
+    font-size: 11.8px;
+  }
+
+  .ffCinema__stage {
+    min-height: 188px !important;
+  }
+
+  .ffSectionHead h2,
+  .ffStory h2,
+  .ffShare h2,
+  .ffFAQ h2 {
+    font-size: clamp(1.62rem, 8vw, 2.22rem);
+  }
+
+  .ffDashboard .ffSectionHead h2 {
+    font-size: clamp(1.72rem, 8.5vw, 2.32rem);
+  }
+
+  .ffSponsorGrid article > strong {
+    font-size: 25px;
+  }
+
+  .ffShare .ffHero__actions {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .ffShare .ffBtn {
+    min-height: 34px;
+    font-size: 10px;
+    padding-inline: 10px;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.2
+   Stripe Checkout Architecture UI Hooks
+   Purpose:
+   - Adds payment error state and success page styling.
+   - Preserves V1.1D visual foundation.
+============================================================================ */
+
+.ffPaymentError {
+  margin: 0;
+  border: 1px solid rgba(220, 38, 38, .18);
+  border-radius: 14px;
+  background: rgba(254, 242, 242, .92);
+  color: #991b1b;
+  padding: 11px 12px;
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.ffBtn:disabled {
+  cursor: progress;
+  opacity: .72;
+  transform: none;
+}
+
+.ffSuccessPage {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 72px);
+  background:
+    radial-gradient(circle at 0 0, rgba(191, 255, 236, .82), transparent 28rem),
+    radial-gradient(circle at 100% 16%, rgba(255, 219, 203, .88), transparent 30rem),
+    linear-gradient(180deg, #f8fcff 0%, #fff9f1 48%, #f7fbff 100%);
+  color: var(--ff-ink);
+}
+
+.ffSuccessCard {
+  width: min(100%, 680px);
+  border: 1px solid var(--ff-line);
+  border-radius: 32px;
+  background: rgba(255,255,255,.9);
+  box-shadow: var(--ff-shadow);
+  padding: clamp(24px, 5vw, 48px);
+}
+
+.ffSuccessCard h1 {
+  max-width: 10ch;
+  margin: 0;
+  color: var(--ff-ink);
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  font-weight: 950;
+  letter-spacing: -.08em;
+  line-height: .9;
+}
+
+.ffSuccessCard p {
+  max-width: 58ch;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ffSuccessMeta {
+  display: inline-flex;
+  width: fit-content;
+  border-radius: var(--ff-pill);
+  background: var(--ff-mint);
+  color: #047857;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.ffSuccessActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3A
+   Product Truth + Donor Metadata Polish
+   Purpose:
+   - Updates campaign language now that Stripe Checkout works.
+   - Adds donor-recognition metadata UI and verified ledger placeholder.
+   - Prepares V1.3 webhook ledger without changing the locked V1.2 checkout flow.
+============================================================================ */
+
+.ffLedger {
+  margin-top: clamp(42px, 5.6vw, 70px);
+}
+
+.ffLedgerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ffLedgerGrid article {
+  border: 1px solid var(--ff-line);
+  border-radius: 18px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, .06);
+  padding: 18px;
+}
+
+.ffLedgerGrid article div {
+  display: grid;
+  gap: 4px;
+}
+
+.ffLedgerGrid strong {
+  color: var(--ff-ink);
+  font-size: 14px;
+  font-weight: 950;
+  letter-spacing: -.025em;
+}
+
+.ffLedgerGrid span {
+  color: var(--ff-muted);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.ffLedgerGrid b {
+  display: block;
+  margin-top: 16px;
+  color: var(--ff-orange);
+  font-size: 26px;
+  font-weight: 950;
+  letter-spacing: -.055em;
+}
+
+.ffLedgerGrid p {
+  margin: 9px 0 0;
+  color: var(--ff-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ffCheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--ff-line);
+  border-radius: 14px;
+  background: rgba(248,251,255,.86);
+  padding: 11px 12px;
+  color: var(--ff-ink);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ffCheck input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--ff-orange);
+}
+
+.ffCheck span {
+  display: grid;
+  gap: 3px;
+}
+
+.ffCheck small {
+  color: var(--ff-muted);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .ffLedger {
+    margin-top: 32px;
+  }
+
+  .ffLedgerGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .ffLedgerGrid article {
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .ffLedgerGrid b {
+    margin-top: 12px;
+    font-size: 23px;
+  }
+
+  .ffLedgerGrid p {
+    font-size: 11.25px;
+  }
+
+  .ffCheck {
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .ffCheck small {
+    font-size: 10.5px;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3B
+   Webhook Signature Verification
+   Purpose:
+   - Adds verified Stripe webhook readiness without changing campaign visuals.
+   - Donation ledger persistence comes in V1.3C.
+============================================================================ */
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3C
+   Local Donation Ledger
+   Purpose:
+   - Displays locally stored verified webhook donations.
+   - Campaign totals remain unchanged until V1.3D.
+============================================================================ */
+
+.ffLedgerStatus {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 16px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: var(--ff-pill);
+  background: rgba(255,255,255,.78);
+  color: var(--ff-muted);
+  padding: 8px 11px;
+  font-size: 11px;
+  font-weight: 950;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .055);
+}
+
+.ffLedgerStatus.is-live {
+  border-color: rgba(4, 120, 87, .16);
+  background: rgba(236, 253, 245, .88);
+  color: #047857;
+}
+
+.ffLedgerGrid article.is-verified {
+  border-color: rgba(4, 120, 87, .16);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(16, 185, 129, .12), transparent 10rem),
+    rgba(255,255,255,.9);
+}
+
+.ffLedgerGrid article.is-verified b {
+  color: #047857;
+}
+
+@media (max-width: 760px) {
+  .ffLedgerStatus {
+    margin-top: 12px;
+    font-size: 10.5px;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3D
+   Verified Totals Layer
+   Purpose:
+   - Combines campaign baseline totals with verified local Stripe webhook ledger.
+   - Production database mutation still comes later.
+============================================================================ */
+
+.ffVerifiedTotals {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 18px;
+  align-items: center;
+  margin-top: clamp(34px, 4.8vw, 62px);
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 4% 0%, rgba(204, 251, 241, .9), transparent 18rem),
+    radial-gradient(circle at 98% 0%, rgba(255, 237, 213, .72), transparent 18rem),
+    rgba(255,255,255,.9);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, .08);
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.ffVerifiedTotals__copy h2 {
+  margin: 4px 0 0;
+  max-width: 560px;
+  color: var(--ff-ink);
+  font-size: clamp(27px, 4vw, 48px);
+  line-height: .88;
+  letter-spacing: -.07em;
+  font-weight: 1000;
+}
+
+.ffVerifiedTotals__copy p {
+  margin: 12px 0 0;
+  max-width: 560px;
+  color: var(--ff-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+.ffVerifiedTotals__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ffVerifiedTotals__grid article {
+  min-height: 92px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 18px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+  padding: 14px;
+}
+
+.ffVerifiedTotals__grid span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffVerifiedTotals__grid strong {
+  display: block;
+  margin-top: 10px;
+  color: var(--ff-ink);
+  font-size: clamp(20px, 2.8vw, 30px);
+  line-height: .92;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+}
+
+.ffVerifiedTotals__grid .is-accent {
+  border-color: rgba(4, 120, 87, .17);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(16, 185, 129, .14), transparent 9rem),
+    rgba(236, 253, 245, .88);
+}
+
+.ffVerifiedTotals__grid .is-accent strong {
+  color: #047857;
+}
+
+.ffVerifiedTotals__note {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.ffVerifiedTotals__note span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: var(--ff-pill);
+  background: rgba(255,255,255,.72);
+  color: var(--ff-muted);
+  padding: 7px 10px;
+  font-size: 10.5px;
+  font-weight: 950;
+}
+
+.ffVerifiedTotals.is-live .ffVerifiedTotals__note span:first-child {
+  border-color: rgba(4, 120, 87, .16);
+  background: rgba(236, 253, 245, .84);
+  color: #047857;
+}
+
+@media (max-width: 980px) {
+  .ffVerifiedTotals {
+    grid-template-columns: 1fr;
+  }
+
+  .ffVerifiedTotals__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ffVerifiedTotals {
+    margin-top: 28px;
+    border-radius: 22px;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .ffVerifiedTotals__copy h2 {
+    font-size: clamp(26px, 9.5vw, 38px);
+  }
+
+  .ffVerifiedTotals__copy p {
+    font-size: 11.5px;
+  }
+
+  .ffVerifiedTotals__grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .ffVerifiedTotals__grid article {
+    min-height: auto;
+    padding: 13px;
+  }
+
+  .ffVerifiedTotals__grid strong {
+    font-size: 24px;
+  }
+
+  .ffVerifiedTotals__note {
+    gap: 6px;
+  }
+
+  .ffVerifiedTotals__note span {
+    min-height: 26px;
+    font-size: 10px;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3G
+   Internal Ledger Admin View
+============================================================================ */
+
+.ffInternalLedger {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(204, 251, 241, .8), transparent 26rem),
+    radial-gradient(circle at 90% 0%, rgba(255, 237, 213, .8), transparent 24rem),
+    #f8fafc;
+  color: var(--ff-ink);
+  padding: clamp(18px, 4vw, 46px);
+}
+
+.ffInternalLedger__hero,
+.ffInternalLedger__stats,
+.ffInternalLedger__storage,
+.ffInternalLedger__tableWrap,
+.ffInternalLedger__locked {
+  width: min(1180px, 100%);
+  margin-inline: auto;
+}
+
+.ffInternalLedger__hero,
+.ffInternalLedger__locked {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-end;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 32px;
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, .08);
+  padding: clamp(22px, 4vw, 42px);
+}
+
+.ffInternalLedger__hero h1,
+.ffInternalLedger__locked h1 {
+  margin: 6px 0 0;
+  font-size: clamp(38px, 7vw, 84px);
+  line-height: .84;
+  letter-spacing: -.08em;
+  font-weight: 1000;
+}
+
+.ffInternalLedger__hero p,
+.ffInternalLedger__locked p {
+  max-width: 680px;
+  margin: 16px 0 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.65;
+  font-weight: 700;
+}
+
+.ffInternalLedger__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ffInternalLedger__actions a,
+.ffInternalLedger__locked a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border-radius: var(--ff-pill);
+  background: var(--ff-ink);
+  color: #fff;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 950;
+  text-decoration: none;
+}
+
+.ffInternalLedger__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ffInternalLedger__stats article,
+.ffInternalLedger__storage,
+.ffInternalLedger__tableWrap {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+}
+
+.ffInternalLedger__stats article {
+  min-height: 118px;
+  padding: 18px;
+}
+
+.ffInternalLedger__stats span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalLedger__stats strong {
+  display: block;
+  margin-top: 14px;
+  color: var(--ff-ink);
+  font-size: clamp(22px, 3vw, 36px);
+  line-height: .94;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+  word-break: break-word;
+}
+
+.ffInternalLedger__storage {
+  margin-top: 16px;
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.ffInternalLedger__storage h2,
+.ffInternalLedger__tableHead h2 {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 4vw, 44px);
+  line-height: .92;
+  letter-spacing: -.065em;
+  font-weight: 1000;
+  text-transform: capitalize;
+}
+
+.ffInternalLedger__storage dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+.ffInternalLedger__storage dl div {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 18px;
+  background: rgba(248, 250, 252, .9);
+  padding: 14px;
+}
+
+.ffInternalLedger__storage dt {
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalLedger__storage dd {
+  margin: 8px 0 0;
+  color: var(--ff-ink);
+  font-size: 14px;
+  font-weight: 950;
+}
+
+.ffInternalLedger__warning {
+  margin: 14px 0 0;
+  border: 1px solid rgba(180, 83, 9, .18);
+  border-radius: 16px;
+  background: rgba(255, 251, 235, .9);
+  color: #92400e;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 850;
+}
+
+.ffInternalLedger__tableWrap {
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.ffInternalLedger__tableHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: end;
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.ffInternalLedger__tableHead p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ffInternalLedger__tableScroller {
+  overflow-x: auto;
+}
+
+.ffInternalLedger__table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+}
+
+.ffInternalLedger__table th,
+.ffInternalLedger__table td {
+  border-top: 1px solid rgba(15, 23, 42, .08);
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+}
+
+.ffInternalLedger__table th {
+  color: var(--ff-muted);
+  background: rgba(248, 250, 252, .86);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalLedger__table td {
+  color: var(--ff-ink);
+  font-weight: 800;
+}
+
+.ffInternalLedger__table td strong,
+.ffInternalLedger__table td span {
+  display: block;
+}
+
+.ffInternalLedger__table td span {
+  margin-top: 5px;
+  color: var(--ff-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ffInternalLedger__empty {
+  border-top: 1px solid rgba(15, 23, 42, .08);
+  padding: clamp(22px, 4vw, 42px);
+}
+
+.ffInternalLedger__empty h3 {
+  margin: 0;
+  color: var(--ff-ink);
+  font-size: 24px;
+  letter-spacing: -.04em;
+}
+
+.ffInternalLedger__empty p {
+  max-width: 560px;
+  margin: 8px 0 0;
+  color: var(--ff-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 750;
+}
+
+.ffInternalLedger__locked {
+  display: block;
+  margin-top: clamp(40px, 8vw, 96px);
+}
+
+.ffInternalLedger__locked code {
+  display: inline-flex;
+  margin: 18px 0;
+  border: 1px solid rgba(15, 23, 42, .1);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, .04);
+  padding: 10px 12px;
+  color: var(--ff-ink);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+@media (max-width: 900px) {
+  .ffInternalLedger__hero {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ffInternalLedger__stats,
+  .ffInternalLedger__storage dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalLedger {
+    padding: 14px;
+  }
+
+  .ffInternalLedger__hero,
+  .ffInternalLedger__locked,
+  .ffInternalLedger__storage,
+  .ffInternalLedger__tableHead {
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .ffInternalLedger__stats,
+  .ffInternalLedger__storage dl {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalLedger__stats article {
+    min-height: auto;
+  }
+
+  .ffInternalLedger__actions a {
+    width: 100%;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3H
+   Internal Ledger Hardening
+============================================================================ */
+
+.ffInternalLedger__lockGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+  max-width: 760px;
+}
+
+.ffInternalLedger__lockGrid article {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 18px;
+  background: rgba(248, 250, 252, .9);
+  padding: 14px;
+}
+
+.ffInternalLedger__lockGrid span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalLedger__lockGrid strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--ff-ink);
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -.04em;
+  font-weight: 1000;
+}
+
+@media (max-width: 620px) {
+  .ffInternalLedger__lockGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3I
+   Admin Ledger Polish + Filters
+============================================================================ */
+
+.ffInternalLedger__filters,
+.ffInternalLedger__impactTotals {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+}
+
+.ffInternalLedger__filters {
+  padding: clamp(16px, 3vw, 24px);
+}
+
+.ffInternalLedger__filters form {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(140px, .7fr)) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.ffInternalLedger__filters label {
+  display: grid;
+  gap: 7px;
+}
+
+.ffInternalLedger__filters label span {
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalLedger__filters input,
+.ffInternalLedger__filters select {
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid rgba(15, 23, 42, .12);
+  border-radius: 14px;
+  background: rgba(248, 250, 252, .86);
+  color: var(--ff-ink);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  outline: none;
+}
+
+.ffInternalLedger__filters input:focus,
+.ffInternalLedger__filters select:focus {
+  border-color: rgba(14, 165, 233, .45);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, .1);
+}
+
+.ffInternalLedger__filterActions {
+  display: flex;
+  gap: 8px;
+}
+
+.ffInternalLedger__filterActions button,
+.ffInternalLedger__filterActions a,
+.ffInternalLedger__emptyActions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--ff-pill);
+  background: var(--ff-ink);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 950;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ffInternalLedger__filterActions a,
+.ffInternalLedger__emptyActions a + a {
+  border: 1px solid rgba(15, 23, 42, .1);
+  background: rgba(255,255,255,.8);
+  color: var(--ff-ink);
+}
+
+.ffInternalLedger__impactGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 clamp(18px, 3vw, 28px) clamp(18px, 3vw, 28px);
+}
+
+.ffInternalLedger__impactGrid article {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .55), transparent 9rem),
+    rgba(248, 250, 252, .86);
+  padding: 15px;
+}
+
+.ffInternalLedger__impactGrid span,
+.ffInternalLedger__impactGrid em {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalLedger__impactGrid strong {
+  display: block;
+  margin-top: 10px;
+  color: var(--ff-ink);
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: .95;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+}
+
+.ffInternalLedger__impactGrid em {
+  margin-top: 8px;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ffInternalLedger__empty.is-compact {
+  padding-top: 18px;
+}
+
+.ffInternalLedger__emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+  .ffInternalLedger__filters form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffInternalLedger__filterActions {
+    grid-column: 1 / -1;
+  }
+
+  .ffInternalLedger__impactGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalLedger__filters form,
+  .ffInternalLedger__impactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalLedger__filterActions,
+  .ffInternalLedger__emptyActions {
+    flex-direction: column;
+  }
+
+  .ffInternalLedger__filterActions button,
+  .ffInternalLedger__filterActions a,
+  .ffInternalLedger__emptyActions a {
+    width: 100%;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3J
+   Internal Admin Navigation Shell
+============================================================================ */
+
+.ffInternalHome .ffInternalLedger__hero {
+  margin-top: clamp(28px, 5vw, 64px);
+}
+
+.ffInternalAdminRail {
+  position: sticky;
+  top: 14px;
+  z-index: 20;
+  width: min(1180px, 100%);
+  margin: 0 auto 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: var(--ff-pill);
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .08);
+  padding: 8px;
+  backdrop-filter: blur(18px);
+}
+
+.ffInternalAdminRail a {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border-radius: var(--ff-pill);
+  color: var(--ff-ink);
+  background: rgba(248, 250, 252, .88);
+  border: 1px solid rgba(15, 23, 42, .06);
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 950;
+  text-decoration: none;
+}
+
+.ffInternalAdminRail a:first-child {
+  background: var(--ff-ink);
+  color: #fff;
+}
+
+.ffInternalAdminCards {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffInternalAdminCards a {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .7), transparent 10rem),
+    rgba(255,255,255,.9);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  color: var(--ff-ink);
+  padding: 18px;
+  text-decoration: none;
+}
+
+.ffInternalAdminCards span,
+.ffInternalAdminCards em {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalAdminCards strong {
+  display: block;
+  margin-top: auto;
+  color: var(--ff-ink);
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+}
+
+.ffInternalAdminCards em {
+  margin-top: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+@media (max-width: 900px) {
+  .ffInternalAdminCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalAdminRail {
+    top: 8px;
+    border-radius: 18px;
+  }
+
+  .ffInternalAdminCards {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalAdminCards a {
+    min-height: 150px;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3K
+   Internal Health Dashboard
+============================================================================ */
+
+.ffInternalHealthGrid,
+.ffInternalHealthLinks {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ffInternalHealthGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ffInternalHealthGrid article,
+.ffInternalHealthLinks a {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  color: var(--ff-ink);
+  padding: 18px;
+  text-decoration: none;
+}
+
+.ffInternalHealthGrid article {
+  min-height: 150px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .65), transparent 9rem),
+    rgba(255,255,255,.92);
+}
+
+.ffInternalHealthGrid article.is-warn {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(254, 243, 199, .85), transparent 9rem),
+    rgba(255,255,255,.92);
+}
+
+.ffInternalHealthGrid span,
+.ffInternalHealthGrid em,
+.ffInternalHealthLinks span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalHealthGrid strong,
+.ffInternalHealthLinks strong {
+  display: block;
+  margin-top: 16px;
+  color: var(--ff-ink);
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+  word-break: break-word;
+}
+
+.ffInternalHealthGrid em {
+  margin-top: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.ffInternalHealthLinks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ffInternalHealthLinks a {
+  min-height: 120px;
+}
+
+.ffInternalHealthLinks strong {
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .ffInternalHealthGrid,
+  .ffInternalHealthLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalHealthGrid,
+  .ffInternalHealthLinks {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalHealthGrid article,
+  .ffInternalHealthLinks a {
+    min-height: auto;
+  }
+}
+
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3L
+   Internal Admin Production Polish
+============================================================================ */
+
+.ffInternalAdminRail a:first-child {
+  background: rgba(248, 250, 252, .88);
+  color: var(--ff-ink);
+}
+
+.ffInternalAdminRail a.is-active,
+.ffInternalAdminRail a.is-active:first-child {
+  background: var(--ff-ink);
+  color: #fff;
+  border-color: rgba(15, 23, 42, .18);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .12);
+}
+
+.ffInternalProductionBanner {
+  width: min(1180px, 100%);
+  margin: 0 auto 16px;
+  display: grid;
+  grid-template-columns: minmax(180px, .45fr) minmax(0, 1fr);
+  gap: 14px;
+  border: 1px solid rgba(245, 158, 11, .22);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(254, 243, 199, .9), transparent 16rem),
+    rgba(255,255,255,.94);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  padding: clamp(16px, 3vw, 22px);
+}
+
+.ffInternalProductionBanner span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalProductionBanner strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--ff-ink);
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: .95;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+}
+
+.ffInternalProductionBanner ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ff-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 800;
+}
+
+.ffInternalProductionBanner li + li {
+  margin-top: 5px;
+}
+
+@media (max-width: 760px) {
+  .ffInternalProductionBanner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3M
+   Internal Admin Readiness Snapshot
+============================================================================ */
+
+.ffInternalReadinessGrid {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffInternalReadinessGrid article {
+  min-height: 158px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .65), transparent 9rem),
+    rgba(255,255,255,.92);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  color: var(--ff-ink);
+  padding: 18px;
+}
+
+.ffInternalReadinessGrid article.is-review {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(254, 243, 199, .85), transparent 9rem),
+    rgba(255,255,255,.92);
+}
+
+.ffInternalReadinessGrid article.is-blocked {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(254, 226, 226, .9), transparent 9rem),
+    rgba(255,255,255,.92);
+}
+
+.ffInternalReadinessGrid span,
+.ffInternalReadinessGrid em {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalReadinessGrid strong {
+  display: block;
+  margin-top: 16px;
+  color: var(--ff-ink);
+  font-size: clamp(25px, 3vw, 40px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+}
+
+.ffInternalReadinessGrid em {
+  margin-top: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.ffInternalReadinessPanel {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+  display: grid;
+  grid-template-columns: minmax(240px, .62fr) minmax(0, 1fr);
+  gap: 14px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 242, 254, .8), transparent 18rem),
+    rgba(255,255,255,.94);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.ffInternalReadinessPanel h2 {
+  margin: 8px 0 10px;
+  color: var(--ff-ink);
+  font-size: clamp(34px, 6vw, 72px);
+  line-height: .88;
+  letter-spacing: -.075em;
+  font-weight: 1000;
+}
+
+.ffInternalReadinessPanel p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 750;
+}
+
+.ffInternalReadinessPanel dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.ffInternalReadinessPanel div:has(> dt) {
+  border: 1px solid rgba(15, 23, 42, .06);
+  border-radius: 18px;
+  background: rgba(248, 250, 252, .78);
+  padding: 13px;
+}
+
+.ffInternalReadinessPanel dt {
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalReadinessPanel dd {
+  margin: 7px 0 0;
+  color: var(--ff-ink);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 950;
+  word-break: break-word;
+}
+
+.ffInternalReadinessPanel .ffInternalLedger__warning {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 980px) {
+  .ffInternalReadinessGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffInternalReadinessPanel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalReadinessGrid,
+  .ffInternalReadinessPanel dl {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalReadinessGrid article {
+    min-height: auto;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3N
+   Internal Admin Campaign Snapshot
+============================================================================ */
+
+.ffInternalCampaignHeroCard,
+.ffInternalCampaignGrid,
+.ffInternalCampaignLinks {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+}
+
+.ffInternalCampaignHeroCard {
+  display: grid;
+  grid-template-columns: minmax(260px, .7fr) minmax(0, 1fr);
+  gap: 14px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 242, 254, .78), transparent 18rem),
+    radial-gradient(circle at 0% 100%, rgba(204, 251, 241, .72), transparent 16rem),
+    rgba(255,255,255,.94);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.ffInternalCampaignHeroCard h2 {
+  margin: 8px 0 10px;
+  color: var(--ff-ink);
+  font-size: clamp(38px, 6vw, 78px);
+  line-height: .86;
+  letter-spacing: -.078em;
+  font-weight: 1000;
+}
+
+.ffInternalCampaignHeroCard p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 780;
+}
+
+.ffInternalCampaignHeroCard dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffInternalCampaignHeroCard div:has(> dt) {
+  border: 1px solid rgba(15, 23, 42, .06);
+  border-radius: 18px;
+  background: rgba(248, 250, 252, .78);
+  padding: 13px;
+}
+
+.ffInternalCampaignHeroCard dt,
+.ffInternalCampaignGrid span,
+.ffInternalCampaignGrid em,
+.ffInternalCampaignLinks span {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalCampaignHeroCard dd {
+  margin: 7px 0 0;
+  color: var(--ff-ink);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 950;
+  word-break: break-word;
+}
+
+.ffInternalCampaignGrid,
+.ffInternalCampaignLinks {
+  display: grid;
+  gap: 10px;
+}
+
+.ffInternalCampaignGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ffInternalCampaignLinks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ffInternalCampaignGrid article,
+.ffInternalCampaignLinks a {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  color: var(--ff-ink);
+  padding: 18px;
+  text-decoration: none;
+}
+
+.ffInternalCampaignGrid article {
+  min-height: 158px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .65), transparent 9rem),
+    rgba(255,255,255,.92);
+}
+
+.ffInternalCampaignGrid strong,
+.ffInternalCampaignLinks strong {
+  display: block;
+  margin-top: 16px;
+  color: var(--ff-ink);
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+  word-break: break-word;
+}
+
+.ffInternalCampaignGrid em {
+  margin-top: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.ffInternalCampaignLinks a {
+  min-height: 120px;
+}
+
+.ffInternalCampaignLinks strong {
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1;
+}
+
+@media (max-width: 980px) {
+  .ffInternalCampaignHeroCard,
+  .ffInternalCampaignGrid,
+  .ffInternalCampaignLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffInternalCampaignHeroCard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalCampaignHeroCard dl,
+  .ffInternalCampaignGrid,
+  .ffInternalCampaignLinks {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalCampaignGrid article,
+  .ffInternalCampaignLinks a {
+    min-height: auto;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3O
+   Internal Admin Activity Timeline
+============================================================================ */
+
+.ffInternalActivityTimeline {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ffInternalActivityDay {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .7), transparent 18rem),
+    rgba(255,255,255,.94);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  padding: clamp(16px, 3vw, 22px);
+}
+
+.ffInternalActivityDay__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+}
+
+.ffInternalActivityDay__header span,
+.ffInternalActivityDay__header strong,
+.ffInternalActivityDay__items article span,
+.ffInternalActivityDay__items dt {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalActivityDay__header strong {
+  color: var(--ff-ink);
+}
+
+.ffInternalActivityDay__items {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ffInternalActivityDay__items article {
+  display: grid;
+  grid-template-columns: minmax(220px, .48fr) minmax(0, 1fr);
+  gap: 12px;
+  border: 1px solid rgba(15, 23, 42, .06);
+  border-radius: 22px;
+  background: rgba(248, 250, 252, .78);
+  padding: 16px;
+}
+
+.ffInternalActivityDay__items article strong {
+  display: block;
+  margin-top: 9px;
+  color: var(--ff-ink);
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: .95;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+}
+
+.ffInternalActivityDay__items article em {
+  display: block;
+  margin-top: 9px;
+  color: var(--ff-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.ffInternalActivityDay__items dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ffInternalActivityDay__items dl div {
+  border: 1px solid rgba(15, 23, 42, .06);
+  border-radius: 16px;
+  background: rgba(255,255,255,.72);
+  padding: 11px;
+}
+
+.ffInternalActivityDay__items dd {
+  margin: 6px 0 0;
+  color: var(--ff-ink);
+  font-size: 13px;
+  line-height: 1.22;
+  font-weight: 900;
+  word-break: break-word;
+}
+
+.ffInternalActivityEmpty {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 242, 254, .85), transparent 18rem),
+    rgba(255,255,255,.94);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.ffInternalActivityEmpty h2 {
+  margin: 8px 0 10px;
+  color: var(--ff-ink);
+  font-size: clamp(34px, 6vw, 72px);
+  line-height: .88;
+  letter-spacing: -.075em;
+  font-weight: 1000;
+}
+
+.ffInternalActivityEmpty p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 760;
+}
+
+@media (max-width: 880px) {
+  .ffInternalActivityDay__items article {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalActivityDay__header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .ffInternalActivityDay__items dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3P
+   Internal Admin Donor Insights
+============================================================================ */
+
+.ffInternalInsightsGrid,
+.ffInternalInsightsPanel {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+}
+
+.ffInternalInsightsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffInternalInsightsGrid article {
+  min-height: 156px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .68), transparent 9rem),
+    rgba(255,255,255,.92);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  color: var(--ff-ink);
+  padding: 18px;
+}
+
+.ffInternalInsightsGrid span,
+.ffInternalInsightsGrid em,
+.ffInternalInsightsBars span,
+.ffInternalInsightsBars em,
+.ffInternalInsightsTable span,
+.ffInternalInsightsTable em {
+  display: block;
+  color: var(--ff-muted);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalInsightsGrid strong {
+  display: block;
+  margin-top: 16px;
+  color: var(--ff-ink);
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: .9;
+  letter-spacing: -.065em;
+  font-weight: 1000;
+}
+
+.ffInternalInsightsGrid em {
+  margin-top: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.ffInternalInsightsPanel {
+  display: grid;
+  grid-template-columns: minmax(260px, .48fr) minmax(0, 1fr);
+  gap: 16px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 242, 254, .8), transparent 18rem),
+    rgba(255,255,255,.94);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.ffInternalInsightsPanel h2 {
+  margin: 8px 0 10px;
+  color: var(--ff-ink);
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: .88;
+  letter-spacing: -.075em;
+  font-weight: 1000;
+}
+
+.ffInternalInsightsPanel p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 760;
+}
+
+.ffInternalInsightsBars {
+  display: grid;
+  gap: 10px;
+}
+
+.ffInternalInsightsBars article {
+  border: 1px solid rgba(15, 23, 42, .06);
+  border-radius: 20px;
+  background: rgba(248, 250, 252, .78);
+  padding: 14px;
+}
+
+.ffInternalInsightsBars strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--ff-ink);
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: .95;
+  letter-spacing: -.055em;
+  font-weight: 1000;
+}
+
+.ffInternalInsightsBars em {
+  margin-top: 7px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.ffInternalInsightsBars article > div:last-child {
+  height: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .08);
+}
+
+.ffInternalInsightsBars i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(20,184,166,.92), rgba(56,189,248,.9));
+}
+
+.ffInternalInsightsTable {
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 22px;
+  background: rgba(248, 250, 252, .78);
+}
+
+.ffInternalInsightsTable > div {
+  display: grid;
+  grid-template-columns: 1.15fr .7fr 1fr .8fr;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, .07);
+}
+
+.ffInternalInsightsTable > div:first-child {
+  background: rgba(15, 23, 42, .04);
+}
+
+.ffInternalInsightsTable > div:last-child {
+  border-bottom: 0;
+}
+
+.ffInternalInsightsTable strong {
+  color: var(--ff-ink);
+  font-size: 15px;
+  font-weight: 1000;
+}
+
+.ffInternalInsightsTable span,
+.ffInternalInsightsTable em {
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+  word-break: break-word;
+}
+
+.ffInternalInsightsTable > div:first-child span {
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalInsightsTable em {
+  font-style: normal;
+}
+
+@media (max-width: 1080px) {
+  .ffInternalInsightsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffInternalInsightsPanel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .ffInternalInsightsTable > div {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalInsightsTable > div:first-child {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .ffInternalInsightsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalInsightsGrid article {
+    min-height: auto;
+  }
+}
+
+/* ============================================================================
+   FutureFunded Campaign OS V1.3Q
+   Internal Admin Executive Overview
+============================================================================ */
+
+.ffInternalExecutiveHero,
+.ffInternalExecutiveGrid,
+.ffInternalExecutivePanel {
+  width: min(1180px, 100%);
+  margin: 16px auto 0;
+}
+
+.ffInternalExecutiveHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .42fr);
+  gap: 16px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .72), transparent 18rem),
+    radial-gradient(circle at 0% 100%, rgba(224, 242, 254, .8), transparent 18rem),
+    rgba(255,255,255,.95);
+  box-shadow: 0 18px 54px rgba(15, 23, 42, .07);
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.ffInternalExecutiveHero h1 {
+  margin: 10px 0 12px;
+  color: var(--ff-ink);
+  font-size: clamp(48px, 8vw, 98px);
+  line-height: .84;
+  letter-spacing: -.085em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutiveHero p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.55;
+  font-weight: 760;
+}
+
+.ffInternalExecutiveHero__status {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: 220px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, .96), rgba(15, 23, 42, .82)),
+    rgba(15, 23, 42, .92);
+  color: #fff;
+  padding: 20px;
+}
+
+.ffInternalExecutiveHero__status span,
+.ffInternalExecutiveHero__status em,
+.ffInternalExecutiveGrid span,
+.ffInternalExecutiveGrid em,
+.ffInternalExecutiveLinks span,
+.ffInternalExecutiveLinks em {
+  display: block;
+  color: rgba(255,255,255,.68);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ffInternalExecutiveHero__status strong {
+  display: block;
+  margin-top: 14px;
+  color: #fff;
+  font-size: clamp(34px, 5vw, 62px);
+  line-height: .9;
+  letter-spacing: -.07em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutiveHero__status em {
+  margin-top: 12px;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.ffInternalExecutiveGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffInternalExecutiveGrid article {
+  min-height: 166px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 251, 241, .68), transparent 9rem),
+    rgba(255,255,255,.92);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  color: var(--ff-ink);
+  padding: 18px;
+}
+
+.ffInternalExecutiveGrid article.is-review {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(254, 243, 199, .82), transparent 9rem),
+    rgba(255,255,255,.92);
+}
+
+.ffInternalExecutiveGrid span,
+.ffInternalExecutiveGrid em,
+.ffInternalExecutiveLinks span,
+.ffInternalExecutiveLinks em {
+  color: var(--ff-muted);
+}
+
+.ffInternalExecutiveGrid strong {
+  display: block;
+  margin-top: 16px;
+  color: var(--ff-ink);
+  font-size: clamp(25px, 3vw, 40px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutiveGrid em {
+  margin-top: 10px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.ffInternalExecutivePanel {
+  display: grid;
+  grid-template-columns: minmax(260px, .42fr) minmax(0, 1fr);
+  gap: 16px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 242, 254, .82), transparent 18rem),
+    rgba(255,255,255,.94);
+  box-shadow: 0 14px 44px rgba(15, 23, 42, .06);
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.ffInternalExecutivePanel h2 {
+  margin: 8px 0 10px;
+  color: var(--ff-ink);
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: .88;
+  letter-spacing: -.075em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutivePanel p {
+  margin: 0;
+  color: var(--ff-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 760;
+}
+
+.ffInternalExecutiveLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ffInternalExecutiveLinks a {
+  min-height: 132px;
+  border: 1px solid rgba(15, 23, 42, .06);
+  border-radius: 22px;
+  background: rgba(248, 250, 252, .78);
+  color: var(--ff-ink);
+  padding: 16px;
+  text-decoration: none;
+}
+
+.ffInternalExecutiveLinks strong {
+  display: block;
+  margin-top: 13px;
+  color: var(--ff-ink);
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: .92;
+  letter-spacing: -.06em;
+  font-weight: 1000;
+}
+
+.ffInternalExecutiveLinks em {
+  margin-top: 9px;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+@media (max-width: 1080px) {
+  .ffInternalExecutiveGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ffInternalExecutiveHero,
+  .ffInternalExecutivePanel {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalExecutiveHero__status {
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 680px) {
+  .ffInternalExecutiveGrid,
+  .ffInternalExecutiveLinks {
+    grid-template-columns: 1fr;
+  }
+
+  .ffInternalExecutiveGrid article,
+  .ffInternalExecutiveLinks a {
+    min-height: auto;
+  }
+}
+
