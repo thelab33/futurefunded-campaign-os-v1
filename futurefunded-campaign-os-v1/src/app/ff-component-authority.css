@@ -2480,430 +2480,421 @@
   }
 }
 
-/* Atlas V7B — safe command campaign layout */
-.ffCampaignRoute {
-  --ff-shell: min(100% - 48px, 1308px);
+/* =========================================================
+   FutureFunded Atlas V11 — Clean Campaign Authority Tail
+   Purpose:
+   - Preserve stable V6.5 base.
+   - Remove old V7/V8/V9/V10 cascade debt.
+   - Support the rebuilt founder hero DOM.
+   - Fix full-page section layout without touching checkout logic.
+========================================================= */
+
+/* ---------- Global campaign shell ---------- */
+
+body .ffCampaignRoute,
+body .ffPage {
+  overflow-x: clip;
 }
 
-.ffHero--atlasCommand {
-  grid-template-columns: minmax(420px, 0.9fr) minmax(610px, 1.1fr);
-  gap: clamp(54px, 6vw, 88px);
-  padding-top: clamp(48px, 6vw, 76px);
-  padding-bottom: 0;
+body .ffShell {
+  width: min(100% - 40px, 1180px);
+  margin-inline: auto;
 }
 
-.ffHero--atlasCommand .ffHero__copy {
-  max-width: 590px;
+/* ---------- Media safety for real img/video assets ---------- */
+
+body .ffMediaAsset {
+  display: block;
+  width: 100%;
+  max-width: 100%;
 }
 
-.ffHero--atlasCommand h1 {
-  max-width: 640px;
-  font-size: clamp(4.6rem, 6.8vw, 7.6rem);
-  line-height: 0.88;
+body img.ffMediaAsset,
+body video.ffMediaAsset {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-.ffHero--atlasCommand .ffHero__lede {
-  max-width: 560px;
-  font-size: 1.12rem;
-}
+/* ---------- Rebuilt founder hero ---------- */
 
-.ffHeroDash--command {
+body .ffHero.ffHero--founder.ffShell {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 16px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+  margin-inline: auto;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 79, 25, 0.11), transparent 24rem),
+    radial-gradient(circle at 82% 12%, rgba(8, 42, 93, 0.08), transparent 30rem),
+    linear-gradient(180deg, #fff 0%, #f6fafc 100%);
 }
 
-.ffHeroDash--command .ffHeroDash__media,
-.ffHeroDash--command .ffMediaAsset {
-  min-height: 365px;
+body .ffHero--founder .ffHero__content {
+  grid-area: content;
+  min-width: 0;
 }
 
-.ffCampaignHub {
+body .ffHero--founder .ffHero__media {
+  grid-area: media;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid rgba(7, 20, 45, 0.1);
+  background: var(--ff-navy);
+  box-shadow:
+    0 18px 44px rgba(7, 20, 45, 0.16),
+    0 4px 12px rgba(7, 20, 45, 0.08);
+}
+
+body .ffHero--founder .ffHero__hub {
+  grid-area: hub;
   display: grid;
   align-content: start;
-  gap: 12px;
-  padding: 18px;
-  border-radius: 22px;
-  background: rgba(255,255,255,.9);
-  border: 1px solid rgba(7,20,45,.11);
-  box-shadow: 0 20px 48px rgba(7,20,45,.11);
+  min-width: 0;
+  border: 1px solid rgba(7, 20, 45, 0.1);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 38px rgba(7, 20, 45, 0.1);
 }
 
-.ffCampaignHub article {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 12px;
-  align-items: center;
-  min-height: 76px;
-  padding: 13px;
-  border-radius: 16px;
-  background: #fff;
-  border: 1px solid rgba(7,20,45,.09);
+body .ffHero--founder h1 {
+  margin: 8px 0 0;
+  max-width: 9.4ch;
+  color: var(--ff-ink);
+  font-weight: 950;
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+  text-wrap: balance;
 }
 
-.ffCampaignHub__progress {
-  grid-template-columns: 1fr !important;
-}
-
-.ffCampaignHub__progress i {
+body .ffHero--founder h1 span {
   display: block;
-  height: 8px;
-  margin-top: 9px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--ff-orange) calc(var(--ff-progress, 59) * 1%), #d9e0ea 0);
+  color: var(--ff-orange);
 }
 
-.ffMetricsRail {
+body .ffHero--founder .ffHero__lede {
+  max-width: 45ch;
+  color: var(--ff-muted);
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+body .ffHero--founder .ffHero__overlay {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: #fff;
+  background: rgba(4, 19, 45, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(16px);
+}
+
+body .ffHero--founder .ffHero__hub > strong {
+  color: var(--ff-ink);
+  font-size: 0.86rem;
+  font-weight: 950;
+}
+
+body .ffHero--founder .ffHero__hub article {
   display: grid;
-  gap: 18px;
-  margin-top: 8px;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(7, 20, 45, 0.08);
 }
 
-.ffMetricsRail .ffMetrics--hero {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 0;
+body .ffHero--founder .ffHero__hub article b,
+body .ffHero--founder .ffHero__hub article small {
+  display: block;
+  overflow-wrap: break-word;
 }
 
-.ffMetricsRail .ffHeroProgress {
-  margin-top: 0;
-}
-
-@media (max-width: 1120px) {
-  .ffHero--atlasCommand,
-  .ffHeroDash--command {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 760px) {
-  .ffCampaignRoute {
-    --ff-shell: min(100% - 26px, 1308px);
-  }
-
-  .ffHero--atlasCommand h1 {
-    font-size: clamp(3.25rem, 16vw, 4.7rem);
-  }
-
-  .ffMetricsRail .ffMetrics--hero,
-  .ffCampaignHub {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Atlas V7C — flagship scale + command hub polish */
-.ffCampaignRoute {
-  --ff-shell: min(100% - 56px, 1320px);
-}
-
-.ffTopbar {
-  height: 74px;
-}
-
-.ffTopbar__inner {
-  height: 74px;
-}
-
-.ffHero--atlasCommand {
-  grid-template-columns: minmax(500px, 0.95fr) minmax(720px, 1.05fr);
-  gap: clamp(64px, 7vw, 104px);
-  padding-top: clamp(52px, 6vw, 84px);
-}
-
-.ffHero--atlasCommand h1 {
-  font-size: clamp(5.35rem, 7.4vw, 8.45rem);
-  line-height: .86;
-  letter-spacing: -.088em;
-}
-
-.ffHero--atlasCommand .ffHero__lede {
-  font-size: 1.18rem;
-  line-height: 1.68;
-}
-
-.ffHeroDash--command {
-  grid-template-columns: minmax(0, 1fr) 245px;
-  gap: 18px;
-}
-
-.ffHeroDash--command .ffHeroDash__media,
-.ffHeroDash--command .ffMediaAsset {
-  min-height: 430px;
-}
-
-.ffHeroDash__overlay {
-  padding: 22px 24px;
-}
-
-.ffCampaignHub {
-  gap: 14px;
-  padding: 20px;
-  border-radius: 24px;
-}
-
-.ffCampaignHub > strong {
-  font-size: 1.03rem;
-  line-height: 1.1;
-}
-
-.ffCampaignHub article {
-  grid-template-columns: 46px minmax(0, 1fr);
-  min-height: 88px;
-  padding: 15px;
-}
-
-.ffCampaignHub .ffIcon {
-  width: 46px;
-  height: 46px;
-}
-
-.ffCampaignHub b {
-  font-size: .92rem;
+body .ffHero--founder .ffHero__hub article b {
+  color: var(--ff-ink);
+  font-size: 0.74rem;
   line-height: 1.08;
 }
 
-.ffCampaignHub small {
-  font-size: .8rem;
-  line-height: 1.25;
+body .ffHero--founder .ffHero__hub article small {
+  margin-top: 2px;
+  color: var(--ff-muted);
+  font-size: 0.64rem;
+  line-height: 1.16;
 }
 
-.ffMetricsRail {
-  margin-top: 20px;
+/* ---------- Metrics + progress ---------- */
+
+body .ffMetricsRail {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(30px, 4vw, 46px);
 }
 
-.ffMetricsRail .ffMetrics--hero article {
-  min-height: 116px;
+body .ffMetrics--hero {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 0;
 }
 
-.ffGiving {
-  grid-template-columns: 370px minmax(0, 1fr);
-  gap: 34px;
+body .ffMetrics--hero article {
+  min-height: 88px;
 }
 
-.ffGiving__pulse {
-  min-height: 410px;
+/* ---------- Trust strip ---------- */
+
+body .ffTrustStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  margin-top: clamp(28px, 4vw, 44px);
 }
 
-.ffImpactGrid article {
-  min-height: 182px;
+/* ---------- Giving / impact ---------- */
+
+body .ffGiving {
+  display: block;
+  margin-top: clamp(58px, 7vw, 90px);
 }
 
-@media (max-width: 1120px) {
-  .ffHero--atlasCommand {
-    grid-template-columns: 1fr;
-  }
-
-  .ffHeroDash--command {
-    grid-template-columns: 1fr;
-  }
-
-  .ffCampaignHub {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+body .ffGiving__head {
+  max-width: 760px;
+  margin-inline: 0;
+  margin-bottom: clamp(18px, 2.6vw, 30px);
 }
 
-@media (max-width: 760px) {
-  .ffCampaignRoute {
-    --ff-shell: min(100% - 26px, 1320px);
-  }
-
-  .ffHero--atlasCommand h1 {
-    font-size: clamp(3.35rem, 17vw, 4.85rem);
-  }
-
-  .ffHeroDash--command .ffHeroDash__media,
-  .ffHeroDash--command .ffMediaAsset {
-    min-height: 300px;
-  }
-
-  .ffCampaignHub {
-    grid-template-columns: 1fr;
-  }
+body .ffGiving__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
 }
 
-/* FF_ATLAS_V7_6_MOBILE_DOM_LOCK_START */
-
-/*
-  Atlas V7.6 — Mobile DOM Lock
-  Evidence-based from 390px computed-style audit.
-  CSS authority only. No TypeScript. No checkout logic.
-*/
-
-@media (max-width: 560px) {
-  body .ffMetricsRail {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
-    width: min(100% - 24px, 414px) !important;
-    max-width: min(100% - 24px, 414px) !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  body .ffMetricsRail > .ffMetrics.ffMetrics--hero,
-  body .ffMetricsRail .ffMetrics.ffMetrics--hero,
-  body .ffMetrics.ffMetrics--hero,
-  body .ffMetrics--hero {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-auto-flow: row !important;
-    gap: 10px !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    height: auto !important;
-  }
-
-  body .ffMetricsRail > .ffMetrics.ffMetrics--hero > article,
-  body .ffMetricsRail .ffMetrics.ffMetrics--hero > article,
-  body .ffMetrics.ffMetrics--hero > article,
-  body .ffMetrics--hero > article {
-    width: auto !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    min-height: 68px !important;
-    grid-column: auto !important;
-    display: grid !important;
-    grid-template-columns: 26px minmax(0, 1fr) !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 9px 8px !important;
-    border-radius: 15px !important;
-  }
-
-  body .ffMetrics--hero > article .ffIcon,
-  body .ffMetricsRail article .ffIcon {
-    width: 26px !important;
-    height: 26px !important;
-    border-radius: 10px !important;
-  }
-
-  body .ffMetrics--hero > article strong,
-  body .ffMetricsRail article strong {
-    font-size: 0.86rem !important;
-    line-height: 1 !important;
-    white-space: nowrap !important;
-  }
-
-  body .ffMetrics--hero > article span,
-  body .ffMetricsRail article span {
-    font-size: 0.54rem !important;
-    line-height: 1.14 !important;
-  }
-
-  body .ffCampaignHub article {
-    min-height: 58px !important;
-    grid-template-columns: 31px minmax(0, 1fr) !important;
-    gap: 9px !important;
-    padding: 10px 11px !important;
-  }
-
-  body .ffCampaignHub article .ffIcon {
-    width: 30px !important;
-    height: 30px !important;
-  }
-
-  body .ffCampaignHub article b,
-  body .ffCampaignHub article small {
-    display: block !important;
-    line-height: 1.2 !important;
-  }
-
-  body .ffCampaignHub article b {
-    font-size: 0.76rem !important;
-  }
-
-  body .ffCampaignHub article small {
-    margin-top: 2px !important;
-    font-size: 0.68rem !important;
-  }
+body .ffImpactGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 
-@media (max-width: 760px) {
-  body .ffDrawer {
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: 1200 !important;
-    display: grid !important;
-    align-items: end !important;
-    justify-items: stretch !important;
-    padding: 0 !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+body .ffImpactGrid article {
+  min-height: 178px;
+}
+
+/* ---------- Proof ---------- */
+
+body .ffProof {
+  margin-top: clamp(66px, 8vw, 104px);
+}
+
+body .ffProofGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ---------- Ledger ---------- */
+
+body .ffLedgerBlock {
+  margin-top: clamp(62px, 7vw, 92px);
+}
+
+body .ffLedgerGrid {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 18px;
+}
+
+/* ---------- Story + gallery ---------- */
+
+body .ffStory {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  margin-top: clamp(64px, 8vw, 104px);
+}
+
+body .ffTeamMosaic {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-auto-rows: 104px;
+  gap: 10px;
+}
+
+body .ffTeamMosaic figure,
+body .ffGalleryTile {
+  overflow: hidden;
+  margin: 0;
+  background: var(--ff-navy);
+}
+
+body .ffTeamMosaic figure.is-large {
+  grid-row: span 2;
+}
+
+/* ---------- Sponsors ---------- */
+
+body .ffSponsors {
+  margin-top: clamp(64px, 8vw, 104px);
+}
+
+body .ffSponsorGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ---------- Share ---------- */
+
+body .ffShare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 22px;
+  align-items: center;
+  min-height: 198px;
+  margin-top: clamp(70px, 8vw, 110px);
+  overflow: hidden;
+}
+
+body .ffShare h2 {
+  max-width: 580px;
+}
+
+/* ---------- FAQ + footer ---------- */
+
+body .ffFaq {
+  margin-top: clamp(64px, 7vw, 96px);
+}
+
+body .ffFaqGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+body .ffFooter {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(220px, 1fr) minmax(220px, 1fr);
+  gap: 24px;
+  align-items: end;
+  padding: 42px 0 46px;
+  border-top: 1px solid rgba(7, 20, 45, 0.08);
+}
+
+/* ---------- Desktop founder hero ---------- */
+
+@media (min-width: 1181px) {
+  body .ffHero.ffHero--founder.ffShell {
+    width: min(100% - 72px, 1180px);
+    grid-template-columns:
+      minmax(300px, 0.9fr)
+      minmax(430px, 1.12fr)
+      minmax(180px, 0.5fr);
+    grid-template-areas: "content media hub";
+    column-gap: clamp(24px, 3vw, 42px);
+    row-gap: 0;
+    align-items: center;
+    min-height: clamp(420px, 34vw, 520px);
+    padding-top: clamp(36px, 5vw, 60px);
+    padding-bottom: clamp(30px, 4vw, 52px);
   }
 
-  body .ffDrawer[data-state="open"] {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
+  body .ffHero--founder h1 {
+    font-size: clamp(3.7rem, 5.2vw, 5.35rem);
   }
 
-  body .ffDrawer__shade {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    background: rgba(7, 20, 45, 0.42) !important;
-    backdrop-filter: blur(10px) !important;
+  body .ffHero--founder .ffHero__media {
+    height: clamp(300px, 25vw, 380px);
+    border-radius: 22px;
   }
 
-  body .ffDrawer__panel {
-    position: relative !important;
-    inset: auto !important;
-    right: auto !important;
-    left: auto !important;
-    top: auto !important;
-    bottom: auto !important;
-    z-index: 2 !important;
-    width: 100% !important;
-    max-width: none !important;
-    height: min(92dvh, 760px) !important;
-    max-height: min(92dvh, 760px) !important;
-    transform: translate3d(0, 105%, 0) !important;
-    border-radius: 28px 28px 0 0 !important;
-    overflow: hidden !important;
+  body .ffHero--founder .ffHero__hub {
+    max-width: 220px;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 20px;
   }
 
-  body .ffDrawer[data-state="open"] .ffDrawer__panel {
-    transform: translate3d(0, 0, 0) !important;
-  }
-
-  body .ffGivingForm {
-    max-height: calc(min(92dvh, 760px) - 76px) !important;
-    overflow-y: auto !important;
-    padding-bottom: 92px !important;
-  }
-
-  body .ffGivingForm > .ffBtn[type="submit"] {
-    position: sticky !important;
-    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
-    z-index: 8 !important;
+  body .ffHero--founder .ffHero__hub article {
+    padding: 10px;
   }
 }
 
-/* FF_ATLAS_V7_6_MOBILE_DOM_LOCK_END */
-
-/* FF_ATLAS_V7_7_DESKTOP_TABLET_EDGE_LOCK_START */
-
-/*
-  Atlas V7.7 — Desktop / Tablet Edge Lock
-  CSS authority only.
-  Fixes 1024/desktop-edge horizontal crop while keeping 1280+ premium.
-*/
+/* ---------- Tablet ---------- */
 
 @media (min-width: 761px) and (max-width: 1180px) {
-  html,
-  body,
-  body .ffCampaignRoute,
-  body .ffPage {
-    max-width: 100vw !important;
-    overflow-x: clip !important;
+  body .ffShell,
+  body .ffHero,
+  body .ffMetricsRail,
+  body .ffTrustStrip,
+  body .ffGiving,
+  body .ffLedgerBlock,
+  body .ffStory,
+  body .ffSponsors,
+  body .ffShare,
+  body .ffFaq,
+  body .ffFooter {
+    width: min(100% - 40px, 960px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body .ffHero.ffHero--founder.ffShell {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "content media"
+      "hub hub";
+    gap: 20px;
+    padding-top: 42px;
+  }
+
+  body .ffHero--founder .ffHero__hub,
+  body .ffMetrics--hero,
+  body .ffTrustStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body .ffHero--founder .ffHero__media {
+    height: 320px;
+  }
+
+  body .ffGiving__grid,
+  body .ffLedgerGrid,
+  body .ffStory {
+    grid-template-columns: 1fr;
+  }
+
+  body .ffImpactGrid,
+  body .ffProofGrid,
+  body .ffSponsorGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body .ffSponsorGrid > article.is-featured {
+    grid-column: 1 / -1;
+    max-width: 560px;
+    justify-self: center;
+  }
+
+  body .ffShare {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 190px);
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 760px) {
+  :root {
+    --ff-shell: min(100% - 24px, 1180px);
   }
 
   body .ffShell,
@@ -2911,406 +2902,92 @@
   body .ffMetricsRail,
   body .ffTrustStrip,
   body .ffGiving,
-  body .ffLedger,
+  body .ffLedgerBlock,
   body .ffStory,
   body .ffSponsors,
   body .ffShare,
   body .ffFaq,
   body .ffFooter {
-    width: min(100% - 40px, 960px) !important;
-    max-width: min(100% - 40px, 960px) !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    width: min(100% - 24px, 430px);
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  body .ffHero {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: clamp(28px, 4vw, 44px) !important;
-    overflow: visible !important;
+  body .ffNav,
+  body .ffSecureMini {
+    display: none;
   }
 
-  body .ffHero__copy {
-    width: 100% !important;
-    max-width: 780px !important;
-    margin-left: 0 !important;
-    margin-right: auto !important;
+  body .ffHero.ffHero--founder.ffShell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "content"
+      "media"
+      "hub";
+    gap: 14px;
+    padding-top: 28px;
   }
 
-  body .ffHero h1 {
-    max-width: 760px !important;
-    font-size: clamp(4.1rem, 8.4vw, 5.65rem) !important;
-    line-height: 0.9 !important;
+  body .ffHero--founder h1 {
+    max-width: 9.2ch;
+    font-size: clamp(3rem, 14vw, 3.9rem);
   }
 
-  body .ffHero__lede {
-    max-width: 670px !important;
-    font-size: 1.04rem !important;
-    line-height: 1.68 !important;
+  body .ffHero--founder .ffHero__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  body .ffHeroDash--command {
-    width: 100% !important;
-    max-width: 960px !important;
-    min-width: 0 !important;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 14px !important;
-    overflow: hidden !important;
+  body .ffHero--founder .ffHero__media {
+    height: 282px;
+    border-radius: 18px;
   }
 
-  body .ffHeroDash__media {
-    width: 100% !important;
-    min-width: 0 !important;
+  body .ffHero--founder .ffHero__overlay {
+    position: static;
+    border-radius: 0;
   }
 
-  body .ffCampaignHub {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+  body .ffHero--founder .ffHero__hub,
+  body .ffMetrics--hero,
+  body .ffTrustStrip,
+  body .ffGiving__grid,
+  body .ffImpactGrid,
+  body .ffProofGrid,
+  body .ffLedgerGrid,
+  body .ffStory,
+  body .ffSponsorGrid,
+  body .ffFaqGrid,
+  body .ffShare,
+  body .ffFooter {
+    grid-template-columns: 1fr;
   }
 
-  body .ffCampaignHub > strong,
-  body .ffCampaignHub__progress {
-    grid-column: 1 / -1 !important;
-  }
-
-  body .ffCampaignHub article {
-    min-width: 0 !important;
-    grid-template-columns: 36px minmax(0, 1fr) !important;
-    gap: 12px !important;
-    padding: 14px !important;
-  }
-
-  body .ffCampaignHub article b,
-  body .ffCampaignHub article small {
-    display: block !important;
-    overflow-wrap: break-word !important;
-    line-height: 1.22 !important;
-  }
-
-  body .ffMetricsRail .ffMetrics,
-  body .ffMetricsRail .ffMetrics--hero,
   body .ffMetrics--hero {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   body .ffTrustStrip {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 10px;
+    overflow: visible;
   }
 
-  body .ffGiving__grid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 18px !important;
+  body .ffTeamMosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 118px;
   }
 
-  body .ffImpactGrid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px !important;
+  body .ffTeamMosaic figure.is-large {
+    grid-column: 1 / -1;
+    grid-row: span 2;
   }
 
-  body .ffLedgerGrid,
-  body .ffStoryGrid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  body .ffSponsorGrid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px !important;
-  }
-
-  body .ffSponsorGrid > article.is-featured {
-    grid-column: 1 / -1 !important;
-    max-width: 560px !important;
-    justify-self: center !important;
-  }
-
-  body .ffShare,
-  body .ffShare--calibrated {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(150px, 190px) !important;
-    gap: 22px !important;
-    overflow: hidden !important;
-  }
-
-  body .ffQrCard {
-    min-width: 0 !important;
+  body .ffShare {
+    gap: 18px;
   }
 }
 
-@media (min-width: 1181px) {
-  html,
-  body,
-  body .ffCampaignRoute,
-  body .ffPage {
-    max-width: 100vw !important;
-    overflow-x: clip !important;
-  }
-
-  body .ffShell,
-  body .ffHero,
-  body .ffMetricsRail,
-  body .ffTrustStrip,
-  body .ffGiving,
-  body .ffLedger,
-  body .ffStory,
-  body .ffSponsors,
-  body .ffShare,
-  body .ffFaq,
-  body .ffFooter {
-    width: min(100% - 48px, 1260px) !important;
-    max-width: min(100% - 48px, 1260px) !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  body .ffHero {
-    display: grid !important;
-    grid-template-columns: minmax(360px, 0.82fr) minmax(0, 1.18fr) !important;
-    align-items: center !important;
-    gap: clamp(34px, 5vw, 76px) !important;
-    overflow: visible !important;
-  }
-
-  body .ffHeroDash--command {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    display: grid !important;
-    grid-template-columns: minmax(420px, 1fr) minmax(220px, 280px) !important;
-    gap: 18px !important;
-    overflow: visible !important;
-  }
-
-  body .ffHeroDash__media,
-  body .ffCampaignHub {
-    min-width: 0 !important;
-  }
-
-  body .ffCampaignHub article {
-    min-width: 0 !important;
-    grid-template-columns: 36px minmax(0, 1fr) !important;
-  }
-
-  body .ffCampaignHub article b,
-  body .ffCampaignHub article small {
-    display: block !important;
-    overflow-wrap: break-word !important;
-  }
-
-  body .ffShare,
-  body .ffShare--calibrated {
-    overflow: hidden !important;
-  }
-}
-
-/* FF_ATLAS_V7_7_DESKTOP_TABLET_EDGE_LOCK_END */
-
-/* FF_ATLAS_V7_8_DESKTOP_HUB_TEXT_LOCK_START */
-
-/*
-  Atlas V7.8 — Desktop Hub Text Lock
-  CSS authority only.
-  Fixes desktop/tablet-edge hero campaign hub labels breaking vertically.
-  Keeps V7.6 mobile metrics + drawer behavior untouched.
-*/
-
-@media (min-width: 761px) {
-  body .ffCampaignHub {
-    align-content: start !important;
-  }
-
-  body .ffCampaignHub article,
-  body .ffCampaignHub__progress {
-    min-width: 0 !important;
-    overflow: hidden !important;
-  }
-
-  body .ffCampaignHub article span:not(.ffIcon),
-  body .ffCampaignHub__progress span:not(.ffIcon) {
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-
-  body .ffCampaignHub article b,
-  body .ffCampaignHub article small,
-  body .ffCampaignHub__progress b,
-  body .ffCampaignHub__progress small {
-    display: block !important;
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-    hyphens: none !important;
-    white-space: normal !important;
-    text-wrap: balance !important;
-  }
-
-  body .ffCampaignHub article b,
-  body .ffCampaignHub__progress b {
-    font-size: clamp(0.76rem, 0.72vw, 0.86rem) !important;
-    line-height: 1.16 !important;
-    letter-spacing: -0.01em !important;
-  }
-
-  body .ffCampaignHub article small,
-  body .ffCampaignHub__progress small {
-    margin-top: 3px !important;
-    font-size: clamp(0.64rem, 0.62vw, 0.72rem) !important;
-    line-height: 1.28 !important;
-  }
-}
-
-@media (min-width: 1181px) {
-  body .ffHeroDash--command {
-    grid-template-columns: minmax(430px, 1fr) minmax(250px, 300px) !important;
-    gap: 18px !important;
-  }
-
-  body .ffCampaignHub {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 12px !important;
-    padding: 18px !important;
-  }
-
-  body .ffCampaignHub article,
-  body .ffCampaignHub__progress {
-    grid-template-columns: 34px minmax(0, 1fr) !important;
-    gap: 11px !important;
-    min-height: 74px !important;
-    padding: 13px !important;
-  }
-
-  body .ffCampaignHub > strong {
-    font-size: 0.86rem !important;
-  }
-}
-
-@media (min-width: 761px) and (max-width: 1180px) {
-  body .ffCampaignHub {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-
-  body .ffCampaignHub > strong,
-  body .ffCampaignHub__progress {
-    grid-column: 1 / -1 !important;
-  }
-
-  body .ffCampaignHub__progress {
-    grid-template-columns: 34px minmax(0, 1fr) !important;
-    min-height: 72px !important;
-  }
-}
-
-/* FF_ATLAS_V7_8_DESKTOP_HUB_TEXT_LOCK_END */
-
-/* FF_ATLAS_V7_9_SPONSOR_LAYOUT_LOCK_START */
-
-/*
-  Atlas V7.9 — Sponsor Layout Lock
-  CSS authority only.
-  Fixes awkward tablet / desktop-edge sponsor card staggering.
-  Keeps mobile single-column and desktop three-card rhythm.
-*/
-
-@media (min-width: 1181px) {
-  body .ffSponsorGrid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 20px !important;
-    align-items: stretch !important;
-  }
-
-  body .ffSponsorGrid > article,
-  body .ffSponsorGrid > article.is-featured {
-    width: auto !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    grid-column: auto !important;
-    order: 0 !important;
-    justify-self: stretch !important;
-  }
-}
-
-@media (min-width: 900px) and (max-width: 1180px) {
-  body .ffSponsorGrid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 16px !important;
-    align-items: stretch !important;
-  }
-
-  body .ffSponsorGrid > article,
-  body .ffSponsorGrid > article.is-featured {
-    width: auto !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    grid-column: auto !important;
-    order: 0 !important;
-    justify-self: stretch !important;
-  }
-
-  body .ffSponsorGrid > article {
-    padding: 18px !important;
-  }
-
-  body .ffSponsorGrid .ffBtn {
-    min-height: 46px !important;
-  }
-}
-
-@media (min-width: 761px) and (max-width: 899px) {
-  body .ffSponsorGrid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px !important;
-    align-items: stretch !important;
-  }
-
-  body .ffSponsorGrid > article {
-    width: auto !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    justify-self: stretch !important;
-  }
-
-  body .ffSponsorGrid > article.is-featured {
-    order: -1 !important;
-    grid-column: 1 / -1 !important;
-    max-width: none !important;
-    width: 100% !important;
-  }
-
-  body .ffSponsorGrid > article:not(.is-featured) {
-    order: 0 !important;
-    grid-column: auto !important;
-  }
-}
-
-@media (max-width: 760px) {
-  body .ffSponsorGrid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 13px !important;
-  }
-
-  body .ffSponsorGrid > article,
-  body .ffSponsorGrid > article.is-featured {
-    width: 100% !important;
-    max-width: none !important;
-    grid-column: auto !important;
-    order: 0 !important;
-    justify-self: stretch !important;
-  }
-}
-
-/* FF_ATLAS_V7_9_SPONSOR_LAYOUT_LOCK_END */
+/* =========================================================
+   End FutureFunded Atlas V11 — Clean Campaign Authority Tail
+========================================================= */

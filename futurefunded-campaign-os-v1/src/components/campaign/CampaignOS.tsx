@@ -562,6 +562,7 @@ export function CampaignOS({ campaign }: CampaignOSProps) {
 
         <main className="ffMain" data-ff-campaign-main="atlas-v4">
           <CampaignHero campaign={campaign} mediaAssets={mediaAssets} progressStyle={progressStyle} />
+          <HeroMetricsBar campaign={campaign} progressStyle={progressStyle} />
           <TrustStrip />
           <GivingSection campaign={campaign} progressStyle={progressStyle} />
           <ProofSection />
@@ -623,11 +624,11 @@ function CampaignHero({
   progressStyle: ProgressStyle;
 }) {
   return (
-    <section className="ffHero ffShell" aria-labelledby="hero-title">
-      <div className="ffHero__copy">
+    <section className="ffHero ffHero--founder ffShell" aria-labelledby="hero-title">
+      <div className="ffHero__content">
         <div className="ffHero__badges">
           <span className="ffVerifiedPill">Verified season campaign</span>
-          <span className="ffHeroMicro">Sponsor-ready · Share-ready · Checkout-ready</span>
+          <span className="ffHeroMicro">Powered by FutureFunded</span>
         </div>
 
         <p className="ffKicker">Campaign Operating System</p>
@@ -647,26 +648,6 @@ function CampaignHero({
           />
           <ShareCampaignButton label="Share campaign" className="ffBtn ffBtn--secondary ffBtn--lg" />
         </div>
-
-        <div className="ffMetrics ffMetrics--hero" aria-label="Campaign progress metrics">
-          {metricItemsFor(campaign).map((metric, index) => (
-            <Metric
-              key={metric.label}
-              icon={metric.icon}
-              value={metric.value}
-              label={metric.label}
-              featured={index === 3}
-            />
-          ))}
-        </div>
-
-        <div className="ffHeroProgress" style={progressStyle} aria-label="Campaign funding progress">
-          <div>
-            <span>{formatMoney(campaign.raisedCents)} raised</span>
-            <span>{formatMoney(campaign.goalCents)} goal</span>
-          </div>
-          <i aria-hidden="true" />
-        </div>
       </div>
 
       <HeroDashboard campaign={campaign} mediaAssets={mediaAssets} progressStyle={progressStyle} />
@@ -674,45 +655,85 @@ function CampaignHero({
   );
 }
 
+function HeroMetricsBar({
+  campaign,
+  progressStyle,
+}: CampaignOSProps & {
+  progressStyle: ProgressStyle;
+}) {
+  return (
+    <section className="ffMetricsRail ffShell" aria-label="Campaign progress metrics">
+      <div className="ffMetrics ffMetrics--hero">
+        {metricItemsFor(campaign).map((metric, index) => (
+          <Metric
+            key={metric.label}
+            icon={metric.icon}
+            value={metric.value}
+            label={metric.label}
+            featured={index === 3}
+          />
+        ))}
+      </div>
+
+      <div className="ffHeroProgress" style={progressStyle} aria-label="Campaign funding progress">
+        <div>
+          <span>{formatMoney(campaign.raisedCents)} raised</span>
+          <span>{formatMoney(campaign.goalCents)} goal</span>
+        </div>
+        <i aria-hidden="true" />
+      </div>
+    </section>
+  );
+}
+
 function HeroDashboard({
   campaign,
   mediaAssets,
+  progressStyle,
 }: CampaignOSProps & {
   mediaAssets: MediaAsset[];
   progressStyle: ProgressStyle;
 }) {
   const heroAsset = mediaAssets[0];
-  const railAssets = mediaAssets.slice(1, 5);
+  const percentFunded = Math.round((campaign.raisedCents / campaign.goalCents) * 100);
 
   return (
-    <aside className="ffHeroDash ffHeroDash--cinema" aria-label="Campaign media preview">
-      <div className="ffHeroDash__chrome" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-
-      <div className="ffHeroDash__media">
+    <>
+      <figure className="ffHero__media" aria-label="Campaign media preview">
         {heroAsset ? <MediaAssetView asset={heroAsset} priority /> : <MediaFallback title={campaign.teamName} />}
-        <div className="ffHeroDash__overlay">
-          <span>Live campaign surface</span>
-          <strong>{heroAsset?.title ?? campaign.teamName}</strong>
-          <small>{heroAsset?.caption ?? "Verified season campaign"}</small>
-        </div>
-      </div>
+        <figcaption className="ffHero__overlay">
+          <span>Live season status</span>
+          <strong>We&rsquo;re in season</strong>
+          <small>{heroAsset?.title ?? campaign.teamName}</small>
+        </figcaption>
+      </figure>
 
-      <div className="ffHeroRail" role="list" aria-label="Campaign proof moments">
-        {railAssets.map((asset) => (
-          <article className="ffHeroRail__item" key={asset.id} role="listitem">
-            <MediaAssetView asset={asset} />
-            <strong>{asset.title}</strong>
-          </article>
-        ))}
-      </div>
-    </aside>
+      <aside className="ffHero__hub" aria-label="Campaign hub">
+        <strong>Campaign hub</strong>
+
+        <article>
+          <Icon name="team" />
+          <span><b>Preparation</b><small>Equip & train</small></span>
+        </article>
+
+        <article>
+          <Icon name="mobile" />
+          <span><b>Road weekends</b><small>Travel & compete</small></span>
+        </article>
+
+        <article>
+          <Icon name="heart" />
+          <span><b>Community backing</b><small>Local support</small></span>
+        </article>
+
+        <article className="ffHero__hubProgress" style={progressStyle}>
+          <span><b>Funding progress</b><small>{percentFunded}% funded</small></span>
+          <i aria-hidden="true" />
+        </article>
+      </aside>
+    </>
   );
 }
-
 
 function TrustStrip() {
   return (
@@ -1125,12 +1146,14 @@ function MediaAssetView({ asset, priority = false }: { asset: MediaAsset; priori
   }
 
   return (
-    <span
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
       className="ffMediaAsset ffMediaAsset--image"
-      role="img"
-      aria-label={asset.alt}
+      src={asset.src || asset.fallbackSrc || ""}
+      alt={asset.alt}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
       data-priority={priority ? "true" : "false"}
-      style={{ backgroundImage: `url(${asset.src || asset.fallbackSrc || ""})` }}
     />
   );
 }

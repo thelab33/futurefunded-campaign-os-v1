@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { CampaignMediaItem } from "../../lib/campaign";
 
 type SmartMediaImageProps = {
@@ -15,15 +15,12 @@ type CampaignMediaConsoleProps = {
 };
 
 function SmartMediaImage({ item, className, priority = false }: SmartMediaImageProps) {
-  const [src, setSrc] = useState(item.src);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    setSrc(item.src);
-    setFailed(false);
-  }, [item.id, item.src]);
+  const [failedSource, setFailedSource] = useState<string | null>(null);
+  const shouldUseFallback = Boolean(item.fallbackSrc) && failedSource === item.src;
+  const src = shouldUseFallback ? item.fallbackSrc : item.src;
 
   return (
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       className={className}
       src={src}
@@ -31,9 +28,8 @@ function SmartMediaImage({ item, className, priority = false }: SmartMediaImageP
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       onError={() => {
-        if (!failed) {
-          setFailed(true);
-          setSrc(item.fallbackSrc);
+        if (!shouldUseFallback && item.fallbackSrc) {
+          setFailedSource(item.src);
         }
       }}
     />
@@ -50,12 +46,6 @@ export function CampaignMediaConsole({
 }: CampaignMediaConsoleProps) {
   const initialActiveId = media[0]?.id ?? "";
   const [activeId, setActiveId] = useState(initialActiveId);
-
-  useEffect(() => {
-    if (!media.some((item) => item.id === activeId)) {
-      setActiveId(media[0]?.id ?? "");
-    }
-  }, [activeId, media]);
 
   const active = useMemo(() => {
     return media.find((item) => item.id === activeId) ?? media[0];
@@ -101,7 +91,6 @@ export function CampaignMediaConsole({
             <button
               key={item.id}
               type="button"
-              role="listitem"
               aria-pressed={isActive}
               aria-label={`Show ${mediaStatusFor(item)}`}
               className={isActive ? "is-active" : ""}

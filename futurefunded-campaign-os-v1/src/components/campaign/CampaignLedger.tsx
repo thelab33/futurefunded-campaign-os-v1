@@ -126,7 +126,7 @@ export function CampaignLedger({ campaign }: { campaign: Campaign }) {
 
         setRecords(data.records);
         setLoadState("loaded");
-      } catch (error) {
+      } catch {
         if (controller.signal.aborted) {
           return;
         }
