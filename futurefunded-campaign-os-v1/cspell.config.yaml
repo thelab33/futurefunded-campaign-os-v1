@@ -12,6 +12,7 @@ ignorePaths:
   - public/**
 
 words:
+  - topfold
   - affordances
   - appdir
   - ATX
