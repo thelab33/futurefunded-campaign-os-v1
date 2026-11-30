@@ -1,0 +1,12 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const load = require("../../scripts/ff-payment-loader.cjs")(path.resolve(__dirname,"../.."));
+const { validateTrustMutation, emptyTrust } = load("src/domain/organizer/campaign-trust.ts");
+const save = { action:"save", revision:0, supportEmail:"team@example.org", inquiryUrl:"https://example.org/partner" };
+test("initial settings have no public approval", () => assert.deepEqual(emptyTrust(), { revision:0, draft:{ supportEmail:null,inquiryUrl:null },approved:null }));
+test("valid draft retains normalized contact values", () => assert.deepEqual(validateTrustMutation(save),{action:"save",revision:0,draft:{supportEmail:"team@example.org",inquiryUrl:"https://example.org/partner"}}));
+test("unsafe email and destinations rejected", () => { for(const changes of [{supportEmail:"a?bcc=x@example.org"},{inquiryUrl:"http://example.org/partner"},{inquiryUrl:"https://example.org/?token=x"},{inquiryUrl:"https://example.org/partner#x"},{inquiryUrl:"https://a:b@example.org/partner"}]) assert.equal(validateTrustMutation({...save,...changes}),null); });
+test("unknown authority and recipient fields rejected", () => { for(const key of ["recipientName","verified","role","organizationId","approved"]) assert.equal(validateTrustMutation({...save,[key]:true}),null); });
+test("approval and withdrawal accept only a saved revision", () => { for(const action of ["approve","withdraw"]) {assert.equal(validateTrustMutation({action,revision:0}),null);assert.equal(validateTrustMutation({action,revision:1,supportEmail:"a@example.org"}),null);assert.deepEqual(validateTrustMutation({action,revision:1}),{action,revision:1});} });
+test("invalid revisions rejected; blank draft can be saved", () => { for(const revision of [-1,1.5,2147483647,"1"]) assert.equal(validateTrustMutation({...save,revision}),null); assert.deepEqual(validateTrustMutation({...save,supportEmail:"",inquiryUrl:""}).draft,{supportEmail:null,inquiryUrl:null}); });

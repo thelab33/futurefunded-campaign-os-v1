@@ -1,0 +1,63 @@
+"use client";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { nextPartnershipStatuses, type Partnership, type PartnershipMutation, type PartnershipWorkspace as Workspace } from "@/domain/organizer/partnerships";
+import styles from "./CampaignTrustSettings.module.css";
+import { SponsorRecognitionSettings } from "./SponsorRecognitionSettings";
+const blank={business:"",email:"",tier:"custom",note:""};
+export function PartnershipWorkspace({slug,privateOnly=false,publicPreview=false}:{slug:string;privateOnly?:boolean;publicPreview?:boolean}) {
+  const endpoint=`/api/organizer/${encodeURIComponent(slug)}/partnerships`;
+  const [current,setCurrent]=useState(false);
+  const [workspace,setWorkspace]=useState<Workspace|null>(null);
+  const [form,setForm]=useState(blank);
+  const [busy,setBusy]=useState(true);
+  const [message,setMessage]=useState("");
+  const [error,setError]=useState("");
+  const [version,setVersion]=useState(0);
+  const lock=useRef(false);
+  useEffect(()=>{
+    setCurrent(false);
+    const controller=new AbortController();
+    void fetch(endpoint,{cache:"no-store",signal:controller.signal}).then(async r=>{
+      if (!r.ok) throw Error("unavailable");
+      return await r.json() as Workspace;
+    }).then(data=>{if (!controller.signal.aborted) {setWorkspace(data);setCurrent(true);}})
+      .catch(()=>{if (!controller.signal.aborted) {setCurrent(false);setError("Partnerships unavailable. Reload saved records.");}})
+      .finally(()=>{if (!controller.signal.aborted) setBusy(false);});
+    return ()=>controller.abort();
+  },[endpoint,version]);
+  function reload(){if (busy || lock.current) return;setCurrent(false);setBusy(true);setError("");setMessage("");setVersion(n=>n+1);}
+  async function mutate(input:PartnershipMutation){
+    if (busy || lock.current || !current || !workspace) return;
+    lock.current=true;setBusy(true);setMessage("");setError("");
+    try {
+      const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(input)});
+      if (!r.ok) {setCurrent(false);setError(r.status===409?"Record changed or workspace limit reached. Reload before retrying.":"Partnership action rejected. Reload and check the details.");return;}
+      const saved=await r.json() as Partnership;
+      setWorkspace(old=>old?{...old,entries:input.action==="create"?[saved,...old.entries]:old.entries.map(e=>e.id===saved.id?saved:e)}:old);
+      if (input.action==="create") setForm(blank);
+      setMessage("Private partnership record saved.");
+    } catch {setCurrent(false);setError("Result uncertain. Reload records before retrying; do not submit again until checked.");}
+    finally {lock.current=false;setBusy(false);}
+  }
+  function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();void mutate({action:"create",...form});}
+  return <section className={styles.root} aria-label="Private partnership register" aria-busy={busy}>
+    <div className={styles.heading}><div><p className={styles.eyebrow}>Owner · {privateOnly ? "Protected Preview" : "Local development"}</p><h3>Partnership register</h3></div></div>
+    <p>Record inquiries received by the organization and manage follow-up privately. No email is sent or money recorded here. {privateOnly ? "Public recognition is not enabled in this Preview." : publicPreview ? "Confirmed relationships can separately be approved for staging recognition." : "Confirmed relationships can separately be approved for local recognition."}</p>
+    <button type="button" onClick={reload} disabled={busy}>Reload records</button>
+    {error && <p role="alert" className={styles.error}>{error}</p>}{message && <p role="status">{message}</p>}
+    {!workspace?<p>{busy?"Loading…":"No records loaded."}</p>:<>
+      <div className={styles.identity}><div><span>Recorded inquiries</span><strong>{current && !busy ? workspace.entries.length : "—"}</strong></div><div><span>Confirmed relationships</span><strong>{current && !busy ? workspace.entries.filter(e=>e.status==="confirmed").length : "—"}</strong></div></div>
+      {!current && <p role="status">Saved records are not verified. Reload before submitting or changing a relationship. Your unsent form entries are retained.</p>}
+      <form onSubmit={submit}><h4>Record an inquiry</h4>
+        <label>Business name<input required maxLength={120} value={form.business} onChange={e=>setForm({...form,business:e.target.value})} disabled={busy}/></label>
+        <label>Contact email (private)<input required type="email" maxLength={254} value={form.email} onChange={e=>setForm({...form,email:e.target.value})} disabled={busy}/></label>
+        <label>Interested in<select value={form.tier} onChange={e=>setForm({...form,tier:e.target.value})} disabled={busy}><option value="custom">Custom or in-kind</option>{workspace.tiers.map(t=><option key={t.slug} value={t.slug}>{t.name} · ${t.price.toLocaleString("en-US")}</option>)}</select></label>
+        <label>Private note<input maxLength={500} value={form.note} onChange={e=>setForm({...form,note:e.target.value})} disabled={busy}/></label>
+        <div className={styles.actions}><button type="submit" disabled={busy || !current}>Record private inquiry</button></div>
+      </form>
+      <h4>Follow-up pipeline</h4>
+      {!current || busy ? <p role="status">{busy ? "Checking saved relationships…" : "Follow-up pipeline unavailable. Reload to continue."}</p> : workspace.entries.length===0?<p>No recorded inquiries yet.</p>:workspace.entries.map(e=><article key={e.id} className={styles.published}><h4>{e.business}</h4><p>{e.email}</p><p>{workspace.tiers.find(t=>t.slug===e.tier)?.name??"Custom or in-kind"} · {e.status}</p>{e.note&&<p>{e.note}</p>}<div className={styles.actions}>{nextPartnershipStatuses(e.status).map(status=><button key={status} type="button" disabled={busy} onClick={()=>void mutate({action:"transition",id:e.id,revision:e.revision,status})}>Mark {status}</button>)}</div>{!privateOnly&&(e.status==="confirmed"||e.status==="closed")&&<SponsorRecognitionSettings key={`${e.id}:${e.status}`} slug={slug} id={e.id} business={e.business} status={e.status} publicPreview={publicPreview}/>}</article>)}
+      <small>Register limit: 100 records per campaign. Confirmation is a relationship status, not a payment or pledge.</small>
+    </>}
+  </section>;
+}

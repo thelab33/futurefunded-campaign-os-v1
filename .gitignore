@@ -1,6 +1,73 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# FutureFunded local/generated
-_futurefunded-os-backups/
-futurefunded-campaign-os-v1/tsconfig.tsbuildinfo
-futurefunded-campaign-os-v1/.next/
-futurefunded-campaign-os-v1/node_modules/
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# FutureFunded private configuration
+.env
+.env.*
+!.env.example
+.neon
+.neon/
+.ff-*
+*.bak
+*.backup
+*-backups/
+
+playwright/.auth/
+
+# Signature release: never stage local credentials, test evidence or backups
+*.private.*
+*.dump
+*.bundle
+*.patch
+*.log
+*.zip
+*.key
+*.p12
+*.pfx
+/test-results/
+/playwright-report/
+/release/signature-v1/candidate-evidence.json
+/release/signature-v1/evidence-register.json
+/release/signature-v1/release-status.json
+/release/signature-v1/CURRENT-HANDOFF.md
+/release/signature-v1/archive/
+/release/signature-v1/archive-index.json

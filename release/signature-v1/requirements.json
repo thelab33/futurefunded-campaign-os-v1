@@ -1,0 +1,962 @@
+[
+  {
+    "id": "DS-01",
+    "division": "Brand identity & premium design system",
+    "priority": "P0",
+    "weight": 0.7,
+    "requirement": "Distinctive FutureFunded brand identity and professional logo system",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DS-02",
+    "division": "Brand identity & premium design system",
+    "priority": "P0",
+    "weight": 0.7,
+    "requirement": "Consistent typography, colors, spacing and visual hierarchy",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DS-03",
+    "division": "Brand identity & premium design system",
+    "priority": "P0",
+    "weight": 0.7,
+    "requirement": "Premium reusable components and interaction states",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DS-04",
+    "division": "Brand identity & premium design system",
+    "priority": "P0",
+    "weight": 0.7,
+    "requirement": "Responsive mobile, tablet and desktop design",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DS-05",
+    "division": "Brand identity & premium design system",
+    "priority": "P0",
+    "weight": 0.7,
+    "requirement": "Organization-specific branding and accessible color tokens",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DS-06",
+    "division": "Brand identity & premium design system",
+    "priority": "P0",
+    "weight": 0.7,
+    "requirement": "Consistent design across homepage, campaign, Studio and checkout",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DS-07",
+    "division": "Brand identity & premium design system",
+    "priority": "P1",
+    "weight": 0.7,
+    "requirement": "Premium motion, transitions and microinteractions",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DS-08",
+    "division": "Brand identity & premium design system",
+    "priority": "P1",
+    "weight": 0.7,
+    "requirement": "Documented design system and component library",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DS-09",
+    "division": "Brand identity & premium design system",
+    "priority": "P2",
+    "weight": 0.7,
+    "requirement": "Additional configurable campaign themes",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DS-10",
+    "division": "Brand identity & premium design system",
+    "priority": "P2",
+    "weight": 0.7,
+    "requirement": "Advanced organization-controlled visual customization",
+    "acceptance": "Inspect all applicable surfaces; capture responsive and interaction evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-01",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P0",
+    "weight": 0.6,
+    "requirement": "Compelling homepage value proposition and premium hero",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-02",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P0",
+    "weight": 0.6,
+    "requirement": "High-fidelity product showcase with accurate capabilities",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-03",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P0",
+    "weight": 0.6,
+    "requirement": "Interactive Campaign Studio demonstration",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-04",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P0",
+    "weight": 0.6,
+    "requirement": "Distinct examples for teams, schools, nonprofits and community groups",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-05",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P0",
+    "weight": 0.6,
+    "requirement": "Featured Connect ATX Elite campaign and credibility story",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-06",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P0",
+    "weight": 0.6,
+    "requirement": "Clear pricing approach, walkthrough inquiry and onboarding path",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-07",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P1",
+    "weight": 0.6,
+    "requirement": "Dedicated product capability and industry landing pages",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-08",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P1",
+    "weight": 0.6,
+    "requirement": "Verified customer testimonials and measurable case studies",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-09",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P2",
+    "weight": 0.6,
+    "requirement": "Interactive product tours and guided sales demonstrations",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "MK-10",
+    "division": "Flagship SaaS marketing experience",
+    "priority": "P2",
+    "weight": 0.6,
+    "requirement": "Partner, agency and reseller marketing experience",
+    "acceptance": "Verify actual public presentation and working conversion paths; claims must match supported capabilities. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-01",
+    "division": "Public flagship campaign experience",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Premium organization-led campaign header, identity and hero",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-02",
+    "division": "Public flagship campaign experience",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Verified goal, raised amount, progress and supporter totals",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-03",
+    "division": "Public flagship campaign experience",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Compelling mission, photography and organization storytelling",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-04",
+    "division": "Public flagship campaign experience",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Transparent funding priorities, allocation and funding policies",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-05",
+    "division": "Public flagship campaign experience",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Clear suggested amounts, custom gifts and primary contribution actions",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-06",
+    "division": "Public flagship campaign experience",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Verified organizer, recipient, contact and sponsorship pathways",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-07",
+    "division": "Public flagship campaign experience",
+    "priority": "P1",
+    "weight": 1.0,
+    "requirement": "Dated campaign updates and consent-aware supporter recognition",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-08",
+    "division": "Public flagship campaign experience",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Published campaign URL, sharing, QR and social previews",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-09",
+    "division": "Public flagship campaign experience",
+    "priority": "P2",
+    "weight": 1.0,
+    "requirement": "Multiple campaign presentation formats",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CP-10",
+    "division": "Public flagship campaign experience",
+    "priority": "P2",
+    "weight": 1.0,
+    "requirement": "Configurable campaign milestones and goal celebrations",
+    "acceptance": "Verify published campaign behavior and approved real content; preview alone is insufficient for live claims. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-01",
+    "division": "Donor experience & conversion",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Frictionless contribution entry on mobile and desktop",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-02",
+    "division": "Donor experience & conversion",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Accurate gift review with amount, recipient and fund",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-03",
+    "division": "Donor experience & conversion",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Secure checkout with supported payment methods",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-04",
+    "division": "Donor experience & conversion",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Transparent fees, optional charges and applicable tax disclosures",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-05",
+    "division": "Donor experience & conversion",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Successful payment confirmation and accessible receipt",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-06",
+    "division": "Donor experience & conversion",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Failed, canceled and expired checkout recovery",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-07",
+    "division": "Donor experience & conversion",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Donor support, privacy preferences and receipt retrieval",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-08",
+    "division": "Donor experience & conversion",
+    "priority": "P1",
+    "weight": 1.0,
+    "requirement": "Recurring giving with cancellation and management controls",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-09",
+    "division": "Donor experience & conversion",
+    "priority": "P1",
+    "weight": 1.0,
+    "requirement": "Self-service donor portal and contribution history",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "DN-10",
+    "division": "Donor experience & conversion",
+    "priority": "P2",
+    "weight": 1.0,
+    "requirement": "Advanced conversion experiments and repeat-giving optimization",
+    "acceptance": "Exercise the relevant donor journey, including mobile and failure states; verify provider evidence for payments. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-01",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P0",
+    "weight": 1.5,
+    "requirement": "Independent connected financial accounts and recipient verification",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-02",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P0",
+    "weight": 1.5,
+    "requirement": "Correct organization-specific payment routing",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-03",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P0",
+    "weight": 1.5,
+    "requirement": "Application-originated hosted payment completion",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-04",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P0",
+    "weight": 1.5,
+    "requirement": "Authentic signed webhooks, retries and duplicate-event protection",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-05",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P0",
+    "weight": 1.5,
+    "requirement": "Accurate financial ledger and campaign progress reconciliation",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-06",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P0",
+    "weight": 1.5,
+    "requirement": "Full and partial refunds with correct ledger adjustments",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-07",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P0",
+    "weight": 1.5,
+    "requirement": "Payout visibility, balances, fees and reconciliation reporting",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-08",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P0",
+    "weight": 1.5,
+    "requirement": "Disputes, chargebacks, financial exceptions and resolution procedures",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-09",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P1",
+    "weight": 1.5,
+    "requirement": "Automated financial exception monitoring and advanced reporting",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "FN-10",
+    "division": "Financial infrastructure & payment lifecycle",
+    "priority": "P2",
+    "weight": 1.5,
+    "requirement": "Multi-currency and international financial expansion",
+    "acceptance": "Require environment-specific provider and application records with matching identifiers and ledger outcomes; mocks alone cannot establish financial acceptance. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-01",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Secure organizer sign-in, session handling and account recovery",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-02",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Dashboard showing accurate campaign performance",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-03",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Create and edit campaigns without modifying source code",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-04",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Manage branding, images, stories, goals and funding priorities",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-05",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Draft, preview, approve, publish, unpublish and close campaigns",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-06",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Review donations, supporters, financial records and export reports",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-07",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Manage sponsor inquiries, contacts and campaign updates",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-08",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P1",
+    "weight": 1.0,
+    "requirement": "Team invitations, delegated roles and organizer activity history",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-09",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P1",
+    "weight": 1.0,
+    "requirement": "Multiple campaign management and reusable campaign templates",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "OS-10",
+    "division": "Organizer Studio & campaign operations",
+    "priority": "P2",
+    "weight": 1.0,
+    "requirement": "Advanced workflow automation and collaborative editing",
+    "acceptance": "Exercise the relevant workflow using a nontechnical organizer account with correct permissions. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-01",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P0",
+    "weight": 1.2,
+    "requirement": "Independent organization provisioning and ownership",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-02",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P0",
+    "weight": 1.2,
+    "requirement": "Strict organization-level data and resource isolation",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-03",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P0",
+    "weight": 1.2,
+    "requirement": "Organization-specific logos, colors, content and identity",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-04",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P0",
+    "weight": 1.2,
+    "requirement": "Independent financial accounts and payment configuration",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-05",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P0",
+    "weight": 1.2,
+    "requirement": "Unique campaign URLs and organization-specific routing",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-06",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P0",
+    "weight": 1.2,
+    "requirement": "Independent organization contacts, policies and communications",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-07",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P1",
+    "weight": 1.2,
+    "requirement": "Custom domains with domain ownership verification",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-08",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P1",
+    "weight": 1.2,
+    "requirement": "Configurable platform attribution and branded receipts",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-09",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P1",
+    "weight": 1.2,
+    "requirement": "Agency management of multiple client organizations",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "WL-10",
+    "division": "White-label architecture & multi-tenancy",
+    "priority": "P2",
+    "weight": 1.2,
+    "requirement": "Reseller and advanced white-label licensing",
+    "acceptance": "Exercise independent organizations and negative cross-tenant tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-01",
+    "division": "Fundraising growth & engagement",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Social sharing, downloadable QR codes and campaign links",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-02",
+    "division": "Fundraising growth & engagement",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Configurable sponsorship tiers and working inquiry pathways",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-03",
+    "division": "Fundraising growth & engagement",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Campaign updates, supporter communications and thank-you workflows",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-04",
+    "division": "Fundraising growth & engagement",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Supporter records, consent preferences and recognition controls",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-05",
+    "division": "Fundraising growth & engagement",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Campaign traffic, engagement and conversion measurement",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-06",
+    "division": "Fundraising growth & engagement",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Automated donor communications and campaign notifications",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-07",
+    "division": "Fundraising growth & engagement",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Text-to-give and trackable ambassador links",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-08",
+    "division": "Fundraising growth & engagement",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Peer-to-peer and individual fundraising with privacy safeguards",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-09",
+    "division": "Fundraising growth & engagement",
+    "priority": "P2",
+    "weight": 0.4,
+    "requirement": "Matching gifts, challenges and advanced campaign incentives",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "GE-10",
+    "division": "Fundraising growth & engagement",
+    "priority": "P2",
+    "weight": 0.4,
+    "requirement": "Events, ticketing, auctions and membership fundraising",
+    "acceptance": "Exercise the relevant engagement workflow with consent and actual delivery evidence where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-01",
+    "division": "Security, privacy & governance",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Secure authentication and protected session management",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-02",
+    "division": "Security, privacy & governance",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Server-enforced roles, permissions and organization boundaries",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-03",
+    "division": "Security, privacy & governance",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Secure credential storage, encryption and environment separation",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-04",
+    "division": "Security, privacy & governance",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Input validation, request protections and abuse prevention",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-05",
+    "division": "Security, privacy & governance",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Privacy controls, data retention and deletion procedures",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-06",
+    "division": "Security, privacy & governance",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Payment security responsibilities and applicable PCI requirements",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-07",
+    "division": "Security, privacy & governance",
+    "priority": "P0",
+    "weight": 1.0,
+    "requirement": "Approved fundraising, privacy, refund and platform policies",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-08",
+    "division": "Security, privacy & governance",
+    "priority": "P1",
+    "weight": 1.0,
+    "requirement": "Audit history, privileged access review and security monitoring",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-09",
+    "division": "Security, privacy & governance",
+    "priority": "P1",
+    "weight": 1.0,
+    "requirement": "Formal security assessment against applicable OWASP ASVS controls",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "SG-10",
+    "division": "Security, privacy & governance",
+    "priority": "P2",
+    "weight": 1.0,
+    "requirement": "Enterprise SSO, advanced identity governance and compliance readiness",
+    "acceptance": "Record applicable control tests or approved policy evidence; include negative cases where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-01",
+    "division": "Production infrastructure & reliability",
+    "priority": "P0",
+    "weight": 0.8,
+    "requirement": "Stable production application and database deployment",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-02",
+    "division": "Production infrastructure & reliability",
+    "priority": "P0",
+    "weight": 0.8,
+    "requirement": "Isolated development, staging and production environments",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-03",
+    "division": "Production infrastructure & reliability",
+    "priority": "P0",
+    "weight": 0.8,
+    "requirement": "Repeatable deployment process and controlled database migrations",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-04",
+    "division": "Production infrastructure & reliability",
+    "priority": "P0",
+    "weight": 0.8,
+    "requirement": "Verified backups, restoration and disaster recovery procedures",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-05",
+    "division": "Production infrastructure & reliability",
+    "priority": "P0",
+    "weight": 0.8,
+    "requirement": "Production domain, TLS, routing and secure configuration",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-06",
+    "division": "Production infrastructure & reliability",
+    "priority": "P0",
+    "weight": 0.8,
+    "requirement": "Application health monitoring, logging and error reporting",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-07",
+    "division": "Production infrastructure & reliability",
+    "priority": "P1",
+    "weight": 0.8,
+    "requirement": "Automated integration, regression and deployment checks",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-08",
+    "division": "Production infrastructure & reliability",
+    "priority": "P1",
+    "weight": 0.8,
+    "requirement": "Performance budgets, load testing and capacity planning",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-09",
+    "division": "Production infrastructure & reliability",
+    "priority": "P1",
+    "weight": 0.8,
+    "requirement": "Documented service objectives, incident response and rollback automation",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "IR-10",
+    "division": "Production infrastructure & reliability",
+    "priority": "P2",
+    "weight": 0.8,
+    "requirement": "Advanced availability and regional infrastructure expansion",
+    "acceptance": "Record deployment-specific operational evidence, including recovery or failure tests where applicable. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-01",
+    "division": "Commercial business operations",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Defined product offering, target customers and commercial positioning",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-02",
+    "division": "Commercial business operations",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Approved pricing, processing fees and revenue model",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-03",
+    "division": "Commercial business operations",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Customer agreement, service terms and organizational responsibilities",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-04",
+    "division": "Commercial business operations",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Repeatable customer onboarding and launch procedures",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-05",
+    "division": "Commercial business operations",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Organizer and donor support channels",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-06",
+    "division": "Commercial business operations",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Customer billing, account status and cancellation processes",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-07",
+    "division": "Commercial business operations",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Sales materials, onboarding guides and knowledge base",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-08",
+    "division": "Commercial business operations",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Customer success reporting and retention procedures",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-09",
+    "division": "Commercial business operations",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Enterprise contracts, service commitments and procurement materials",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "CO-10",
+    "division": "Commercial business operations",
+    "priority": "P2",
+    "weight": 0.4,
+    "requirement": "Partner programs, agency distribution and reseller operations",
+    "acceptance": "Record approved commercial documents or completed customer workflow evidence. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-01",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Premium visual acceptance across all primary product surfaces",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-02",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Responsive, keyboard and WCAG 2.2 AA accessibility acceptance",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-03",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Complete public donor journey acceptance",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-04",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Complete nontechnical organizer journey acceptance",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-05",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Hosted financial lifecycle and reconciliation acceptance",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-06",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Independent second-organization and cross-tenant acceptance",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-07",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P0",
+    "weight": 0.4,
+    "requirement": "Connect ATX Elite authorized live launch acceptance",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-08",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Cross-browser, performance and expanded regression qualification",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-09",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Independent customer usability testing and enterprise demonstration",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  },
+  {
+    "id": "QA-10",
+    "division": "Quality assurance & commercial release acceptance",
+    "priority": "P1",
+    "weight": 0.4,
+    "requirement": "Continuous quality measurement and automated release governance",
+    "acceptance": "Record integrated acceptance evidence across the required surfaces, environment and actors. Demonstrate the entire stated requirement."
+  }
+]

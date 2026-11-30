@@ -1,0 +1,115 @@
+/* Shared presentation for existing campaign records. */
+.plan { min-inline-size:0;color:var(--campaign-ink); }
+.lede { margin:0 0 1.1rem;color:var(--campaign-muted);font-size:.9375rem;line-height:1.65; }
+.goal { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;padding:1rem 1.125rem;border:1px solid var(--campaign-line);border-radius:7px;background:var(--campaign-stage); }
+.goal > div { display:grid;align-content:start;gap:6px;min-inline-size:0; }
+.goal > div + div {padding-inline-start:20px;border-inline-start:1px solid var(--campaign-line);}
+.goal > div:only-child {grid-column:1 / -1;}
+.goal span { color:var(--campaign-muted);font-size:.75rem;font-weight:650; }
+.goal strong { font:700 clamp(1.5rem,3vw,1.875rem)/1.2 var(--campaign-font-body);letter-spacing:-.035em;font-variant-numeric:tabular-nums; }
+.plan h3 { margin:1.3rem 0 .4rem;font:650 1.2rem/1.3 var(--campaign-font-body);letter-spacing:-.02em; }
+.planStatus { margin:.4rem 0 1rem;color:var(--campaign-muted);font-size:.8125rem;line-height:1.6; }
+.budget { inline-size:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem;line-height:1.5;font-variant-numeric:tabular-nums; }
+.budget th,.budget td { border-block-end:1px solid var(--campaign-line);padding:.8rem .4rem;vertical-align:middle; }
+.budget thead th { color:var(--campaign-muted);font-size:.6875rem;font-weight:650;letter-spacing:.055em;text-transform:uppercase;padding-block:.55rem; }
+.budget th:first-child { inline-size:58%;padding-inline-start:0;text-align:start; }
+.budget th:nth-child(2),.budget td:nth-child(2) { inline-size:16%;text-align:end; }
+.budget th:last-child,.budget td:last-child { inline-size:26%;padding-inline-end:0;text-align:end; }
+.budget tbody th { font-weight:600; }
+.budget tbody td:last-child { font-weight:700;white-space:nowrap; }
+.budget tbody td:nth-child(2) { color:var(--campaign-muted); }
+.track { display:block;inline-size:min(100%,15rem);block-size:3px;margin-block-start:.4rem;border-radius:4px;background:var(--campaign-line); }
+.track > span { display:block;block-size:100%;border-radius:inherit;background:var(--campaign-navy); }
+.footnote { margin:1rem 0 0;padding:.85rem 1rem;border-inline-start:2px solid var(--campaign-recognition-ink);border-radius:0 6px 6px 0;background:var(--campaign-stage);color:var(--campaign-muted);font-size:.8125rem;line-height:1.6; }
+
+/* V4.6: the existing records adopt the accepted flagship visual system. */
+.dialog.dialog {
+  --campaign-paper:var(--page-surface,#fff);
+  --campaign-stage:var(--page-canvas,#f7f5f1);
+  --campaign-ink:var(--page-ink,#1c242c);
+  --campaign-muted:var(--page-muted,#4d5863);
+  --campaign-line:var(--page-line,#dedfdc);
+  --campaign-control-line:var(--page-control-line,#7d8995);
+  --campaign-navy:var(--page-black,#111820);
+  --campaign-on-dark:#fff;
+  --campaign-muted-on-dark:#d0d6dd;
+  --campaign-gold:var(--page-partner,#ebc371);
+  --campaign-accent:var(--page-action,#b5411b);
+  --campaign-action:var(--page-action,#b5411b);
+  --campaign-action-hover:var(--page-action-hover,#913315);
+  --campaign-action-ink:#fff;
+  --campaign-recognition-ink:var(--page-action,#b5411b);
+  --campaign-focus:var(--page-focus,#165dc5);
+  --campaign-font-body:var(--page-body,system-ui,sans-serif);
+  --campaign-font-display:var(--page-body,system-ui,sans-serif);
+  --campaign-detail-gap:20px;
+  --campaign-detail-inset:20px;
+  width:min(860px,calc(100vw - 32px));
+  max-height:calc(100dvh - 32px);
+  border:1px solid var(--campaign-line);
+  border-radius:12px;
+  background:var(--campaign-paper);
+  color:var(--campaign-ink);
+  font:400 16px/1.6 var(--campaign-font-body);
+  scroll-padding-block:88px 24px;
+  color-scheme:only light;
+}
+.dialog[data-chapter="share"] {width:min(740px,calc(100vw - 32px));}
+.dialog[data-chapter="support"] {width:min(820px,calc(100vw - 32px));}
+.dialog[data-chapter="give"] {width:min(940px,calc(100vw - 32px));}
+.dialog .header {
+  min-block-size:64px;padding:10px 28px;gap:16px;
+  background:var(--campaign-paper);color:var(--campaign-ink);
+  border-block-start:3px solid var(--campaign-accent);
+  border-block-end:1px solid var(--campaign-line);
+}
+.dialog .header > span {font:650 13px/1.45 var(--campaign-font-body);letter-spacing:.025em;overflow-wrap:anywhere;}
+.dialog .header button {min-width:80px;min-height:44px;border-radius:7px;background:var(--campaign-paper);border-color:var(--campaign-control-line);font-size:20px;}
+.dialog .header button > span:first-child {display:inline;font:650 14px/1.3 var(--campaign-font-body);}
+.dialog .body {padding:24px 28px 28px;font:400 16px/1.65 var(--campaign-font-body);}
+.dialog .eyebrow {font:650 13px/1.4 var(--campaign-font-body);letter-spacing:.045em;color:var(--campaign-muted);margin:0 0 8px;}
+.dialog.dialog [data-dialog-title] {font:700 clamp(28px,3.1vw,34px)/1.16 var(--campaign-font-body);letter-spacing:-.035em;text-wrap:pretty;margin:0 0 24px;max-inline-size:30ch;}
+.dialog :is(h2,h3,h4,button,input,textarea,select,summary) {font-family:var(--campaign-font-body);}
+.dialog :is(h3,h4) {letter-spacing:-.025em;}
+.dialog :is(button,input,select,summary) {min-block-size:44px;}
+.dialog :is(button,a,input,textarea,select,summary):focus-visible {outline:3px solid var(--campaign-focus);outline-offset:3px;}
+.dialog [data-dialog-title]:focus-visible {outline-width:2px;outline-offset:5px;border-radius:2px;}
+.dialog .body :is(button,a,input,textarea,select,summary) {scroll-margin-block:88px 24px;}
+.dialog :is(strong,td,th) {font-variant-numeric:tabular-nums;}
+.dialog .lede {font-size:16px;line-height:1.65;margin-bottom:20px;}
+.dialog .goal {padding:16px 20px;gap:12px;border-radius:8px;}
+.dialog .goal span {font-size:14px;}
+.dialog .goal strong {font-size:30px;line-height:1.2;}
+.dialog .plan h3 {font-size:21px;margin-block:24px 8px;}
+.dialog .planStatus,.dialog .footnote {font-size:14px;line-height:1.6;}
+.dialog .budget {font-size:15px;}
+.dialog .budget thead th {font-size:13px;letter-spacing:.025em;text-transform:none;}
+.dialog .budget :is(th,td) {padding-block:12px;}
+.dialog .footnote {margin-top:20px;padding:14px 16px;}
+@media (max-width:640px) {
+  .dialog.dialog {width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:10px;}
+  .dialog .header {min-block-size:64px;padding:8px 16px;gap:12px;}
+  .dialog .header > span {font-size:13px;letter-spacing:0;}
+  .dialog .header button {min-width:72px;}
+  .dialog .header button > span:first-child {font-size:13px;}
+  .dialog .body {padding:20px 16px 24px;}
+  .dialog.dialog [data-dialog-title] {font-size:clamp(25px,6.5vw,30px);line-height:1.16;margin-bottom:18px;}
+  .dialog .goal {padding:14px;}
+  .dialog .goal strong {font-size:26px;}
+  .dialog .budget {font-size:14px;}
+  .dialog .budget th:first-child {inline-size:48%;}
+  .dialog .budget th:nth-child(2),.dialog .budget td:nth-child(2) {inline-size:18%;}
+  .dialog .budget th:last-child,.dialog .budget td:last-child {inline-size:34%;}
+}
+@media (forced-colors:active) {
+  .dialog.dialog {--campaign-paper:Canvas;--campaign-stage:Canvas;--campaign-ink:CanvasText;--campaign-muted:CanvasText;--campaign-line:CanvasText;--campaign-control-line:ButtonText;--campaign-accent:LinkText;--campaign-navy:Canvas;--campaign-on-dark:CanvasText;--campaign-muted-on-dark:CanvasText;--campaign-gold:CanvasText;--campaign-recognition-ink:CanvasText;--campaign-focus:Highlight;border-color:CanvasText;box-shadow:none;}
+  .dialog .header button {color:ButtonText;background:ButtonFace;border-color:ButtonText;}
+}
+
+@media (forced-colors:active) {.track {background:Canvas;border:1px solid CanvasText;}.track > span {background:CanvasText;}}
+
+@media (max-width:380px) {.dialog .goal {grid-template-columns:minmax(0,1fr);}.goal > div + div {padding-inline-start:0;padding-block-start:12px;border-inline-start:0;border-block-start:1px solid var(--campaign-line);}}
+
+.supportLinks {display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--campaign-line);padding-top:16px;margin-top:18px;font-size:14px;line-height:1.5;}
+.supportLinks a {display:inline-flex;align-items:center;min-height:44px;color:var(--campaign-accent);text-underline-offset:4px;}
+.supportLinks a:focus-visible {outline:3px solid var(--campaign-focus);outline-offset:3px;}

@@ -1,0 +1,42 @@
+import { hostedPublicOperationsEnabled } from "@/server/organizer/hosted-public-policy";
+import {signInIssue} from "@/domain/organizer/sign-in-feedback";
+import Link from "next/link";
+import { headers } from "next/headers";
+import { localDispatchRequestAllowed } from "@/server/organizer/publication-policy";
+import { notFound, redirect } from "next/navigation";
+import { organizerAuthConfigured } from "@/lib/organizer-auth";
+import { requireOrganizerPrincipal } from "@/server/organizer/studio-session";
+import { hostedPrivateOperationsEnabled } from "@/server/organizer/commercial-preview-policy";
+import { localTrustEnabled, privateTrustEnabled } from "@/server/organizer/campaign-trust";
+import { OrganizerStudio } from "@/components/organizer/OrganizerStudio";
+import { OrganizerSignIn } from "@/components/organizer/OrganizerSignIn";
+import { localJournalConfigured } from "@/server/campaigns/local-journal";
+import { financialRequestAllowed } from "@/server/organizer/financial-report";
+import { readStudioCampaign } from "@/server/campaigns/public-resolution";
+import styles from "@/components/organizer/OrganizerStudio.module.css";
+export const dynamic = "force-dynamic";
+export const metadata = {title: "Organizer Studio | FutureFunded",robots:{index:false,follow:false}};
+export default async function OrganizerPage({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{error?:string|string[];view?:string|string[]}>}) {
+ const {slug} = await params;
+ const query=await searchParams;
+ const issue=signInIssue(query.error);
+ const configured = organizerAuthConfigured();
+ const principal = configured ? await requireOrganizerPrincipal(slug) : null;
+ const source = principal ? await readStudioCampaign(slug, principal.actor) : null;
+ if (slug !== "connect-atx-elite" && !source) {
+   if (principal?.role === "owner" && financialRequestAllowed(await headers(),slug)) redirect(`/organizer/${slug}/finances`);
+   notFound();
+ }
+ return <main className={styles.page}><div className={styles.shell}>
+   <header className={styles.header}>
+     {principal
+       // Native navigation lets the editor's beforeunload guard protect unsaved changes.
+       // eslint-disable-next-line @next/next/no-html-link-for-pages
+       ? <a href="/" className={styles.brand}>FutureFunded <span>Organizer Studio</span></a>
+       : <Link href="/" className={styles.brand}>FutureFunded <span>Organizer Studio</span></Link>}
+     <div className={styles.headerAside}>{!principal && "Connect ATX Elite"}<span>Private organizer workspace</span></div></header>
+   {!configured ? <section className={styles.intro}><h1>Organizer sign-in is not configured.</h1><p>Approved credentials, delivery and schema verification are required. No campaign data has been changed.</p></section>
+   : principal && source ? <OrganizerStudio hostedPublicEnabled={hostedPublicOperationsEnabled(slug)} trustEnabled={privateTrustEnabled()} privateOperationsPreview={hostedPrivateOperationsEnabled() && !localTrustEnabled()} localPublicationEnabled={localDispatchRequestAllowed(slug, await headers())} financialReportingAvailable={principal.role === "owner" && financialRequestAllowed(await headers(),slug)} initialView={query.view === "updates" || query.view === "operations" ? query.view : "overview"} slug={slug} organization={source.organization} role={principal.role} journalPreviewUrl={slug === "connect-atx-elite" && localJournalConfigured() ? `/c/${slug}?studio=journal` : undefined}/>
+   : <OrganizerSignIn key={issue??"sign-in"} slug={slug} initialIssue={issue}/>}
+ </div></main>;
+}

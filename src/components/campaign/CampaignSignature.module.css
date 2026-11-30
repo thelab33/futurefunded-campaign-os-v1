@@ -1,0 +1,97 @@
+/* Campaign signature layer: presentation only. Motion remains owned by V5. */
+.root.root {
+  --signature-radius: 12px;
+  --signature-label: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+.root.root [data-signature="wordmark"] {gap: 11px; min-width: 0;}
+.root.root [data-signature="wordmark"] > img {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  object-fit: contain; padding: 3px; border-radius: 8px;
+}
+.root.root [data-signature="wordmark"] > span {
+  font-weight: 650; letter-spacing: -.025em; overflow-wrap: anywhere;
+}
+.root.root [data-signature="nameplate"] {padding-block: 24px 8px; background: var(--page-canvas); color: var(--page-ink);}
+.root.root [data-signature="nameplate"] > div {
+  font-size: clamp(25px, 3vw, 40px); font-weight: 800;
+  letter-spacing: -.045em; line-height: 1.08; overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.root.root [data-signature="nameplate"] > p {
+  margin-top: 6px; color: var(--page-muted); font-size: var(--signature-label);
+  font-weight: 550; letter-spacing: .105em; line-height: 1.5;
+}
+.root.root [data-signature="headline"] h1 {
+  font-weight: 730; letter-spacing: -.045em; line-height: 1.1;
+  text-wrap: balance;
+}
+.root.root :is([data-signature="story"], [data-signature="programHeading"], [data-signature="partners"], [data-signature="share"], [data-signature="gallery"]) h2 {
+  font-weight: 650; letter-spacing: -.035em; line-height: 1.17;
+  text-wrap: balance;
+}
+.root.root [data-signature="story"] h2 {font-size: clamp(22px, 2vw, 29px);}
+.root.root [data-signature="programHeading"] h2 {font-size: clamp(23px, 2vw, 30px);}
+.root.root :is([data-signature="share"], [data-signature="gallery"]) h2 {font-size: clamp(22px, 1.7vw, 26px);}
+.root.root .eyebrow {
+  margin: 0 0 10px; color: var(--page-muted); font-family: var(--page-body);
+  font-size: var(--signature-label); font-weight: 650;
+  line-height: 1.4; letter-spacing: .11em; text-transform: uppercase;
+}
+.root.root [data-signature="story"] .eyebrow {margin: 0 0 4px;}
+.root.root :is([data-signature="share"], [data-signature="gallery"]) {
+  border-radius: var(--signature-radius); border-color: var(--page-line);
+  box-shadow: 0 3px 12px rgb(17 24 32 / 3%);
+}
+.root.root [data-signature="share"] {align-items: start;}
+.root.root [data-signature="share"] .eyebrow {margin-bottom: 4px;}
+.root.root [data-signature="share"] > div:first-child > p:not(.eyebrow) {
+  margin-top: 6px; font-size: 14px; line-height: 1.45;
+  color: var(--page-muted);
+}
+.root.root [data-signature="shareActions"] {gap: 6px; margin-top: 10px;}
+.root.root [data-signature="shareActions"] :is(button, a) {
+  min-height: 44px; border-radius: 8px; font-weight: 600;
+}
+.root.root .photo {object-position: var(--photo-position, center);}
+@media (max-width: 767px) {
+  .root.root [data-signature="wordmark"] > img {width: 36px; height: 36px; flex-basis: 36px;}
+  .root.root [data-signature="nameplate"] {padding-block: 14px;}
+  .root.root [data-signature="nameplate"] > p {letter-spacing: .06em;}
+  .root.root .photo {object-position: var(--photo-mobile-position, center);}
+}
+@media (forced-colors: active) {
+  .root.root :is([data-signature="share"], [data-signature="gallery"]) {border: 1px solid CanvasText; box-shadow: none;}
+}
+
+/* Keep archive group heads inside the frame while respecting configured focal points. */
+.root.root section[aria-labelledby="program-title"] {--photo-default-position: center top;}
+
+/* Keep the solid organization masthead dominant over its supporting mission band. */
+.root.root [data-signature="headline"] {padding-block: 8px 20px; background: var(--page-canvas); border: 0;}
+.root.root [data-signature="headline"] h1 {font-size: clamp(30px, 2.7vw, 39px); line-height: 1.12;}
+.root.root [data-signature="headline"] > p {margin-top: 5px; font-size: 15px; line-height: 1.45;}
+@media (max-width: 767px) {
+  .root.root [data-signature="headline"] {padding-block: 12px;}
+  .root.root [data-signature="headline"] h1 {font-size: clamp(28px, 7.2vw, 32px); line-height: 1.12;}
+  .root.root [data-signature="headline"] > p {margin-top: 6px; line-height: 1.45;}
+}
+
+/* Optional content closes its grid without leaving an empty column. */
+.root.root [data-sponsors="false"], .root.root [data-signature="communityRow"][data-gallery="false"] {grid-template-columns: minmax(0, 1fr);}
+
+/* A single group is a deliberate compact panel, not one cell in a three-column grid. */
+.root.root [data-program-count="1"] {grid-template-columns: minmax(0, 640px);}
+.root.root [data-program-count="1"] > button:has(> img) {display:grid;grid-template-columns:minmax(96px, .7fr) minmax(0, 1fr);grid-template-rows:1fr auto;align-items:center;}
+.root.root [data-program-count="1"] > button:has(> img) > img {grid-column:1;grid-row:1 / 3;height:100%;min-height:140px;aspect-ratio:auto;}
+.root.root [data-program-count="1"] > button:has(> img) > strong {grid-column:2;grid-row:1;padding:16px;}
+.root.root [data-program-count="1"] > button:has(> img) > span {grid-column:2;grid-row:2;margin:0 16px 16px;}
+.root.root [data-program-count="1"] > button:has(> img) > [data-program-card-info] {grid-row:1 / 3;margin:0;}
+.root.root [data-tier-count="1"] {grid-template-columns:minmax(0,1fr);}
+.root.root [data-tier-count="2"] {grid-template-columns:repeat(2,minmax(0,1fr));}
+@media (max-width: 620px) {
+  /* The full name remains in the accessible link label and solid nameplate. */
+  .root.root [data-long-identity="true"] > span {display:none;}
+}
+
+.root.root [data-signature="nameplate"] > div span { color: var(--page-ink); }

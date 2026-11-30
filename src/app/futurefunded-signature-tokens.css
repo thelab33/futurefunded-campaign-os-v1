@@ -1,0 +1,26 @@
+/* FutureFunded Signature V1 — foundation only. Organization accents remain independent. */
+:root {
+  --ff-signature-ink: #151918;
+  --ff-signature-ivory: #f6f5f1;
+  --ff-signature-surface: #ffffff;
+  --ff-signature-copper: #b44722;
+  --ff-signature-elite-gold: #c5a05a;
+  --ff-signature-secondary: #626b67;
+  --ff-signature-space-1: 4px;
+  --ff-signature-space-2: 8px;
+  --ff-signature-space-3: 12px;
+  --ff-signature-space-4: 16px;
+  --ff-signature-space-6: 24px;
+  --ff-signature-space-8: 32px;
+  --ff-signature-space-12: 48px;
+  --ff-signature-space-16: 64px;
+  --ff-signature-radius-sm: 6px;
+  --ff-signature-radius-md: 10px;
+  --ff-signature-target: 44px;
+  --ff-signature-content-max: 1440px;
+  --ff-signature-gutter: clamp(16px, 3vw, 48px);
+  --ff-signature-section-gap: clamp(24px, 4vw, 64px);
+  --ff-public-content-max: 1200px;
+  --ff-public-section-title: clamp(24px,2.2vw,28px);
+  --ff-public-section-gap: clamp(24px,2.4vw,32px);
+}

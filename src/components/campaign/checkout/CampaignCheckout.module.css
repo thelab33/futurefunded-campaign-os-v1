@@ -1,0 +1,56 @@
+/* Contribution-only visual authority. Scroll/focus ownership stays in CampaignDialog. */
+.dialog {
+  container: ff-checkout / inline-size;
+  --campaign-paper: var(--page-surface, #fff);
+  --campaign-stage: var(--page-canvas, #f4f6f9);
+  --campaign-ink: var(--page-ink, #101828);
+  --campaign-muted: var(--page-muted, #475467);
+  --campaign-line: var(--page-line, #d4dae3);
+  --campaign-control-line: var(--page-control-line, #667085);
+  --campaign-navy: var(--page-black, #0b0d10);
+  --campaign-on-dark: #fff;
+  --campaign-muted-on-dark: #d0d5dd;
+  --campaign-line-on-dark: #667085;
+  --campaign-gold: var(--page-action, #b84318);
+  --campaign-accent: var(--page-action, #b84318);
+  --campaign-action: var(--page-action, #b84318);
+  --campaign-action-hover: var(--page-action-hover, #96340f);
+  --campaign-action-ink: #fff;
+  --campaign-recognition-ink: var(--page-action, #b84318);
+  --campaign-focus: var(--page-focus, #175cd3);
+  --campaign-font-body: var(--page-body, system-ui, sans-serif);
+  --campaign-font-display: var(--page-heading, Georgia, serif);
+  width: min(940px, calc(100vw - 32px));
+  max-block-size: calc(100dvh - 24px);
+  border-radius: 12px;
+  color-scheme: only light;
+}
+.dialog .body {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+.dialog .body > h2 {
+  max-inline-size: none;
+  margin: 0.25rem 0 1.125rem;
+  font-size: clamp(1.75rem, 3.1vw, 2.125rem);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+}
+@media (max-width: 640px) {
+  .dialog {
+    width: calc(100vw - 16px);
+    max-block-size: calc(100dvh - 12px);
+  }
+  .dialog .body {
+    padding: 0.875rem 1rem 1.25rem;
+  }
+  .dialog .body > h2 {
+    margin-block-end: 0.875rem;
+    font-size: clamp(1.5rem, 6.5vw, 1.875rem);
+  }
+}
+/* Preserve readable content width when text grows within a narrow dialog. */
+@container ff-checkout (max-width: 12em) {
+  .dialog .body {
+    padding-inline: 0.5rem;
+  }
+}

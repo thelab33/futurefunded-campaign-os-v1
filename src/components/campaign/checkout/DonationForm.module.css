@@ -1,0 +1,488 @@
+/* One gift-review style authority; validation and submission remain unchanged. */
+.form {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 1.5rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--campaign-ink);
+  font: inherit;
+}
+.summary {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--campaign-navy);
+  border-block-start: 3px solid var(--campaign-accent);
+  border-radius: 10px;
+  background: var(--campaign-navy);
+  color: var(--campaign-on-dark, #fff);
+}
+.selectionAmount {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+.selectionAmount > span,
+.impactEyebrow {
+  color: var(--campaign-muted-on-dark, #d0d5dd);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.selectionAmount > strong {
+  font: 750 clamp(2.5rem, 5vw, 3.25rem)/1.1 var(--campaign-font-body);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.selectionAmount > small {
+  color: var(--campaign-muted-on-dark, #d0d5dd);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.selectionImpact {
+  display: grid;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--campaign-line-on-dark);
+}
+.selectionImpact > strong {
+  font: 700 1.125rem/1.3 var(--campaign-font-body);
+  letter-spacing: -0.015em;
+}
+.form .selectionImpact p,
+.form .sharedFund {
+  margin: 0;
+  color: var(--campaign-muted-on-dark, #d0d5dd);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.summaryContext {
+  min-inline-size: 0;
+}
+.summaryContext summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 44px;
+  padding-block: 0.65rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.summaryIndicator::before {
+  content: "+";
+}
+.summaryContext[open] .summaryIndicator::before {
+  content: "−";
+}
+.summaryContext[open] {
+  border-block-start: 1px solid var(--campaign-line-on-dark);
+}
+.summaryContext .sharedFund {
+  padding-block-end: 0.5rem;
+}
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 44px;
+  inline-size: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--campaign-line-on-dark);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--campaign-on-dark, #fff);
+  font: 650 0.875rem/1.4 var(--campaign-font-body);
+  text-align: start;
+  cursor: pointer;
+}
+.details {
+  min-inline-size: 0;
+  padding-block: 0.25rem;
+}
+.topline {
+  display: grid;
+  gap: 0.375rem;
+  margin-block-end: 0.875rem;
+}
+.form .eyebrow {
+  margin: 0;
+  color: var(--campaign-recognition-ink);
+  font: 750 0.75rem/1.5 var(--campaign-font-body);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.form h3 {
+  margin: 0;
+  font: 750 clamp(1.25rem, 2.7vw, 1.5rem)/1.25 var(--campaign-font-body);
+  letter-spacing: -0.025em;
+}
+.form .topline > p:last-child,
+.note {
+  margin: 0;
+  color: var(--campaign-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.form fieldset {
+  min-inline-size: 0;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+.form legend {
+  margin: 0 0 0.625rem;
+  padding: 0;
+  color: var(--campaign-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.form legend small {
+  margin-inline-start: 0.5rem;
+  color: var(--campaign-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.override {
+  display: grid;
+  gap: 0.375rem;
+  min-inline-size: 0;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--campaign-line);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.override > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.override small,
+.fields label > small {
+  color: var(--campaign-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.override input,
+.fields input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--campaign-control-line, #667085);
+  border-radius: 6px;
+  background: var(--campaign-paper);
+  color: var(--campaign-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.form input::placeholder {
+  color: var(--campaign-muted);
+  opacity: 1;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 0 0 0.5rem;
+}
+.fields label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  min-inline-size: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.fields input {
+  grid-column: 1/-1;
+}
+.anonymous {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding-block: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.anonymous input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 0.15rem;
+  accent-color: var(--campaign-accent);
+}
+.form .note {
+  margin-block-start: 0.875rem;
+  font-size: 0.875rem;
+}
+.readiness {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+  margin-block: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--campaign-line);
+  border-radius: 8px;
+  background: var(--campaign-stage);
+}
+.readinessDot {
+  flex: none;
+  inline-size: 7px;
+  block-size: 7px;
+  margin-block-start: 0.45rem;
+  border-radius: 50%;
+  background: var(--campaign-recognition-ink);
+}
+.form .readiness h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.form .readiness p {
+  margin: 0.35rem 0 0;
+  color: var(--campaign-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.readiness .back {
+  box-sizing: border-box;
+  color: var(--campaign-ink);
+  background: var(--campaign-paper);
+  border-color: var(--campaign-control-line, #667085);
+}
+.readiness a.back {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.readiness button.back:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.actions {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: stretch;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--campaign-line);
+}
+.form .submit,
+.form .returnButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 52px;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--campaign-action);
+  border-radius: 8px;
+  background: var(--campaign-action);
+  color: var(--campaign-action-ink);
+  font: 650 1rem/1.5 var(--campaign-font-body);
+  text-align: start;
+  cursor: pointer;
+}
+.submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.form .error {
+  margin: 0.75rem 0;
+  color: var(--campaign-error);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.form input[aria-invalid="true"] {
+  border-color: var(--campaign-error);
+}
+.form :is(button, input, summary):focus-visible {
+  outline: 3px solid var(--campaign-focus);
+  outline-offset: 3px;
+}
+.summary :is(button, summary):focus-visible {
+  outline-color: #fff;
+}
+@container (max-width:40rem) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+  .summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "amount change" "impact impact" "destination destination" "context context";
+    gap: 0.5rem 0.75rem;
+    padding: 0.875rem;
+  }
+  .selectionAmount {
+    grid-area: amount;
+  }
+  .selectionAmount > strong {
+    font-size: 2rem;
+  }
+  .selectionImpact {
+    grid-area: impact;
+    border: 0;
+    padding: 0;
+    gap: 0.25rem;
+  }
+  .impactEyebrow {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .selectionImpact > strong {
+    font-size: 1rem;
+  }
+  .summaryContext {
+    grid-area: context;
+  }
+  .summary > .back {
+    grid-area: change;
+    inline-size: auto;
+    align-self: center;
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
+  }
+  .summary > .back > span {
+    display: none;
+  }
+  .details {
+    padding: 0;
+  }
+  .actions {
+    position: static;
+  }
+}
+/* Container em units follow the form's computed font size, including resized text. */
+@container (max-width: 32em) {
+  .summary,
+  .details {
+    grid-column: 1 / -1;
+  }
+}
+@container (max-width: 22em) {
+  .summary {
+    padding-inline: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "amount" "change" "impact" "destination" "context";
+  }
+  .summary > .back {
+    inline-size: 100%;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .back:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 6%);
+  }
+  .readiness .back:hover {
+    background: var(--campaign-stage);
+    border-color: var(--campaign-accent);
+  }
+  .submit:not(:disabled):hover,
+  .returnButton:hover {
+    background: var(--campaign-action-hover);
+    border-color: var(--campaign-action-hover);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back,
+  .submit,
+  .returnButton {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+}
+@media (forced-colors: active) {
+  .form,
+  .summary,
+  .back,
+  .readiness,
+  .actions {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  .form
+    :is(
+      .eyebrow,
+      .impactEyebrow,
+      .selectionAmount > span,
+      .selectionAmount > small,
+      .selectionImpact p,
+      .sharedFund,
+      .topline > p:last-child,
+      .override small,
+      .fields label > small,
+      .note,
+      .error,
+      .readiness p,
+      legend small
+    ) {
+    color: CanvasText;
+  }
+  .selectionImpact,
+  .summaryContext,
+  .override,
+  .actions {
+    border-color: CanvasText;
+  }
+  .override input,
+  .fields input {
+    background: Field;
+    color: FieldText;
+    border-color: FieldText;
+  }
+  .form .submit,
+  .form .returnButton,
+  .readiness .back {
+    background: ButtonFace;
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+  .readinessDot {
+    background: CanvasText;
+  }
+  .form :is(button, input, summary):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+.giftDestination {display: grid; gap: 5px; margin: 0; font-size: .875rem;}
+@media (max-width: 640px) { .giftDestination {grid-area: destination;} }
+.giftDestination > div {display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px;}
+.giftDestination dd {margin: 0; font-weight: 650; overflow-wrap: anywhere;}

@@ -1,0 +1,36 @@
+/* Sign-in only. Existing Studio and shared design tokens remain untouched. */
+.card{width:100%;max-width:780px;margin:clamp(32px,5vw,68px) auto 20px;padding:clamp(24px,4vw,44px);background:var(--os-paper,#fffefa);border:1px solid var(--os-line,#d9dfe3);border-radius:18px;box-shadow:0 3px 8px rgb(18 39 65 / 3%),0 24px 56px -40px rgb(18 39 65 / 35%);color:var(--os-ink,#182e49);font-family:var(--os-font-body,system-ui,sans-serif)}
+.introduction{max-width:65ch}
+.eyebrow{margin:0 0 12px;font-size:11px;font-weight:750;letter-spacing:.1em;line-height:1.5;text-transform:uppercase;color:var(--os-muted,#526178)}
+.introduction h1{margin:0;font:400 clamp(30px,3.5vw,42px)/1.14 var(--os-font-display,Georgia,serif);letter-spacing:-.035em;color:var(--os-ink,#182e49)}
+.description{margin:14px 0 0;font-size:15px;line-height:1.75;color:var(--os-muted,#526178);max-width:62ch}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:27px 0 28px;padding:20px 0;border-top:1px solid var(--os-line,#d9dfe3);border-bottom:1px solid var(--os-line,#d9dfe3)}
+.steps li{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.stepNumber{display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;border:1px solid var(--os-line,#d9dfe3);border-radius:50%;background:var(--os-selected,#edf2f7);color:var(--os-blue,#254a78);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.steps strong{display:block;margin:1px 0 4px;font-size:13px;font-weight:750;line-height:1.4;color:var(--os-ink,#182e49)}
+.steps li div>span{display:block;color:var(--os-muted,#526178);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.form{display:grid;gap:12px;width:100%;margin:0}
+.field{display:grid;gap:7px;min-width:0}
+.field label{font-size:15px;font-weight:750;line-height:1.5;color:var(--os-ink,#182e49)}
+.fieldHint{margin:0 0 3px;font-size:13px;line-height:1.6;color:var(--os-muted,#526178)}
+.card .field input{width:100%;min-width:0;min-height:52px;padding:12px 15px;border:1px solid var(--os-strong-line,#8c9bb0);border-radius:9px;background:var(--os-field,#fffdfa);color:var(--os-ink,#182e49);font:400 16px/1.5 var(--os-font-body,system-ui,sans-serif);transition:border-color .15s,box-shadow .15s}
+.card .field input::placeholder{color:var(--os-muted,#526178);opacity:1}
+.card .form button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:13px 18px;border:1px solid var(--os-action,#e8bb67);border-radius:9px;background:var(--os-action,#e8bb67);color:var(--os-on-action,#142840);font:750 14px/1.5 var(--os-font-body,system-ui,sans-serif);text-align:center;cursor:pointer;transition:background .15s,border-color .15s;box-shadow:inset 0 1px 0 rgb(255 255 255 / 25%)}
+.card .form button:disabled{cursor:wait;background:var(--os-selected,#edf2f7);border-color:var(--os-line,#d9dfe3);color:var(--os-muted,#526178);box-shadow:none}
+.card .field input:disabled{color:var(--os-muted,#526178);background:var(--os-selected,#edf2f7)}
+.passwordNote{margin:0;text-align:center;font-size:13px;line-height:1.65;color:var(--os-muted,#526178)}
+.feedback:empty{display:none}
+.feedback{margin-top:3px;padding:15px 17px;border:1px solid var(--os-line,#d9dfe3);border-left:3px solid var(--os-warning-ink,#77501f);border-radius:9px;background:var(--os-warning,#f8efdf);color:var(--os-warning-ink,#77501f);overflow-wrap:anywhere}
+.feedback strong{display:block;font-size:14px;font-weight:750;line-height:1.45}
+.feedback p{margin:5px 0 0;font-size:13px;line-height:1.65}
+.feedback[data-kind='accepted']{background:var(--os-success,#e9f2eb);color:var(--os-success-ink,#28563c);border-left-color:var(--os-success-ink,#28563c)}
+.help{margin-top:23px;padding-top:17px;border-top:1px solid var(--os-line,#d9dfe3);color:var(--os-muted,#526178);font-size:13px;line-height:1.65}
+.help summary{min-height:44px;cursor:pointer;color:var(--os-blue,#254a78);font-weight:700;padding:4px 0;list-style-position:inside}
+.help div{padding-top:7px}.help p{margin:0 0 9px;max-width:65ch}
+.card :is(input,button,summary):focus-visible{outline:3px solid var(--os-focus,#165dcc);outline-offset:3px}
+.card :is(input,button,summary){touch-action:manipulation}
+@media(hover:hover) and (pointer:fine){.card .form button:not(:disabled):hover{background:var(--os-action-hover,#f2ce89);border-color:var(--os-action-hover,#f2ce89)}.card .field input:not(:disabled):hover{border-color:var(--os-blue,#254a78)}.help summary:hover{color:var(--os-ink,#182e49)}}
+@media(max-width:650px){.card{margin-top:28px;padding:26px;border-radius:14px}.steps{grid-template-columns:1fr;gap:15px;margin:23px 0;padding:18px 0}.steps strong{font-size:13px}.steps li div>span{font-size:12px}.description{font-size:14px;line-height:1.7}.passwordNote{text-align:left}}
+@media(max-width:380px){.card{padding:22px 18px;margin-top:22px}.introduction h1{font-size:30px}.card .form button{padding-inline:12px}.field label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.card *{transition:none!important}}
+@media(forced-colors:active){.card,.stepNumber,.feedback{border:1px solid CanvasText;box-shadow:none}.card .field input,.card .form button{border:1px solid ButtonText;box-shadow:none}.card :is(input,button,summary):focus-visible{outline-color:Highlight}}

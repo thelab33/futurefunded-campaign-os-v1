@@ -1,0 +1,129 @@
+/* G36.2-D.10 — Chapter sharing instrument. Capability behavior remains in CommunityRelay. */
+.relay {
+  --relay-paper:var(--campaign-paper,#fffdf9);
+  --relay-ink:var(--campaign-ink,#192c44);
+  --relay-muted:var(--campaign-muted,#52647b);
+  --relay-line:var(--campaign-line,#c6d1df);
+  --relay-stage:var(--campaign-stage,#f2f5fa);
+  --relay-focus:var(--campaign-focus,#28579b);
+  padding-block:0;background:var(--relay-paper);color:var(--relay-ink);
+  scroll-margin-block-start:6rem;
+}
+.inner { display:grid;grid-template-columns:minmax(0,1fr);gap:var(--campaign-detail-gap,1.25rem);align-items:start; }
+.copy { min-inline-size:0; }
+.intro { max-inline-size:64ch;margin:0;color:var(--relay-muted);font:400 1rem/1.65 var(--campaign-font-body,Arial,sans-serif);text-wrap:pretty; }
+.truthRail { display:flex;flex-wrap:wrap;gap:.3rem .8rem;margin-block-start:.7rem;padding-block:.55rem;border-block:1px solid var(--relay-line);color:var(--relay-muted);font-size:.8125rem;line-height:1.5; }
+.truthRail span:first-child { color:var(--relay-ink);font-weight:750; }
+.shareKit { min-inline-size:0;display:grid;gap:.8rem;padding:var(--campaign-detail-inset,1.25rem);border:1px solid var(--relay-line);border-radius:12px;background:var(--relay-stage); }
+.shareTopline { display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:.5rem 1rem; }
+.shareTopline > div { display:grid;gap:.2rem;min-inline-size:0; }
+.shareTopline span,.toolKicker { color:var(--relay-muted);font-size:.8125rem;line-height:1.5; }
+.shareTopline strong { color:var(--relay-ink);font-size:.9375rem;line-height:1.5; }
+.shareState { padding:.2rem .5rem;border:1px solid var(--relay-line);border-radius:4px;background:var(--relay-paper); }
+/* W5: accessible manual-copy fallback; keep URL visible at extreme reflow. */
+.urlField { display:grid;gap:.4rem;min-inline-size:0; }
+.urlField label { color:var(--relay-ink);font-size:.875rem;font-weight:750;line-height:1.5; }
+.previewNote { margin:0;color:var(--relay-muted);font-size:.8125rem;line-height:1.5; }
+.urlField input { box-sizing:border-box;display:block;inline-size:100%;min-inline-size:0;min-block-size:44px;padding:.65rem .75rem;border:1px solid var(--relay-line);border-radius:8px;background:var(--relay-paper);color:var(--relay-ink);font:inherit;font-size:1rem;line-height:1.5;text-overflow:ellipsis; }
+.actions { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:.65rem;align-items:stretch; }
+.actions button,.textAction { display:inline-flex;justify-content:center;align-items:center;min-block-size:44px;min-inline-size:0;padding:.65rem .875rem;border:1px solid var(--relay-line);border-radius:8px;background:var(--relay-paper);color:var(--relay-ink);font:700 .9375rem/1.5 var(--campaign-font-body,Arial,sans-serif);text-align:center;cursor:pointer; }
+.actions .primary { background:var(--campaign-navy,#1b2d47);color:var(--campaign-on-dark,#fff);border-color:var(--campaign-navy,#1b2d47);font-weight:800;box-shadow:0 2px 0 rgb(11 27 49 / .10); }
+.actions button:disabled { opacity:.65;cursor:default; }
+.actions button:focus-visible,.textAction:focus-visible,.urlField input:focus-visible { outline:3px solid var(--relay-focus);outline-offset:3px; }
+.giveTools { display:grid;gap:1rem;min-inline-size:0; }
+.qrPanel { display:flex;flex-wrap:wrap;align-items:center;gap:.875rem;padding:.875rem;border:1px solid var(--relay-line);border-radius:8px;background:var(--relay-paper); }
+.qrFrame { flex:0 0 auto;display:grid;place-items:center;max-inline-size:100%;padding:.7rem;background:#fff;border:1px solid #c6d1df;border-radius:8px; }
+.qrFrame svg { display:block;inline-size:clamp(100px,11vw,124px);block-size:auto;max-inline-size:100%; }
+.qrPanel > div:last-child { flex:1 1 12em;min-inline-size:0; }
+.toolKicker { display:block;margin-block-end:.25rem; }
+.qrPanel strong,.textPanel strong { display:block;color:var(--relay-ink);font-size:1rem;line-height:1.5; }
+.qrPanel p,.textPanel p { margin:.4rem 0 0;color:var(--relay-muted);font-size:.875rem;line-height:1.6; }
+.textPanel { padding-block-start:.75rem;border-block-start:1px solid var(--relay-line);min-inline-size:0; }
+.pending { color:var(--relay-muted);font-size:.875rem;line-height:1.6; }
+.textAction { justify-content:flex-start;margin-block-start:.75rem;max-inline-size:100%;text-decoration:underline;text-underline-offset:.2em; }
+.relay :is(h2,h3,p,strong,span,a) { overflow-wrap:normal;word-break:normal; }
+@media (hover:hover) and (pointer:fine) { .actions button:not(:disabled):hover,.textAction:hover { border-color:var(--relay-focus); } }
+@media (forced-colors:active) {
+  .relay { --relay-paper:Canvas;--relay-ink:CanvasText;--relay-muted:CanvasText;--relay-line:CanvasText;--relay-stage:Canvas;--relay-focus:Highlight; }
+  .actions button,.actions .primary,.textAction { background:ButtonFace;color:ButtonText;border-color:ButtonText; }
+  .urlField input { background:Field;color:FieldText;border-color:FieldText; }
+}
+
+/* D.15.1: compact phone reading order, retain full-size tap targets and QR quiet zone. */
+@media (max-width: 420px) {
+  .inner { gap:.7rem; }
+  .intro { line-height:1.5; }
+  .truthRail { margin-block-start:.5rem; }
+  .shareKit { gap:.7rem; padding:.75rem; }
+  .shareTopline { gap:.3rem .5rem; }
+  .qrPanel { padding:.75rem; gap:.7rem; }
+  .qrFrame svg { inline-size:104px; }
+}
+
+/* Applied only inside the Share chapter; the page relay keeps its layout. */
+.dialog .inner { gap:1rem; }
+.dialog .truthRail { margin-block-start:.65rem;padding-block:.6rem; }
+.dialog .truthRail > span:not(:first-child) { display:none; }
+.dialog .shareKit { gap:.85rem;padding:1.1rem;border-radius:8px; }
+.dialog .shareState { border-radius:4px; }
+.dialog .qrPanel { padding:.8rem;border-radius:6px; }
+.dialog .qrFrame { padding:.6rem;border-radius:5px; }
+.dialog .qrFrame svg { inline-size:112px; }
+.dialog .actions button { border-radius:5px;font-size:.875rem; }
+.dialog .urlField input { border-radius:5px;font-size:.875rem; }
+@media (max-width:40rem) { .dialog .shareKit { padding:.85rem; } }
+
+/* V4.6: only the existing Share dialog adopts the flagship control family. */
+.dialog .shareKit {padding:20px;gap:16px;background:var(--relay-stage);border-radius:9px;}
+.dialog .intro {font-size:16px;line-height:1.65;}
+.dialog .truthRail {font-size:14px;}
+.dialog .shareTopline strong {font-size:15px;}
+.dialog .shareState,.dialog .previewNote,.dialog .toolKicker {font-size:13px;line-height:1.55;}
+.dialog .actions button {min-height:48px;padding:12px;font-size:15px;font-weight:650;border-color:var(--campaign-control-line);border-radius:7px;}
+.dialog .actions .primary {background:var(--campaign-action);border-color:var(--campaign-action);color:var(--campaign-action-ink);box-shadow:none;}
+.dialog .actions .primary:not(:disabled):hover {background:var(--campaign-action-hover);border-color:var(--campaign-action-hover);}
+.dialog .urlField input {min-height:48px;font-size:16px;border-color:var(--campaign-control-line);border-radius:7px;}
+.dialog .qrPanel {gap:12px;padding:14px;border-radius:7px;}
+.dialog .qrPanel p {font-size:14px;line-height:1.6;}
+.dialog .qrFrame svg {inline-size:120px;}
+@media (max-width:640px) {.dialog .shareKit {padding:14px;}.dialog .qrPanel {padding:12px;}.dialog .qrFrame svg {inline-size:112px;}}
+@media (forced-colors:active) {.dialog .actions .primary,.dialog .actions .primary:not(:disabled):hover {color:ButtonText;background:ButtonFace;border-color:ButtonText;}}
+
+/* V4.7: the campaign's link instrument and QR sit together on wide dialogs. */
+.dialog {container:ff-share / inline-size;}
+.dialog .shareKit {background:var(--relay-paper);border-radius:10px;}
+.dialog .shareTopline {padding-bottom:12px;border-bottom:1px solid var(--relay-line);align-items:center;}
+.dialog .shareState {background:var(--relay-stage);padding:5px 8px;}
+.dialog .urlField label {font-size:14px;font-weight:650;}
+.dialog .actions {gap:8px;}
+.dialog .qrPanel {background:var(--relay-stage);border-color:var(--relay-line);}
+@container ff-share (min-width:34rem) {
+  .dialog .shareKit {grid-template-columns:minmax(0,1fr) 196px;gap:20px;align-items:start;}
+  .dialog .shareTopline {grid-column:1 / -1;}
+  .dialog .urlField {grid-column:1;}
+  .dialog .actions {grid-column:1;grid-template-columns:minmax(0,1fr);}
+  .dialog .giveTools {grid-column:2;grid-row:2 / span 2;}
+  .dialog .qrPanel {display:grid;justify-items:center;text-align:center;padding:14px;}
+  .dialog .qrPanel > div:last-child {min-width:0;}
+  .dialog .qrPanel strong {font-size:15px;}
+  .dialog .qrPanel p {font-size:13px;}
+}
+@media (forced-colors:active) {
+ .dialog .shareKit,.dialog .shareState,.dialog .qrPanel {background:Canvas;color:CanvasText;border-color:CanvasText;}
+}
+
+/* V4.7.1: remove duplicated preview framing and keep actions near the link. */
+.dialog .truthRail {display:none;}
+@container ff-share (min-width:34rem) {
+ .dialog .shareKit {grid-template-rows:auto auto minmax(0,1fr);}
+ .dialog .actions {align-self:start;}
+}
+/* A readable compact QR row on phones with enough available inline space. */
+@container ff-share (min-width:18rem) and (max-width:33.999rem) {
+ .dialog .qrPanel {display:grid;grid-template-columns:126px minmax(0,1fr);align-items:center;gap:12px;}
+ .dialog .qrFrame {padding:10px;}
+ .dialog .qrFrame svg {inline-size:104px;}
+ .dialog .qrPanel > div:last-child {min-width:0;}
+ .dialog .qrPanel strong {font-size:14px;}
+ .dialog .qrPanel p {font-size:13px;line-height:1.5;}
+}

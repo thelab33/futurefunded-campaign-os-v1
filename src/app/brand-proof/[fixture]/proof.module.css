@@ -1,0 +1,5 @@
+.notice {padding:12px 20px;background:#eaf0f8;color:#172f50;border-bottom:1px solid #a3b2c7;font:14px/1.5 system-ui;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+.notice nav {display:flex;flex-wrap:wrap;gap:12px;}
+.notice a {display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;color:inherit;text-transform:capitalize;text-underline-offset:4px;}
+.notice a[aria-current] {font-weight:750;text-decoration-thickness:2px;}
+.notice a:focus-visible {outline:3px solid #165dc5;outline-offset:2px;}

@@ -1,0 +1,34 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const output=fs.mkdtempSync(path.join(root,'.ff-platform-test-'));
+const records=fs.mkdtempSync(path.join(os.tmpdir(),'ff-platform-records-'));
+const original={...process.env};
+const compile=spawnSync(process.execPath,[path.join(root,'node_modules/typescript/bin/tsc'),'--target','es2022','--module','commonjs','--moduleResolution','node','--esModuleInterop','--skipLibCheck','--types','node','--outDir',output,path.join(root,'src/server/platform/inquiry-handler.ts')],{cwd:root,encoding:'utf8'});
+if(compile.status!==0){fs.rmSync(output,{recursive:true,force:true});throw new Error(compile.stdout+compile.stderr);}
+const require=createRequire(import.meta.url);
+const {handleInquiry}=require(path.join(output,'inquiry-handler.js'));
+const {inquirySettings,inquiryOriginAllowed}=require(path.join(output,'inquiry-config.js'));
+const {inquirySchema}=require(path.join(output,'inquiry-protocol.js'));
+let count=0;
+function setup(){process.env.NODE_ENV='development';delete process.env.FF_PLATFORM_INQUIRIES_ENABLED;process.env.FF_PLATFORM_ORIGIN='http://127.0.0.1:3355';process.env.FF_PLATFORM_INQUIRY_DIR=path.join(records,String(++count));return process.env.FF_PLATFORM_INQUIRY_DIR;}
+const input=(changes={})=>({requestId:randomUUID(),name:'Example Organizer',email:'organizer@example.test',organization:'Example Club',organizationType:'Team or club',purpose:'Early access',message:'A test inquiry.',consent:true,website:'',...changes});
+const request=(body,origin='http://127.0.0.1:3355',type='application/json')=>new Request('http://127.0.0.1:3355/api/platform/inquiries',{method:'POST',headers:{origin,'content-type':type},body:typeof body==='string'?body:JSON.stringify(body)});
+const files=dir=>fs.existsSync(dir)?fs.readdirSync(dir).filter(n=>/^[0-9a-f-]{36}\.json$/.test(n)):[];
+after(()=>{fs.rmSync(output,{recursive:true,force:true});fs.rmSync(records,{recursive:true,force:true});for(const key of Object.keys(process.env))if(!(key in original))delete process.env[key];Object.assign(process.env,original);});
+test('input validation rejects malformed, unexpected, oversized and unconsented fields',()=>{setup();for(const change of [{email:'not-an-email'},{consent:false},{name:'x'},{organizationType:'Bank'},{message:'x'.repeat(1601)},{unexpected:true}])assert.equal(inquirySchema.safeParse(input(change)).success,false);});
+test('same-origin rules permit localhost alias only for local preview',()=>{setup();const s=inquirySettings();assert.equal(inquiryOriginAllowed(request(input(),'http://localhost:3355'),s),true);assert.equal(inquiryOriginAllowed(request(input(),'https://other.example'),s),false);assert.equal(inquiryOriginAllowed(request(input(),'http://localhost:9999'),s),false);assert.equal(inquiryOriginAllowed(request(input(),'http://localhost:3355'),{mode:'live',origin:'https://example.test',databaseUrl:'unused'}),false);});
+test('successful submission persists once and replay preserves the same reference',async()=>{const dir=setup(),data=input();const a=await handleInquiry(request(data));assert.equal(a.status,202);const response=await a.json();assert.equal(response.mode,'local-preview');assert.match(response.message,/No email was sent/);const b=await handleInquiry(request(data));assert.equal(b.status,202);assert.equal(files(dir).length,1);const saved=JSON.parse(fs.readFileSync(path.join(dir,files(dir)[0]),'utf8'));assert.equal(saved.email,data.email);assert.equal(saved.noticeVersion,'futurefunded-platform-inquiry-v1');assert.equal(fs.statSync(path.join(dir,files(dir)[0])).mode&0o777,0o600);assert.equal((await handleInquiry(request({...data,organization:'Changed Club'}))).status,409);});
+test('honeypot does not create a request record',async()=>{const dir=setup();assert.equal((await handleInquiry(request(input({website:'https://bot.example'})))).status,202);assert.equal(files(dir).length,0);});
+test('rate limit persists across requests and stops the fourth inquiry for an email',async()=>{const dir=setup();for(let i=0;i<3;i++)assert.equal((await handleInquiry(request(input()))).status,202);const limited=await handleInquiry(request(input()));assert.equal(limited.status,429);assert.equal(limited.headers.get('retry-after'),'3600');assert.equal(files(dir).length,3);});
+test('invalid transport and origin requests fail before storage',async()=>{const dir=setup();assert.equal((await handleInquiry(request(input(),'https://bad.example'))).status,403);assert.equal((await handleInquiry(request(input(),undefined,'text/plain'))).status,415);assert.equal((await handleInquiry(request('{'))).status,400);assert.equal((await handleInquiry(request('x'.repeat(9000)))).status,413);assert.equal(files(dir).length,0);});
+test('storage failure returns unavailable, not success',async()=>{const dir=setup();fs.mkdirSync(path.dirname(dir),{recursive:true});fs.writeFileSync(dir,'not a directory');const response=await handleInquiry(request(input()));assert.equal(response.status,503);assert.equal((await response.json()).ok,false);});
+test('production inquiries remain closed without explicit configuration',async()=>{setup();process.env.NODE_ENV='production';delete process.env.FF_PLATFORM_INQUIRIES_ENABLED;assert.equal(inquirySettings(),null);assert.equal((await handleInquiry(request(input()))).status,503);process.env.FF_PLATFORM_INQUIRIES_ENABLED='1';process.env.FF_PLATFORM_ORIGIN='https://example.test';delete process.env.FF_PLATFORM_DATABASE_URL;assert.equal(inquirySettings(),null);});
+test('retention removes expired request records but preserves unrelated files',async()=>{const dir=setup();fs.mkdirSync(dir,{recursive:true});const old=path.join(dir,`${randomUUID()}.json`),other=path.join(dir,'keep.txt');fs.writeFileSync(old,'{}');fs.writeFileSync(other,'keep');const when=new Date(Date.now()-91*86400000);fs.utimesSync(old,when,when);assert.equal((await handleInquiry(request(input()))).status,202);assert.equal(fs.existsSync(old),false);assert.equal(fs.readFileSync(other,'utf8'),'keep');});

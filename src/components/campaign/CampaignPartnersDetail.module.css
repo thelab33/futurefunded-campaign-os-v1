@@ -1,0 +1,68 @@
+/* Only the partnership record adopts these shared comparison rows. */
+.tiers > .tier { display:grid;grid-template-rows:auto auto auto auto;align-content:start;row-gap:.65rem; }
+.tiers .kicker { margin:0;min-block-size:3em; }
+.tiers .heading { margin:0;gap:.6rem; }
+.tiers .heading h3 { min-block-size:2.6em; }
+.tiers .focus { margin:0;padding:0; }
+.tiers .summary { margin:0; }
+/* Content defines row heights; no clipped labels or fixed-height copy. */
+@supports (grid-template-rows:subgrid) {
+ @media (min-width:52.001rem) {
+  .tiers { row-gap:.65rem; }
+  .tiers > .tier { grid-row:span 5;grid-template-rows:subgrid; }
+  .tiers .kicker { grid-row:1;min-block-size:0; }
+  .tiers .heading { grid-row:2 / span 2;grid-template-rows:subgrid;row-gap:.65rem; }
+  .tiers .heading h3 { min-block-size:0;align-self:start; }
+  .tiers .heading strong { align-self:start; }
+  .tiers .focus { grid-row:4; }
+  .tiers .summary { grid-row:5; }
+ }
+}
+@media (max-width:52rem) {
+ .tiers > .tier { row-gap:.65rem; }
+ .tiers .kicker,.tiers .heading h3 { min-block-size:0; }
+}
+
+/* Platform dialog finish: clear prices and a single featured partnership. */
+.tiers.tiers > .tier { padding:1rem;border-radius:8px;box-shadow:none; }
+.tiers.tiers .kicker { font-size:.625rem;letter-spacing:.065em; }
+.tiers.tiers .heading h3 { font-size:1.0625rem;line-height:1.3; }
+.tiers.tiers .heading strong { color:var(--campaign-ink);font-family:var(--campaign-font-body);font-size:1.875rem;font-weight:700;letter-spacing:-.04em; }
+.tiers.tiers .focus { font-size:.8125rem;line-height:1.5; }
+.tiers.tiers .summary { font-size:.8125rem;line-height:1.65; }
+.tiers.tiers > .tier[data-featured="true"] { background:var(--campaign-navy);color:var(--campaign-on-dark);border-color:var(--campaign-navy);border-block-start:3px solid var(--campaign-gold);padding-block-start:calc(1rem - 2px); }
+.tiers.tiers [data-featured="true"] .kicker { color:var(--campaign-gold); }
+.tiers.tiers [data-featured="true"] :is(.heading h3,.heading strong,.focus) { color:var(--campaign-on-dark); }
+.tiers.tiers [data-featured="true"] .summary { color:var(--campaign-muted-on-dark); }
+@media (forced-colors:active) {
+ .tiers.tiers > .tier[data-featured="true"] { background:Canvas;color:CanvasText;border-color:CanvasText; }
+ .tiers.tiers [data-featured="true"] :is(.kicker,.heading h3,.heading strong,.focus,.summary) { color:CanvasText; }
+}
+
+/* V4.6: tenant typography, readable tier metadata, aligned financial numerals. */
+.tiers.tiers .kicker {font-size:13px;letter-spacing:.025em;line-height:1.4;}
+.tiers.tiers .heading h3 {font-family:var(--campaign-font-body);font-size:18px;line-height:1.3;letter-spacing:-.025em;}
+.tiers.tiers .heading strong {font-size:32px;line-height:1.15;font-variant-numeric:tabular-nums;}
+.tiers.tiers .focus {font-size:14px;line-height:1.5;}
+.tiers.tiers .summary {font-size:14px;line-height:1.65;}
+.tiers.tiers > .tier {padding:18px;border-radius:9px;}
+
+/* V4.7: compare levels in the same warm/card and carbon/featured language. */
+.tiers.tiers {gap:12px;}
+.tiers.tiers > .tier {padding:20px;border-radius:10px;background:var(--campaign-stage);}
+.tiers.tiers .heading {gap:12px;}
+.tiers.tiers .heading h3 {font-size:18px;font-weight:650;}
+.tiers.tiers .heading strong {font-size:36px;letter-spacing:-.045em;}
+.tiers.tiers .focus {padding-top:12px;border-top:1px solid var(--campaign-line);font-weight:600;}
+.tiers.tiers .summary {line-height:1.65;}
+.tiers.tiers > .tier[data-featured='true'] {background:var(--campaign-navy);padding-top:18px;}
+.tiers.tiers [data-featured='true'] .focus {border-color:#46505b;}
+@media (max-width:640px) {
+ .tiers.tiers > .tier {padding:18px;}
+ .tiers.tiers .heading {grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;}
+ .tiers.tiers .heading strong {font-size:30px;}
+}
+@media (forced-colors:active) {
+ .tiers.tiers > .tier,.tiers.tiers > .tier[data-featured='true'] {background:Canvas;color:CanvasText;border-color:CanvasText;}
+ .tiers.tiers .focus,.tiers.tiers [data-featured='true'] .focus {border-color:CanvasText;}
+}

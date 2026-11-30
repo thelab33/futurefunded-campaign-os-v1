@@ -1,0 +1,202 @@
+.page{min-height:100svh;background:#f5f4f0;color:#20201f;font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,48px)}
+.header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:clamp(40px,7vw,85px)}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.04em;color:#1f2021;text-decoration:none}
+.brand span{font-size:.85rem;font-weight:500;letter-spacing:0;color:#52524d}
+.back{font-size:.9rem;color:#292927}
+.card{max-width:720px;background:white;border:1px solid #deddd7;padding:clamp(22px,5vw,48px);border-radius:12px;box-shadow:0 18px 60px #00000008}
+.eyebrow{font-size:.77rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#705017}
+.card h1{font-size:clamp(1.85rem,4vw,3.15rem);letter-spacing:-.045em;line-height:1.1;margin:.6rem 0 1.2rem}
+.card p{line-height:1.6;color:#4d4d47}
+.note{font-size:.84rem;color:#5b5b55;line-height:1.5}
+.form{display:grid;gap:12px;margin-top:26px;max-width:440px}
+.form label{font-weight:650;font-size:.9rem}
+.form input{border:1px solid #8a8a82;border-radius:6px;background:white;color:#1e1e1c;padding:12px 14px;font:inherit;width:100%;min-width:0;box-sizing:border-box}
+.form button,.open{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:6px;border:1px solid #cf911c;background:#efb641;color:#1b1b19;font:inherit;font-weight:700;text-decoration:none;min-height:44px;cursor:pointer}
+.form button:disabled{cursor:wait;opacity:.7}
+.list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.item{border:1px solid #deddd7;border-radius:8px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.item strong{display:block;overflow-wrap:anywhere}
+.role{display:block;font-size:.8rem;color:#5b5b55;margin-top:5px}
+.footer{font-size:.8rem;color:#64645d;margin-top:28px}
+.page :is(a,input,button):focus-visible{outline:3px solid #824600;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto!important}}
+@media(forced-colors:active){.page :is(a,input,button):focus-visible{outline-color:Highlight}}
+
+.workspaceStatus{padding:6px 10px;border:1px solid #deddd7;border-radius:6px;background:#f5f4f0;color:#4d4d47;font-size:.84rem;line-height:1.5}
+
+/* FutureFunded V7.5 — Studio shared visual system */
+
+.page:has(.list) {
+  min-height: 100svh;
+  background: #f4f1ea;
+  color: #151b1e;
+  font-family: var(--font-ff-studio-sans), system-ui, sans-serif;
+}
+
+.page:has(.list) .wrap {
+  max-width: 1180px;
+}
+
+.page:has(.list) .header {
+  margin-bottom: clamp(20px, 4vw, 48px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dcd5c9;
+}
+
+.page:has(.list) .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+
+.card:has(.list) {
+  position: relative;
+  max-width: none;
+  padding: clamp(18px, 4vw, 48px);
+  background: #151b1e;
+  color: #fffefa;
+  border: 1px solid #151b1e;
+  border-top: 2px solid #a43b19;
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -34px rgb(28 22 15 / 60%);
+}
+
+.card:has(.list) .eyebrow {
+  color: #f0cb92;
+}
+
+.card:has(.list) h1 {
+  max-width: 20ch;
+  font-size: clamp(32px, 5.5vw, 68px);
+  overflow-wrap: anywhere;
+}
+
+.card:has(.list) > p:not(.eyebrow) {
+  color: #e5ddd1;
+}
+
+.card .list {
+  margin-block-start: 26px;
+}
+
+.card .item {
+  padding: clamp(14px, 2.5vw, 24px);
+  background: #fffcf6;
+  color: #151b1e;
+  border-color: #dcd5c9;
+  border-radius: 12px;
+}
+
+.card .item > div {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+
+.card .item strong {
+  font-size: clamp(17px, 2vw, 22px);
+}
+
+.card .item .open {
+  box-sizing: border-box;
+  background: #a43b19;
+  color: #fffefa;
+  border-color: #a43b19;
+}
+
+.card .item .open:hover {
+  background: #852e14;
+  border-color: #852e14;
+}
+
+.card .item .open:focus-visible {
+  outline-color: #7b3016;
+}
+
+@media (max-width: 480px) {
+  .card .item :is(.open, .workspaceStatus) {
+    inline-size: 100%;
+  }
+
+  .card .item .workspaceStatus {
+    box-sizing: border-box;
+  }
+}
+
+@media (forced-colors: active) {
+  .card:has(.list),
+  .card:has(.list) > p,
+  .card:has(.list) > .eyebrow {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  .card .item .open {
+    border-color: ButtonText;
+  }
+
+  .card .item .open:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* FutureFunded V7.5 — Studio refinement round two */
+
+.card:has(.list) {
+  display: grid;
+  align-content: start;
+  column-gap: clamp(24px, 4vw, 56px);
+  padding: clamp(18px, 3vw, 38px);
+}
+
+.card:has(.list) h1 {
+  max-width: 18ch;
+  margin-block: 8px;
+  font-size: clamp(29px, 4.2vw, 52px);
+  text-wrap: balance;
+}
+
+.card .list {
+  min-inline-size: 0;
+  margin-block-start: 18px;
+}
+
+.card .item {
+  padding: clamp(12px, 1.8vw, 20px);
+}
+
+.card .item .role {
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 8px;
+  border: 1px solid #dcd5c9;
+  border-radius: 999px;
+  background: #f4efe6;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 900px) {
+  .card:has(.list) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto auto;
+  }
+
+  .card:has(.list) > :is(h1, p) {
+    grid-column: 1;
+  }
+
+  .card .list {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: center;
+    margin-block-start: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .card .item .role {
+    border-color: CanvasText;
+  }
+}

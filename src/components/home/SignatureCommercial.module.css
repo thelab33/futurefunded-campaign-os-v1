@@ -1,0 +1,10 @@
+/* SC-03A: additive presentation only; existing interaction and layout rules remain. */
+.hero.hero h1 { letter-spacing: -0.038em; text-wrap: balance; }
+.hero.hero p { text-wrap: pretty; }
+.workspace.workspace { min-width: 0; }
+.frame.frame { box-shadow: 0 1px 2px rgb(27 23 18 / 5%), 0 16px 38px rgb(27 23 18 / 8%); }
+@media (min-width: 1100px) {
+  .hero.hero h1 { font-size: clamp(3rem, 4.7vw, 4.75rem); line-height: 1.04; }
+  .workspace.workspace { align-self: center; }
+}
+@media (forced-colors: active) { .frame.frame { box-shadow: none; outline: 1px solid CanvasText; } }

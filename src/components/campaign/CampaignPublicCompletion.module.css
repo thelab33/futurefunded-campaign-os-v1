@@ -1,0 +1,117 @@
+.priorities {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  margin: .75rem 0 0;
+  list-style: none;
+}
+.priorities li {
+  min-inline-size: 0;
+  padding-block: .75rem;
+  border-block-end: 1px solid var(--campaign-line);
+  overflow-wrap: anywhere;
+}
+.priorities h4 { margin: 0 0 .25rem; font: 650 1rem/1.4 var(--campaign-font-body); }
+.priorities p { margin: 0; color: var(--campaign-muted); font-size: .9375rem; line-height: 1.6; }
+.plan.plan .goal.goal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 10px 14px;
+}
+.plan.plan .goal.goal > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0;
+  border: 0;
+}
+.plan.plan .goal.goal strong { font-size: 24px; }
+.plan.plan .goal.goal span { font-size: 13px; }
+.plan.plan > p:first-child { margin-block-end: 14px; }
+.plan.plan > p:last-child { margin-block-start: 12px; padding: 10px 12px; }
+.identity.identity { display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
+.identityText { min-inline-size: 0; overflow-wrap: anywhere; }
+.identityText > span:last-child::before { content: " · "; }
+.fundingDialog.fundingDialog.fundingDialog [data-dialog-title] {
+  margin-block-end: 14px;
+  font-size: clamp(25px, 3vw, 30px);
+}
+@media (min-width: 700px) {
+  .priorities { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+}
+@media (max-width: 480px) {
+  .identityText > span:last-child { display: block; }
+  .identityText > span:last-child::before { content: none; }
+}
+
+/* Opt-in campaign polish. Dialogs and other page templates remain separate. */
+.polish.polish.polish[data-campaign-shell="flagship"] [data-public-funding-plan] {
+  padding-block: 4px 0;
+  margin-block-start: -8px;
+  border-block-start: 1px solid var(--page-line);
+}
+.polish.polish.polish[data-campaign-shell="flagship"] [data-story-sponsors-row] > [data-signature="partners"] {
+  gap: 8px;
+}
+.polish.polish.polish[data-campaign-shell="flagship"] [data-story-sponsors-row] > [data-signature="story"] {
+  align-self: stretch;
+}
+.polish.polish.polish[data-campaign-shell="flagship"] [data-share-downloads] > summary {
+  min-block-size: 44px;
+  padding-block: 8px;
+}
+@media (max-width: 640px) {
+  .polish.polish.polish[data-campaign-shell="flagship"] [data-panoramic-hero] [aria-label="Photograph controls"] {
+    min-block-size: 52px;
+    align-items: stretch;
+  }
+  .polish.polish.polish[data-campaign-shell="flagship"] [data-panoramic-hero] [aria-label="Choose a program photograph"] button {
+    min-block-size: 52px;
+    padding: 5px 4px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .polish.polish.polish[data-campaign-shell="flagship"] [data-panoramic-hero] [aria-label="Photograph controls"] > button:has(> span) {
+    flex: 0 0 48px;
+    min-inline-size: 48px;
+    min-block-size: 52px;
+    border-inline-start: 1px solid #50534e;
+    border-radius: 0;
+  }
+  .polish.polish.polish[data-campaign-shell="flagship"] [data-share-downloads] {
+    margin-block-start: 4px;
+  }
+  .polish.polish.polish[data-campaign-shell="flagship"] [data-qr-ticket] {
+    padding-block: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .polish.polish.polish[data-campaign-shell="flagship"] > header > div {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 10px;
+  }
+  .polish.polish.polish[data-campaign-shell="flagship"] [data-platform-logo] { font-size: 14px; }
+  .polish.polish.polish[data-campaign-shell="flagship"] [data-header-donate] { padding-inline: 10px; }
+}
+.journal {
+  --campaign-ink: var(--page-ink, #171d19);
+  --campaign-muted: var(--page-muted, #535b55);
+  --campaign-paper: var(--page-surface, #fff);
+  --campaign-line: var(--page-line, #dedfdc);
+  --campaign-recognition-ink: var(--page-action, #a13c1b);
+  --campaign-font-body: var(--page-body, system-ui, sans-serif);
+  --campaign-font-display: var(--page-display, Georgia, serif);
+  --campaign-focus: var(--page-ink, #171d19);
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+@media (forced-colors: active) {
+  .priorities li { border-color: CanvasText; }
+  .priorities p { color: CanvasText; }
+}

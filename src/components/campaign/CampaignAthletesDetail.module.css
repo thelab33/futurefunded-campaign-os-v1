@@ -1,0 +1,60 @@
+/* Editorial photograph viewer contained by the existing athletes chapter. */
+.athleteChapter { min-inline-size:0; }
+.athleteChapter > p:not(.athleteFundNote) { margin:0 0 .75rem;color:var(--campaign-muted);font-size:.9375rem;line-height:1.7; }
+.athleteChapter > p:first-child { color:var(--campaign-ink);font-size:1rem; }
+.athleteGallery { min-inline-size:0;margin-block:1.25rem 1.5rem; }
+.feature { margin:0;overflow:hidden;border:1px solid var(--campaign-line);border-radius:12px;background:var(--campaign-paper); }
+.stage { position:relative;block-size:clamp(14rem,45dvh,26rem);background:#191a18; }
+.feature figcaption { display:flex;align-items:baseline;gap:.75rem;padding:.875rem 1rem;color:var(--campaign-muted);font-size:.85rem;line-height:1.5; }
+.counter { flex:none;color:var(--campaign-accent);font-size:.75rem;font-weight:750;font-variant-numeric:tabular-nums; }
+.viewerControls { display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-block:.75rem; }
+.viewerControls button { min-block-size:44px;padding:.55rem .85rem;border:1px solid var(--campaign-line);border-radius:7px;background:var(--campaign-paper);color:var(--campaign-ink);font:650 .8rem/1.4 var(--campaign-font-body); }
+.viewerControls > span { color:var(--campaign-muted);font-size:.75rem; }
+.thumbnailStrip { display:flex;gap:.5rem;overflow-x:auto;padding:.3rem .2rem .5rem;scrollbar-width:thin; }
+.thumbnailStrip button { position:relative;flex:0 0 clamp(5rem,15vw,7.5rem);padding:3px;border:1px solid var(--campaign-line);border-radius:8px;background:var(--campaign-paper);color:var(--campaign-ink); }
+.thumbnailStrip img { display:block;inline-size:100%;block-size:auto;aspect-ratio:4/3;object-fit:cover;border-radius:5px; }
+.thumbnailStrip button > span { display:block;padding:.2rem;font-size:.65rem;font-weight:750; }
+.thumbnailStrip button[aria-pressed='true'] { border-color:var(--campaign-accent);box-shadow:inset 0 0 0 1px var(--campaign-accent); }
+.stage:focus-visible,.viewerControls button:focus-visible,.thumbnailStrip button:focus-visible { outline:3px solid var(--campaign-focus);outline-offset:3px; }
+.athleteFundNote { margin-block:1.2rem 0;padding:.95rem 1.1rem;border:1px solid var(--campaign-line);border-inline-start:3px solid var(--campaign-recognition-ink);border-radius:8px;background:var(--campaign-stage);color:var(--campaign-ink);font-weight:600;line-height:1.5; }
+@media (hover:hover) and (pointer:fine) { .viewerControls button:hover,.thumbnailStrip button:hover { border-color:var(--campaign-accent); } }
+@media (prefers-reduced-motion:no-preference) { .viewerControls button,.thumbnailStrip button { transition:border-color 160ms ease,box-shadow 160ms ease; } }
+@media (max-width:35.999rem) { .feature figcaption { padding:.7rem .75rem;font-size:.8rem; }.viewerControls > span { display:none; }.athleteFundNote { padding:.8rem .9rem; } }
+@media (forced-colors:active) { .feature,.stage,.athleteFundNote { border-color:CanvasText;background:Canvas;color:CanvasText; }.viewerControls button,.thumbnailStrip button { background:ButtonFace;color:ButtonText;border-color:ButtonText; }.thumbnailStrip button[aria-pressed='true'] { outline:2px solid Highlight;outline-offset:-3px; }.counter,.feature figcaption { color:CanvasText; } }
+
+/* Retain whole photographs while bringing navigation closer to the story. */
+.athleteGallery { margin-block:1rem; }
+.feature { border-radius:10px; }
+.stage { block-size:clamp(14rem,37dvh,23rem); }
+.feature figcaption { padding:.7rem .875rem;font-size:.8125rem; }
+.viewerControls { margin-block:.6rem; }
+.athleteFundNote { margin-block-start:.85rem;padding:.8rem 1rem;border-radius:7px;font-size:.875rem; }
+
+/* V4.6: use the same control and caption scale as the campaign gallery. */
+.athleteChapter .feature figcaption {font-size:14px;line-height:1.6;gap:12px;}
+.athleteChapter .counter {font-size:13px;color:var(--campaign-ink);}
+.athleteChapter .viewerControls button {min-width:96px;min-height:44px;font-size:14px;border-color:var(--campaign-control-line);border-radius:7px;}
+.athleteChapter .viewerControls > span {font-size:13px;}
+.athleteChapter .thumbnailStrip button > span {font-size:13px;}
+.athleteChapter .athleteFundNote {font-size:14px;line-height:1.6;}
+
+/* V4.7: one photographic instrument, matching the campaign archive viewer. */
+.athleteChapter > p:first-child {font-size:16px;line-height:1.65;max-width:66ch;}
+.athleteChapter > p:nth-child(2) {font-size:14px;line-height:1.6;max-width:70ch;}
+.athleteChapter .feature {border-color:var(--campaign-line);}
+.athleteChapter .feature figcaption {background:var(--campaign-stage);align-items:start;}
+.athleteChapter .viewerControls {margin-block:12px;}
+.athleteChapter .viewerControls button {background:var(--campaign-paper);padding:10px 14px;}
+.athleteChapter .thumbnailStrip {gap:8px;}
+.athleteChapter .thumbnailStrip button {flex-basis:104px;border-radius:7px;}
+.athleteChapter .thumbnailStrip button[aria-pressed='true'] {outline:2px solid var(--campaign-accent);outline-offset:1px;box-shadow:none;}
+@media (forced-colors:active) {
+ .athleteChapter .feature figcaption {background:Canvas;color:CanvasText;}
+ .athleteChapter .viewerControls button {background:ButtonFace;color:ButtonText;}
+ .athleteChapter .thumbnailStrip button[aria-pressed='true'] {outline-color:Highlight;}
+}
+
+/* V4.7.1: a photo-proportioned mobile stage removes excess letterboxing. */
+@media (max-width:640px) {
+ .athleteChapter .stage {block-size:auto;min-block-size:0;aspect-ratio:4 / 3;}
+}

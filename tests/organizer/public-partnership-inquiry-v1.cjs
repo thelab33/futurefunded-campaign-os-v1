@@ -1,0 +1,11 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const load=require('../../scripts/ff-payment-loader.cjs')(path.resolve(__dirname,'../..'));
+const {validatePublicInquiry:v}=load('src/domain/organizer/public-partnership-inquiry.ts');
+const tiers=[{slug:'community',name:'Community Partner',price:750}];
+const fixture={business:' Example Business ',email:'Sponsor@example.invalid',tier:'community',note:'Line one\nLine two',consent:true};
+test('public intake normalizes fields and requires consent',()=>{assert.deepEqual(v(fixture,tiers),{action:'create',business:'Example Business',email:'sponsor@example.invalid',tier:'community',note:'Line one Line two'});assert.equal(v({...fixture,consent:false},tiers),null)});
+test('public intake rejects administrative and payment fields',()=>{for(const k of ['action','status','revision','amount','paid','actor_subject','campaign_slug','approved'])assert.equal(v({...fixture,[k]:true},tiers),null)});
+test('public intake rejects malformed or oversized data',()=>{for(const bad of [null,[],{}, {...fixture,email:'a?bcc=x@bad.org'}, {...fixture,note:'x'.repeat(501)}, {...fixture,business:'x'.repeat(121)}, {...fixture,tier:'unknown'}, {...fixture,note:'a\u0000b'}])assert.equal(v(bad,tiers),null)});
+test('custom support uses same validation and no financial mutation',()=>{assert.equal(v({...fixture,tier:'custom'},tiers).tier,'custom')});

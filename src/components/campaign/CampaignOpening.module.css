@@ -1,0 +1,802 @@
+/* Opening composition. Opt-in scope isolates this design from dialogs and archives.
+   Attribute selectors target stable semantics rather than another module's class names. */
+.scope[data-campaign-shell="flagship"][data-opening-design="mission-commerce-v1"] {
+  --opening-inset: clamp(16px, 2vw, 24px);
+  --opening-rule: var(--page-line);
+}
+
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="nameplate"] {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 28px 0 14px;
+  border-block-end: 1px solid var(--opening-rule);
+  text-align: start;
+  background: transparent;
+  color: var(--page-ink);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="nameplate"] > div {
+  margin: 0;
+  font: 750 clamp(17px, 1.7vw, 22px)/1.2 var(--page-body);
+  letter-spacing: -.025em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="nameplate"] > p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .07em;
+  color: var(--page-muted);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="nameplate"] > div::before {
+  display: inline-block;
+  inline-size: 7px;
+  block-size: .8em;
+  margin-inline-end: 10px;
+  border-radius: 2px;
+  background: var(--flagship-brand);
+  content: "";
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="headline"] {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr);
+  align-items: end;
+  gap: 16px 40px;
+  padding: 24px 0 26px;
+  border: 0;
+  text-align: start;
+  background: transparent;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="headline"] h1 {
+  max-inline-size: 27ch;
+  margin: 0;
+  font: 760 clamp(26px, 2.4vw, 34px)/1.08 var(--page-body);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="headline"] > p {
+  max-inline-size: 43ch;
+  margin: 0 0 2px;
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--page-muted);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] main > [data-campaign-opening] {
+  padding-block-start: 0;
+  gap: 28px;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-arrival] {
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgb(20 28 23 / 4%);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-panoramic-hero] > section > div:first-child {
+  aspect-ratio: 3.35;
+  min-block-size: 0;
+  max-block-size: 380px;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [aria-label="Photograph controls"] {
+  min-block-size: 44px;
+  padding: 0 8px;
+  gap: 4px;
+  background: var(--page-black);
+  box-shadow: none;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [aria-label="Choose a program photograph"] button {
+  min-block-size: 44px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #d5dad6;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [aria-label="Choose a program photograph"] button[aria-pressed="true"] {
+  color: #fff;
+  background: rgb(255 255 255 / 5%);
+  box-shadow: inset 0 -2px var(--flagship-brand);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-arrival] > section {
+  padding: 18px var(--opening-inset);
+  gap: 10px 24px;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] {
+  padding: 6px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="needs-title"] {
+  margin-block-end: 8px;
+  font-size: clamp(22px, 2vw, 27px);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] {
+  gap: 10px;
+  grid-auto-rows: auto;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] [role="tab"] {
+  display: grid;
+  grid-template-rows: 76px minmax(44px, auto);
+  block-size: auto;
+  min-block-size: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--opening-rule);
+  border-radius: 9px;
+  background: var(--page-surface);
+  color: var(--page-ink);
+  box-shadow: none;
+}
+.needPhoto {
+  position: relative;
+  min-inline-size: 0;
+  inline-size: 100%;
+  overflow: hidden;
+  background: var(--page-black);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] [role="tab"] > span {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 7px 6px;
+  background: var(--page-surface);
+  color: var(--page-ink);
+  font-size: 13px;
+  line-height: 1.3;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] [role="tab"][aria-selected="true"] {
+  border-color: var(--page-ink);
+  box-shadow: 0 0 0 1px var(--page-ink);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] [role="tab"][aria-selected="true"] > span {
+  background: var(--page-black);
+  color: #fff;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"]:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 24px;
+  margin-block-start: 14px;
+  padding: 18px var(--opening-inset);
+  border: 1px solid var(--opening-rule);
+  border-radius: 10px;
+  background: var(--page-surface);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"] > h3 {
+  grid-column: 1;
+  font-size: 21px;
+  line-height: 1.2;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"] > p {
+  grid-column: 1;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--page-muted);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"] > details {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  max-inline-size: 65ch;
+  font-size: 14px;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"]:has(details[open]) > details {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] > p {
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--page-muted);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > section {
+  border-radius: 12px;
+  box-shadow: none;
+}
+@media (max-width: 979px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="headline"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 22px 20px;
+  }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="headline"] > p { max-inline-size: 64ch; }
+}
+@media (max-width: 640px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="nameplate"] {
+    display: grid;
+    gap: 6px;
+    padding-block: 20px 12px;
+  }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="headline"] h1 {
+    font-size: clamp(26px, 7.2vw, 32px);
+    line-height: 1.08;
+  }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="headline"] > p { font-size: 15px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-panoramic-hero] > section > div:first-child {
+    aspect-ratio: 1.65;
+    max-block-size: none;
+  }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [aria-label="Photograph controls"] { padding-inline: 2px; gap: 0; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [aria-label="Photograph controls"] > button > span { display: none; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [aria-label="Photograph controls"] > button { flex: 0 0 44px; padding: 6px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] [role="tab"] { grid-template-rows: 58px minmax(44px, auto); }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] { gap: 8px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] [role="tab"] > span { font-size: 12px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"]:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 16px;
+  }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"] > details {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+@media (forced-colors: active) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] [role="tab"][aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Optional media uses the available content width without empty exhibits. */
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > [data-story-media="false"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] [role="tab"][data-has-image="false"] {
+  grid-template-rows: minmax(64px, auto);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-panoramic-hero] > section[data-media-state="unavailable"] > div:first-child {
+  aspect-ratio: auto;
+  min-block-size: 112px;
+  max-block-size: none;
+}
+
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"][data-need-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"][data-need-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 621px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"][data-need-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"][data-need-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"][data-need-count="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [data-tier-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [data-tier-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 359px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [role="list"][data-tier-count] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* One campaign identity, stable actions, and metadata attached to the mission. */
+.scope[data-campaign-shell="flagship"][data-opening-design] > header {
+  background: var(--page-canvas);
+  color: var(--page-ink);
+  border-block-end: 1px solid var(--page-line);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] > header > div { min-block-size: 64px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] > header [data-header-identity] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-inline-size: 29ch;
+  min-inline-size: 0;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--page-ink);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] > header [data-header-identity] img { inline-size: 32px; block-size: 32px; flex-shrink: 0; object-fit: contain; }
+.scope[data-campaign-shell="flagship"][data-opening-design] > header [data-header-identity] > span {
+  min-inline-size: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] > header nav a { color: var(--page-muted); }
+.scope[data-campaign-shell="flagship"][data-opening-design] > header nav a:hover,
+.scope[data-campaign-shell="flagship"][data-opening-design] > header nav a[aria-current] { background: var(--page-surface); color: var(--page-ink); }
+.scope[data-campaign-shell="flagship"][data-opening-design] > header [data-header-share],
+.scope[data-campaign-shell="flagship"][data-opening-design] > header summary {
+  background: transparent;
+  color: var(--page-ink);
+  border-color: var(--page-control-line);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] > header [data-header-share] img { filter: none; }
+.scope[data-campaign-shell="flagship"][data-opening-design] > header [data-header-donate][aria-controls] { visibility: visible; }
+.scope[data-campaign-shell="flagship"][data-opening-design] > header details nav { background: var(--page-surface); color: var(--page-ink); border-color: var(--page-line); }
+.scope[data-campaign-shell="flagship"][data-opening-design] > header :is(a, button, summary):focus-visible { outline: 2px solid var(--page-ink); outline-offset: 3px; }
+.metadata {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+  color: var(--page-muted);
+  font: 650 12px/1.5 var(--page-body);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="headline"] { padding-block: 28px 24px; row-gap: 14px; }
+@media (max-width: 640px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] > header > div { min-block-size: 60px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] > header [data-header-identity] { font-size: 13px; gap: 6px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] > header [data-header-identity] img { inline-size: 24px; block-size: 24px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="headline"] { padding-block: 22px 20px; }
+  .metadata { font-size: 11px; gap: 4px 8px; letter-spacing: .045em; }
+}
+
+/* Organization nameplate leads the mission; campaign context belongs to the fund. */
+.missionIdentity {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--page-ink);
+  font: 800 clamp(24px, 2.7vw, 36px)/1.12 var(--page-body);
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.missionIdentity > span { color: var(--nameplate-accent, var(--page-action)); }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-arrival] .metadata {
+  grid-column: auto;
+  gap: 3px 8px;
+  margin-block-start: 2px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+@media (max-width: 640px) {
+  .missionIdentity { font-size: clamp(24px, 6.6vw, 28px); line-height: 1.15; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-arrival] .metadata { font-size: 11px; letter-spacing: .025em; }
+}
+
+/* Platform navigation branding; the organization retains its own centered nameplate. */
+.scope[data-campaign-shell="flagship"][data-opening-design] > header [data-platform-logo] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  color: var(--page-ink);
+  font: 800 20px/1.2 var(--page-body);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] > header [data-platform-logo] > span { color: inherit; }
+.scope[data-campaign-shell="flagship"][data-opening-design] > header [data-platform-logo] > svg { inline-size: 28px; block-size: auto; flex: none; }
+@media (max-width: 380px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] > header [data-platform-logo] { gap: 4px; font-size: 14px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] > header [data-platform-logo] > svg { inline-size: 21px; }
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-nameplate] {
+  inline-size: 100%;
+  justify-self: stretch;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] > header [data-platform-logo] { font-size: 17px; }
+}
+
+/* Mission chapters: one shared surface, consistent type and a restrained accent. */
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="needs-title"] {
+  gap: 10px;
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 730;
+  letter-spacing: -.035em;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="needs-title"]::before {
+  content: "";
+  inline-size: 4px;
+  block-size: .85em;
+  border-radius: 2px;
+  background: var(--page-action);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tablist"] [role="tab"][aria-selected="true"] {
+  border-color: var(--page-action);
+  box-shadow: 0 0 0 1px var(--page-action);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"]:not([hidden]) {
+  padding: 20px 24px;
+  border-inline-start: 3px solid var(--page-action);
+  border-radius: 12px;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"] > h3 {
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+  padding: 24px;
+  border: 1px solid var(--page-line);
+  border-radius: 14px;
+  background: var(--page-surface);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row][data-has-sponsors="false"] { grid-template-columns: minmax(0, 1fr); }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > section {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > [data-signature="story"] {
+  gap: 20px;
+  align-items: center;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > [data-signature="story"] > section {
+  border-radius: 9px;
+  border-color: var(--page-line);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > [data-signature="partners"] {
+  padding-inline-start: 28px;
+  border-inline-start: 1px solid var(--page-line);
+  gap: 12px;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] h2 {
+  font: 720 clamp(23px, 2vw, 28px)/1.15 var(--page-body);
+  letter-spacing: -.035em;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > section > p:first-child,
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="story"] > div > p:first-child {
+  color: var(--page-action);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [role="list"] {
+  gap: 0;
+  padding: 12px 0;
+  border: 1px solid var(--page-line);
+  border-radius: 9px;
+  background: var(--page-canvas);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [role="listitem"] {
+  padding: 5px 8px;
+  border: 0;
+  border-inline-end: 1px solid var(--page-line);
+  border-radius: 0;
+  background: transparent;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [role="listitem"]:last-child { border-inline-end: 0; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [role="listitem"] strong {
+  font-size: clamp(24px, 2.1vw, 30px);
+  font-weight: 760;
+  letter-spacing: -.035em;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] > p:last-child { font-size: 12px; line-height: 1.5; }
+@media (max-width: 1099px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > [data-signature="partners"] {
+    padding-inline-start: 0;
+    padding-block-start: 24px;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--page-line);
+  }
+}
+@media (max-width: 639px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] { padding: 16px; gap: 22px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"]:not([hidden]) { padding: 16px; }
+}
+@media (max-width: 359px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [role="list"] { padding: 4px 12px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [role="listitem"] { padding: 10px 0; border-inline-end: 0; border-block-end: 1px solid var(--page-line); }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] [role="listitem"]:last-child { border-block-end: 0; }
+}
+
+/* Chapter rhythm and labels; movement is limited to content changes and feedback. */
+.scope[data-campaign-shell="flagship"][data-opening-design] main > [data-campaign-opening] { gap: 32px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] > div:first-child { justify-content: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="needs-title"] { justify-content: center; text-align: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"] details p { max-inline-size: 72ch; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"] details p + p {
+  margin-block-start: 12px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--page-line);
+  color: var(--page-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] { padding-block: 28px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > section h2 { text-align: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] > section > p:first-child,
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="story"] > div > p:first-child {
+  text-align: center;
+  inline-size: 100%;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="story"] > div > button { justify-self: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] > p { text-align: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] > div:has(> button),
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="partners"] > div:has(> a) { justify-content: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-poster] { border-radius: 9px 9px 0 0; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-story-poster] > span { background: var(--page-black); border: 1px solid rgb(255 255 255 / 22%); }
+@media (prefers-reduced-motion: no-preference) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tabpanel"]:not([hidden]) { animation: needArrival 160ms ease-out; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="season-needs"] [role="tab"] { transition: border-color 160ms ease, box-shadow 160ms ease; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] :is(button,a) { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+}
+@keyframes needArrival { from { opacity: .45; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 639px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] main > [data-campaign-opening] { gap: 24px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-story-sponsors-row] { padding-block: 20px; }
+}
+
+/* The closing chapters share the opening's warm surfaces and centered headings. */
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="program-squads"],
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"],
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="supporter-desk"][aria-labelledby="support-title"] { scroll-margin-block-start: 88px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-program-spread="true"][aria-labelledby="program-title"] { border-radius: 14px; box-shadow: none; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="programHeading"][id="program-squads"][tabindex] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+  gap: 5px 16px;
+  padding: 18px 20px;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="programHeading"][id="program-squads"][tabindex] > :is(h2,p) { grid-column: 2; text-align: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="programHeading"][id="program-squads"][tabindex] > button {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  justify-self: end;
+  border-radius: 8px;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="programHeading"][id="program-squads"][tabindex] h2,
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="share-title"],
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="support-title"] {
+  font: 730 clamp(24px, 2.2vw, 30px)/1.15 var(--page-body);
+  letter-spacing: -.035em;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] {
+  gap: 0;
+  border: 1px solid var(--page-line);
+  border-radius: 14px;
+  background: var(--page-surface);
+  box-shadow: none;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-share-body] {
+  padding: 24px;
+  background: var(--page-surface);
+  color: var(--page-ink);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-share-copy] { column-gap: 24px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [id="share-title"] { color: var(--page-ink); text-align: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-share-copy] > p:not([role="status"]) { color: var(--page-muted); text-align: center; font-size: 15px; line-height: 1.5; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-signature="shareActions"] { justify-content: center; gap: 8px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-signature="shareActions"] :is(button,a) {
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--page-control-line);
+  border-radius: 8px;
+  background: var(--page-surface);
+  color: var(--page-ink);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-signature="shareActions"] button:first-child { background: var(--page-action); border-color: var(--page-action); color: #fff; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-signature="shareActions"] a { border-color: transparent; padding-inline: 8px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-signature="shareActions"] a img { filter: none; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-share-downloads] { border-color: var(--page-line); color: var(--page-ink); }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-share-downloads] summary { color: var(--page-muted); font-size: 12px; text-align: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-share-downloads] input { background: var(--page-canvas); border-color: var(--page-line); color: var(--page-ink); font-size: 13px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-share-downloads] button { background: var(--page-surface); border-color: var(--page-control-line); color: var(--page-ink); font-size: 13px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-share-copy] > p[role="status"] { color: var(--page-ink); }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-qr-ticket] { padding: 16px; background: var(--page-surface); border-color: var(--page-line); }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] :is(button,a,summary,input):focus-visible { outline: 2px solid var(--page-ink); outline-offset: 3px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="supporter-desk"][aria-labelledby="support-title"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 28px 0;
+  border-block-start: 1px solid var(--page-line);
+  box-shadow: none;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="supporter-desk"][aria-labelledby="support-title"] > div:first-child { text-align: center; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="supporter-desk"][aria-labelledby="support-title"] [aria-label="Campaign information topics"] {
+  inline-size: 100%;
+  max-inline-size: 1040px;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  gap: 0 28px;
+  background: transparent;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="supporter-desk"][aria-labelledby="support-title"] [aria-label="Campaign information topics"] > button { min-block-size: 52px; padding-block: 12px; font-size: 15px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [id="supporter-desk"][aria-labelledby="support-title"] > [role="region"]:not([hidden]) {
+  padding: 20px;
+  border: 1px solid var(--page-line);
+  border-radius: 12px;
+  background: var(--page-surface);
+  color: var(--page-ink);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] > footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 24px;
+  padding-block: 20px;
+  background: var(--page-black);
+  color: #f4f5f2;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] > footer > div:last-child { justify-self: end; }
+.scope[data-campaign-shell="flagship"][data-opening-design] > footer :is(a,button) { min-block-size: 44px; }
+.scope[data-campaign-shell="flagship"][data-opening-design] > footer nav { justify-content: center; }
+@media (max-width: 979px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] > footer { grid-template-columns: minmax(0, 1fr); gap: 8px; text-align: center; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] > footer > div { justify-self: center; align-items: center; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] > footer > div:last-child { justify-self: center; }
+}
+@media (max-width: 639px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="programHeading"][id="program-squads"][tabindex] { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-signature="programHeading"][id="program-squads"][tabindex] > :is(h2,p,button) { grid-column: 1; grid-row: auto; justify-self: center; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="community-relay"][data-signature="share"] [data-share-body] { padding: 20px 16px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [id="supporter-desk"][aria-labelledby="support-title"] [aria-label="Campaign information topics"] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Desktop Refinement V1: explicit navigation states and shared chapter rhythm. */
+.scope[data-campaign-shell="flagship"][data-opening-design] {
+  --chapter-gap: 32px;
+  --closing-gap: 16px;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] > header nav a:not([aria-current="location"]):hover {
+  background: transparent;
+  color: var(--page-ink);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] > header nav a:not([aria-current="location"])::after { background: transparent; }
+.scope[data-campaign-shell="flagship"][data-opening-design] > header nav a[aria-current="location"] {
+  background: var(--page-surface);
+  color: var(--page-ink);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] main :is([id="season-needs"], [id="program-story"], [id="partnerships"], [id="program-squads"], [id="community-relay"], [id="supporter-desk"][aria-labelledby="support-title"]) {
+  scroll-margin-block-start: calc(var(--campaign-header-height, 64px) + 24px);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] main > [data-campaign-opening] { gap: var(--chapter-gap); }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-opening] > section[aria-labelledby="program-title"] { margin-block: 0; }
+.scope[data-campaign-shell="flagship"][data-opening-design] main > [data-campaign-chapters] {
+  display: grid;
+  gap: var(--chapter-gap);
+  margin-block-start: var(--closing-gap);
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-chapters] > [id="community-relay"],
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-chapters] > [id="supporter-desk"] { margin-block: 0; }
+@media (max-width: 639px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] { --chapter-gap: 24px; }
+}
+
+/* FF-REFINE-V1.1: the chapter grid owns spacing after the share wrapper. */
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-chapters] > [data-signature="communityRow"] { padding-block-end: 0; }
+
+/* Compact Identity V1: preserve complete names and give metadata its own row. */
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-nameplate][data-nameplate-length="long"] {
+  font-size: clamp(20px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-nameplate][data-nameplate-length="extended"] {
+  font-size: clamp(18px, 1.8vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-arrival] [data-funding-entry] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40ch) auto;
+  gap: 4px 24px;
+  align-items: center;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [data-funding-summary] { grid-column: 1; grid-row: 1; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [data-campaign-meta] { grid-column: 1; grid-row: 2; margin: 0; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [id="campaign-giving-availability"] { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [data-donate-entry] { grid-column: 3; grid-row: 1 / span 2; }
+@media (max-width: 979px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-campaign-arrival] [data-funding-entry] { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [data-donate-entry] { grid-column: 2; grid-row: 1; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [data-campaign-meta] { grid-column: 1 / -1; grid-row: 2; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [id="campaign-giving-availability"] { grid-column: 1 / -1; grid-row: 3; max-inline-size: none; }
+}
+@media (max-width: 639px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [data-campaign-meta] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [data-campaign-meta] > [aria-hidden="true"] { display: none; }
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > [data-campaign-meta] > span { min-inline-size: 0; overflow-wrap: anywhere; }
+}
+
+/* Public Completion V1.1: quiet trust and funding access, no new payment paths. */
+.scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > .publicIdentity {
+  grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 4px 18px; padding-block-start: 8px; border-block-start: 1px solid var(--page-line);
+  color: var(--page-muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.publicIdentity strong { color: var(--page-ink); }
+.publicIdentity a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; }
+.planAccess { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding-inline: 4px; color: var(--page-muted); font-size: 13px; }
+.planAccess button { min-block-size: 44px; }
+.journalLead { color: var(--page-ink); font-size: 16px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 979px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design] [data-funding-entry] > .publicIdentity { grid-row: 4; }
+}
+
+
+/* Signature S6–S9: scoped editorial commerce composition. */
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-campaign-arrival] [data-funding-entry] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(160px, .7fr);
+  gap: 8px 24px; align-items: center;
+}
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [data-signature-gift-options] { grid-column: 2; grid-row: 1 / span 2; min-inline-size: 0; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature-gift-options] > strong { font-size: 15px; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature-gift-options] > p { margin: 4px 0 8px; color: var(--page-muted); font-size: 13px; line-height: 1.5; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature-preset-row] { display: flex; flex-wrap: wrap; gap: 6px; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature-preset-row] > button { flex: 1 1 52px; min-block-size: 44px; padding: 6px 10px; border: 1px solid var(--page-line); border-radius: 7px; background: var(--page-surface); color: var(--page-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature-preset-row] > button:hover { border-color: var(--page-ink); }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [data-donate-entry] { grid-column: 3; grid-row: 1; min-inline-size: 0; inline-size: 100%; min-block-size: 48px; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [id="campaign-giving-availability"] { grid-column: 3; grid-row: 2; font-size: 12px; line-height: 1.45; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > .publicIdentity { grid-row: 3; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-campaign-nameplate] { letter-spacing: -.025em; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature="headline"] { column-gap: clamp(24px, 4vw, 64px); }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [id="season-needs"] [role="tabpanel"]:not([hidden]) { margin-block-start: 8px; border-inline-start: 3px solid var(--page-action); }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [id="season-needs"] [role="tab"][aria-selected="true"] > span { background: var(--page-surface); color: var(--page-ink); box-shadow: inset 0 -3px var(--page-action); }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [id="season-needs"] [role="tab"]:focus-visible, .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature-preset-row] > button:focus-visible { outline: 3px solid var(--page-ink); outline-offset: 3px; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"] { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"] > div { align-content: start; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"] h2, .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"] > div > p { text-align: start; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"] > div > button { justify-self: start; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] [data-story-poster], .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-press] > iframe { aspect-ratio: 16 / 9; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="partners"] { justify-content: center; gap: 12px; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-program-spread="true"][aria-labelledby="program-title"] { border-radius: 10px; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [id="community-relay"][data-signature="share"] { border-radius: 10px; }
+@media (max-width: 979px) {
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-campaign-arrival] [data-funding-entry] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [data-funding-summary] { grid-column: 1; grid-row: 1; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [data-campaign-meta] { grid-column: 1; grid-row: 2; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [data-signature-gift-options] { grid-column: 2; grid-row: 1 / span 2; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [data-donate-entry] { grid-column: 1 / -1; grid-row: 3; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [id="campaign-giving-availability"] { grid-column: 1 / -1; grid-row: 4; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > .publicIdentity { grid-row: 5; }
+}
+@media (max-width: 639px) {
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-campaign-arrival] [data-funding-entry] { grid-template-columns: minmax(0, 1fr); }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [data-signature-gift-options] { grid-column: 1; grid-row: 3; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [data-donate-entry] { grid-row: 4; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > [id="campaign-giving-availability"] { grid-row: 5; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-funding-entry] > .publicIdentity { grid-row: 6; }
+}
+@media (forced-colors: active) {
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [id="season-needs"] [role="tab"][aria-selected="true"] { outline: 2px solid Highlight; }
+}
+
+/* Signature closure: compact editorial story at intermediate and large widths. */
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature="headline"] { row-gap: 10px; padding-block: 20px 22px; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] { padding: clamp(16px, 2vw, 24px); gap: clamp(16px, 2vw, 24px); }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"] > div > button,
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature="partners"] :is(button,a) { min-block-size: 44px; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] [data-story-poster] > img { object-position: center 35%; }
+.scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] :is([data-program-spread], [data-signature="partners"], #community-relay, #supporter-desk) :is(button,a,summary):focus-visible { outline: 3px solid var(--page-ink); outline-offset: 3px; }
+@media (min-width: 640px) and (max-width: 1099px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"][data-story-media="true"] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 20px; }
+}
+@media (min-width: 1280px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row][data-has-sponsors="true"] { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"][data-story-media="true"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 18px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"] > [data-story-press] { aspect-ratio: auto; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] [data-story-press] { max-inline-size: 420px; }
+}
+@media (max-width: 639px) {
+  .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-signature="headline"] { padding-block: 16px 18px; }
+  .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="partners"] { padding-block-start: 16px; gap: 8px; }
+}
+@media (forced-colors: active) {
+  .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] :is([data-program-spread], [data-signature="partners"], #community-relay, #supporter-desk) :is(button,a,summary):focus-visible { outline-color: Highlight; }
+}
