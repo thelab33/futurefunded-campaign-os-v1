@@ -14,7 +14,7 @@ export function StudioEditorFrame({ slug, organization, role, active, children }
     <div className={styles.shell}>
       <header className={styles.header}>
         <a href="/" className={styles.brand}>FutureFunded<span>Organizer Studio</span></a>
-        <div className={styles.headerAside}>Campaign workspace<span>Private development workspace</span></div>
+        <div className={styles.headerAside}>Campaign workspace<span>Private organizer workspace</span></div>
       </header>
       <div className={styles.editorLayout}>
         <aside className={`${styles.sidebar} ${styles.editorSidebar}`} aria-label="Workspace navigation">
