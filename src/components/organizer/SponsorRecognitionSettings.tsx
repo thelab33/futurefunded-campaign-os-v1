@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { RecognitionMutation, RecognitionSettings } from "@/domain/organizer/sponsor-recognition";
 import styles from "./CampaignTrustSettings.module.css";
-type Props={slug:string;id:string;business:string;status:string;publicPreview?:boolean};
+type Props={slug:string;id:string;business:string;status:string;publicPreview?:boolean;production?:boolean};
 export function SponsorRecognitionSettings(props:Props) {
   const [open,setOpen]=useState(false);
   return <div>
@@ -11,7 +11,7 @@ export function SponsorRecognitionSettings(props:Props) {
     {open&&<RecognitionForm {...props}/>}
   </div>;
 }
-function RecognitionForm({slug,id,business,status,publicPreview=false}:Props) {
+function RecognitionForm({slug,id,business,status,publicPreview=false,production=false}:Props) {
   const endpoint=`/api/organizer/${encodeURIComponent(slug)}/partnerships/${encodeURIComponent(id)}/recognition`;
   const fileInput=useRef<HTMLInputElement>(null);
   const [record,setRecord]=useState<RecognitionSettings|null>(null);
@@ -47,7 +47,7 @@ function RecognitionForm({slug,id,business,status,publicPreview=false}:Props) {
       if(!response.ok){setRecord(null);setPermission(false);setError(response.status===409?"Saved state or relationship changed. Reload before retrying.":"Recognition request rejected.");return;}
       const data=await response.json() as RecognitionSettings;
       setRecord(data);setName(data.draft?.name??business);setUrl(data.draft?.url??"");setPermission(false);
-      setNotice(input.action==="save"?"Private recognition draft saved.":input.action==="approve"?(publicPreview?"Recognition approved for staging display.":"Recognition approved for local display."):"Recognition withdrawn.");
+      setNotice(input.action==="save"?"Private recognition draft saved.":input.action==="approve"?(production?"Public recognition approval saved. Verify the published campaign.":publicPreview?"Recognition approved for staging display.":"Recognition approved for local display."):"Recognition withdrawn.");
     }catch{setRecord(null);setPermission(false);setError("Result uncertain. Reload before retrying.");}
     finally{lock.current=false;setBusy(false);}
   }
@@ -75,7 +75,7 @@ function RecognitionForm({slug,id,business,status,publicPreview=false}:Props) {
   if(status==="closed"&&record?.revision===0)return <p>No recognition record exists for this closed relationship.</p>;
   return <section aria-label="Sponsor recognition" className={styles.published}>
     <h4>Sponsor recognition</h4>
-    <p>{publicPreview?"Staging display only.":"Local display only."} Confirmed relationships are eligible; recognition does not establish payment or a pledge.</p>
+    <p>{production?"Production recognition requires explicit permission. Previously approved content must be approved again for production.":publicPreview?"Staging display only.":"Local display only."} Confirmed relationships are eligible; recognition does not establish payment or a pledge.</p>
     {error&&<p role="alert" className={styles.error}>{error}</p>}
     {notice&&<p role="status">{notice}</p>}
     {!record?<button type="button" onClick={reload} disabled={busy}>{busy?"Loading recognition…":"Reload recognition"}</button>:<>
@@ -97,7 +97,7 @@ function RecognitionForm({slug,id,business,status,publicPreview=false}:Props) {
       <small>Revision {record.revision}. Business permission is required; payment and email delivery remain disabled.</small>
       {eligible&&<label><input type="checkbox" checked={permission} disabled={busy||dirty||!record.draft} onChange={e=>setPermission(e.target.checked)}/> I have permission to publicly recognize this business using these saved details.</label>}
       <div className={styles.actions}>
-        {eligible&&<button type="button" disabled={busy||dirty||!permission||!record.draft} onClick={()=>void mutate({action:"approve",revision:record.revision,permission:true})}>{publicPreview?"Approve staging recognition":"Approve recognition locally"}</button>}
+        {eligible&&<button type="button" disabled={busy||dirty||!permission||!record.draft} onClick={()=>void mutate({action:"approve",revision:record.revision,permission:true})}>{production?"Approve public recognition":publicPreview?"Approve staging recognition":"Approve recognition locally"}</button>}
         {record.approved&&<button type="button" disabled={busy} onClick={()=>void mutate({action:"withdraw",revision:record.revision})}>Withdraw recognition</button>}
         <button type="button" disabled={busy} onClick={reload}>Reload recognition</button>
       </div>

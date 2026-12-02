@@ -1,3 +1,6 @@
+import { productionRecognitionEnabled, productionSponsorshipEnabled } from "@/server/organizer/production-sponsorship-policy";
+import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
+import { productionOrganizerRuntimeConfig } from "@/server/organizer/production-config";
 import { hostedPublicOperationsEnabled } from "@/server/organizer/hosted-public-policy";
 import { hostedOrganizerPreviewConfig, hostedOrganizerRequestAllowed } from "@/server/organizer/hosted-preview-config";
 import type { Metadata } from "next";
@@ -48,12 +51,17 @@ export default async function CampaignPage({params,searchParams}: Props) {
   const now = new Date();
   // Private preview and public local approval are separate channels.
   const hostedPublic=hostedPublicOperationsEnabled(slug);
-  const localUpdates=(localDispatchPublishingEnabled(slug)||hostedPublic)&&journal.state==="off";
+  const productionUpdates = result.persisted && productionCampaignOperationEnabled(slug, "updates");
+  const productionContact = result.persisted && productionCampaignOperationEnabled(slug, "contact");
+  const productionOrigin = productionUpdates || productionContact ? productionOrganizerRuntimeConfig()?.origin : undefined;
+  const requestHeaders = await headers();
+  const productionRequest = Boolean(productionOrigin && hostedOrganizerRequestAllowed(requestHeaders, productionOrigin));
+  const localUpdates=(localDispatchPublishingEnabled(slug)||hostedPublic||productionUpdates)&&journal.state==="off";
   let updatesUnavailable = false;
-  const approvedUpdates = localUpdates && query.studio === undefined && checkout.mode === "preview" && !checkout.ready &&
-    (hostedPublic ? hostedOrganizerRequestAllowed(await headers(),hostedOrganizerPreviewConfig()!.origin) : localDispatchRequestAllowed(slug, await headers()))
+  const approvedUpdates = localUpdates && query.studio === undefined && (productionUpdates ? productionRequest : checkout.mode === "preview" && !checkout.ready &&
+    (hostedPublic ? hostedOrganizerRequestAllowed(await headers(),hostedOrganizerPreviewConfig()!.origin) : localDispatchRequestAllowed(slug, await headers())))
     ? await (async () => readApprovedLocalDispatch(getOrganizerDispatchDatabase(), slug, now))().catch(() => { updatesUnavailable = true; return []; }) : [];
-  const journalCampaign = localUpdates
+  const journalCampaign = (localUpdates || process.env.VERCEL_ENV === "production")
     ? { ...journal.campaign, community: { ...journal.campaign.community, support: [], updates: approvedUpdates } }
     : journal.campaign;
   // No authenticated, consent-aware supporter activity projection is wired here.
@@ -76,18 +84,20 @@ export default async function CampaignPage({params,searchParams}: Props) {
   // In the isolated pilot, only explicitly approved settings can enter public output.
   // An unavailable trust store fails closed for contact and inquiry destinations.
   const localTrust = (localTrustEnabled() || hostedPublic) && (slug === "connect-atx-elite" || result.persisted);
+  const approvedContactScope = localTrust || productionContact;
   let contactUnavailable = false;
-  const approved = localTrust ? await readApprovedTrust(slug).catch(() => { contactUnavailable = true; return null; }) : null;
+  const approved = approvedContactScope && (!productionContact || productionRequest) ? await readApprovedTrust(slug).catch(() => { contactUnavailable = true; return null; }) : null;
   const information = originalPresentation.publicInformation ?? {
     supportEmail: null, privacyUrl: null, termsUrl: null, sponsorInquiryUrl: null,
   };
-  const publicInformation = localTrust ? {
+  const publicInformation = approvedContactScope ? {
     ...information,
     supportEmail: approved?.supportEmail ?? null,
     sponsorInquiryUrl: approved?.inquiryUrl ?? null,
   } : information;
   let inquiryUnavailable = false;
-  const nativeInquiry = query.studio === undefined && localTrust && checkout.mode === "preview" && !checkout.ready
+  const productionInquiry = result.persisted && productionSponsorshipEnabled(slug) && hostedOrganizerRequestAllowed(requestHeaders, productionOrganizerRuntimeConfig()!.origin);
+  const nativeInquiry = query.studio === undefined && (productionInquiry || (localTrust && checkout.mode === "preview" && !checkout.ready))
     && await localInquiryReady(slug).catch(() => { inquiryUnavailable = true; return false; });
   const presentation = { ...originalPresentation, publicInformation,
     sponsorship: { ...originalPresentation.sponsorship, inquiryConfigured: nativeInquiry || Boolean(publicInformation.sponsorInquiryUrl) },
@@ -97,7 +107,8 @@ export default async function CampaignPage({params,searchParams}: Props) {
     supportEmail: null, privacyUrl: null, termsUrl: null, sponsorInquiryUrl: null,
   });
   let sponsorsUnavailable = false;
-  const recognizedSponsors = query.studio === undefined && localTrust && checkout.mode === "preview" && !checkout.ready && safeCampaign.capabilities.sponsorships && Boolean(safeCampaign.sponsorship)
+  const productionRecognition = productionInquiry && productionRecognitionEnabled(slug);
+  const recognizedSponsors = query.studio === undefined && (productionRecognition || (localTrust && checkout.mode === "preview" && !checkout.ready)) && safeCampaign.capabilities.sponsorships && Boolean(safeCampaign.sponsorship)
     ? await readApprovedRecognition(slug).catch(() => { sponsorsUnavailable = true; return []; }) : [];
   // Never retain a source-supplied inquiry flag when runtime readiness is false.
   const publishedCampaign = safeCampaign.sponsorship ? (() => {

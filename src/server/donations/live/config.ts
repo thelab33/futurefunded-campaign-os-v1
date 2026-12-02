@@ -1,7 +1,7 @@
 import "server-only";
 import {publicGivingDetails} from "./public";
 /** Direct-account pilot: one campaign, one verified recipient; no Connect routing. */
-export type LiveCheckoutSettings = { key:string; webhookSecret:string; account:string; origin:string; databaseUrl:string; secret:string; tenants:Record<string,string>; webhookId:string };
+export type LiveCheckoutSettings = { key:string; webhookSecret:string; account:string; origin:string; databaseUrl:string; secret:string; tenants:Record<string,string>; webhookId:string; connectedPlatform?:string; connectedRecipient?:string };
 export const stripeVersion = "2025-09-30.clover";
 export const liveOrigin = "https://getfuturefunded.com";
 export function liveCheckoutSettings(requireEnabled=false):LiveCheckoutSettings|null {

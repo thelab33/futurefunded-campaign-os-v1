@@ -1,3 +1,4 @@
+import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
 import { campaignPublicLink } from "@/server/campaigns/approved-public-links";
 import { CampaignPublication } from "@/components/organizer/CampaignPublication";
 import { readPrivateConfiguration } from "@/server/organizer/campaign-configuration";
@@ -32,8 +33,11 @@ export default async function CampaignBrandPage({ params, searchParams }: {
   const principal = await requireOrganizerPrincipal(slug);
   if (!principal) notFound();
   const db = getOrganizerDispatchDatabase();
-  const configuration = slug === "connect-atx-elite" ? null : await readPrivateConfiguration(db, slug, principal.actor);
-  const source = configuration ? campaignFromConfiguration(slug, configuration, configuration.organization_name) : getCampaign(slug);
+  const production = process.env.VERCEL_ENV === "production";
+  const configuration = slug === "connect-atx-elite" && !production ? null : await readPrivateConfiguration(db, slug, principal.actor);
+  const bundled = getCampaign(slug);
+  if (production && !configuration) notFound();
+  const source = configuration ? (bundled ? { ...bundled, organization: configuration.organization_name, headline: configuration.headline, subhead: configuration.summary, goal: Number(configuration.goal_cents) / 100 } : campaignFromConfiguration(slug, configuration, configuration.organization_name)) : bundled;
   if (!source) notFound();
 
   const workspace = `/organizer/${encodeURIComponent(slug)}`;
@@ -68,7 +72,7 @@ export default async function CampaignBrandPage({ params, searchParams }: {
         {configuration && <>
           <p>Publishing approves the saved story and colors. Include the reviewed images to use them on the public campaign.</p>
           <CampaignPublication slug={slug} revision={configuration.revision} visibility={configuration.visibility}
-            copyRevision={copy?.revision ?? 0} brandRevision={draft?.revision ?? 0} canPublish={principal.role !== "editor"}
+            copyRevision={copy?.revision ?? 0} brandRevision={draft?.revision ?? 0} canPublish={principal.role !== "editor" && (!production || configuration.visibility === "published" || productionCampaignOperationEnabled(slug, "publication"))} publishEnabled={!production || productionCampaignOperationEnabled(slug, "publication")}
             publicUrl={campaignPublicLink(slug, true, false)}
             mediaRevisions={media && hasMedia ? { logoRevision: media.logo.revision, heroRevision: media.hero.revision } : undefined} />
         </>}
@@ -85,7 +89,7 @@ export default async function CampaignBrandPage({ params, searchParams }: {
         <p className={styles.notice}>Save identity and images here, then review them in your private preview.</p>
         <p className={styles.panelSubline}>Public identity: primary {defaults.primary}, accent {defaults.accent}, {defaults.mark === "campaign" ? "approved campaign mark" : "text only"}.</p>
         <p>Use six-digit hex colors. Choose a dark primary for light surfaces and a light accent for the dark nameplate.</p>
-        {slug !== "connect-atx-elite" && <p><a href="?view=preview">Review saved campaign</a></p>}
+        {(slug !== "connect-atx-elite" || production) && <p><a href="?view=preview">Review saved campaign</a></p>}
         {slug === "connect-atx-elite" && hasMedia && <p><a href="?view=preview" target="_blank" rel="noopener noreferrer">Review saved media in a new tab</a></p>}
         <CampaignBrandEditor slug={slug} initial={draft ?? { ...defaults, revision: 0 }} hasMark={Boolean(source.media?.logo)} />
         {media ? <CampaignMediaEditor slug={slug} initial={media} accepted={{ logo: source.media?.logo, hero: campaignMedia(source).heroFrames[0] }} /> :

@@ -75,18 +75,35 @@ function readinessPublicationLabel(record: SavedReadiness, hostedPublicEnabled: 
   return hostedPublicEnabled ? "Published staging record" : "Published configuration record";
 }
 
-function CampaignReadiness({ slug, hostedPublicEnabled, busy, onOperations, onAccessChange }: {
+function CampaignReadiness(
+  props: Parameters<typeof CampaignReadinessInner>[0]
+) {
+  return <CampaignReadinessInner key={props.slug} {...props} />;
+}
+
+function CampaignReadinessInner({ slug, hostedPublicEnabled, busy, onOperations, onAccessChange }: {
   slug: string; hostedPublicEnabled: boolean; busy: boolean;
   onOperations: () => void; onAccessChange: (change: StudioAccessChange) => void;
 }) {
-  const [state, setState] = useState<ReadinessState>({ kind: "loading" });
+  const [result, setResult] = useState<{
+    slug: string;
+    revision: number;
+    onAccessChange: typeof onAccessChange;
+    value: ReadinessState;
+  } | null>(null);
   const [revision, setRevision] = useState(0);
+  const state: ReadinessState =
+    result &&
+    result.slug === slug &&
+    result.revision === revision &&
+    result.onAccessChange === onAccessChange
+      ? result.value
+      : { kind: "loading" };
   useEffect(() => {
     const controller = new AbortController();
-    setState({ kind: "loading" });
     void readSavedReadiness(slug, controller.signal).then(result => {
       if (controller.signal.aborted) return;
-      setState(result);
+      setResult({ slug, revision, onAccessChange, value: result });
       if (result.kind === "denied") onAccessChange("revoked");
     });
     return () => controller.abort();
@@ -97,7 +114,7 @@ function CampaignReadiness({ slug, hostedPublicEnabled, busy, onOperations, onAc
       <div><p className={styles.eyebrow}>Campaign control</p><h2 id="studio-readiness-title">Campaign readiness</h2>
         <p className={styles.panelSubline}>Saved settings and next steps. A saved configuration does not confirm public visibility or payment availability.</p></div>
       <button className={styles.outline} type="button" disabled={busy || state.kind === "loading" || state.kind === "denied"}
-        onClick={() => { setState({ kind: "loading" }); setRevision(value => value + 1); }}>Refresh settings</button>
+        onClick={() => { setRevision(value => value + 1); }}>Refresh settings</button>
     </div>
     <p className={styles.panelSubline} role="status">{state.kind === "loading" ? "Checking saved campaign settings…" : state.kind === "available" ? "Saved configuration retrieved." : "Saved configuration unavailable. Refresh settings to retry."}</p>
     <dl className={styles.overviewStats}>
@@ -119,6 +136,10 @@ type StudioProps = {
   journalPreviewUrl?: string;
   previewMode?: boolean;
   trustEnabled?: boolean;
+  productionContactEnabled?: boolean;
+  productionSponsorshipEnabled?: boolean;
+  productionRecognitionEnabled?: boolean;
+  productionUpdatesEnabled?: boolean;
   privateOperationsPreview?: boolean;
   localPublicationEnabled?: boolean;
   hostedPublicEnabled?: boolean;
@@ -152,7 +173,7 @@ export function OrganizerStudio(props: StudioProps) {
   return <StudioWorkspace {...props} onAccessChange={closeWorkspace} />;
 }
 
-function StudioWorkspace({ slug, organization, role, financialReportingAvailable = false, journalPreviewUrl, previewMode = false, trustEnabled = false, privateOperationsPreview = false, localPublicationEnabled = false, hostedPublicEnabled = false, initialView = "overview", onAccessChange }:
+function StudioWorkspace({ slug, organization, role, financialReportingAvailable = false, journalPreviewUrl, previewMode = false, trustEnabled = false, productionSponsorshipEnabled = false, productionRecognitionEnabled = false, productionContactEnabled = false, productionUpdatesEnabled = false, privateOperationsPreview = false, localPublicationEnabled = false, hostedPublicEnabled = false, initialView = "overview", onAccessChange }:
   StudioProps & { onAccessChange: (change: StudioAccessChange) => void }) {
   const categories = slug === "connect-atx-elite" ? seasonCategories : communityCategories;
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -187,8 +208,8 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
   const canReturnToDraft = role !== "editor";
   const localJournal = !previewMode && journalPreviewUrl === `/c/${encodeURIComponent(slug)}?studio=journal`;
   const campaignHref = `/c/${encodeURIComponent(slug)}`;
-  const canPublishLocally = !previewMode && (localPublicationEnabled || hostedPublicEnabled) && role !== "editor";
-  const archivedLabel = hostedPublicEnabled ? "Published records" : localJournal || localPublicationEnabled ? "Journal entries" : "Archived entries";
+  const canPublishLocally = !previewMode && (localPublicationEnabled || hostedPublicEnabled || productionUpdatesEnabled) && role !== "editor";
+  const archivedLabel = productionUpdatesEnabled ? "Publication records" : hostedPublicEnabled ? "Published records" : localJournal || localPublicationEnabled ? "Journal entries" : "Archived entries";
   const original = editing ?? blank;
   const recordsCurrent = studioRecordsCurrent(loaded, loading, loadError);
   const dirty = form.title !== original.title || form.summary !== original.summary || form.category !== original.category;
@@ -357,9 +378,9 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
     if (!canPublishLocally || lock.current || entry.status !== "draft" || !recordsCurrent || uncertain) return;
     lock.current = true; setBusy(true); setError(""); setNotice("");
     try {
-      await mutate(`${base}/${encodeURIComponent(entry.id)}`, "POST", { action: hostedPublicEnabled ? "publish" : "approve_local", version: entry.version, permission: true });
+      await mutate(`${base}/${encodeURIComponent(entry.id)}`, "POST", { action: (hostedPublicEnabled || productionUpdatesEnabled) ? "publish" : "approve_local", version: entry.version, permission: true });
       closeConfirmation();
-      setNotice(hostedPublicEnabled ? "Update published on staging." : "Update approved for local campaign display.");
+      setNotice(productionUpdatesEnabled ? "Public update approval saved. Verify the published campaign." : hostedPublicEnabled ? "Update published on staging." : "Update approved for local campaign display.");
       await refresh();
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "Local approval could not be confirmed.");
@@ -459,7 +480,7 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
   const drafts = privateDrafts.length;
   const recentDraft = privateDrafts[0];
   const published = entries.length - drafts;
-  const publishedLabel = hostedPublicEnabled ? "published record" : localJournal || localPublicationEnabled ? "journal entry" : "archived entry";
+  const publishedLabel = productionUpdatesEnabled ? "publication record" : hostedPublicEnabled ? "published record" : localJournal || localPublicationEnabled ? "journal entry" : "archived entry";
   const visible = entries.filter(entry => (filter === "all" || entry.status === filter)
     && `${entry.title} ${entry.summary}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   const blocked = previewMode || busy || !recordsCurrent || uncertain;
@@ -490,7 +511,7 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
           onClick={() => leaveEditor("updates")} disabled={busy}>Drafts &amp; updates</button>
         <button type="button" className={styles.navControl} aria-current={view === "operations" ? "page" : undefined}
           onClick={() => leaveEditor("operations")} disabled={busy}>Campaign operations</button>
-        {trustEnabled && role === "owner" && !previewMode && <button type="button" className={styles.navControl} aria-current={view === "partnerships" ? "page" : undefined} onClick={() => leaveEditor("partnerships")} disabled={busy}>Partnerships</button>}
+        {(trustEnabled || productionSponsorshipEnabled) && role === "owner" && !previewMode && <button type="button" className={styles.navControl} aria-current={view === "partnerships" ? "page" : undefined} onClick={() => leaveEditor("partnerships")} disabled={busy}>Partnerships</button>}
       </nav>
       {!previewMode && <div className={styles.account}>
         <p className={styles.navCaption}>Campaign management</p>
@@ -524,7 +545,7 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
           <p>{previewMode ? "Sample workspace" : "Private campaign workspace"}</p>
         </div>
       </header>
-      <p className={styles.notice}>{previewMode ? "Explore the workspace with sample updates." : hostedPublicEnabled ? "Synthetic staging campaign: reviewed updates can be published here. Payments remain disabled." : localPublicationEnabled ? slug === "connect-atx-elite" ? "Local campaign updates require owner or publisher approval. Internet publication and payments remain disabled." : "Public updates require owner or publisher approval." : slug === "connect-atx-elite" ? "Public publishing is disabled. Drafts are available for private review." : "Review saved story and brand in Brand & Media to manage campaign publication."}</p>
+      <p className={styles.notice}>{previewMode ? "Explore the workspace with sample updates." : productionUpdatesEnabled ? "Authorized public updates require review. Public visibility depends on campaign publication." : hostedPublicEnabled ? "Synthetic staging campaign: reviewed updates can be published here. Payments remain disabled." : localPublicationEnabled ? slug === "connect-atx-elite" ? "Local campaign updates require owner or publisher approval. Internet publication and payments remain disabled." : "Public updates require owner or publisher approval." : slug === "connect-atx-elite" ? "Public publishing is disabled. Drafts are available for private review." : "Review saved story and brand in Brand & Media to manage campaign publication."}</p>
       <div className={styles.feedback} role="status" aria-live="polite" aria-atomic="true">{notice}</div>
       {error && <div role="alert" className={styles.error}>{error}</div>}
       {uncertain && <div className={styles.recovery}>
@@ -577,7 +598,7 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
         {!recordsCurrent && <p className={styles.panelSubline} role="status">{loading ? "Refreshing workspace totals…" : "Current totals unavailable. Retry loading updates before making changes."}</p>}
         <dl className={styles.overviewStats}>
           <div><dt>Private drafts</dt><dd>{recordsCurrent ? drafts : "—"}<small>Available to your workspace</small></dd></div>
-          <div><dt>{archivedLabel}</dt><dd>{recordsCurrent ? published : "—"}<small>{hostedPublicEnabled ? "Publication records · campaign visibility also applies" : localPublicationEnabled ? "Journal records · approval shown per entry" : localJournal ? "In your private journal" : "Outside your draft queue"}</small></dd></div>
+          <div><dt>{archivedLabel}</dt><dd>{recordsCurrent ? published : "—"}<small>{productionUpdatesEnabled ? "Public visibility requires production approval" : hostedPublicEnabled ? "Publication records · campaign visibility also applies" : localPublicationEnabled ? "Journal records · approval shown per entry" : localJournal ? "In your private journal" : "Outside your draft queue"}</small></dd></div>
           <div><dt>Your role</dt><dd className={styles.overviewRole}>{role}<small>For this campaign</small></dd></div>
         </dl>
         <div className={styles.overviewCards}>
@@ -634,7 +655,7 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
             <div className={styles.entryCopy}>
               <div className={styles.entryTop}>
                 <span className={entry.status === "published" ? styles.published : styles.draft}>
-                  {entry.status === "published" ? (hostedPublicEnabled ? "Published record" : entry.local_public_approved ? "Approved locally" : localJournal ? "Journal entry" : "Archived entry") : "Private draft"}
+                  {entry.status === "published" ? (productionUpdatesEnabled ? "Publication record · verify public display" : hostedPublicEnabled ? "Published record" : entry.local_public_approved ? "Approved locally" : localJournal ? "Journal entry" : "Archived entry") : "Private draft"}
                 </span>
                 <span>{categories.find(category => category.value === entry.category)?.label}</span>
               </div>
@@ -646,20 +667,20 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
                 onClick={() => openEditor(entry)}>Review / edit<span className={styles.srOnly}> {entry.title}</span></button>}
               {canPublishLocally && entry.status === "draft" && confirmation?.id !== entry.id &&
                 <button type="button" className={styles.outline} disabled={blocked} onClick={() => setConfirmation(entry)}>
-                  {hostedPublicEnabled ? "Publish on staging" : "Approve local display"}<span className={styles.srOnly}> {entry.title}</span>
+                  {productionUpdatesEnabled ? "Publish public update" : hostedPublicEnabled ? "Publish on staging" : "Approve local display"}<span className={styles.srOnly}> {entry.title}</span>
                 </button>}
               {canReturnToDraft && entry.status === "published" && confirmation?.id !== entry.id &&
                 <button type="button" className={styles.outline} disabled={blocked} onClick={() => setConfirmation(entry)}>
                   Return to draft<span className={styles.srOnly}> {entry.title}</span>
                 </button>}
             </div>
-            {confirmation?.id === entry.id && <div className={styles.confirmation} role="group" aria-label={entry.status === "draft" ? (hostedPublicEnabled ? "Confirm staging publication" : "Confirm local publication") : "Confirm return to draft"}
+            {confirmation?.id === entry.id && <div className={styles.confirmation} role="group" aria-label={entry.status === "draft" ? (productionUpdatesEnabled ? "Confirm public publication" : hostedPublicEnabled ? "Confirm staging publication" : "Confirm local publication") : "Confirm return to draft"}
               onKeyDown={event => { if (event.key === "Escape" && !busy) closeConfirmation(); }}>
-              <h4>{entry.status === "draft" ? (hostedPublicEnabled ? "Publish this saved update on staging?" : "Approve this saved update?") : "Return this entry to drafts?"}</h4>
-              <p>{entry.status === "draft" ? (hostedPublicEnabled ? "Confirm you are authorized to publish this exact saved text on the staging campaign. Public visibility also depends on campaign publication. No email will be sent." : "Confirm you are authorized to share this exact saved text on the local campaign. No email will be sent.") : "The entry will be returned to private drafts and removed from public display."}</p>
+              <h4>{entry.status === "draft" ? (productionUpdatesEnabled ? "Publish this saved update publicly?" : hostedPublicEnabled ? "Publish this saved update on staging?" : "Approve this saved update?") : "Return this entry to drafts?"}</h4>
+              <p>{entry.status === "draft" ? (productionUpdatesEnabled ? "Confirm you are authorized to publish this exact saved text on the public campaign. No email will be sent." : hostedPublicEnabled ? "Confirm you are authorized to publish this exact saved text on the staging campaign. Public visibility also depends on campaign publication. No email will be sent." : "Confirm you are authorized to share this exact saved text on the local campaign. No email will be sent.") : "The entry will be returned to private drafts and removed from public display."}</p>
               <div className={styles.actions}>
                 <button ref={confirmCancel} type="button" disabled={busy} className={styles.outline} onClick={closeConfirmation}>Cancel</button>
-                <button type="button" disabled={blocked} onClick={() => void (entry.status === "draft" ? approveLocally(entry) : returnToDraft(entry))}>{entry.status === "draft" ? (hostedPublicEnabled ? "Confirm staging publication" : "Confirm local approval") : "Confirm return to draft"}</button>
+                <button type="button" disabled={blocked} onClick={() => void (entry.status === "draft" ? approveLocally(entry) : returnToDraft(entry))}>{entry.status === "draft" ? (productionUpdatesEnabled ? "Confirm public publication" : hostedPublicEnabled ? "Confirm staging publication" : "Confirm local approval") : "Confirm return to draft"}</button>
               </div>
             </div>}
           </article>)}
@@ -745,9 +766,9 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
         </div>
       </section>}
 
-      {view === "partnerships" && trustEnabled && role === "owner" && !previewMode && <section className={styles.panel} aria-labelledby="partnerships-title">
+      {view === "partnerships" && (trustEnabled || productionSponsorshipEnabled) && role === "owner" && !previewMode && <section className={styles.panel} aria-labelledby="partnerships-title">
         <h2 id="partnerships-title" ref={partnershipsHeading} tabIndex={-1}>{slug === "connect-atx-elite" ? "Season partnerships" : "Campaign partnerships"}</h2>
-        <PartnershipWorkspace key={slug} slug={slug} privateOnly={privateOperationsPreview && !hostedPublicEnabled} publicPreview={hostedPublicEnabled} />
+        <PartnershipWorkspace key={slug} slug={slug} production={productionSponsorshipEnabled} recognitionEnabled={productionRecognitionEnabled} privateOnly={(productionSponsorshipEnabled && !productionRecognitionEnabled) || (privateOperationsPreview && !hostedPublicEnabled)} publicPreview={hostedPublicEnabled} />
       </section>}
       {view === "operations" && <section className={styles.panel} aria-labelledby="operations-title">
         <div className={styles.panelHead}>
@@ -756,7 +777,7 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
             <p className={styles.panelSubline}>Manage campaign trust, access and payment setup availability.</p>
           </div>
         </div>
-        {trustEnabled && role === "owner" && !previewMode && <CampaignTrustSettings slug={slug} organization={organization} privateOnly={privateOperationsPreview && !hostedPublicEnabled} publicPreview={hostedPublicEnabled} />}
+        {(trustEnabled || productionContactEnabled) && role === "owner" && !previewMode && <CampaignTrustSettings production={productionContactEnabled} slug={slug} organization={organization} privateOnly={privateOperationsPreview && !hostedPublicEnabled} publicPreview={hostedPublicEnabled} />}
         {trustEnabled && role === "owner" && !previewMode && slug === "connect-atx-elite" && <SubscriberSummary key={slug} slug={slug} hostedPreview={privateOperationsPreview} />}
         <div className={styles.operationsSetupGrid}>
           <PeoplePermissions slug={slug} role={role} previewMode={previewMode} onAccessChange={onAccessChange} />

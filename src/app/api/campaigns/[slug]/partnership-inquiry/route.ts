@@ -1,3 +1,5 @@
+import { productionSponsorshipEnabled } from "@/server/organizer/production-sponsorship-policy";
+import { authorizedOrganizerRuntime } from "@/server/organizer/authorized-runtime";
 import { localInquiryConfigured, submitLocalInquiry } from "@/server/organizer/public-partnership-inquiry";
 import { hostedPublicOperationsEnabled } from "@/server/organizer/hosted-public-policy";
 import { hostedOrganizerPreviewConfig } from "@/server/organizer/hosted-preview-config";
@@ -27,11 +29,12 @@ async function boundedJson(request: Request): Promise<unknown> {
 export async function POST(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!localInquiryConfigured(slug)) return reply(403);
+  const production=productionSponsorshipEnabled(slug);
   const hosted=hostedPublicOperationsEnabled(slug);
-  const origin=hosted ? hostedOrganizerPreviewConfig()?.origin : process.env.BETTER_AUTH_URL;
+  const origin=production ? authorizedOrganizerRuntime()?.origin : hosted ? hostedOrganizerPreviewConfig()?.origin : process.env.BETTER_AUTH_URL;
   if (!origin || request.headers.get("origin") !== origin || request.headers.get("host") !== new URL(origin).host ||
       (request.headers.has("x-forwarded-host") && request.headers.get("x-forwarded-host") !== new URL(origin).host) ||
-      (request.headers.has("x-forwarded-proto") && request.headers.get("x-forwarded-proto") !== (hosted ? "https" : "http")) || request.headers.get("sec-fetch-site")==="cross-site") return reply(403);
+      (request.headers.has("x-forwarded-proto") && request.headers.get("x-forwarded-proto") !== (hosted || production ? "https" : "http")) || request.headers.get("sec-fetch-site")==="cross-site") return reply(403);
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") return reply(415);
   if (Number(request.headers.get("content-length") ?? 0) > limit) return reply(413);
   let value: unknown;

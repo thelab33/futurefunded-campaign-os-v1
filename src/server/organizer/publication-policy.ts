@@ -1,11 +1,13 @@
 import "server-only";
+import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
+
 import { hostedPublicOperationsEnabled } from "./hosted-public-policy";
 
 /**
  * Public publication is restricted to the explicitly enabled synthetic staging tenant.
  */
 export function publicDispatchPublishingEnabled(_slug: string): boolean {
-  return hostedPublicOperationsEnabled(_slug);
+  return process.env.VERCEL_ENV === "production" ? productionCampaignOperationEnabled(_slug, "updates") : hostedPublicOperationsEnabled(_slug);
 }
 
 /** A separate local-only approval channel. Never enables the legacy production policy. */

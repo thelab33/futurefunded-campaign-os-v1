@@ -3702,3 +3702,8 @@
   outline-offset:2px;
  }
 }
+
+/* Atlas: yield the giving dock while a native campaign dialog is open. */
+.root:has(dialog[open]) .mobileDock {
+  display: none !important;
+}

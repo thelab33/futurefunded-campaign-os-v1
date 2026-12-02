@@ -1,0 +1,440 @@
+{
+  "schema": "PCR-V1",
+  "baseline_head": "8effb5ecb734699264eeaedb53129bb4ada642e7",
+  "legacy": "Preserve existing requirements.json and evidence-register.json as historical; PCR-V1 is launch planning authority, not deployment authorization.",
+  "gates": [
+    {
+      "id": "FL01",
+      "scope": "flagship",
+      "title": "Signature homepage and campaign",
+      "action": "QUALIFY",
+      "acceptance": "Preserve browser passes; bind to deployed revision; finish accessibility warnings.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "elite-production-TBvw4h/report.json",
+          "sha256": "57258c83dc37ac10a05faacc3605c9ab3c33110e06cadffee3ae2b6b5e59b899",
+          "reported_status": "REVIEW"
+        },
+        {
+          "path": "signature-dock-qualification-sGhFAy/report.json",
+          "sha256": "b5cbdf4936375c72a9e1bdaf7ea5e80749131f56553d0ce915e2a478b36ac211",
+          "reported_status": "REVIEW"
+        },
+        {
+          "path": "elite-signature-closure-v31-94yXKz/report.json",
+          "sha256": "d33ba8b55b6720b130ad6f6cffbd9c2e4f29cb0829a98ff6d0866c037120aec7",
+          "reported_status": "BLOCKED"
+        },
+        {
+          "path": "signature-source-fix-v3-2tVmg4/report.json",
+          "sha256": "cf2160a75d9616b61d6f6cace258ff2d42096d13f38b78a8b1ec899311167493",
+          "reported_status": "PASS"
+        },
+        {
+          "path": "runtime-final-Mj2sIv/results.json",
+          "sha256": "1140707f4f354b8bd3a11a40c853710c3ac45e53e2e96416be5bc67c00290e5d",
+          "reported_status": "PASS"
+        },
+        {
+          "path": "engineering-r3-lmVwPJ/results.json",
+          "sha256": "3205b800f19e1719933e2c8262ad6d1a7ec55a20473bac05c7aea5d416ae0f84",
+          "reported_status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "FL02",
+      "scope": "flagship",
+      "title": "Approved identity, contact and recipient",
+      "action": "ACTIVATE",
+      "acceptance": "Record authorized legal recipient, content and contact; confirm live account.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "atlas-r4-d1WWZ0/report.json",
+          "sha256": "feb053c1ddf8079cb4277880f1741a5b4adb2d79039d44fc1e3491d12b328911",
+          "reported_status": "BLOCKED"
+        },
+        {
+          "path": "atlas-launch-closure-b4wxzclc/report.json",
+          "sha256": "889067609bb586b50a82b7e86c842826364d3cada2654ecb56b7df3e21c334f8",
+          "reported_status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "FL03",
+      "scope": "flagship",
+      "title": "Publication and public sharing",
+      "action": "EXTEND",
+      "acceptance": "Qualify production publication, canonical URL and public QR.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "atlas-launch-closure-b4wxzclc/report.json",
+          "sha256": "889067609bb586b50a82b7e86c842826364d3cada2654ecb56b7df3e21c334f8",
+          "reported_status": "FAIL"
+        },
+        {
+          "path": "elite-signature-closure-v31-94yXKz/report.json",
+          "sha256": "d33ba8b55b6720b130ad6f6cffbd9c2e4f29cb0829a98ff6d0866c037120aec7",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FL04",
+      "scope": "flagship",
+      "title": "Live contribution checkout",
+      "action": "ACTIVATE",
+      "acceptance": "Qualify hosted sandbox then approved live checkout; preserve mode gates.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "atlas-r4-d1WWZ0/report.json",
+          "sha256": "feb053c1ddf8079cb4277880f1741a5b4adb2d79039d44fc1e3491d12b328911",
+          "reported_status": "BLOCKED"
+        },
+        {
+          "path": "atlas-launch-closure-b4wxzclc/report.json",
+          "sha256": "889067609bb586b50a82b7e86c842826364d3cada2654ecb56b7df3e21c334f8",
+          "reported_status": "FAIL"
+        },
+        {
+          "path": "elite-signature-closure-v31-94yXKz/report.json",
+          "sha256": "d33ba8b55b6720b130ad6f6cffbd9c2e4f29cb0829a98ff6d0866c037120aec7",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FL05",
+      "scope": "flagship",
+      "title": "Confirmation, receipt and recovery",
+      "action": "QUALIFY",
+      "acceptance": "Prove genuine webhook, receipt access, cancel, expiry and duplicate handling.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        },
+        {
+          "path": "elite-signature-closure-v31-94yXKz/report.json",
+          "sha256": "d33ba8b55b6720b130ad6f6cffbd9c2e4f29cb0829a98ff6d0866c037120aec7",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FL06",
+      "scope": "flagship",
+      "title": "Verified progress and ledger",
+      "action": "QUALIFY",
+      "acceptance": "Reconcile provider transactions, refunds, disputes and displayed totals.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "atlas-launch-closure-b4wxzclc/report.json",
+          "sha256": "889067609bb586b50a82b7e86c842826364d3cada2654ecb56b7df3e21c334f8",
+          "reported_status": "FAIL"
+        },
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FL07",
+      "scope": "flagship",
+      "title": "Live organizer financial reporting",
+      "action": "EXTEND",
+      "acceptance": "Connect live ledger, fees, payouts and CSV with owner authorization.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "atlas-launch-closure-b4wxzclc/report.json",
+          "sha256": "889067609bb586b50a82b7e86c842826364d3cada2654ecb56b7df3e21c334f8",
+          "reported_status": "FAIL"
+        },
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FL08",
+      "scope": "flagship",
+      "title": "Sponsorship and updates",
+      "action": "ACTIVATE",
+      "acceptance": "Approve contact, receive inquiry and publish authentic update.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "atlas-launch-closure-b4wxzclc/report.json",
+          "sha256": "889067609bb586b50a82b7e86c842826364d3cada2654ecb56b7df3e21c334f8",
+          "reported_status": "FAIL"
+        },
+        {
+          "path": "elite-signature-closure-v31-94yXKz/report.json",
+          "sha256": "d33ba8b55b6720b130ad6f6cffbd9c2e4f29cb0829a98ff6d0866c037120aec7",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "FL09",
+      "scope": "flagship",
+      "title": "Legal, privacy and donor support",
+      "action": "APPROVE",
+      "acceptance": "Approve actual policies, tax claims, data handling and support.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "elite-production-TBvw4h/report.json",
+          "sha256": "57258c83dc37ac10a05faacc3605c9ab3c33110e06cadffee3ae2b6b5e59b899",
+          "reported_status": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "WL01",
+      "scope": "commercial",
+      "title": "Independent provisioning",
+      "action": "QUALIFY",
+      "acceptance": "Reuse provisioned fixture; prove repeatable assisted customer onboarding.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "WL02",
+      "scope": "commercial",
+      "title": "Independent owner and delegated authority",
+      "action": "QUALIFY",
+      "acceptance": "Prove authenticated owner and role lifecycle.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        },
+        {
+          "path": "runtime-final-Mj2sIv/results.json",
+          "sha256": "1140707f4f354b8bd3a11a40c853710c3ac45e53e2e96416be5bc67c00290e5d",
+          "reported_status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "WL03",
+      "scope": "commercial",
+      "title": "Branding and campaign configuration",
+      "action": "QUALIFY",
+      "acceptance": "Prove independent content and media persist without source edits.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "WL04",
+      "scope": "commercial",
+      "title": "Independent publication",
+      "action": "EXTEND",
+      "acceptance": "Generalize guarded publishing with explicit authorization.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "atlas-launch-closure-b4wxzclc/report.json",
+          "sha256": "889067609bb586b50a82b7e86c842826364d3cada2654ecb56b7df3e21c334f8",
+          "reported_status": "FAIL"
+        },
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "WL05",
+      "scope": "commercial",
+      "title": "Tenant financial routing",
+      "action": "EXTEND",
+      "acceptance": "Replace flagship-only routing with verified tenant account mapping; test mismatches.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "atlas-r4-d1WWZ0/report.json",
+          "sha256": "feb053c1ddf8079cb4277880f1741a5b4adb2d79039d44fc1e3491d12b328911",
+          "reported_status": "BLOCKED"
+        },
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "WL06",
+      "scope": "commercial",
+      "title": "Independent reporting and communications",
+      "action": "EXTEND",
+      "acceptance": "Prove scoped ledger, receipts, inquiries and communications.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "WL07",
+      "scope": "commercial",
+      "title": "Cross-tenant isolation",
+      "action": "QUALIFY",
+      "acceptance": "Prove negative API, media, ledger and payment tests.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "WL08",
+      "scope": "commercial",
+      "title": "Pricing, agreements and onboarding",
+      "action": "APPROVE",
+      "acceptance": "Approve billing, cancellation, customer agreements and handoff.",
+      "status": "OPEN",
+      "historical_refs": []
+    },
+    {
+      "id": "WL09",
+      "scope": "commercial",
+      "title": "White-label entitlements",
+      "action": "SCOPE",
+      "acceptance": "Define and prove promised domain, attribution and branded receipt options.",
+      "status": "OPEN",
+      "historical_refs": []
+    },
+    {
+      "id": "QA01",
+      "scope": "protection",
+      "title": "Permanent evidence register",
+      "action": "INSTALL",
+      "acceptance": "Preserve legacy registers and reconcile scoped reports.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "signature-source-fix-v3-2tVmg4/report.json",
+          "sha256": "cf2160a75d9616b61d6f6cace258ff2d42096d13f38b78a8b1ec899311167493",
+          "reported_status": "PASS"
+        },
+        {
+          "path": "runtime-final-Mj2sIv/results.json",
+          "sha256": "1140707f4f354b8bd3a11a40c853710c3ac45e53e2e96416be5bc67c00290e5d",
+          "reported_status": "PASS"
+        },
+        {
+          "path": "engineering-r3-lmVwPJ/results.json",
+          "sha256": "3205b800f19e1719933e2c8262ad6d1a7ec55a20473bac05c7aea5d416ae0f84",
+          "reported_status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "QA02",
+      "scope": "protection",
+      "title": "Automated acceptance",
+      "action": "CONSOLIDATE",
+      "acceptance": "Reuse existing tests; safe isolated transactional suite and accessible browser checks.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "commercial-fixture-wave-ti5zmt8n/report.json",
+          "sha256": "b57a2ebdb717994ed87b788299fa5843d9a5283971637467288dde6cd526154a",
+          "reported_status": "BLOCKED"
+        },
+        {
+          "path": "signature-dock-qualification-sGhFAy/report.json",
+          "sha256": "b5cbdf4936375c72a9e1bdaf7ea5e80749131f56553d0ce915e2a478b36ac211",
+          "reported_status": "REVIEW"
+        },
+        {
+          "path": "elite-signature-closure-v31-94yXKz/report.json",
+          "sha256": "d33ba8b55b6720b130ad6f6cffbd9c2e4f29cb0829a98ff6d0866c037120aec7",
+          "reported_status": "BLOCKED"
+        },
+        {
+          "path": "engineering-r3-lmVwPJ/results.json",
+          "sha256": "3205b800f19e1719933e2c8262ad6d1a7ec55a20473bac05c7aea5d416ae0f84",
+          "reported_status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "QA03",
+      "scope": "protection",
+      "title": "Mandatory deployment gate",
+      "action": "IMPLEMENT",
+      "acceptance": "Enforce revision-bound checks and explicit production approval.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "atlas-r4-d1WWZ0/report.json",
+          "sha256": "feb053c1ddf8079cb4277880f1741a5b4adb2d79039d44fc1e3491d12b328911",
+          "reported_status": "BLOCKED"
+        },
+        {
+          "path": "atlas-launch-closure-b4wxzclc/report.json",
+          "sha256": "889067609bb586b50a82b7e86c842826364d3cada2654ecb56b7df3e21c334f8",
+          "reported_status": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "QA04",
+      "scope": "protection",
+      "title": "Monitoring and recovery",
+      "action": "QUALIFY",
+      "acceptance": "Verify hosted monitoring, backup restore, rollback and financial alerts.",
+      "status": "OPEN",
+      "historical_refs": [
+        {
+          "path": "runtime-final-Mj2sIv/results.json",
+          "sha256": "1140707f4f354b8bd3a11a40c853710c3ac45e53e2e96416be5bc67c00290e5d",
+          "reported_status": "PASS"
+        },
+        {
+          "path": "engineering-r3-lmVwPJ/results.json",
+          "sha256": "3205b800f19e1719933e2c8262ad6d1a7ec55a20473bac05c7aea5d416ae0f84",
+          "reported_status": "PASS"
+        }
+      ]
+    }
+  ]
+}

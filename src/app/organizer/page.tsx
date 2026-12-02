@@ -1,4 +1,6 @@
 import "server-only";
+import { authorizedOrganizerRuntime } from "@/server/organizer/authorized-runtime";
+import { hostedOrganizerRequestAllowed } from "@/server/organizer/hosted-preview-config";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { organizerAuthConfigured, getOrganizerAuth, organizerSubject } from "@/lib/organizer-auth";
@@ -19,8 +21,9 @@ const ROLES = new Set(["owner", "publisher", "editor"]);
 
 /** Development-only gateway. Does not change campaign authorization or provisioning. */
 export default async function OrganizerGateway() {
-  const enabled = organizerAuthConfigured();
   const requestHeaders = await headers();
+  const hosted = authorizedOrganizerRuntime();
+  const enabled = organizerAuthConfigured() && (!hosted || hostedOrganizerRequestAllowed(requestHeaders, hosted.origin));
   let authenticated = false;
   let unavailable = false;
   let workspaces: { slug: string; role: string; active: boolean; name: string | null }[] = [];

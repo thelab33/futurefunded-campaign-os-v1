@@ -1,11 +1,12 @@
+import { authorizedOrganizerRuntime } from "@/server/organizer/authorized-runtime";
 import { toNextJsHandler } from "better-auth/next-js";
 import { getOrganizerAuth, organizerAuthConfigured } from "@/lib/organizer-auth";
 import { studioResponse } from "@/server/organizer/studio-http";
 
-import { hostedOrganizerPreviewConfig, hostedOrganizerRequestAllowed } from "@/server/organizer/hosted-preview-config";
+import { hostedOrganizerRequestAllowed } from "@/server/organizer/hosted-preview-config";
 
 function hostedRequestDenied(request: Request) {
-  const config = hostedOrganizerPreviewConfig();
+  const config = authorizedOrganizerRuntime();
   return config !== null && !hostedOrganizerRequestAllowed(request.headers, config.origin);
 }
 

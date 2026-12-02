@@ -37,7 +37,7 @@ export function validateGift(raw:unknown,campaign:Campaign):GiftInput{
   const source=(v:unknown,fallback:string)=>typeof v==="string"&&/^[a-z0-9_.:-]{1,80}$/i.test(v)?v:fallback;
   return {campaignSlug:campaign.slug,amountCents:amount,purposeId:"shared-season-fund",frequency:"one_time",donorName,donorEmail,anonymous:d.anonymous,sourceRef:source(d.sourceRef,"campaign"),sourceChannel:source(d.sourceChannel,"web"),requestToken:d.requestToken.toLowerCase()};
 }
-export function signedEvent(body:Buffer,signature:string|null,secret:string,now=Math.floor(Date.now()/1000)){
+function parseSignedEvent(body:Buffer,signature:string|null,secret:string,now:number,connected:boolean){
   if(!signature||signature.length>2048)throw new GiftError(400,"invalid_signature","Invalid signature.");
   const parts=signature.split(",").map(v=>v.trim().split("="));
   const times=parts.filter(p=>p[0]==="t");const t=times[0]?.[1];
@@ -45,8 +45,15 @@ export function signedEvent(body:Buffer,signature:string|null,secret:string,now=
   const expected=createHmac("sha256",secret).update(t+".").update(body).digest("hex");
   if(!parts.some(([k,v])=>k==="v1"&&/^[a-f0-9]{64}$/.test(v??"")&&equal(expected,v)))throw new GiftError(400,"invalid_signature","Invalid signature.");
   let event;try{event=JSON.parse(body.toString("utf8"));}catch{throw new GiftError(400,"invalid_event","Invalid event.");}
-  if(!event||event.object!=="event"||!/^evt_[A-Za-z0-9]+$/.test(event.id)||event.livemode!==true||event.account||typeof event.type!=="string"||!event.data?.object||typeof event.data.object.id!=="string")throw new GiftError(400,"invalid_event","Only direct-account live events are accepted.");
-  return event as {id:string;type:string;livemode:true;data:{object:Record<string,unknown>&{id:string;object?:string;metadata?:Record<string,string>;payment_intent?:string}}};
+  if(!event||event.object!=="event"||!/^evt_[A-Za-z0-9]+$/.test(event.id)||event.livemode!==true||(connected ? typeof event.account!=="string" || !/^acct_[A-Za-z0-9]+$/.test(event.account) : event.account!=null)||typeof event.type!=="string"||!event.data?.object||typeof event.data.object.id!=="string")throw new GiftError(400,"invalid_event","Invalid live event account or mode.");
+  return event as {id:string;type:string;livemode:true;account?:string;data:{object:Record<string,unknown>&{id:string;object?:string;metadata?:Record<string,string>;payment_intent?:string;charge?:string}}};
+}
+export function signedEvent(body:Buffer,signature:string|null,secret:string,now=Math.floor(Date.now()/1000)){
+  return parseSignedEvent(body,signature,secret,now,false);
+}
+export function signedConnectedEvent(body:Buffer,signature:string|null,secret:string,now=Math.floor(Date.now()/1000)){
+  const event=parseSignedEvent(body,signature,secret,now,true);
+  return {...event,account:event.account!};
 }
 export function json(body:unknown,status=200,headers:Record<string,string>={}){return Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff",...(status===429?{"Retry-After":"3600"}:{}),...headers}});}
 export function errorResponse(error:unknown){

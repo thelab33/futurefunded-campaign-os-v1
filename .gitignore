@@ -1,7 +1,13 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ============================================================
+# FUTUREFUNDED — SIGNATURE V2
+# Commercial Repository Protection Policy
+# ============================================================
 
-# dependencies
-/node_modules
+
+# 01. DEPENDENCIES
+# ------------------------------------------------------------
+
+/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -10,64 +16,154 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+/.npm/
+/.pnpm-store/
 
-# next.js
+
+# 02. FRAMEWORK AND BUILD ARTIFACTS
+# ------------------------------------------------------------
+
 /.next/
 /out/
+/build/
+/dist/
+/.turbo/
+/.cache/
+*.tsbuildinfo
+next-env.d.ts
+.eslintcache
 
-# production
-/build
 
-# misc
-.DS_Store
+# 03. ENVIRONMENT AND PROVIDER CONFIGURATION
+# ------------------------------------------------------------
+
+.env*
+!/.env.example
+
+.vercel
+.neon
+.ff-*
+
+/secrets/
+/credentials/
+/.envrc
+
+
+# 04. PRIVATE KEYS AND CERTIFICATES
+# ------------------------------------------------------------
+
 *.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
 
-# debug
+id_rsa
+id_ed25519
+
+
+# 05. AUTHENTICATION AND BROWSER TESTING
+# ------------------------------------------------------------
+
+/playwright/.auth/
+/playwright/.cache/
+/playwright-report/
+/test-results/
+/blob-report/
+/coverage/
+/.nyc_output/
+
+
+# 06. DATABASE AND RECOVERY ARTIFACTS
+# ------------------------------------------------------------
+
+*.dump
+*.sql.gz
+*.sql.bak
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.private.*
+*-PRIVATE.sql
+private-reviewed-import.sql
+private-rehearsal.sql
+
+/backups/
+/recovery/
+/futurefunded-reviews/
+*-backups/
+
+
+# 07. ENGINEERING PACKAGES AND BACKUPS
+# ------------------------------------------------------------
+
+*.bak
+*.backup
+*.backup.*
+*.bundle
+*.patch
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.old
+*.orig
+*.swp
+*.swo
+*~
+
+
+# 08. LOGS AND DIAGNOSTICS
+# ------------------------------------------------------------
+
+*.log
+/logs/
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+*.pid
+*.pid.lock
+*.heapprofile
+*.heapsnapshot
 
-# vercel
-.vercel
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# 09. OPERATING SYSTEM ARTIFACTS
+# ------------------------------------------------------------
 
-# FutureFunded private configuration
-.env
-.env.*
-!.env.example
-.neon
-.neon/
-.ff-*
-*.bak
-*.backup
-*-backups/
+.DS_Store
+Thumbs.db
+Desktop.ini
+__MACOSX/
 
-playwright/.auth/
 
-# Signature release: never stage local credentials, test evidence or backups
-*.private.*
-*.dump
-*.bundle
-*.patch
-*.log
-*.zip
-*.key
-*.p12
-*.pfx
-/test-results/
-/playwright-report/
+# 10. SIGNATURE RELEASE PRIVATE EVIDENCE
+# ------------------------------------------------------------
+
 /release/signature-v1/candidate-evidence.json
 /release/signature-v1/evidence-register.json
 /release/signature-v1/release-status.json
 /release/signature-v1/CURRENT-HANDOFF.md
 /release/signature-v1/archive/
 /release/signature-v1/archive-index.json
+
+
+# 11. REQUIRED VERSION-CONTROLLED CONTRACTS
+# ------------------------------------------------------------
+# Preserve package lockfiles, source files, public assets,
+# database migrations, release requirements and tooling.
+#
+# The root .env.example must contain placeholders only.
+# Never commit real credentials or authenticated sessions.
+
+!/package-lock.json
+!/release/signature-v1/requirements.json
+!/release/signature-v1/release-cli.py
+
+
+# END FUTUREFUNDED REPOSITORY PROTECTION POLICY

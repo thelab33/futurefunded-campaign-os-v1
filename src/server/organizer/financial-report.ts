@@ -1,6 +1,7 @@
+import { readLiveFinancialReport, liveFinancialReportSettings } from "./live-financial-report";
 import "server-only";
 import { createHash } from "node:crypto";
-import { Pool } from "pg";
+import { Pool, type PoolClient } from "pg";
 import { combinedTestCampaignAllowed, hostedConnectSettings } from "@/server/donations/runtime-policy";
 import { hostedOrganizerPreviewConfig, hostedOrganizerRequestAllowed } from "./hosted-preview-config";
 import { readVerifiedOrganizerIdentity } from "./studio-session";
@@ -33,6 +34,10 @@ export function hostedFinancialReportingSettings(slug: string, env: NodeJS.Proce
 }
 export function financialRequestAllowed(h: Pick<Headers,"get"|"has">, slug?: string) {
   if (process.env.NODE_ENV === "production") {
+    if (process.env.VERCEL_ENV === "production") {
+      const live = slug ? liveFinancialReportSettings(slug) : null;
+      return !!live && h.get("sec-fetch-site") !== "cross-site" && hostedOrganizerRequestAllowed(h, live.origin);
+    }
     const hosted = slug ? hostedFinancialReportingSettings(slug) : null;
     return !!hosted && h.get("sec-fetch-site") !== "cross-site" && hostedOrganizerRequestAllowed(h, hosted.origin);
   }
@@ -56,7 +61,26 @@ const scopeSQL=`SELECT o.id AS organization_id,o.display_name,x.connected_accoun
 type Scope={organization_id:string;display_name:string;connected_account:string;platform_account:string;reservation_id:string};
 const sameScope=(a:Scope,b:Scope)=>a.organization_id===b.organization_id&&a.display_name===b.display_name&&a.connected_account===b.connected_account&&a.platform_account===b.platform_account&&a.reservation_id===b.reservation_id;
 const deny=()=>{throw new FinancialReportDenied("Financial owner access required");};
+
+async function closeReportingTransaction(
+  client: PoolClient,
+  failureMessage: string
+): Promise<void> {
+  try {
+    await client.query("ROLLBACK");
+  } catch {
+    client.release(true);
+    throw new Error(failureMessage);
+  }
+  client.release();
+}
+
 export async function readFinancialReport(slug:string) {
+  if (process.env.VERCEL_ENV === "production") {
+    const result = await readLiveFinancialReport(slug);
+    if (!result) return deny();
+    return result;
+  }
   const hosted = hostedFinancialReportingSettings(slug);
   if((!hosted && !localFinancialReportingEnabled()) || !VALID_CAMPAIGN_SLUG.test(slug)) return deny();
   const identity=await readVerifiedOrganizerIdentity();
@@ -90,7 +114,7 @@ export async function readFinancialReport(slug:string) {
         const finalScope=await authority.query<Scope>(scopeSQL,[slug,identity.actor.subject]);
         if(finalScope.rows.length!==1||!sameScope(s,finalScope.rows[0])) return deny();
         return {organization:s.display_name,campaignSlug:slug,environment:"sandbox" as const,currency:"usd" as const,...model,providerAccounting:null,payoutReconciled:false,receiptDeliveryVerified:false};
-      } finally {try{await db.query("ROLLBACK");db.release();}catch{db.release(true);throw new Error("Reporting transaction cleanup failed");}}
-    } finally {try{await authority.query("ROLLBACK");authority.release();}catch{authority.release(true);throw new Error("Reporting authority cleanup failed");}}
+      } finally {await closeReportingTransaction(db, "Reporting transaction cleanup failed");}
+    } finally {await closeReportingTransaction(authority, "Reporting authority cleanup failed");}
   });
 }

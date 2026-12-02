@@ -15,8 +15,9 @@ export function safeOnboardingURL(value: unknown): value is string {
   try { if (typeof value !== "string") return false; const u = new URL(value); return u.protocol === "https:" && (u.hostname === "accounts.stripe.com" || u.hostname === "connect.stripe.com") && !u.port && !u.username && !u.password; } catch { return false; }
 }
 export type StripeConnectedAccount = {id:string;object:string;livemode?:boolean;closed?:boolean;applied_configurations?:string[];identity?:{country?:string};metadata?:Record<string,string>|null;dashboard?:string;defaults?:{responsibilities?:{fees_collector?:string;losses_collector?:string;requirements_collector?:string}};configuration?:{merchant?:{capabilities?:{card_payments?:{status?:string};stripe_balance?:{payouts?:{status?:string}}}}};requirements?:{entries?:{awaiting_action_from?:string;minimum_deadline?:{status?:string}}[];summary?:{minimum_deadline?:{status?:string}}}};
-export function verifyConnectedAccount(account:StripeConnectedAccount,expected:{id?:string;organization:string;platform:string;reservation:string}){
-  if(account.object!=="v2.core.account"||account.livemode!==false||account.closed===true||!/^acct_[A-Za-z0-9]+$/.test(account.id)||(expected.id&&account.id!==expected.id)||account.id===expected.platform||account.identity?.country?.toUpperCase()!=="US"||!account.applied_configurations?.includes("merchant")||account.metadata?.ff_mode!=="sandbox"||account.metadata.ff_organization!==expected.organization||account.metadata.ff_platform!==expected.platform||account.metadata.ff_reservation!==expected.reservation||account.dashboard!=="full"||account.defaults?.responsibilities?.fees_collector!=="stripe"||account.defaults.responsibilities.losses_collector!=="stripe"||account.defaults.responsibilities.requirements_collector!=="stripe")throw new ConnectSandboxError(409,"account_mismatch","Stripe account could not be verified for this organization.");
+export function verifyConnectedAccountForMode(account:StripeConnectedAccount,expected:{id?:string;organization:string;platform:string;reservation:string},mode:"sandbox"|"live"){
+  if (mode !== "sandbox" && mode !== "live") throw new ConnectSandboxError(409,"account_mismatch","Unsupported account mode.");
+  if(account.object!=="v2.core.account"||account.livemode!==(mode==="live")||account.closed===true||!/^acct_[A-Za-z0-9]+$/.test(account.id)||(expected.id&&account.id!==expected.id)||account.id===expected.platform||account.identity?.country?.toUpperCase()!=="US"||!account.applied_configurations?.includes("merchant")||account.metadata?.ff_mode!==mode||account.metadata.ff_organization!==expected.organization||account.metadata.ff_platform!==expected.platform||account.metadata.ff_reservation!==expected.reservation||account.dashboard!=="full"||account.defaults?.responsibilities?.fees_collector!=="stripe"||account.defaults.responsibilities.losses_collector!=="stripe"||account.defaults.responsibilities.requirements_collector!=="stripe")throw new ConnectSandboxError(409,"account_mismatch","Stripe account could not be verified for this organization.");
   const entries=account.requirements?.entries;
   const known=Array.isArray(entries)&&entries.every(e=>["currently_due","past_due","eventually_due"].includes(e.minimum_deadline?.status??"")&&["stripe","user"].includes(e.awaiting_action_from??""));
   const due=known?entries!.filter(e=>["currently_due","past_due"].includes(e.minimum_deadline!.status!)).length:null;
@@ -24,4 +25,9 @@ export function verifyConnectedAccount(account:StripeConnectedAccount,expected:{
   const summaryDue=["currently_due","past_due"].includes(account.requirements?.summary?.minimum_deadline?.status??"");
   const capabilities=account.configuration?.merchant?.capabilities;
   return {ready:known&&due===0&&pending===0&&!summaryDue&&capabilities?.card_payments?.status==="active"&&capabilities?.stripe_balance?.payouts?.status==="active",requirementsDue:due,pendingVerification:pending};
+}
+
+/** Existing sandbox callers remain strictly test-only. */
+export function verifyConnectedAccount(account:StripeConnectedAccount,expected:{id?:string;organization:string;platform:string;reservation:string}){
+  return verifyConnectedAccountForMode(account,expected,"sandbox");
 }

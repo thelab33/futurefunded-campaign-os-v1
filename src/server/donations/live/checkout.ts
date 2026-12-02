@@ -7,21 +7,29 @@ import { checkoutURL,stripeRequest,type StripeSession } from "@/server/donations
 
 export async function POST(request:Request){
   try{
-    const s=liveCheckoutSettings(true);if(!s)throw new GiftError(503,'checkout_disabled','Giving is not open. No checkout was created.');
-    sameOrigin(request,s.origin);
+    const base=liveCheckoutSettings(false);if(!base)throw new GiftError(503,'checkout_disabled','Giving is not open. No checkout was created.');
+    sameOrigin(request,base.origin);
     if(request.headers.get('content-type')?.split(';')[0].trim()!=='application/json')throw new GiftError(415,'invalid_json','Use the campaign checkout form.');
     let raw;try{raw=JSON.parse((await boundedBody(request,4096)).toString('utf8'));}catch(error){if(error instanceof GiftError)throw error;throw new GiftError(400,'invalid_json','Invalid checkout request.');}
-    const {getCampaign}=await import("@/data/campaigns");
-    const bundled=typeof raw?.campaignSlug==='string'?getCampaign(raw.campaignSlug):undefined;
-    // Keep the direct-account pilot allowlist and its existing bundled eligibility gate.
-    if(!bundled||!Object.hasOwn(s.tenants,bundled.slug)||!s.tenants[bundled.slug]||!bundled.capabilities.donations)throw new GiftError(404,'campaign_not_found','Campaign is unavailable.');
-    const resolved=await resolvePublicCampaign(bundled.slug);
-    if(resolved.state!=="published"||resolved.campaign.slug!==bundled.slug||!resolved.campaign.capabilities.donations)
+    const slug=typeof raw?.campaignSlug==='string'?raw.campaignSlug:'';
+    if(!/^[a-z0-9][a-z0-9-]{1,79}$/.test(slug))throw new GiftError(404,'campaign_not_found','Campaign is unavailable.');
+    const resolved=await resolvePublicCampaign(slug);
+    if(resolved.state!=="published"||resolved.campaign.slug!==slug||!resolved.campaign.capabilities.donations)
       throw new GiftError(404,"campaign_not_found","Campaign is unavailable.");
-    // Use the same approved campaign projection as the public giving surface.
     const campaign=resolved.campaign;
     const gift=validateGift(raw,campaign);
-    if(!(await liveCheckoutContext(campaign.slug)).ready)throw new GiftError(503,'checkout_not_configured','Checkout storage is unavailable.');
+    let s;
+    if(slug==='connect-atx-elite'){
+      const {getCampaign}=await import("@/data/campaigns");
+      const bundled=getCampaign(slug);
+      s=liveCheckoutSettings(true);
+      if(!s||!bundled?.capabilities.donations||!Object.hasOwn(s.tenants,slug)||!(await liveCheckoutContext(slug)).ready)throw new GiftError(503,'checkout_not_configured','Checkout storage is unavailable.');
+    }else{
+      if(!resolved.persisted)throw new GiftError(404,'campaign_not_found','Campaign is unavailable.');
+      const {connectedCheckoutSettings}=await import('./connected-runtime');
+      s=(await connectedCheckoutSettings(slug))?.settings;
+      if(!s)throw new GiftError(503,'checkout_not_configured','Connected checkout is unavailable.');
+    }
     const row=await reserveGift(s,campaign,gift);
     const setOwnerCookie=async()=>{(await cookies()).set('__Host-ff_live_gift',row.id+'.'+proof(s,row.id),{httpOnly:true,sameSite:'lax',secure:true,path:'/',maxAge:86400});};
     await setOwnerCookie();

@@ -1,3 +1,4 @@
+import { productionSponsorshipEnabled } from "./production-sponsorship-policy";
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { getCampaign } from "@/data/campaigns";
@@ -13,7 +14,7 @@ export function partnershipTiers(slug: string) {
   return (getCampaign(slug)?.sponsorship?.tiers ?? []).map(({slug,name,price}) => ({slug,name,price}));
 }
 export async function readPartnerships(slug: string, actor: OrganizerIdentity): Promise<PartnershipWorkspace> {
-  if (!privateTrustEnabled()) throw new OrganizerAccessError("forbidden");
+  if (!privateTrustEnabled() && !productionSponsorshipEnabled(slug)) throw new OrganizerAccessError("forbidden");
   return getOrganizerDispatchDatabase().transaction(async tx => {
     if (await readCampaignAuthority(tx,slug,actor) !== "owner") throw new OrganizerAccessError("forbidden");
     const {rows} = await tx.query<Partnership>(`SELECT ${fields} FROM ${table} WHERE campaign_slug=$1 ORDER BY created_at DESC,id LIMIT 101`,[slug]);
@@ -22,7 +23,7 @@ export async function readPartnerships(slug: string, actor: OrganizerIdentity): 
   });
 }
 export async function changePartnership(slug:string, actor:OrganizerIdentity, input:PartnershipMutation):Promise<Partnership> {
-  if (!privateTrustEnabled()) throw new OrganizerAccessError("forbidden");
+  if (!privateTrustEnabled() && !productionSponsorshipEnabled(slug)) throw new OrganizerAccessError("forbidden");
   return getOrganizerDispatchDatabase().transaction(async tx => {
     if (await readCampaignAuthority(tx,slug,actor) !== "owner") throw new OrganizerAccessError("forbidden");
     let saved: Partnership | undefined;

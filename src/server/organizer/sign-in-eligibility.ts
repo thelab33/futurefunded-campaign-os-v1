@@ -4,7 +4,7 @@ import { acceptanceSlug, hostedInvitationsEnabled, acceptanceRecipient } from ".
 import { organizerSubject } from "@/lib/organizer-identity";
 import { getOrganizerDispatchDatabase } from "./dispatch-database";
 import { normalizeInvitationEmail } from "./invitation-token";
-import { hostedOrganizerPreviewConfig } from "./hosted-preview-config";
+import { authorizedOrganizerRuntime } from "./authorized-runtime";
 
 /**
  * Development-only sign-in eligibility.
@@ -19,7 +19,7 @@ export async function canRequestOrganizerMagicLink(
   if (!email) return false;
 
   if (process.env.NODE_ENV === "production") {
-    if (!hostedOrganizerPreviewConfig()?.deliveryReady) return false;
+    if (!authorizedOrganizerRuntime()?.deliveryReady) return false;
     try {
       const db = getOrganizerDispatchDatabase();
       const { rows } = await db.executor.query<{ allowed: boolean }>(
@@ -29,6 +29,7 @@ export async function canRequestOrganizerMagicLink(
           WHERE m.actor_subject=$1 AND m.role IN ('owner','publisher','editor') AND c.status='active' AND o.status='active') AS allowed`,
         [organizerSubject(email)]);
       if(rows.length===1&&rows[0].allowed===true)return true;
+      if(process.env.VERCEL_ENV === "production") return false;
       if(!hostedInvitationsEnabled(acceptanceSlug)||email!==acceptanceRecipient)return false;
       const pending=await db.executor.query<{allowed:boolean}>(`SELECT EXISTS (SELECT 1 FROM ff_organizer_dispatch.ff_organizer_invitations i
        JOIN ff_organizer_dispatch.ff_organization_campaigns c ON c.campaign_slug=i.campaign_slug AND c.organization_id=i.organization_id

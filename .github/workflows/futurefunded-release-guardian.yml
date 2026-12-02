@@ -1,0 +1,39 @@
+name: FutureFunded Release Guardian
+on:
+  pull_request:
+    branches: [release/signature-v1]
+  push:
+    branches: [release/signature-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-acceptance:
+    name: PCR local acceptance and migration rehearsal
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: ./node_modules/.bin/next typegen
+      - name: Install disposable PostgreSQL binaries if absent
+        run: |
+          if ! test -x "$(pg_config --bindir 2>/dev/null)/initdb"; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql
+          fi
+      - name: Run PCR guardian without deployment credentials
+        run: python3 release/signature-v1/release-guardian.py --all --output "$RUNNER_TEMP/ff-guardian"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcr-local-acceptance
+          path: ${{ runner.temp }}/ff-guardian/**/results.json
+          if-no-files-found: warn

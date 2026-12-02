@@ -36,11 +36,14 @@ export async function POST(request:Request){
     if(typeof campaign!=="string"||! /^[a-z0-9][a-z0-9-]{1,79}$/.test(campaign)||!uuid(attempt))return denied(400);
     const jar=await cookies();
     if(direct){
-      if(!Object.hasOwn(direct.tenants,campaign)||(!recovery&&!ownsLiveCookie(jar.get("__Host-ff_live_gift")?.value,direct,attempt)))return denied();
-      const row=await liveReceipt(direct,campaign,attempt);
+      if(!recovery&&!ownsLiveCookie(jar.get("__Host-ff_live_gift")?.value,direct,attempt))return denied();
+      const {liveAttemptSettings}=await import("@/server/donations/live/connected-runtime");
+      const scoped=await liveAttemptSettings(direct,campaign,attempt);
+      if(!scoped)return denied();
+      const row=await liveReceipt(scoped,campaign,attempt);
       if(!receiptEligible(row))return denied();
-      await verifyAccount(direct);
-      const url=verifiedReceiptURL(row,await liveStripe<unknown>(direct,"/v1/charges/"+encodeURIComponent(row.charge_id)),true);
+      await verifyAccount(scoped);
+      const url=verifiedReceiptURL(row,await liveStripe<unknown>(scoped,"/v1/charges/"+encodeURIComponent(row.charge_id)),true);
       return url?reply({ok:true,mode:"live",receiptURL:url,...(!recovery?{recoveryCode:issueReceiptRecovery(direct,"live",campaign,attempt)}:{})}):denied(503);
     }
     if(!base||(!recovery&&!ownsCookie(jar.get("ff_connect_test_gift")?.value,base,attempt)))return denied();

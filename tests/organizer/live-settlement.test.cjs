@@ -1,0 +1,30 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm'), ts=require('typescript');
+const compiled=ts.transpileModule(fs.readFileSync(path.join(__dirname,'../../src/server/donations/live/settlement.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const settings={account:'acct_Fixture',connectedPlatform:'acct_Platform'};
+const p={id:'po_fixture',object:'payout',livemode:true,currency:'usd',amount:7000,status:'paid',automatic:true,reconciliation_status:'completed',balance_transaction:'txn_payout',arrival_date:12345};
+const balance={object:'balance',livemode:true,available:[{currency:'usd',amount:10000}],pending:[{currency:'usd',amount:2000}]};
+const txn=(id,amount,fee,extra={})=>({id,object:'balance_transaction',currency:'usd',amount,fee,net:amount-fee,type:'charge',source:'ch_fixture',...extra});
+const list=(data,has_more=false)=>({object:'list',has_more,data});
+function fixture({payout=p,current=payout,bal=balance,payouts=[payout],pages=[list([txn('txn_1',7500,250),txn('txn_2',-250,0,{type:'refund',source:'re_fixture'})])],badAccount=false}={}){
+  const calls=[], exports={};let page=0;
+  vm.runInNewContext(compiled,{exports,URLSearchParams,process:{env:{}},require(name){if(name==='server-only')return {};if(name==='./stripe')return {verifyAccount:async(s)=>{assert.equal(s,settings);calls.push('verify');if(badAccount)throw Error('wrong account');},stripeRequest:async(...args)=>{assert.equal(args.length,2);assert.equal(args[0],settings);const r=args[1];calls.push(r);if(r==='/v1/balance')return bal;if(r==='/v1/payouts?limit=3')return list(payouts);if(r.startsWith('/v1/balance_transactions?')){assert.equal(new URLSearchParams(r.split('?')[1]).get('payout'),p.id);return pages[page++];}if(r==='/v1/payouts/'+p.id)return current;throw Error('unexpected route');}};throw Error(name);}});
+  return {calls,scope:exports.settlementScopeApproved,run:()=>exports.readProviderSettlement(settings)};
+}
+test('approved account-wide scope is explicit and cannot substitute account',()=>{const f=fixture();const e={FF_PRODUCTION_SETTLEMENT_ENABLED:'1',FF_PRODUCTION_SETTLEMENT_ACCOUNT_SCOPE:'{"connect-atx-elite":"acct_Fixture"}'};assert.equal(f.scope('connect-atx-elite','acct_Fixture',e),true);assert.equal(f.scope('other-org','acct_Fixture',e),false);assert.equal(f.scope('connect-atx-elite','acct_Other',e),false);assert.equal(f.scope('connect-atx-elite','acct_Fixture',{}),false);});
+test('read-only verified account balance and payout including refund net',async()=>{const f=fixture();const r=await f.run();assert.equal(r.scope,'provider-account');assert.equal(r.availableCents,10000);assert.equal(r.pendingCents,2000);assert.equal(r.payouts[0].reconciliation,'matched');assert.equal(r.payouts[0].transactionCount,2);assert.equal(f.calls[0],'verify');});
+test('account mismatch prevents all other requests',async()=>{const f=fixture({badAccount:true});await assert.rejects(f.run());assert.equal(f.calls.length,1);});
+test('test-mode balance rejected',async()=>assert.rejects(fixture({bal:{...balance,livemode:false}}).run()));
+test('test-mode payout rejected',async()=>assert.rejects(fixture({payout:{...p,livemode:false}}).run()));
+test('manual payout never attributed to individual transactions',async()=>{const f=fixture({payout:{...p,automatic:false}});assert.equal((await f.run()).payouts[0].reconciliation,'unavailable');assert.equal(f.calls.length,3);});
+test('pending payout or incomplete provider reconciliation is not matched',async()=>{for(const payout of [{...p,status:'pending'},{...p,reconciliation_status:'in_progress'}]){const f=fixture({payout});assert.equal((await f.run()).payouts[0].reconciliation,'unavailable');assert.equal(f.calls.length,3);}});
+test('net arithmetic discrepancy is surfaced, not called reconciled',async()=>assert.equal((await fixture({pages:[list([txn('txn_1',7000,200)])]}).run()).payouts[0].reconciliation,'mismatch'));
+test('outgoing payout itself excluded from underlying records',async()=>{const r=await fixture({pages:[list([txn('txn_1',7000,0),txn('txn_payout',-7000,0,{type:'payout',source:p.id})])]}).run();assert.equal(r.payouts[0].reconciliation,'matched');assert.equal(r.payouts[0].transactionCount,1);});
+test('bounded pagination matches only complete lists',async()=>{const r=await fixture({pages:[list([txn('txn_1',3500,0)],true),list([txn('txn_2',3500,0)])]}).run();assert.equal(r.payouts[0].reconciliation,'matched');});
+test('page limit returns unavailable even when partial sum matches',async()=>assert.equal((await fixture({pages:[list([txn('txn_1',3500,0)],true),list([txn('txn_2',3500,0)],true)]}).run()).payouts[0].reconciliation,'unavailable'));
+test('duplicate balance transaction across pages rejected',async()=>assert.rejects(fixture({pages:[list([txn('txn_1',3500,0)],true),list([txn('txn_1',3500,0)])]}).run()));
+test('inconsistent fee arithmetic rejected',async()=>assert.rejects(fixture({pages:[list([txn('txn_1',7000,0,{net:8000})])]}).run()));
+test('failed payout discovered on reread does not show a matched settlement',async()=>{const r=await fixture({current:{...p,status:'failed'}}).run();assert.equal(r.payouts[0].status,'failed');assert.equal(r.payouts[0].reconciliation,'unavailable');});
+test('different payout on reread rejected',async()=>assert.rejects(fixture({current:{...p,id:'po_wrong'}}).run()));
+test('ambiguous USD balance or duplicate payout fails closed',async()=>{await assert.rejects(fixture({bal:{...balance,available:[...balance.available,...balance.available]}}).run());await assert.rejects(fixture({payouts:[p,p]}).run());});

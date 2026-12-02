@@ -3,13 +3,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { TrustSettings } from "@/domain/organizer/campaign-trust";
 import styles from "./CampaignTrustSettings.module.css";
 
-type Props = { slug: string; organization: string; privateOnly?: boolean; publicPreview?: boolean };
+type Props = { slug: string; organization: string; privateOnly?: boolean; publicPreview?: boolean; production?: boolean };
 
 export function CampaignTrustSettings(props: Props) {
   return <CampaignTrustSettingsForm key={props.slug} {...props} />;
 }
 
-function CampaignTrustSettingsForm({ slug, organization, privateOnly = false, publicPreview = false }: Props) {
+function CampaignTrustSettingsForm({ slug, organization, privateOnly = false, publicPreview = false, production = false }: Props) {
   const endpoint = `/api/organizer/${encodeURIComponent(slug)}/trust`;
   const [record, setRecord] = useState<TrustSettings | null>(null);
   const [email, setEmail] = useState("");
@@ -25,7 +25,6 @@ function CampaignTrustSettingsForm({ slug, organization, privateOnly = false, pu
   }, []);
   const [reloadVersion, setReloadVersion] = useState(0);
   useEffect(() => {
-    setCurrent(false);
     const controller = new AbortController();
     const { signal } = controller;
     void fetch(endpoint, { cache: "no-store", signal })
@@ -60,12 +59,12 @@ function CampaignTrustSettingsForm({ slug, organization, privateOnly = false, pu
       const value = await result.json();
       if (!result.ok) { setCurrent(false); setConfirmed(false); setError(result.status === 409 ? "Settings changed in another session. Reload before continuing." : "Settings action rejected. Reload to verify the saved state."); return; }
       update(value as TrustSettings);
-      setNotice(action === "save" ? "Private draft saved." : action === "approve" ? (publicPreview ? "Staging contact approval saved. Public visibility depends on campaign publication." : "Approved contact settings are visible on the local campaign.") : (publicPreview ? "Staging contact approval withdrawn." : "Approved contact settings withdrawn from the local campaign."));
+      setNotice(action === "save" ? "Private draft saved." : action === "approve" ? (production ? "Public contact approval saved. Verify the published campaign." : publicPreview ? "Staging contact approval saved. Public visibility depends on campaign publication." : "Approved contact settings are visible on the local campaign.") : (production ? "Public contact approval withdrawn." : publicPreview ? "Staging contact approval withdrawn." : "Approved contact settings withdrawn from the local campaign."));
     } catch { setCurrent(false); setConfirmed(false); setError("Request outcome uncertain. Reload to confirm the saved state before retrying."); }
     finally { lock.current = false; setBusy(false); }
   }
   return <section className={styles.root} aria-labelledby="trust-title" aria-busy={busy}>
-    <div className={styles.heading}><div><p className={styles.eyebrow}>Organization settings · owner</p><h3 id="trust-title">Campaign trust &amp; partnerships</h3></div><span>{privateOnly ? "Protected Preview · private drafts" : publicPreview ? "Staging preview" : "Local development"}</span></div>
+    <div className={styles.heading}><div><p className={styles.eyebrow}>Organization settings · owner</p><h3 id="trust-title">Campaign trust &amp; partnerships</h3></div><span>{production ? "Production contact" : privateOnly ? "Protected Preview · private drafts" : publicPreview ? "Staging preview" : "Local development"}</span></div>
     <div className={styles.identity}><div><span>Campaign organization</span><strong>{organization}</strong></div><div><span>Payment recipient</span><strong>Not confirmed for live giving</strong><small>Managed by payment verification, not this form.</small></div></div>
     {error && <p role="alert" className={styles.error}>{error}</p>}
     {notice && <p role="status">{notice}</p>}
@@ -78,10 +77,10 @@ function CampaignTrustSettingsForm({ slug, organization, privateOnly = false, pu
         <div className={styles.actions}><button type="submit" disabled={busy || !current || !dirty}>Save private draft</button><button type="button" disabled={busy} onClick={reload}>Reload saved settings</button></div>
       </form>
       {privateOnly ? <p className={styles.note}>Saved drafts remain private. Public contact disclosure is not enabled in this Preview.</p> : <>
-      <div className={styles.published}><h4>{publicPreview ? "Staging disclosure approval" : "Currently approved for local display"}</h4>{current && !busy ? <><p>{record.approved?.supportEmail ?? "No approved contact"}</p><p>{record.approved?.inquiryUrl ?? "No approved inquiry URL"}</p><small>Revision {record.revision} · approval is not proof of email delivery or recipient ownership.</small></> : <p>Approval status unavailable until records are current.</p>}</div>
-      <label className={styles.confirm}><input type="checkbox" checked={confirmed} disabled={busy || !current || dirty || !record.revision} onChange={e => setConfirmed(e.target.checked)} /> {publicPreview ? "I am authorized to disclose these saved destinations on the staging campaign." : "I am authorized to disclose these saved destinations on the local campaign."}</label>
-      <div className={styles.actions}><button type="button" disabled={busy || !current || dirty || !confirmed || !record.revision} onClick={() => void mutate("approve")}>{publicPreview ? "Approve staging display" : "Approve local display"}</button><button type="button" disabled={busy || !current || dirty || !record.approved} onClick={() => void mutate("withdraw")}>Withdraw approved settings</button></div>
-      <p className={styles.note}>{publicPreview ? "Contact approval discloses the saved destination on the staging campaign. Payments remain disabled." : "No live payments, public internet publication, sponsor recognition or newsletter delivery is enabled here."}</p>
+      <div className={styles.published}><h4>{production ? "Public disclosure approval" : publicPreview ? "Staging disclosure approval" : "Currently approved for local display"}</h4>{current && !busy ? <><p>{record.approved?.supportEmail ?? "No approved contact"}</p><p>{record.approved?.inquiryUrl ?? "No approved inquiry URL"}</p><small>Revision {record.revision} · approval is not proof of email delivery or recipient ownership.</small></> : <p>Approval status unavailable until records are current.</p>}</div>
+      <label className={styles.confirm}><input type="checkbox" checked={confirmed} disabled={busy || !current || dirty || !record.revision} onChange={e => setConfirmed(e.target.checked)} /> {production ? "I am authorized to disclose these saved destinations on the public campaign." : publicPreview ? "I am authorized to disclose these saved destinations on the staging campaign." : "I am authorized to disclose these saved destinations on the local campaign."}</label>
+      <div className={styles.actions}><button type="button" disabled={busy || !current || dirty || !confirmed || !record.revision} onClick={() => void mutate("approve")}>{production ? "Approve public display" : publicPreview ? "Approve staging display" : "Approve local display"}</button><button type="button" disabled={busy || !current || dirty || !record.approved} onClick={() => void mutate("withdraw")}>Withdraw approved settings</button></div>
+      <p className={styles.note}>{production ? "Contact approval is separate from payment recipient verification and email delivery." : publicPreview ? "Contact approval discloses the saved destination on the staging campaign. Payments remain disabled." : "No live payments, public internet publication, sponsor recognition or newsletter delivery is enabled here."}</p>
       </>}
     </>}
   </section>;

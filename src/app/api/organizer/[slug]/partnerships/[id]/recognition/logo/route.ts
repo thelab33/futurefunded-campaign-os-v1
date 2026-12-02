@@ -1,7 +1,7 @@
 import { readStudioCampaign } from "@/server/campaigns/public-resolution";
 import { validRecognitionId, logoRevision, sponsorLogoLimit } from "@/domain/organizer/sponsor-recognition";
-import { recognitionOperationsEnabled } from "@/server/organizer/sponsor-recognition";
-import { changeRecognitionLogo, readPrivateRecognitionLogo, readRecognition } from "@/server/organizer/sponsor-recognition";
+import { recognitionOperationsEnabled, changeRecognitionLogo, readPrivateRecognitionLogo, readRecognition } from "@/server/organizer/sponsor-recognition";
+
 import { MediaInputError, normalizePrivateImage } from "@/server/organizer/media-image";
 import { sponsorLogoResponse } from "@/server/organizer/sponsor-logo-response";
 import { authorizeStudio, requireSameOrigin, studioError, studioResponse } from "@/server/organizer/studio-http";

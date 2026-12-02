@@ -1,5 +1,6 @@
 import "server-only";
-import { hostedOrganizerPreviewConfig } from "./hosted-preview-config";
+import { authorizedOrganizerRuntime } from "./authorized-runtime";
+import { hostedOrganizerRequestAllowed } from "./hosted-preview-config";
 import { NextResponse } from "next/server";
 import { organizerAuthConfigured } from "@/lib/organizer-auth";
 import { requireOrganizerPrincipal } from "./studio-session";
@@ -15,7 +16,11 @@ export async function authorizeStudio(slug: string) {
   if (!principal) return { principal: null, error: studioResponse({ error: "Access denied." }, 403) };
   return { principal, error: null };
 }
-export function requireSameOrigin(request: Request, configured = hostedOrganizerPreviewConfig()?.origin ?? process.env.BETTER_AUTH_URL): boolean {
+export function requireSameOrigin(request: Request, configured = authorizedOrganizerRuntime()?.origin ?? process.env.BETTER_AUTH_URL): boolean {
+  if (process.env.VERCEL_ENV === "production") {
+    const runtime = authorizedOrganizerRuntime();
+    if (!runtime || configured !== runtime.origin || !hostedOrganizerRequestAllowed(request.headers, runtime.origin)) return false;
+  }
   const origin = request.headers.get("origin");
   if (!origin || !configured) return false;
   try { return new URL(origin).origin === new URL(configured).origin; }

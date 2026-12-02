@@ -4,7 +4,7 @@ import { stdin, stdout } from "node:process";
 import { mkdir, chmod, rename, rm } from "node:fs/promises";
 import path from "node:path";
 
-const base = "http://127.0.0.1:3355";
+const base = "http://127.0.0.1:3386";
 const slug = "connect-atx-elite";
 const endpoint = `/api/organizer/${slug}/dispatch`;
 const destination = path.resolve("playwright/.auth/organizer.json");

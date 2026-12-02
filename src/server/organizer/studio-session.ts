@@ -1,5 +1,6 @@
+import { authorizedOrganizerRuntime } from "@/server/organizer/authorized-runtime";
 import "server-only";
-import { hostedOrganizerPreviewConfig, hostedOrganizerRequestAllowed } from "./hosted-preview-config";
+import { hostedOrganizerRequestAllowed } from "./hosted-preview-config";
 import { headers } from "next/headers";
 import { getOrganizerAuth, organizerAuthConfigured, organizerSubject } from "@/lib/organizer-auth";
 import { getOrganizerDispatchDatabase } from "./dispatch-database";
@@ -10,7 +11,7 @@ export type StudioPrincipal = { actor: OrganizerIdentity; role: OrganizerRole; e
 export async function readVerifiedOrganizerIdentity(): Promise<Omit<StudioPrincipal, "role"> | null> {
   if (!organizerAuthConfigured()) return null;
   const requestHeaders = await headers();
-  const hosted = hostedOrganizerPreviewConfig();
+  const hosted = authorizedOrganizerRuntime();
   if (hosted && !hostedOrganizerRequestAllowed(requestHeaders, hosted.origin)) return null;
   const session = await getOrganizerAuth().api.getSession({ headers: requestHeaders });
   if (!session?.user || session.user.emailVerified !== true) return null;

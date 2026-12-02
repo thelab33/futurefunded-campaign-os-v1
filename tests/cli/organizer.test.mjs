@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-const base = "http://127.0.0.1:3355";
+const base = "http://127.0.0.1:3386";
 
 test("Better Auth health endpoint responds", async () => {
   const response = await fetch(`${base}/api/auth/ok`, {

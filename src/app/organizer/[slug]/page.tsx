@@ -1,3 +1,5 @@
+import { productionRecognitionEnabled, productionSponsorshipEnabled } from "@/server/organizer/production-sponsorship-policy";
+import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
 import { hostedPublicOperationsEnabled } from "@/server/organizer/hosted-public-policy";
 import {signInIssue} from "@/domain/organizer/sign-in-feedback";
 import Link from "next/link";
@@ -36,7 +38,7 @@ export default async function OrganizerPage({params,searchParams}:{params:Promis
        : <Link href="/" className={styles.brand}>FutureFunded <span>Organizer Studio</span></Link>}
      <div className={styles.headerAside}>{!principal && "Connect ATX Elite"}<span>Private organizer workspace</span></div></header>
    {!configured ? <section className={styles.intro}><h1>Organizer sign-in is not configured.</h1><p>Approved credentials, delivery and schema verification are required. No campaign data has been changed.</p></section>
-   : principal && source ? <OrganizerStudio hostedPublicEnabled={hostedPublicOperationsEnabled(slug)} trustEnabled={privateTrustEnabled()} privateOperationsPreview={hostedPrivateOperationsEnabled() && !localTrustEnabled()} localPublicationEnabled={localDispatchRequestAllowed(slug, await headers())} financialReportingAvailable={principal.role === "owner" && financialRequestAllowed(await headers(),slug)} initialView={query.view === "updates" || query.view === "operations" ? query.view : "overview"} slug={slug} organization={source.organization} role={principal.role} journalPreviewUrl={slug === "connect-atx-elite" && localJournalConfigured() ? `/c/${slug}?studio=journal` : undefined}/>
+   : principal && source ? <OrganizerStudio hostedPublicEnabled={hostedPublicOperationsEnabled(slug)} trustEnabled={privateTrustEnabled()} productionSponsorshipEnabled={productionSponsorshipEnabled(slug)} productionRecognitionEnabled={productionRecognitionEnabled(slug)} productionContactEnabled={productionCampaignOperationEnabled(slug,"contact")} productionUpdatesEnabled={productionCampaignOperationEnabled(slug,"updates")} privateOperationsPreview={hostedPrivateOperationsEnabled() && !localTrustEnabled()} localPublicationEnabled={localDispatchRequestAllowed(slug, await headers())} financialReportingAvailable={principal.role === "owner" && financialRequestAllowed(await headers(),slug)} initialView={query.view === "updates" || query.view === "operations" ? query.view : "overview"} slug={slug} organization={source.organization} role={principal.role} journalPreviewUrl={slug === "connect-atx-elite" && localJournalConfigured() ? `/c/${slug}?studio=journal` : undefined}/>
    : <OrganizerSignIn key={issue??"sign-in"} slug={slug} initialIssue={issue}/>}
  </div></main>;
 }

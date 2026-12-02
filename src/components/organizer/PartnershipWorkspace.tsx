@@ -4,7 +4,14 @@ import { nextPartnershipStatuses, type Partnership, type PartnershipMutation, ty
 import styles from "./CampaignTrustSettings.module.css";
 import { SponsorRecognitionSettings } from "./SponsorRecognitionSettings";
 const blank={business:"",email:"",tier:"custom",note:""};
-export function PartnershipWorkspace({slug,privateOnly=false,publicPreview=false}:{slug:string;privateOnly?:boolean;publicPreview?:boolean}) {
+
+export function PartnershipWorkspace(
+  props: Parameters<typeof PartnershipWorkspaceInner>[0]
+) {
+  return <PartnershipWorkspaceInner key={props.slug} {...props} />;
+}
+
+function PartnershipWorkspaceInner({slug,privateOnly=false,publicPreview=false,production=false,recognitionEnabled=false}:{slug:string;privateOnly?:boolean;publicPreview?:boolean;production?:boolean;recognitionEnabled?:boolean}) {
   const endpoint=`/api/organizer/${encodeURIComponent(slug)}/partnerships`;
   const [current,setCurrent]=useState(false);
   const [workspace,setWorkspace]=useState<Workspace|null>(null);
@@ -15,7 +22,6 @@ export function PartnershipWorkspace({slug,privateOnly=false,publicPreview=false
   const [version,setVersion]=useState(0);
   const lock=useRef(false);
   useEffect(()=>{
-    setCurrent(false);
     const controller=new AbortController();
     void fetch(endpoint,{cache:"no-store",signal:controller.signal}).then(async r=>{
       if (!r.ok) throw Error("unavailable");
@@ -41,8 +47,8 @@ export function PartnershipWorkspace({slug,privateOnly=false,publicPreview=false
   }
   function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();void mutate({action:"create",...form});}
   return <section className={styles.root} aria-label="Private partnership register" aria-busy={busy}>
-    <div className={styles.heading}><div><p className={styles.eyebrow}>Owner · {privateOnly ? "Protected Preview" : "Local development"}</p><h3>Partnership register</h3></div></div>
-    <p>Record inquiries received by the organization and manage follow-up privately. No email is sent or money recorded here. {privateOnly ? "Public recognition is not enabled in this Preview." : publicPreview ? "Confirmed relationships can separately be approved for staging recognition." : "Confirmed relationships can separately be approved for local recognition."}</p>
+    <div className={styles.heading}><div><p className={styles.eyebrow}>Owner · {production ? "Production" : privateOnly ? "Protected Preview" : "Local development"}</p><h3>Partnership register</h3></div></div>
+    <p>Record inquiries received by the organization and manage follow-up privately. No email is sent or money recorded here. {production ? (recognitionEnabled ? "Confirmed relationships require a separate approval for public recognition." : "Public recognition is not enabled yet.") : privateOnly ? "Public recognition is not enabled in this Preview." : publicPreview ? "Confirmed relationships can separately be approved for staging recognition." : "Confirmed relationships can separately be approved for local recognition."}</p>
     <button type="button" onClick={reload} disabled={busy}>Reload records</button>
     {error && <p role="alert" className={styles.error}>{error}</p>}{message && <p role="status">{message}</p>}
     {!workspace?<p>{busy?"Loading…":"No records loaded."}</p>:<>
@@ -56,7 +62,7 @@ export function PartnershipWorkspace({slug,privateOnly=false,publicPreview=false
         <div className={styles.actions}><button type="submit" disabled={busy || !current}>Record private inquiry</button></div>
       </form>
       <h4>Follow-up pipeline</h4>
-      {!current || busy ? <p role="status">{busy ? "Checking saved relationships…" : "Follow-up pipeline unavailable. Reload to continue."}</p> : workspace.entries.length===0?<p>No recorded inquiries yet.</p>:workspace.entries.map(e=><article key={e.id} className={styles.published}><h4>{e.business}</h4><p>{e.email}</p><p>{workspace.tiers.find(t=>t.slug===e.tier)?.name??"Custom or in-kind"} · {e.status}</p>{e.note&&<p>{e.note}</p>}<div className={styles.actions}>{nextPartnershipStatuses(e.status).map(status=><button key={status} type="button" disabled={busy} onClick={()=>void mutate({action:"transition",id:e.id,revision:e.revision,status})}>Mark {status}</button>)}</div>{!privateOnly&&(e.status==="confirmed"||e.status==="closed")&&<SponsorRecognitionSettings key={`${e.id}:${e.status}`} slug={slug} id={e.id} business={e.business} status={e.status} publicPreview={publicPreview}/>}</article>)}
+      {!current || busy ? <p role="status">{busy ? "Checking saved relationships…" : "Follow-up pipeline unavailable. Reload to continue."}</p> : workspace.entries.length===0?<p>No recorded inquiries yet.</p>:workspace.entries.map(e=><article key={e.id} className={styles.published}><h4>{e.business}</h4><p>{e.email}</p><p>{workspace.tiers.find(t=>t.slug===e.tier)?.name??"Custom or in-kind"} · {e.status}</p>{e.note&&<p>{e.note}</p>}<div className={styles.actions}>{nextPartnershipStatuses(e.status).map(status=><button key={status} type="button" disabled={busy} onClick={()=>void mutate({action:"transition",id:e.id,revision:e.revision,status})}>Mark {status}</button>)}</div>{!privateOnly&&(e.status==="confirmed"||e.status==="closed")&&<SponsorRecognitionSettings key={`${e.id}:${e.status}`} slug={slug} id={e.id} business={e.business} status={e.status} publicPreview={publicPreview} production={production && recognitionEnabled}/>}</article>)}
       <small>Register limit: 100 records per campaign. Confirmation is a relationship status, not a payment or pledge.</small>
     </>}
   </section>;

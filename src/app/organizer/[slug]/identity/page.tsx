@@ -51,7 +51,7 @@ export default async function CampaignIdentityPage({ params, searchParams }: {
     </>;
   }
 
-  const configuration = slug !== "connect-atx-elite" ? await readPrivateConfiguration(database, slug, principal.actor) : null;
+  const configuration = (slug !== "connect-atx-elite" || process.env.VERCEL_ENV === "production") ? await readPrivateConfiguration(database, slug, principal.actor) : null;
   return <StudioEditorFrame slug={slug} organization={source.organization} role={principal.role} active="identity">
     <section className={`${styles.panel} ${styles.studio} ${styles.copyPanel}`} aria-labelledby="campaign-copy-heading">
       <div className={styles.workspace}>

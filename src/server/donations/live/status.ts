@@ -9,8 +9,11 @@ export async function GET(request:Request){
     sameOrigin(request,s.origin,false);
     const url=new URL(request.url),slug=url.searchParams.get('campaign')??'',id=url.searchParams.get('attempt')??'';
     const cookie=(await cookies()).get('__Host-ff_live_gift')?.value;
-    if(!s.tenants[slug]||!uuid(id)||!ownsCookie(cookie,s,id))throw new GiftError(404,'confirmation_unavailable','Open the return page in the browser used for this checkout.');
-    const result=await giftStatus(s,slug,id);
+    if(!uuid(id)||!ownsCookie(cookie,s,id))throw new GiftError(404,'confirmation_unavailable','Open the return page in the browser used for this checkout.');
+    const {liveAttemptSettings}=await import("./connected-runtime");
+    const scoped=await liveAttemptSettings(s,slug,id);
+    if(!scoped)throw new GiftError(404,"confirmation_unavailable","Gift confirmation is unavailable.");
+    const result=await giftStatus(scoped,slug,id);
     if(!result)throw new GiftError(404,'confirmation_unavailable','Gift confirmation is unavailable.');
     return json({ok:true,mode:'live',gift:result});
   }catch(error){return errorResponse(error);}

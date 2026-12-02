@@ -800,3 +800,9 @@
 @media (forced-colors: active) {
   .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] :is([data-program-spread], [data-signature="partners"], #community-relay, #supporter-desk) :is(button,a,summary):focus-visible { outline-color: Highlight; }
 }
+
+/* V2: give the story and partner panel a shared editorial baseline. */
+@media (min-width:1100px) {
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row][data-has-sponsors="true"] { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:stretch; }
+ .scope[data-campaign-shell="flagship"][data-opening-design][data-signature-campaign="s6-s9-v1"] [data-story-sponsors-row] > [data-signature="story"][data-story-media="true"] { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(12px,1.5vw,22px); }
+}

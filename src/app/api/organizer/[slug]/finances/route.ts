@@ -11,7 +11,7 @@ export async function GET(request:Request,{params}:{params:Promise<{slug:string}
     const format=new URL(request.url).searchParams.get("format");
     if(format!==null&&format!=="csv") return Response.json({error:"Invalid format."},{status:400,headers:privateHeaders});
     const report=await readFinancialReport(slug);
-    if(format==="csv") return new Response(ledgerCSV(report),{headers:{...privateHeaders,"Content-Type":"text/csv; charset=utf-8","Content-Disposition":"attachment; filename=\"futurefunded-sandbox-transactions.csv\""}});
+    if(format==="csv") return new Response(ledgerCSV(report),{headers:{...privateHeaders,"Content-Type":"text/csv; charset=utf-8","Content-Disposition":`attachment; filename="futurefunded-${report.environment}-transactions.csv"`}});
     return Response.json(report,{headers:privateHeaders});
   } catch(e) {
     if(e instanceof FinancialReportDenied) return denied();

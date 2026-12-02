@@ -67,7 +67,7 @@ function WorkspaceHeroPreview() {
       <div className={`${s.workspaceHeroFrame} ${commercial.frame}`}>
         <div className={s.workspaceHeroHeader}>
           <strong>Campaign Studio</strong>
-          <span>Studio preview · illustrative</span>
+          <span>Product preview · illustrative</span>
         </div>
         <div className={s.workspaceHeroBody}>
           <div className={s.workspaceHeroSteps}>
@@ -94,7 +94,7 @@ function WorkspaceHeroPreview() {
               <span>Supporter preview</span>
               <h2>Connect ATX Elite</h2>
               <p>Fuel the season. Back every athlete.</p>
-              <div className={s.heroPreviewFund}><span>Shared season fund</span><strong>Supporter experience</strong></div>
+              <div className={s.heroPreviewFund}><span>Shared season fund</span><strong>Campaign identity · giving · impact</strong></div>
             </div>
           </div>
         </div>
@@ -163,15 +163,15 @@ export function HomeSignature({ year=2026, inquiryAvailability={available:false,
   function request(purpose="Early access") { invoker.current=menu ? menuButton.current : document.activeElement;setMenu(false);setInquiry(purpose); }
   function close() { setInquiry(null);requestAnimationFrame(()=>invoker.current?.focus()); }
   const requirements=[["Organization name",draft.name.trim()],["Our story",draft.title.trim()&&draft.story.trim()],["Funding priority",draft.priority.trim()]];
-  return <div ref={pageRoot} className={s.page} id="top" data-home-closure="wave06" data-home-version="signature-v6.0" data-home-ready={ready ? "true" : "false"} data-platform-finish="7.0" data-signature-home="s3-s5-v1">
+  return <div ref={pageRoot} className={`${s.page} ${commercial.page}`} id="top" data-home-closure="wave06" data-home-version="signature-v6.0" data-home-ready={ready ? "true" : "false"} data-platform-finish="7.0" data-signature-home="s3-s5-v1">
     <a className={s.skip} href="#main">Skip to content</a>
     <header className={s.header} onKeyDown={event=>{if(menu && event.key==="Escape"){setMenu(false);menuButton.current?.focus();}}}><div ref={masthead} className={`${s.container} ${s.headerInner}`}><Brand/><nav className={s.desktopNav} aria-label="Main navigation"><a href="#platform">Campaign Studio</a><a href="#workflow">How it works</a><a href="#flagship">Flagship</a><a href="#questions">Questions</a></nav><div className={s.headerActions}><Link className={s.signIn} href="/organizer/connect-atx-elite">Organizer sign in</Link><button type="button" className={s.headerCta} onClick={()=>request()}>Get a walkthrough<Arrow/></button><button ref={menuButton} className={s.menuButton} type="button" aria-label={menu?"Close menu":"Open menu"} aria-expanded={menu} aria-controls={menu ? "home-mobile-menu" : undefined} onClick={()=>setMenu(!menu)}>{menu?<X size={22}/>:<List size={22}/>}</button></div></div>{menu&&<nav id="home-mobile-menu" className={`${s.container} ${s.mobileMenu}`} aria-label="Mobile navigation">{[["platform","Campaign Studio"],["workflow","How it works"],["flagship","Flagship"],["questions","Questions"]].map(([id,label])=><a key={id} href={`#${id}`} onClick={()=>{setMenu(false);document.getElementById(id)?.focus({preventScroll:true});}}>{label}<Arrow/></a>)}<Link href="/organizer/connect-atx-elite">Organizer sign in<Arrow/></Link><button type="button" onClick={()=>request()}>Get a walkthrough<Arrow/></button></nav>}</header>
     <main id="main" tabIndex={-1}>
-      <section className={`${s.container} ${s.hero} ${commercial.hero}`} aria-labelledby="hero-title"><div className={s.heroCopy}><p className={s.eyebrow}>FutureFunded / Community fundraising</p><h1 id="hero-title">Your mission.<br/>A platform to <em>fund it.</em></h1><p className={s.lead}>Branded fundraising for teams, schools and community organizations.</p><p className={s.heroDescription}>Create a campaign around your identity, tell your story and organize giving and sponsorship in one workspace.</p><div className={s.actions}><a className={s.primary} href="#platform">Explore Campaign Studio<Arrow/></a><Link className={s.textLink} href="/c/connect-atx-elite">View the flagship campaign<Arrow/></Link></div></div>
+      <section className={`${s.container} ${s.hero} ${commercial.hero}`} aria-labelledby="hero-title"><div className={s.heroCopy}><p className={s.eyebrow}>FutureFunded / Community fundraising</p><h1 id="hero-title">Your mission.<br/>A platform to <em>fund&nbsp;it.</em></h1><p className={s.lead}>Branded fundraising for teams, schools and community organizations.</p><p className={s.heroDescription}>Shape your identity, tell your story and bring giving, sponsorship and campaign management together.</p><div className={s.actions}><a className={s.primary} href="#platform">Explore Campaign Studio<Arrow/></a><Link className={s.textLink} href="/c/connect-atx-elite">View the flagship campaign<Arrow/></Link></div></div>
         <WorkspaceHeroPreview />
       </section>
       <section className={`${s.container} ${s.workspaceHeroExamples}`} aria-labelledby="campaign-examples-title">
-        <h2 id="campaign-examples-title" className={s.workspaceExamplesTitle}>Choose a campaign example</h2>
+        <h2 id="campaign-examples-title" className={s.workspaceExamplesTitle}>One platform. Your community.</h2>
         <div className={s.missionGrid} role="group" aria-label="Explore organization examples">{EXAMPLES.map(item=><a key={item.id} className={s.missionTile} href={`/?example=${item.id}#platform`} onClick={event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
@@ -191,7 +191,7 @@ export function HomeSignature({ year=2026, inquiryAvailability={available:false,
         <div role="tabpanel" id={`workflow-panel-${step}`} aria-labelledby={`workflow-${step}`} tabIndex={0}>
         {step==="support"?<div className={s.supportStage}><div className={s.supportIntro}><div><h3>Set up sponsorship and sharing.</h3><p>Explore sample sponsorship packages and see where campaign sharing leads.</p></div><p>Edit a sample package below. Names and amounts stay in this temporary example.</p><output className={s.srOnly} data-preview-partner>{draft.partner}</output></div><HomeSupportRow key={audience} audience={audience} organization={draft.name} packages={draft.packages} changePackages={packages=>update({packages,partner:packages[2].name})} canonicalCampaignUrl={canonicalCampaignUrl} example={example}/></div>:
         <div className={s.studioBody}><div className={s.editor} id="studio-demo-editor" tabIndex={-1}>
-          {step==="identity"&&<><div className={s.editorHeading}><Palette size={19}/><h3>Give the campaign its identity.</h3></div><label>Organization name<input value={draft.name} maxLength={100} onChange={event=>update({name:event.target.value})}/></label><label>Campaign headline<input value={draft.title} maxLength={120} onChange={event=>update({title:event.target.value})}/></label><div className={s.identityTools}><div className={s.logoUpload}><span>Organization logo</span><div><label>Choose logo<input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Upload organization logo" onChange={upload}/></label>{logos[audience]&&<button type="button" onClick={()=>{setLogo(null);setLogoNotice("Uploaded logo removed from this example.");}}>Remove</button>}</div><p role="status">{logoNotice||"PNG, JPEG or WebP · Up to 2 MB"}</p></div><fieldset className={s.palette}><legend>Campaign color</legend><div>{COLORS.map(([hex,label])=><button type="button" key={hex} style={{background:hex}} aria-label={`Use ${label} campaign color`} aria-pressed={hex===draft.color} onClick={()=>update({color:hex})}>{hex===draft.color&&<Check size={16}/>}</button>)}</div></fieldset></div></>}
+          {step==="identity"&&<><div className={s.editorHeading}><Palette size={19}/><h3>Make the campaign unmistakably yours.</h3></div><label>Organization name<input value={draft.name} maxLength={100} onChange={event=>update({name:event.target.value})}/></label><label>Campaign headline<input value={draft.title} maxLength={120} onChange={event=>update({title:event.target.value})}/></label><div className={s.identityTools}><div className={s.logoUpload}><span>Organization logo</span><div><label>Choose logo<input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Upload organization logo" onChange={upload}/></label>{logos[audience]&&<button type="button" onClick={()=>{setLogo(null);setLogoNotice("Uploaded logo removed from this example.");}}>Remove</button>}</div><p role="status">{logoNotice||"PNG, JPEG or WebP · Up to 2 MB"}</p></div><fieldset className={s.palette}><legend>Campaign color</legend><div>{COLORS.map(([hex,label])=><button type="button" key={hex} style={{background:hex}} aria-label={`Use ${label} campaign color`} aria-pressed={hex===draft.color} onClick={()=>update({color:hex})}>{hex===draft.color&&<Check size={16}/>}</button>)}</div></fieldset></div></>}
           {step==="story"&&<><div className={s.editorHeading}><BookOpen size={19}/><h3>Make the purpose clear.</h3></div><label htmlFor="platform-campaign-story">Our story</label><textarea aria-describedby="platform-story-hint" id="platform-campaign-story" rows={4} maxLength={600} value={draft.story} onChange={event=>update({story:event.target.value})}/><label>Funding priority<input maxLength={100} value={draft.priority} onChange={event=>update({priority:event.target.value})}/></label><p id="platform-story-hint" className={s.fieldNote}>Tell supporters what their help makes possible.</p></>}
           {step==="review"&&<><div className={s.editorHeading}><Check size={19}/><h3>Check what your campaign needs.</h3></div><ul className={s.checklist}>{requirements.map(([label,ready])=><li key={label} data-complete={Boolean(ready)}>{ready?<Check size={18}/>:<span aria-hidden="true">—</span>}<span>{label}</span><small>{ready?"Added":"Needs attention"}</small></li>)}</ul><h4>Sample sponsorship review</h4><ul className={s.sponsorReview} aria-label="Sample sponsorship review" data-support-review>{draft.packages.map((item,index)=><li key={index}><span>{item.name}</span><strong>{new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(item.amount)} <small>sample</small></strong></li>)}</ul><p className={s.fieldNote}>Sample packages only. Benefits and recognition are agreed with the organizer.</p><p className={s.fieldNote}>Ready to discuss a real campaign? We’ll review your organization, timing and setup needs.</p><button type="button" className={s.secondary} onClick={()=>request()}>Discuss your campaign<Arrow/></button></>}
           <StudioJumpLink target="studio-demo-preview">View live preview</StudioJumpLink>
@@ -213,21 +213,21 @@ export function HomeSignature({ year=2026, inquiryAvailability={available:false,
             <span aria-hidden="true">01</span>
             <div>
               <h3>Create your campaign</h3>
-              <p>Explore an example here. For a real campaign, use Organizer Studio to work on an authorized private draft.</p>
+              <p>Shape your story, brand and funding priorities in a private draft.</p>
             </div>
           </li>
           <li>
             <span aria-hidden="true">02</span>
             <div>
               <h3>Bring supporters together</h3>
-              <p>Public sharing follows campaign review and publication. Giving and sponsorship depend on your approved setup.</p>
+              <p>Share an approved campaign and invite gifts and sponsorship through your configured pathways.</p>
             </div>
           </li>
           <li>
             <span aria-hidden="true">03</span>
             <div>
               <h3>Manage your campaign</h3>
-              <p>Manage authorized campaign work in Organizer Studio. Saving a draft and publishing changes are separate actions.</p>
+              <p>Manage your campaign in Organizer Studio. Review changes before publishing.</p>
             </div>
           </li>
         </ol>
@@ -250,7 +250,7 @@ export function HomeSignature({ year=2026, inquiryAvailability={available:false,
           </Link>
         </div>
       </section>
-      <div className={`${s.container} ${s.supportClose}`}><section id="questions" tabIndex={-1} className={s.questions} aria-labelledby="questions-title"><h2 id="questions-title">Frequently asked questions</h2><div className={s.faqList}>{QUESTIONS.map(([question,answer])=><details key={question}><summary>{question}<span className={s.faqIndicator} aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section><section className={s.closing} aria-labelledby="closing-title"><h2 id="closing-title">Make your next campaign yours.</h2><p>Tell us about your organization, what you want to fund, and when you hope to launch.</p><button type="button" className={s.primary} onClick={()=>request()}>Request a walkthrough<Arrow/></button><small>No charge to inquire. Setup, pricing and scope confirmed before launch.</small></section></div>
+      <div className={`${s.container} ${s.supportClose}`}><section id="questions" tabIndex={-1} className={s.questions} aria-labelledby="questions-title"><h2 id="questions-title">Frequently asked questions</h2><div className={s.faqList}>{QUESTIONS.map(([question,answer])=><details key={question}><summary>{question}<span className={s.faqIndicator} aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section><section className={s.closing} aria-labelledby="closing-title"><h2 id="closing-title">Make your next campaign yours.</h2><p>Tell us who you serve, what you want to fund and when you hope to launch. We’ll discuss the right setup for your organization.</p><button type="button" className={s.primary} onClick={()=>request()}>Request a walkthrough<Arrow/></button><small>No charge to inquire. Setup, pricing and scope confirmed before launch.</small></section></div>
     </main><footer className={s.footer}><div className={`${s.container} ${s.footerTop}`}><div><Brand light/></div><nav aria-label="Platform footer"><h2 className={s.footerGroupTitle}>Platform</h2><a href="#platform">Campaign Studio</a><Link href="/c/connect-atx-elite">Flagship campaign</Link></nav><nav aria-label="Support footer"><h2 className={s.footerGroupTitle}>Support</h2><button type="button" onClick={()=>request("Agency inquiry")}>Agency inquiries</button><button type="button" onClick={()=>request("Platform support")}>Platform support</button><Link href="/organizer/connect-atx-elite">Organizer sign in</Link></nav><nav aria-label="Information footer"><h2 className={s.footerGroupTitle}>Information</h2><Link href="/privacy">Privacy information</Link><Link href="/terms">Website terms</Link><Link href="/contact">Contact</Link><a href="#top">Back to top ↑</a></nav></div><div className={`${s.container} ${s.footerBottom}`}>© {year} FutureFunded</div></footer>
     {inquiry&&<HomeDialog title="Contact FutureFunded" close={close}><HomeInquiry availability={inquiryAvailability} purpose={inquiry} onComplete={close}/></HomeDialog>}
   </div>;

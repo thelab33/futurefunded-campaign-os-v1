@@ -1,4 +1,6 @@
 import "server-only";
+import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
+
 import type { SqlExecutor, SqlTransactionRunner } from "@/server/database/sql-client";
 import { readCampaignAuthority, VALID_CAMPAIGN_SLUG, type OrganizerIdentity } from "./campaign-authority";
 import { parseNewOrganizationCampaign } from "@/domain/organizer/provisioning";
@@ -79,6 +81,9 @@ export async function setConfigurationVisibility(db: SqlTransactionRunner, slug:
   actor: OrganizerIdentity, revision: number, visibility: "private" | "published", reviewed?: ReviewedDraftRevisions) {
   if (!Number.isSafeInteger(revision) || revision < 1 || !["private", "published"].includes(visibility))
     throw new Error("Invalid publication request");
+  if (process.env.VERCEL_ENV === "production" && visibility === "published" &&
+      (!reviewed || !productionCampaignOperationEnabled(slug, "publication")))
+    throw new OrganizerAccessError("forbidden");
   return db.transaction(async tx => {
     const role = await readCampaignAuthority(tx, slug, actor);
     if (role !== "owner" && role !== "publisher") throw new OrganizerAccessError("forbidden");

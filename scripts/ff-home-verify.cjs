@@ -7,7 +7,9 @@ const out=path.resolve(process.argv[3]||'home-verification-results');fs.mkdirSyn
 const report={checks:[],limitations:['Mocked inquiry responses do not certify server/database delivery.','Clipboard API mocked: manual permissions check remains.','Screen reader and native browser zoom require manual testing.','Production build must run separately.']};
 async function check(name,fn){try{await fn();report.checks.push({name,status:'pass'});console.log('PASS '+name)}catch(e){report.checks.push({name,status:'fail',reason:e.message});console.log('FAIL '+name+': '+e.message)}}
 (async()=>{const browser=await chromium.launch();try{
-const context=await browser.newContext();let submissions=[],mode='failure';
+const context = await browser.newContext();
+const submissions = [];
+let mode = 'failure';
 await context.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.__copiedText=text}},configurable:true}));
 await context.route('**/*',async route=>{const req=route.request();
  if(req.method()==='POST'&&new URL(req.url()).pathname==='/api/platform/inquiries'){

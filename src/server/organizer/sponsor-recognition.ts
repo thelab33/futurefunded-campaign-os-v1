@@ -3,17 +3,18 @@ import { randomUUID } from "node:crypto";
 import type { SponsorRecognition } from "@/domain/campaigns/types";
 import { recognitionFields, sponsorLogoLimit, sponsorLogoUrl, type RecognitionSettings, type RecognitionMutation } from "@/domain/organizer/sponsor-recognition";
 import { localTrustEnabled } from "./campaign-trust";
+import { productionRecognitionEnabled } from "./production-sponsorship-policy";
 import { hostedPublicOperationsEnabled } from "./hosted-public-policy";
 import { getOrganizerDispatchDatabase } from "./dispatch-database";
 import { VALID_CAMPAIGN_SLUG, lockActiveCampaignAuthority, readCampaignAuthority, type OrganizerIdentity } from "./campaign-authority";
 import { OrganizerAccessError } from "./dispatch-store";
 import type { SqlExecutor } from "@/server/database/sql-client";
-/** Hosted recognition is limited to the existing explicitly enabled synthetic publication scope. */
+/** Production recognition requires separate explicit approval. */
 export function recognitionOperationsEnabled(slug:string, env:NodeJS.ProcessEnv=process.env):boolean {
-  return VALID_CAMPAIGN_SLUG.test(slug) && (localTrustEnabled(env) || hostedPublicOperationsEnabled(slug,env));
+  return VALID_CAMPAIGN_SLUG.test(slug) && (env.VERCEL_ENV === "production" ? productionRecognitionEnabled(slug,env) : localTrustEnabled(env) || hostedPublicOperationsEnabled(slug,env));
 }
 async function publicRecognitionAllowed(tx:SqlExecutor, slug:string):Promise<boolean> {
-  if (!hostedPublicOperationsEnabled(slug)) return localTrustEnabled();
+  if (!hostedPublicOperationsEnabled(slug) && !productionRecognitionEnabled(slug)) return localTrustEnabled();
   if (!await lockActiveCampaignAuthority(tx,slug)) return false;
   const {rows:[row]}=await tx.query<{visibility:string}>(
     "SELECT visibility FROM ff_organizer_dispatch.ff_public_campaign_resolution WHERE campaign_slug=$1",[slug]);
@@ -48,6 +49,7 @@ export async function changeRecognition(slug:string,id:string,actor:OrganizerIde
     const {eligible,row}=await load(tx,slug,id,actor);
     const previous=settings(eligible,row);
     if (previous.revision!==input.revision) throw new OrganizerAccessError("conflict");
+    if (input.action==="approve"&&input.permission!==true) throw new OrganizerAccessError("forbidden");
     if (input.action!=="withdraw"&&!eligible) throw new OrganizerAccessError("conflict");
     let saved:Row|undefined;
     if (input.action==="save") {
@@ -63,13 +65,13 @@ export async function changeRecognition(slug:string,id:string,actor:OrganizerIde
         approved_name=CASE WHEN $3 THEN draft_name ELSE NULL END,
         approved_url=CASE WHEN $3 THEN draft_url ELSE NULL END,
         approved_logo_key=CASE WHEN $3 THEN draft_logo_key ELSE NULL END,
-        approved_logo=CASE WHEN $3 THEN draft_logo ELSE NULL END
+        approved_logo=CASE WHEN $3 THEN draft_logo ELSE NULL END${productionRecognitionEnabled(slug) ? ", approved_for_production=$3" : ""}
         WHERE campaign_slug=$1 AND partnership_id=$2 AND revision=$4 RETURNING ${columns}`,
         [slug,id,input.action==="approve",input.revision]);
       saved=rows[0];
     }
     if (!saved) throw new OrganizerAccessError("conflict");
-    await tx.query(`INSERT INTO ${audit}(campaign_slug,partnership_id,revision,actor_subject,action) VALUES($1,$2,$3,$4,$5)`,[slug,id,saved.revision,actor.subject,input.action]);
+    await tx.query(`INSERT INTO ${audit}(campaign_slug,partnership_id,revision,actor_subject,action) VALUES($1,$2,$3,$4,$5)`,[slug,id,saved.revision,actor.subject,productionRecognitionEnabled(slug) && input.action!=="save" ? input.action+"_production" : input.action]);
     return settings(eligible,saved);
   });
 }
@@ -83,7 +85,7 @@ export async function readApprovedRecognition(slug:string):Promise<SponsorRecogn
       JOIN ff_organizer_dispatch.ff_campaign_partnerships p ON p.campaign_slug=r.campaign_slug AND p.id=r.partnership_id
       JOIN ff_organizer_dispatch.ff_organization_campaigns c ON c.campaign_slug=r.campaign_slug
       JOIN ff_organizer_dispatch.ff_organizations o ON o.id=c.organization_id
-      WHERE r.campaign_slug=$1 AND r.approved_name IS NOT NULL AND p.status='confirmed' AND c.status='active' AND o.status='active'
+      WHERE r.campaign_slug=$1 AND r.approved_name IS NOT NULL AND p.status='confirmed' AND c.status='active' AND o.status='active'${productionRecognitionEnabled(slug) ? ' AND r.approved_for_production=true' : ''}
       ORDER BY r.approved_name,r.public_key LIMIT 100`,[slug]);
     return rows.flatMap(({slug:publicKey,name,url,logo_key})=>{
       const valid=recognitionFields({name,url});
@@ -125,7 +127,7 @@ export async function readPublicRecognitionLogo(slug:string,key:string,asset:str
       JOIN ff_organizer_dispatch.ff_organization_campaigns c ON c.campaign_slug=r.campaign_slug
       JOIN ff_organizer_dispatch.ff_organizations o ON o.id=c.organization_id
       WHERE r.campaign_slug=$1 AND r.public_key=$2 AND r.approved_logo_key=$3 AND r.approved_name IS NOT NULL
-      AND p.status='confirmed' AND c.status='active' AND o.status='active'`,[slug,key,asset]);
+      AND p.status='confirmed' AND c.status='active' AND o.status='active'${productionRecognitionEnabled(slug) ? ' AND r.approved_for_production=true' : ''}`,[slug,key,asset]);
     return row?.bytes??null;
   });
 }

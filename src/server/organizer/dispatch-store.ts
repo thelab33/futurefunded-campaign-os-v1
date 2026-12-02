@@ -1,4 +1,6 @@
 import "server-only";
+import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
+
 import { hostedPublicOperationsEnabled } from "./hosted-public-policy";
 import { randomUUID } from "node:crypto";
 import type { CampaignUpdate } from "@/domain/organizer/dispatch-types";
@@ -22,11 +24,11 @@ async function requireRole(tx: SqlExecutor, slug: string, actor: OrganizerIdenti
   if (!found || (action === "publish" && found === "editor")) throw new OrganizerAccessError("forbidden");
 }
 async function audit(tx: SqlExecutor, slug: string, id: string, actor: OrganizerIdentity,
-  action: "create" | "edit" | "publish" | "unpublish", prior: number | null, row: Record<string, unknown>, localApproval?: boolean) {
+  action: "create" | "edit" | "publish" | "unpublish", prior: number | null, row: Record<string, unknown>, localApproval?: boolean, productionApproval = false) {
   await tx.query(`INSERT INTO ff_campaign_dispatch_audit
     (campaign_slug, update_id, actor_subject, action, prior_version, resulting_version, snapshot)
     VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb)`,
-    [slug, id, actor.subject, action, prior, row.version, JSON.stringify({ ...serializableRow(row), ...(localApproval === undefined ? {} : { localPublicApproved: localApproval }) })]);
+    [slug, id, actor.subject, action, prior, row.version, JSON.stringify({ ...serializableRow(row), ...(localApproval === undefined ? {} : { localPublicApproved: localApproval }), ...(productionApproval ? { productionPublicApproved: true } : {}) })]);
 }
 /** Convert PostgreSQL int8 versions to JSON-safe integers without precision loss. */
 function serializeDispatchVersion(value: unknown): number {
@@ -80,7 +82,9 @@ export class OrganizerDispatchStore {
   }
 
   async setPublication(slug: string, id: string, actor: OrganizerIdentity,
-    expectedVersion: unknown, publish: boolean) {
+    expectedVersion: unknown, publish: boolean, reviewed = false) {
+    const production = process.env.VERCEL_ENV === "production";
+    if (publish && production && !reviewed) throw new OrganizerAccessError("forbidden");
     if (publish && !publicDispatchPublishingEnabled(slug)) throw new OrganizerAccessError("forbidden");
     const version = validateExpectedVersion(expectedVersion);
     return this.db.transaction(async tx => {
@@ -90,10 +94,10 @@ export class OrganizerDispatchStore {
       const result = await tx.query(`UPDATE ff_campaign_dispatch_updates
         SET status=$4, published_at=CASE WHEN $4='published' THEN now() ELSE NULL END,
             updated_at=now(), updated_by=$5, version=version+1
-        WHERE campaign_slug=$1 AND id=$2 AND version=$3 AND status <> $4
+        WHERE campaign_slug=$1 AND id=$2 AND version=$3 AND status <> $4${production && publish ? " AND title !~* 'synthetic' AND summary !~* 'synthetic'" : ""}
         RETURNING *`, [slug,id,version,publish ? "published" : "draft",actor.subject]);
       if (!result.rows[0]) throw new OrganizerAccessError("conflict");
-      await audit(tx,slug,id,actor,publish ? "publish" : "unpublish",version,result.rows[0]);
+      await audit(tx,slug,id,actor,publish ? "publish" : "unpublish",version,result.rows[0],undefined,production && publish);
       return Number(result.rows[0].version);
     });
   }
@@ -140,11 +144,12 @@ export function readPrivateJournal(db: SqlTransactionRunner, slug: string, actor
 }
 
 /** Public reads cannot expose drafts, unpublished metadata, actor details, or audit records. */
-export async function readPublishedDispatch(tx: SqlExecutor, slug: string, asOf: Date, localApprovedOnly = false): Promise<CampaignUpdate[]> {
+export async function readPublishedDispatch(tx: SqlExecutor, slug: string, asOf: Date, localApprovedOnly = false, productionApprovedOnly = false): Promise<CampaignUpdate[]> {
   if (!VALID_CAMPAIGN_SLUG.test(slug) || !Number.isFinite(asOf.valueOf())) return [];
   const { rows } = await tx.query(`SELECT id,title,summary,category,published_at
     FROM ff_campaign_dispatch_updates
     WHERE campaign_slug=$1 AND status='published' AND published_at <= $2${localApprovedOnly ? " AND local_public_approved IS TRUE AND title !~* 'synthetic' AND summary !~* 'synthetic'" : ''}
+    ${productionApprovedOnly ? "AND EXISTS (SELECT 1 FROM ff_campaign_dispatch_audit a WHERE a.campaign_slug=ff_campaign_dispatch_updates.campaign_slug AND a.update_id=ff_campaign_dispatch_updates.id AND a.resulting_version=ff_campaign_dispatch_updates.version AND a.action='publish' AND a.snapshot->>'productionPublicApproved'='true') AND title !~* 'synthetic' AND summary !~* 'synthetic'" : ""}
     ORDER BY published_at DESC, id ASC LIMIT 50`, [slug, asOf.toISOString()]);
   // SQL filters by campaign and publication state; the DTO is a second boundary.
   const candidates = rows.flatMap(row => {
@@ -161,14 +166,15 @@ export async function readPublishedDispatch(tx: SqlExecutor, slug: string, asOf:
 
 /** Only explicitly approved local records are eligible; legacy rows are excluded. */
 export function readApprovedLocalDispatch(db: SqlTransactionRunner, slug: string, asOf: Date): Promise<CampaignUpdate[]> {
-  if (!localDispatchPublishingEnabled(slug) && !hostedPublicOperationsEnabled(slug)) return Promise.resolve([]);
+  const production = productionCampaignOperationEnabled(slug, "updates");
+  if (!localDispatchPublishingEnabled(slug) && !hostedPublicOperationsEnabled(slug) && !production) return Promise.resolve([]);
   return db.transaction(async tx => {
     if (!await lockActiveCampaignAuthority(tx, slug)) return [];
-    if (slug !== "connect-atx-elite") {
+    if (production || slug !== "connect-atx-elite") {
       const { rows: [publication] } = await tx.query<{ visibility: string }>(
         "SELECT visibility FROM ff_organizer_dispatch.ff_public_campaign_resolution WHERE campaign_slug=$1", [slug]);
       if (publication?.visibility !== "published") return [];
     }
-    return readPublishedDispatch(tx, slug, asOf, !hostedPublicOperationsEnabled(slug));
+    return readPublishedDispatch(tx, slug, asOf, !production && !hostedPublicOperationsEnabled(slug), production);
   });
 }

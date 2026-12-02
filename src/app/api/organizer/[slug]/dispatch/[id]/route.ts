@@ -26,6 +26,8 @@ export async function POST(request: Request, context: Context) {
     const { principal, error } = await authorizeStudio(slug);
     if (error || !principal) return error!;
     if (principal.role === "editor") return studioResponse({ error: "Publisher permission is required." }, 403);
+    if (input.action === "publish" && process.env.VERCEL_ENV === "production" && input.permission !== true)
+      return studioResponse({ error: "Explicit public disclosure permission is required." }, 422);
     if (input.action === "publish" && !publicDispatchPublishingEnabled(slug))
       return studioResponse({ error: "Public publishing is disabled for this campaign." }, 403);
     const store = new OrganizerDispatchStore(getOrganizerDispatchDatabase());
@@ -34,7 +36,7 @@ export async function POST(request: Request, context: Context) {
       return studioResponse({ error: "Explicit local publication permission is required." }, local ? 422 : 403);
     const version = local && input.action !== "publish"
       ? await store.setLocalPublication(slug, id, principal.actor, input.version, input.action === "approve_local")
-      : await store.setPublication(slug, id, principal.actor, input.version, input.action === "publish");
+      : await store.setPublication(slug, id, principal.actor, input.version, input.action === "publish", input.permission === true);
     return studioResponse({ version });
   } catch (error) { return studioError(error); }
 }

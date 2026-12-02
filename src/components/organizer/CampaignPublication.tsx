@@ -6,10 +6,11 @@ const subscribe = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
 
-export function CampaignPublication({ slug, revision, visibility, copyRevision, brandRevision, canPublish, mediaRevisions, publicUrl = null }: {
+export function CampaignPublication({ slug, revision, visibility, copyRevision, brandRevision, canPublish, mediaRevisions, publicUrl = null, publishEnabled = true }: {
   slug: string; revision: number; visibility: "private" | "published";
   copyRevision: number; brandRevision: number; canPublish: boolean;
   publicUrl?: string | null;
+  publishEnabled?: boolean;
   mediaRevisions?: { logoRevision: number; heroRevision: number };
 }) {
   const [current, setCurrent] = useState({ revision, visibility });
@@ -20,7 +21,7 @@ export function CampaignPublication({ slug, revision, visibility, copyRevision, 
   const lock = useRef(false);
   const hydrated = useSyncExternalStore(subscribe, clientReady, serverReady);
   async function change(action: "publish" | "withdraw") {
-    if (lock.current || refresh) return;
+    if (lock.current || refresh || (action === "publish" && !publishEnabled)) return;
     lock.current = true;
     setBusy(true);
     setMessage("");
@@ -60,8 +61,8 @@ export function CampaignPublication({ slug, revision, visibility, copyRevision, 
           onChange={event => setIncludeMedia(event.currentTarget.checked)} />
         Publish the reviewed images. I have permission to share them publicly.
       </label>}
-      <button className={styles.outline} type="button" disabled={!hydrated || busy || refresh} style={{ minHeight: 44 }}
-        onClick={() => void change("publish")}>{current.visibility === "published" ? "Publish reviewed changes" : "Publish campaign"}</button>
+      {publishEnabled ? <button className={styles.outline} type="button" disabled={!hydrated || busy || refresh} style={{ minHeight: 44 }}
+        onClick={() => void change("publish")}>{current.visibility === "published" ? "Publish reviewed changes" : "Publish campaign"}</button> : <p>New publication is disabled for this campaign.</p>}
       {current.visibility === "published" && <button className={styles.outline} type="button" disabled={!hydrated || busy || refresh} style={{ minHeight: 44 }}
         onClick={() => void change("withdraw")}>Withdraw campaign</button>}
     </>}

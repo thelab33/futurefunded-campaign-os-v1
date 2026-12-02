@@ -1,3 +1,4 @@
+import { productionSponsorshipEnabled } from "@/server/organizer/production-sponsorship-policy";
 import { readStudioCampaign } from "@/server/campaigns/public-resolution";
 import { privateTrustEnabled } from "@/server/organizer/campaign-trust";
 import { authorizeStudio, parseMutation, studioError, studioResponse } from "@/server/organizer/studio-http";
@@ -7,7 +8,7 @@ type Context = { params: Promise<{slug:string}> };
 export async function GET(_request:Request,{params}:Context) {
   try {
     const {slug}=await params;
-    if (!privateTrustEnabled()) return studioResponse({error:"Partnership workspace unavailable."},404);
+    if (!privateTrustEnabled() && !productionSponsorshipEnabled(slug)) return studioResponse({error:"Partnership workspace unavailable."},404);
     const {principal,error}=await authorizeStudio(slug);
     if (!principal) return error;
     if (principal.role!=="owner" || !await readStudioCampaign(slug, principal.actor)) return studioResponse({error:"Access denied."},403);
@@ -17,7 +18,7 @@ export async function GET(_request:Request,{params}:Context) {
 export async function POST(request:Request,{params}:Context) {
   try {
     const {slug}=await params;
-    if (!privateTrustEnabled()) return studioResponse({error:"Partnership workspace unavailable."},404);
+    if (!privateTrustEnabled() && !productionSponsorshipEnabled(slug)) return studioResponse({error:"Partnership workspace unavailable."},404);
     const {principal,error}=await authorizeStudio(slug);
     if (!principal) return error;
     if (principal.role!=="owner" || !await readStudioCampaign(slug, principal.actor)) return studioResponse({error:"Access denied."},403);

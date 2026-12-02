@@ -1,9 +1,15 @@
 import "server-only";
+import { authorizedOrganizerRuntime } from "@/server/organizer/authorized-runtime";
 import { developmentConnection } from "./development";
 import { hostedOrganizerPreviewConfig } from "@/server/organizer/hosted-preview-config";
 
 export function organizerRuntimeConnection(name: "FF_M3_AUTH_DATABASE_URL" | "FF_M3_DISPATCH_DATABASE_URL"): string {
   if (process.env.NODE_ENV !== "production") return developmentConnection(name);
+  if (process.env.VERCEL_ENV === "production") {
+    const production = authorizedOrganizerRuntime();
+    if (!production) throw new Error("Production organizer access disabled");
+    return name === "FF_M3_AUTH_DATABASE_URL" ? production.authUrl : production.dispatchUrl;
+  }
   const hosted = hostedOrganizerPreviewConfig();
   // Session validation requires approved database configuration, not mail delivery.
   // Private operations have their own explicit opt-in on the verified staging Preview.

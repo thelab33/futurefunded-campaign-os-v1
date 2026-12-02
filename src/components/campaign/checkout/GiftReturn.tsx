@@ -6,7 +6,7 @@ import styles from "./GiftReturn.module.css";
 type Gift={id:string;campaign:string;state:string;amountCents:number;refundedCents:number;disputedCents:number;verified:boolean;resumeURL:string|null};
 const money=(cents:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
 function safeResume(value:string|null){try{if(!value)return null;const u=new URL(value);return u.protocol==='https:'&&u.hostname==='checkout.stripe.com'&&!u.port&&!u.username&&!u.password?value:null;}catch{return null;}}
-export function GiftReturn({slug,organization,attempt,cancelled,supportEmail,receiptEnabled=false,campaignAvailable=true,mode="test"}:{mode?:"test"|"live";slug:string;organization:string;supportEmail?:string|null;receiptEnabled?:boolean;campaignAvailable?:boolean;attempt:string|null;cancelled:boolean}){
+export function GiftReturn({slug,organization,attempt,cancelled,supportEmail,receiptEnabled=false,campaignAvailable=true,mode="test",fundLabel}:{mode?:"test"|"live";fundLabel?:string;slug:string;organization:string;supportEmail?:string|null;receiptEnabled?:boolean;campaignAvailable?:boolean;attempt:string|null;cancelled:boolean}){
   const live=mode==="live";
   const [gift,setGift]=useState<Gift|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[refresh,setRefresh]=useState(0);
   const [receipt,setReceipt]=useState<{url:string|null;code:string|null;error:string;busy:boolean}>({url:null,code:null,error:"",busy:false});
@@ -43,17 +43,17 @@ export function GiftReturn({slug,organization,attempt,cancelled,supportEmail,rec
   },[slug,attempt,refresh,mode]);
   const confirmed=gift?.verified&&gift.state==='paid';
   const title=error?'Confirmation unavailable.':loading?(live?'Checking your gift.':'Checking your test gift.'):confirmed?(live?'Your gift is confirmed.':'Your test gift is confirmed.'):gift?.state==='refunded'?(live?'Your gift was refunded.':'Your test gift was refunded.'):gift?.state==='disputed'?'Payment under review.':gift?.state==='expired'?'This checkout expired.':gift?.state==='failed'?'The payment was not completed.':cancelled?'You left checkout.':'Confirmation is still pending.';
-  const message=error||(confirmed?(live?'Your payment has been verified and recorded for the shared season fund.':'A verified Stripe webhook recorded this test payment. No real money was collected.'):gift?.state==='refunded'?(live?'The recorded payment has been fully refunded.':'The test ledger reflects the recorded refund. No real money was collected.'):gift?.state==='disputed'?'This payment is under review. Disputed amounts are excluded from the campaign funding projection.':gift?.state==='expired'||gift?.state==='failed'?'No completed gift has been recorded for this attempt. If you believe you were charged, contact the organizer with your checkout reference before starting another gift.':'Returning from Stripe does not confirm payment. We are checking the verified payment record. If confirmation remains pending, refresh this page before starting another gift.');
+  const message=error||(confirmed?(live?'Your payment has been verified and recorded.':'A verified Stripe webhook recorded this test payment. No real money was collected.'):gift?.state==='refunded'?(live?'The recorded payment has been fully refunded.':'The test ledger reflects the recorded refund. No real money was collected.'):gift?.state==='disputed'?'This payment is under review. Disputed amounts are excluded from the campaign funding projection.':gift?.state==='expired'||gift?.state==='failed'?'No completed gift has been recorded for this attempt. If you believe you were charged, contact the organizer with your checkout reference before starting another gift.':'Returning from Stripe does not confirm payment. We are checking the verified payment record. If confirmation remains pending, refresh this page before starting another gift.');
   const resume=campaignAvailable?safeResume(gift?.resumeURL??null):null;
   return <main className={styles.page}>
     <Link prefetch={false} className={styles.brand} href={campaignAvailable?`/c/${slug}`:"/"}>{organization}<span>FutureFunded · {live?"Gift confirmation":"Test checkout"}</span></Link>
     <section className={styles.card} aria-labelledby="gift-result-title">
-      <p className={styles.eyebrow}>{live?"Shared season fund · USD":"Test mode · No real money"}</p>
+      <p className={styles.eyebrow}>{live?"Gift confirmation · USD":"Test mode · No real money"}</p>
       <h1 id="gift-result-title">{title}</h1>
       <p className={styles.message} role="status" aria-live="polite">{message}</p>
       {gift&&<dl className={styles.summary}>
         <div><dt>{live?"Gift":"Test gift"}</dt><dd>{money(gift.amountCents)}</dd></div>
-        <div><dt>Purpose</dt><dd>Shared season fund</dd></div>
+        {fundLabel&&<div><dt>Campaign fund</dt><dd>{fundLabel}</dd></div>}
         {gift.refundedCents>0&&<div><dt>Refunded</dt><dd>{money(gift.refundedCents)}</dd></div>}
         {gift.disputedCents>0&&<div><dt>Excluded as disputed</dt><dd>{money(gift.disputedCents)}</dd></div>}
       </dl>}

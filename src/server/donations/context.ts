@@ -12,12 +12,13 @@ export async function campaignCheckoutContext(slug:string):Promise<CampaignCheck
   if(mode==="preview")return closed;
   // A persistent publication is the authority for independent campaigns. Do not
   // route new tenants through either of the single-account legacy engines.
-  if(mode!=="hosted-connect"&&!getCampaign(slug))return closed;
+  if(mode!=="hosted-connect"&&mode!=="live"&&!getCampaign(slug))return closed;
   const resolved=await resolvePublicCampaign(slug);
   if(resolved.state!=="published")return closed;
   const campaign=resolved.campaign;
   if(mode==="hosted-connect"&&(!resolved.persisted||!hostedSandboxCheckoutAllowed(slug)))return closed;
   if(mode==="live"){
+    if(slug!=="connect-atx-elite"&&!resolved.persisted)return closed;
     const context=await liveCheckoutContext(slug);
     const ready=context.ready&&campaign.capabilities.donations;
     return {ready,mode:ready?"live":"preview",funding:context.funding?{...context.funding,source:"live_payment_ledger"}:null,details:context.details??null};

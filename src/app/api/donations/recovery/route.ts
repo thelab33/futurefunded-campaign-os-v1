@@ -19,12 +19,13 @@ export async function GET(request:Request){
     if(!settings)return json({ok:true,mode:"preview",available:false,gift:null});
     sameOrigin(request,settings.origin,false);
     const slug=new URL(request.url).searchParams.get("campaign")??"";
-    if(!Object.hasOwn(settings.tenants,slug))throw new GiftError(404,"campaign_not_found","Campaign confirmation is unavailable.");
+    if(!/^[a-z0-9][a-z0-9-]{1,79}$/.test(slug)||(!live&&!Object.hasOwn(settings.tenants,slug))||(live&&slug==="connect-atx-elite"&&!Object.hasOwn(settings.tenants,slug)))throw new GiftError(404,"campaign_not_found","Campaign confirmation is unavailable.");
     const cookie=(await cookies()).get(live?"__Host-ff_live_gift":"ff_test_gift")?.value;
     const id=cookie?.split(".")[0]??"";
     const owned=liveSettings?ownsLiveCookie(cookie,liveSettings,id):ownsTestCookie(cookie,settings,id);
     if(!owned)return json({ok:true,mode:live?"live":"test",available:true,gift:null});
-    const gift=liveSettings?await liveGiftStatus(liveSettings,slug,id):await testGiftStatus(settings,slug,id);
+    const scoped=liveSettings?await (await import("@/server/donations/live/connected-runtime")).liveAttemptSettings(liveSettings,slug,id):null;
+    const gift=liveSettings?(scoped?await liveGiftStatus(scoped,slug,id):null):await testGiftStatus(settings,slug,id);
     return json({ok:true,mode:live?"live":"test",available:true,gift});
   }catch(error){return recoveryError(error);}
 }

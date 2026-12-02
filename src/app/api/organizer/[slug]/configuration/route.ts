@@ -2,6 +2,7 @@ import { getOrganizerDispatchDatabase } from "@/server/organizer/dispatch-databa
 import { ConfigurationInputError, readPrivateConfiguration, saveConfiguration, setConfigurationVisibility } from "@/server/organizer/campaign-configuration";
 import { authorizeStudio, parseMutation, studioError, studioResponse } from "@/server/organizer/studio-http";
 
+import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
 import { hostedOrganizerPreviewConfig } from "@/server/organizer/hosted-preview-config";
 import { hostedPublicOperationsEnabled } from "@/server/organizer/hosted-public-policy";
 export const runtime = "nodejs";
@@ -36,6 +37,9 @@ export async function PATCH(request: Request, { params }: Context) {
       return studioResponse(await saveConfiguration(getOrganizerDispatchDatabase(), slug, principal.actor, revision, fields));
     }
     if (input.action === "publish" || input.action === "withdraw") {
+      if (process.env.VERCEL_ENV === "production" && input.action === "publish" &&
+          !productionCampaignOperationEnabled(slug, "publication"))
+        return studioResponse({error:"Production publication is not enabled for this campaign."},403);
       if(hostedOrganizerPreviewConfig()&&!hostedPublicOperationsEnabled(slug))return studioResponse({error:"Publication is not enabled for this campaign in Preview."},403);
       if (input.action === "withdraw")
         return studioResponse(await setConfigurationVisibility(getOrganizerDispatchDatabase(), slug, principal.actor, revision, "private"));

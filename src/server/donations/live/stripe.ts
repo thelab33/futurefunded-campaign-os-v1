@@ -9,7 +9,8 @@ export type StripeIntent={id:string;object:string;livemode:boolean;amount:number
 export type StripeSession={id:string;object:string;livemode:boolean;mode:string;currency:string;amount_total:number;payment_status:string;status:string;metadata:Record<string,string>;client_reference_id:string;payment_intent:StripeIntent|string|null;url:string|null;expires_at:number};
 export async function stripeRequest<T>(s:LiveCheckoutSettings,route:string,form?:string,key?:string):Promise<T>{
   if(!route.startsWith('/v1/')||route.includes('://'))throw new Error('Invalid Stripe route');
-  const response=await fetch('https://api.stripe.com'+route,{method:form===undefined?'GET':'POST',headers:{Authorization:'Bearer '+s.key,'Stripe-Version':stripeVersion,...(form===undefined?{}:{'Content-Type':'application/x-www-form-urlencoded'}),...(key?{'Idempotency-Key':key}:{})},body:form,signal:AbortSignal.timeout(8000),cache:'no-store',redirect:'error'});
+  if(s.connectedPlatform && (!/^acct_[A-Za-z0-9]+$/.test(s.account)||!/^acct_[A-Za-z0-9]+$/.test(s.connectedPlatform)||s.account===s.connectedPlatform))throw new Error('Invalid connected account scope');
+  const response=await fetch('https://api.stripe.com'+route,{method:form===undefined?'GET':'POST',headers:{Authorization:'Bearer '+s.key,'Stripe-Version':stripeVersion,...(s.connectedPlatform?{'Stripe-Account':s.account}:{}),...(form===undefined?{}:{'Content-Type':'application/x-www-form-urlencoded'}),...(key?{'Idempotency-Key':key}:{})},body:form,signal:AbortSignal.timeout(8000),cache:'no-store',redirect:'error'});
   if(!response.ok){
     const body=await response.json().catch(()=>null);
     const safe=(v:unknown)=>typeof v==='string'&&/^[a-zA-Z0-9_\[\].-]{1,100}$/.test(v)?v:'unspecified';
@@ -25,6 +26,7 @@ export async function verifyAccount(s:LiveCheckoutSettings){
 // Readiness is required for NEW sessions only. Refund/confirmation processing must
 // continue when charges, payouts, or the checkout kill switch are disabled.
 export async function verifyLiveReadiness(s:LiveCheckoutSettings){
+  if(s.connectedPlatform)throw new Error('Use connected readiness verification');
   const account=await verifyAccount(s);
   if(account.charges_enabled!==true||account.payouts_enabled!==true)throw new Error('Stripe account is not ready');
   const endpoint=await stripeRequest<{id:string;object:string;livemode:boolean;url:string;status:string;api_version:string|null;application:string|null;enabled_events:string[]}>(s,'/v1/webhook_endpoints/'+encodeURIComponent(s.webhookId));
@@ -45,6 +47,14 @@ export function sessionForm(s:LiveCheckoutSettings,campaign:Campaign,gift:GiftIn
   // Tenant context is derived server-side, never taken from browser metadata.
   for(const prefix of ['metadata','payment_intent_data[metadata]']){
     for(const [k,v]of Object.entries({ff_attempt:id,ff_tenant:s.tenants[campaign.slug],ff_campaign:campaign.slug,ff_mode:'live',ff_purpose:'shared-season-fund'}))p.set(`${prefix}[${k}]`,v);
+  }
+  if(s.connectedPlatform){
+    // Connected accounts supply their own checkout branding. Keep the shared-fund disclosure.
+    for(const name of [...p.keys()])if(name.startsWith('branding_settings['))p.delete(name);
+    p.set('line_items[0][price_data][product_data][name]',campaign.organization+' · Campaign contribution');
+    p.set('line_items[0][price_data][product_data][description]','One-time contribution to the shared campaign fund.');
+    p.set('custom_text[submit][message]','Your contribution supports the shared campaign fund; impact amounts are examples, not reserved purchases.');
+    for(const prefix of ['metadata','payment_intent_data[metadata]']){p.set(`${prefix}[ff_account]`,s.account);p.set(`${prefix}[ff_platform]`,s.connectedPlatform);}
   }
   if(gift.donorEmail)p.set('customer_email',gift.donorEmail);
   return p.toString();

@@ -12,6 +12,7 @@ import { VALID_CAMPAIGN_SLUG, type OrganizerIdentity } from "@/server/organizer/
 import { readPrivateConfiguration, type Configuration } from "@/server/organizer/campaign-configuration";
 import { localPersistentPreviewEnabled } from "./persistent-local";
 import { getOrganizerDispatchDatabase } from "@/server/organizer/dispatch-database";
+import { productionOrganizerRuntimeConfig } from "@/server/organizer/production-config";
 import { hostedOrganizerPreviewConfig } from "@/server/organizer/hosted-preview-config";
 
 type Outcome = { state: "published"; campaign: Campaign; persisted: boolean }
@@ -32,7 +33,7 @@ export function campaignFromConfiguration(slug: string, record: Pick<Configurati
 export async function readStudioCampaign(slug: string, actor: OrganizerIdentity) {
   const source = getCampaign(slug);
   // Preserve the legacy bundled workspace when persistent campaign operations are not configured.
-  if (source && !localPersistentPreviewEnabled() && !hostedOrganizerPreviewConfig()) return source;
+  if (source && process.env.VERCEL_ENV !== "production" && !localPersistentPreviewEnabled() && !hostedOrganizerPreviewConfig()) return source;
   const record = await readPrivateConfiguration(getOrganizerDispatchDatabase(), slug, actor).catch(error => {
     // Previous Studio installations may have membership and finance data but no campaign configuration migration.
     if (error && typeof error === "object" && "code" in error && error.code === "42P01") return null;
@@ -40,7 +41,7 @@ export async function readStudioCampaign(slug: string, actor: OrganizerIdentity)
   });
   // The caller has established campaign authority; only the authorized record can
   // override organization identity. Keep the existing flagship presentation.
-  if (!record) return source ?? null;
+  if (!record) return process.env.VERCEL_ENV === "production" ? null : source ?? null;
   return source ? { ...source, organization: record.organization_name }
     : campaignFromConfiguration(slug, record, record.organization_name);
 }
@@ -93,6 +94,7 @@ export async function resolveCampaignRecord(db: SqlExecutor | null, slug: string
 let publicPool: Pool | undefined;
 function publicCampaignExecutor(): SqlExecutor | null {
   const url = process.env.FF_CAMPAIGN_PUBLIC_DATABASE_URL;
+  if (process.env.VERCEL_ENV === "production" && process.env.FF_PRODUCTION_ORGANIZER_SESSION_ENABLED === "1" && (!productionOrganizerRuntimeConfig() || productionOrganizerRuntimeConfig()?.publicUrl !== url)) throw new Error("Unapproved production public reader");
   if (process.env.FF_HOSTED_ORGANIZER_PREVIEW === "1" && (!hostedOrganizerPreviewConfig() || hostedOrganizerPreviewConfig()?.publicUrl !== url)) throw new Error("Unapproved hosted public reader");
   if (url) {
     const parsed = new URL(url);

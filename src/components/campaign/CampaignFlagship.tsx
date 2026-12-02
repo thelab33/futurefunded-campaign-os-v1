@@ -736,7 +736,7 @@ function Share({
     <section
       ref={section}
       id="community-relay"
-      className={`${relay.panel} ${closing.share}`} data-signature="share"
+      className={`${relay.panel} ${closing.share} ${commercial.share}`} data-signature="share"
       aria-labelledby="share-title"
     >
       <div className={`${relay.story} ${closing.body}`} data-share-body>
@@ -1098,7 +1098,7 @@ export function CampaignFlagship(props: Props) {
     presentation.giving.checkoutReady,
   );
 
-  const donateLabel = givingMode === "test" ? "Preview test gift" : "Donate";
+  const donateLabel = givingMode === "live" ? "Donate" : givingMode === "test" ? "Preview test gift" : "Preview gift";
   const supportEmail = publicContactEmail(presentation.publicInformation?.supportEmail);
   const sponsorInquiryUrl = publicSponsorInquiryUrl(presentation.publicInformation?.sponsorInquiryUrl);
   const sponsorMailto = sponsorshipMailto(supportEmail, campaign.organization);
@@ -1217,7 +1217,7 @@ export function CampaignFlagship(props: Props) {
   return (
     <div
       ref={pageRoot}
-      className={`${styles.root} ${signature.root} ${donation.campaign} ${openingDesign.scope} ${completion.polish} ${sans.variable} ${display.variable}`}
+      className={`${styles.root} ${commercial.page} ${signature.root} ${donation.campaign} ${openingDesign.scope} ${completion.polish} ${sans.variable} ${display.variable}`}
       style={style}
       data-flagship-version="panoramic-donation-drawer-v1"
       data-campaign-shell="flagship"
@@ -1308,14 +1308,15 @@ export function CampaignFlagship(props: Props) {
               <div data-signature-preset-row>
                 {presentation.giving.impact.slice(0, 3).map((item) => (
                   <button key={item.amount} type="button" disabled={!hydrated}
-                    aria-label={`Choose ${money(item.amount)} gift`}
                     aria-haspopup="dialog" aria-controls="campaign-detail-dialog"
                     aria-describedby="campaign-giving-availability"
                     onClick={() => { props.onPreset(item.amount); onGive(); }}>
-                    {money(item.amount)}
+                    <strong>{money(item.amount)}</strong>
+                    <span className={commercial.presetLabel}>{campaignImpactPreview(campaign.slug, givingMode)?.[item.amount]?.label ?? campaign.impact.find(option => option.amount === item.amount)?.label ?? "Shared fund"}</span>
                   </button>
                 ))}
               </div>
+              <button type="button" className={commercial.moreGifts} onClick={onGive} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog" aria-describedby="campaign-giving-availability">More amounts &amp; custom gift <span aria-hidden="true">→</span></button>
             </div>
             <p id="campaign-giving-availability" className={donation.entryStatus}>
               {givingMode === "live" ? "One-time gifts · Shared season fund" : givingMode === "test" ? "Test mode · No real money collected." : "Preview only — no payment will be taken."}

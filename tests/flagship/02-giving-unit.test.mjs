@@ -15,16 +15,22 @@ const storePath='@/server/connect-payments-sandbox/store';
 
 test('checkout route uses approved independent publication and server routing; rejects invalid, private, and unmapped requests',async()=>{
  let publication={state:'published',persisted:true,campaign},mapping=settings,cookie,created=0,provider=0,reserved=0;
+ let hostedAllowed=false;
  const row={id,state:'pending',created_at:new Date(),expires_at:new Date(Date.now()+3600000),stripe_form:'synthetic',stripe_session_id:null};
  const route=loadSource('src/server/connect-payments-sandbox/handlers.ts',{
   'next/headers':{cookies:async()=>({set:(name,value,options)=>{assert.equal(name,'ff_connect_test_gift');assert.equal(options.httpOnly,true);assert.equal(options.secure,true);cookie=value;},get:()=>({value:cookie})})},
   '@/server/campaigns/public-resolution':{resolvePublicCampaign:async()=>publication},
+  // Atlas R3: explicit hosted authorization fixture.
+  '@/server/donations/runtime-policy':{hostedSandboxCheckoutAllowed:candidate=>hostedAllowed&&candidate===slug},
   '@/server/connect-payments-sandbox/config':{baseSettings:()=>base},
   '@/server/connect-payments-sandbox/recovery':{recoverTestCheckout:async()=>{created++;return {attemptId:id,url:'https://checkout.stripe.com/c/pay/fixture'};}},
   [storePath]:{mappedSettings:async()=>mapping,testCheckoutContext:async()=>({ready:true}),reserveGift:async(s,c,g)=>{assert.equal(s.account,'acct_One');assert.equal(c.organization,'Community One');assert.equal(g.amountCents,100);reserved++;return row;},bindSession:async()=>{},ownedAttemptSettings:async(_b,c,a)=>c===slug&&a===id?settings:null,giftStatus:async()=>({id,campaign:slug,state:'pending',amountCents:100,verified:false,resumeURL:'https://checkout.stripe.com/c/pay/fixture'}),supportedEvents:new Set(['checkout.session.completed']),eventSettings:async(_b,e)=>e.account===settings.account?settings:null,processGiftEvent:async()=>{provider++;return 'processed';}},
   '@/server/connect-payments-sandbox/stripe':{verifyAccount:async()=>{},stripeRequest:async(s)=>{assert.equal(s.account,'acct_One');created++;return {url:'https://checkout.stripe.com/c/pay/fixture'};},checkoutURL:v=>typeof v==='string'&&v.startsWith('https://checkout.stripe.com/')},
  });
  assert.equal((await route.checkoutPOST(post(body,'https://foreign.invalid'))).status,403);
+ assert.equal((await route.checkoutPOST(post(body))).status,404);
+ assert.equal(created,0);assert.equal(reserved,0);
+ hostedAllowed=true;
  assert.equal((await route.checkoutPOST(post({...body,account:'acct_Foreign'}))).status,400);
  assert.equal((await route.checkoutPOST(post({...body,donorEmail:'donor@example.invalid'}))).status,400);
  publication={state:'private'};assert.equal((await route.checkoutPOST(post(body))).status,404);

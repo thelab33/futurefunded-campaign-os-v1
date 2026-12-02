@@ -1,4 +1,5 @@
 import "server-only";
+import { productionOrganizerMail } from "@/server/organizer/production-mail-config";
 import { betterAuth } from "better-auth";
 import { magicLink } from "better-auth/plugins";
 import { createAuthMiddleware, APIError } from "better-auth/api";
@@ -6,7 +7,7 @@ import { canRequestOrganizerMagicLink } from "@/server/organizer/sign-in-eligibi
 import { Pool } from "pg";
 import { Resend } from "resend";
 import { organizerRuntimeConnection } from "@/server/database/organizer-runtime";
-import { hostedOrganizerPreviewConfig } from "@/server/organizer/hosted-preview-config";
+import { authorizedOrganizerRuntime } from "@/server/organizer/authorized-runtime";
 
 export { organizerSubject } from "./organizer-identity";
 export function isOrganizerDevelopmentOrigin(url: string | undefined): url is string {
@@ -17,7 +18,7 @@ export function isOrganizerDevelopmentOrigin(url: string | undefined): url is st
   return url === "http://127.0.0.1:3355" || url === "http://127.0.0.1:3372";
 }
 export function organizerAuthConfigured(): boolean {
-  if (process.env.NODE_ENV === "production") return hostedOrganizerPreviewConfig() != null;
+  if (process.env.NODE_ENV === "production") return authorizedOrganizerRuntime() != null;
   if (process.env.FF_DEVELOPMENT_STUDIO !== "1") return false;
   const url = process.env.BETTER_AUTH_URL;
   if (!isOrganizerDevelopmentOrigin(url)) return false;
@@ -28,7 +29,7 @@ export function organizerAuthConfigured(): boolean {
 }
 const cache = globalThis as typeof globalThis & { ffDevAuth?: ReturnType<typeof createAuth> };
 function createAuth() {
-  const baseURL = hostedOrganizerPreviewConfig()?.origin ?? process.env.BETTER_AUTH_URL!;
+  const baseURL = authorizedOrganizerRuntime()?.origin ?? process.env.BETTER_AUTH_URL!;
   const authPool = new Pool({connectionString: organizerRuntimeConnection("FF_M3_AUTH_DATABASE_URL"), max: 3, connectionTimeoutMillis: 5000, options: "-c search_path=ff_organizer_auth"});
   authPool.on("error", () => console.error("Organizer auth pool connection failed."));
   return betterAuth({
@@ -36,7 +37,7 @@ function createAuth() {
     baseURL,
     secret: process.env.BETTER_AUTH_SECRET!,
     database: authPool,
-    ...(process.env.NODE_ENV === "production" && hostedOrganizerPreviewConfig() ? {
+    ...(process.env.NODE_ENV === "production" && authorizedOrganizerRuntime() ? {
       trustedOrigins: [baseURL],
       advanced: { useSecureCookies: true },
       rateLimit: { enabled: true, storage: "database" as const },
@@ -46,7 +47,7 @@ function createAuth() {
       before: createAuthMiddleware(async (ctx) => {
         if (process.env.NODE_ENV === "production" &&
             (ctx.path === "/sign-in/magic-link" || ctx.path === "/magic-link/verify") &&
-            hostedOrganizerPreviewConfig()?.deliveryReady !== true) {
+            authorizedOrganizerRuntime()?.deliveryReady !== true) {
           throw new APIError("FORBIDDEN", { message: "Organizer sign-in unavailable." });
         }
         if (ctx.path !== "/sign-in/magic-link") return;
@@ -71,11 +72,22 @@ function createAuth() {
             "Organizer sign-in unavailable."
           );
         }
-        const resend = new Resend(process.env.RESEND_API_KEY!);
-        const hosted = hostedOrganizerPreviewConfig();
+        const mail = process.env.NODE_ENV === "production"
+          ? productionOrganizerMail()
+          : {
+              apiKey: process.env.RESEND_API_KEY!,
+              from: process.env.FF_M3_FROM_EMAIL!,
+            };
+        if (!mail?.apiKey || !mail.from) {
+          throw new Error(
+            "Organizer sign-in delivery unavailable."
+          );
+        }
+        const resend = new Resend(mail.apiKey);
+        const hosted = authorizedOrganizerRuntime();
         if (process.env.NODE_ENV === "production" && (!hosted?.deliveryReady || new URL(url).origin !== hosted.origin)) throw new Error("Hosted sign-in delivery unavailable.");
         const response = await resend.emails.send({
-          from: process.env.FF_M3_FROM_EMAIL!, to: [email],
+          from: mail.from, to: [email],
           subject: "Sign in to FutureFunded Organizer Studio",
           text: `Use this secure sign-in link within five minutes: ${url}\nIf you did not request this, ignore it.`,
         });

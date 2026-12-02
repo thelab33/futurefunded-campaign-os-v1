@@ -1,7 +1,7 @@
 import { readStudioCampaign } from "@/server/campaigns/public-resolution";
 import { validRecognitionId, validateRecognitionMutation } from "@/domain/organizer/sponsor-recognition";
-import { recognitionOperationsEnabled } from "@/server/organizer/sponsor-recognition";
-import { readRecognition, changeRecognition } from "@/server/organizer/sponsor-recognition";
+import { recognitionOperationsEnabled, readRecognition, changeRecognition } from "@/server/organizer/sponsor-recognition";
+
 import { authorizeStudio, parseMutation, studioError, studioResponse } from "@/server/organizer/studio-http";
 type Context={params:Promise<{slug:string;id:string}>};
 export async function GET(_request:Request,{params}:Context) {

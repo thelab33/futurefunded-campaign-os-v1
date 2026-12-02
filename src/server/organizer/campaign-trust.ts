@@ -1,4 +1,6 @@
 import "server-only";
+import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
+
 import { hostedPublicOperationsEnabled } from "./hosted-public-policy";
 import { hostedPrivateOperationsEnabled } from "./commercial-preview-policy";
 import { getCampaignCanonicalUrl } from "@/config/site";
@@ -20,7 +22,11 @@ export function localTrustEnabled(env: NodeJS.ProcessEnv = process.env): boolean
 export function privateTrustEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
   return localTrustEnabled(env) || hostedPrivateOperationsEnabled(env);
 }
+export function campaignTrustEnabled(slug: string, env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.VERCEL_ENV === "production" ? productionCampaignOperationEnabled(slug, "contact", env) : privateTrustEnabled(env);
+}
 export function trustActionAllowed(action: TrustMutation["action"], env: NodeJS.ProcessEnv = process.env, slug = ""): boolean {
+  if (env.VERCEL_ENV === "production") return productionCampaignOperationEnabled(slug, "contact", env);
   return localTrustEnabled(env) || hostedPublicOperationsEnabled(slug, env) || (action === "save" && hostedPrivateOperationsEnabled(env));
 }
 function safeFields(slug: string, fields: TrustFields): TrustFields {
@@ -34,7 +40,7 @@ function settings(row?: Row): TrustSettings {
     approved: row.approved ? { supportEmail: row.approved_email, inquiryUrl: row.approved_url } : null } : emptyTrust();
 }
 export async function readTrustSettings(slug: string, actor: OrganizerIdentity): Promise<TrustSettings> {
-  if (!privateTrustEnabled()) throw new OrganizerAccessError("forbidden");
+  if (!campaignTrustEnabled(slug)) throw new OrganizerAccessError("forbidden");
   return getOrganizerDispatchDatabase().transaction(async tx => {
     if (await readCampaignAuthority(tx, slug, actor) !== "owner") throw new OrganizerAccessError("forbidden");
     const { rows } = await tx.query<Row>(`SELECT ${columns} FROM ${table} WHERE campaign_slug = $1`, [slug]);
@@ -80,9 +86,10 @@ async function audit(tx: import("@/server/database/sql-client").SqlExecutor, slu
 export class TrustApprovalError extends Error {}
 /** Public read selects approved columns only, never draft fields or audit metadata. */
 export async function readApprovedTrust(slug: string): Promise<TrustFields | null> {
-  if (!localTrustEnabled() && !hostedPublicOperationsEnabled(slug)) return null;
+  const production = productionCampaignOperationEnabled(slug, "contact");
+  if (!localTrustEnabled() && !hostedPublicOperationsEnabled(slug) && !production) return null;
   return getOrganizerDispatchDatabase().transaction(async tx => {
-    if (hostedPublicOperationsEnabled(slug)) {
+    if (hostedPublicOperationsEnabled(slug) || production) {
       if (!await lockActiveCampaignAuthority(tx,slug)) return null;
       const {rows:[publication]}=await tx.query<{visibility:string}>(
         "SELECT visibility FROM ff_organizer_dispatch.ff_public_campaign_resolution WHERE campaign_slug=$1",[slug]);

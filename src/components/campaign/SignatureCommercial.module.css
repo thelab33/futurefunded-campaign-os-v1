@@ -8,3 +8,16 @@
 .trust.trust a { text-underline-offset: .2em; }
 .partners.partners h2 { text-wrap: balance; }
 @media (forced-colors: active) { .giving.giving { box-shadow: none; outline: 1px solid CanvasText; } }
+
+/* Signature V2: preserve tenant tokens and existing contribution handlers. */
+.page .identity.identity { font-weight: 750; letter-spacing: -.035em; }
+.page .giving.giving { border-block-start: 2px solid var(--page-action); }
+.page.page [data-funding-entry] [data-signature-preset-row] > button { display:grid; gap:3px; text-align:start; align-content:center; min-block-size:58px; padding:8px 10px; flex-basis:76px; }
+.page [data-signature-preset-row] > button strong { font-size:1.05rem; font-variant-numeric:tabular-nums; }
+.presetLabel { font-size:.75rem; line-height:1.35; font-weight:500; color:var(--page-muted); overflow-wrap:anywhere; }
+.moreGifts { display:inline-flex; align-items:center; gap:8px; min-block-size:44px; background:transparent; border:0; color:var(--page-ink); padding:0; text-align:start; font:inherit; font-size:.8125rem; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.page .moreGifts:focus-visible { outline:3px solid var(--page-ink); outline-offset:3px; }
+.page .trust.trust { border-block-start-color:var(--page-line); }
+.page .partners.partners { align-content:center; }
+.share.share { padding-block:clamp(12px,2vw,24px); }
+@media (forced-colors:active) { .page .moreGifts:focus-visible { outline-color:Highlight; } .presetLabel { color:ButtonText; } }
