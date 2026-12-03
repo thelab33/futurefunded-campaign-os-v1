@@ -19,3 +19,21 @@ export async function GET(request:Request,{params}:{params:Promise<{slug:string}
     return Response.json({error:"Financial report temporarily unavailable."},{status:503,headers:privateHeaders});
   }
 }
+
+/** Owner-authenticated financial operations. Existing GET and CSV remain unchanged. */
+export async function POST(request:Request,{params}:{params:Promise<{slug:string}>}) {
+ const {slug}=await params;if(!financialRequestAllowed(request.headers,slug))return denied();
+ try {
+  const {sameOrigin,boundedBody,GiftError}=await import("@/server/connect-payments-sandbox/protocol");
+  sameOrigin(request,new URL(request.url).origin);
+  if(request.headers.get("content-type")?.split(";")[0].trim()!=="application/json")return Response.json({error:"Use JSON."},{status:415,headers:privateHeaders});
+  let value:unknown;try{value=JSON.parse((await boundedBody(request,2048)).toString("utf8"));}catch(error){if(error instanceof GiftError)throw error;return Response.json({error:"Invalid JSON."},{status:400,headers:privateHeaders});}
+  const {financialAction,performFinancialAction}=await import("@/server/organizer/financial-operations");
+  const result=await performFinancialAction(slug,financialAction(value));return Response.json({ok:true,...result},{headers:privateHeaders});
+ }catch(error){
+  if(error instanceof FinancialReportDenied)return denied();
+  const {GiftError}=await import("@/server/connect-payments-sandbox/protocol");
+  if(error instanceof GiftError)return Response.json({ok:false,error:{code:error.code,message:error.message}},{status:error.status,headers:privateHeaders});
+  return Response.json({ok:false,error:{code:"financial_operation_unavailable",message:"Check the existing transaction before retrying this operation."}},{status:503,headers:privateHeaders});
+ }
+}

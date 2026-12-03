@@ -43,7 +43,7 @@ export function CommunityRelay({ campaign, canonicalUrl, variant }: { campaign: 
     : presentation;
   const distributable = link.kind === "published";
   const shareText = campaignShareMessage(campaign.organization, campaign.headline);
-  const available = Boolean(runtimeUrl) && link.kind !== "loading";
+  const available = Boolean(runtimeUrl) && (distributable || link.kind === "local");
   const status = feedback.url === runtimeUrl && feedback.message ? feedback.message : link.status;
   const setStatus = (message: string) => setFeedback({ url: runtimeUrl, message });
 
@@ -71,7 +71,7 @@ export function CommunityRelay({ campaign, canonicalUrl, variant }: { campaign: 
     <section id="relay" data-ff-relay="vr9-c9" aria-label="Campaign sharing tools" className={`${styles.relay}${variant === "dialog" ? ` ${styles.dialog}` : ""}`}>
       <div className={`${styles.inner} ff-container`}>
         <div className={styles.copy}>
-          <p className={styles.intro}>{available ? link.intro : "Sharing is unavailable in this preview."}</p>
+          <p className={styles.intro}>{available ? link.intro : "Public sharing is unavailable until this campaign address is approved."}</p>
           <div className={styles.truthRail}>
             <span>{link.truth}</span>
             <span>{campaign.organization}</span>
@@ -95,7 +95,7 @@ export function CommunityRelay({ campaign, canonicalUrl, variant }: { campaign: 
               ref={linkInput}
               type="text"
               readOnly
-              value={runtimeUrl}
+              value={available ? runtimeUrl : ""}
               placeholder="Campaign link unavailable"
               onFocus={(event) => event.currentTarget.select()}
             />
@@ -103,7 +103,7 @@ export function CommunityRelay({ campaign, canonicalUrl, variant }: { campaign: 
 
           <div className={styles.actions}>
             {distributable && <button type="button" className={styles.primary} onClick={shareCampaign}>{link.share}</button>}
-            <button type="button" onClick={copyLink} disabled={!available}>{distributable ? "Copy link" : "Copy preview link"}</button>
+            <button type="button" onClick={copyLink} disabled={!available}>{distributable ? "Copy link" : available ? "Copy local link" : "Link unavailable"}</button>
           </div>
 
           <div className={styles.giveTools}>

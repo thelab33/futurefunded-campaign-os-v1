@@ -29,7 +29,8 @@ export function CampaignGiveDetail({
       configured={checkoutReady && (checkoutMode==="live"||checkoutMode==="test")}
       mode={checkoutMode==="live"?"live":"test"}
       givingDetails={givingDetails}
-      recipientName={givingDetails?.recipientName || campaign.organization}
+      recipientName={campaign.organization}
+      initialCustomAmount={isCustom ? custom : undefined}
       frequency="one_time"
       impactLabel={isCustom ? giftCopy.fundLabel : previewImpact?.label ?? selected?.label ?? giftCopy.fundLabel}
       giftCopy={giftCopy}

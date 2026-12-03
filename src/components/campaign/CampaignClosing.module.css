@@ -235,20 +235,15 @@
 @media (min-width: 1100px) {
   .share.share.share.share .body > div {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    column-gap: 24px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    align-items: start;
   }
-  .share.share.share.share .body h2 { grid-column: 1; grid-row: 1; }
-  .share.share.share.share .body > div > p:not([role="status"]) { grid-column: 1; grid-row: 2; }
-  .share.share.share.share [data-signature="shareActions"] { grid-column: 1; grid-row: 3; }
   .share.share.share.share .downloads {
-    grid-column: 2;
-    grid-row: 1 / 4;
     min-inline-size: 0;
-    padding: 0 0 0 20px;
-    border-block-start: 0;
-    border-inline-start: 1px solid #647075;
+    padding: 4px 0 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--page-line);
   }
-  .share.share.share.share .body p[role="status"] { grid-column: 1 / -1; }
+  .share.share.share.share [data-signature="shareActions"] { margin-block: 4px; }
 }

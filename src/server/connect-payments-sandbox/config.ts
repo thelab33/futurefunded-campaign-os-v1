@@ -1,4 +1,5 @@
 import "server-only";
+import { qualificationSettings } from "@/server/qualification/config";
 import { hostedConnectSettings } from "@/server/donations/runtime-policy";
 export const stripeVersion="2025-09-30.clover";
 export type BaseSettings={key:string;webhookSecret:string;platform:string;origin:string;databaseUrl:string;secret:string};
@@ -7,6 +8,7 @@ function hostedRequested(){return process.env.FF_HOSTED_COMBINED_TEST==="1" || p
 function localEnabled(){return process.env.NODE_ENV!=="production"&&!process.env.VERCEL&&!process.env.VERCEL_ENV&&process.env.FF_CONNECT_PAYMENTS_SANDBOX_ENABLED==="1";}
 export function enabled(){return baseSettings()!==null;}
 export function baseSettings():BaseSettings|null{
+ if(process.env.FF_QUALIFICATION_ENABLED==="1")return qualificationSettings();
  try{
   if(hostedRequested()) return hostedConnectSettings();
   if(!localEnabled())return null;

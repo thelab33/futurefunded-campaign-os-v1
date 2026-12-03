@@ -9,10 +9,11 @@ import styles from "@/components/campaign/checkout/DonationForm.module.css";
 type GivingFrequency = "one_time" | "monthly";
 type ErrorOwner = "customAmount" | "form" | null;
 
-export function DonationForm({ campaignSlug, amountCents, purposeId, configured, frequency, impactLabel, impactDescription, impactDisclosure, giftCopy, onBack, onChangeAmount = onBack, mode="test", givingDetails, recipientName }: {
+export function DonationForm({ campaignSlug, amountCents, purposeId, configured, frequency, impactLabel, impactDescription, impactDisclosure, giftCopy, onBack, onChangeAmount = onBack, mode="test", givingDetails, recipientName, initialCustomAmount }: {
   mode?: "test" | "live";
   givingDetails?:PublicGivingDetails|null;
   recipientName?: string;
+  initialCustomAmount?: string;
   campaignSlug: string;
   amountCents: number;
   purposeId: string;
@@ -23,12 +24,12 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
   impactDisclosure?: string;
   giftCopy: CampaignGiftReviewCopy;
   onBack: () => void;
-  onChangeAmount?: () => void;
+  onChangeAmount?: (custom?: string) => void;
 }) {
   const live=mode==="live";
   const enabled=configured&&(!live||Boolean(givingDetails));
   const [recoveryReady,setRecoveryReady]=useState(false);
-  const [customAmount, setCustomAmount] = useState("");
+  const [customAmount, setCustomAmount] = useState(initialCustomAmount ?? "");
   const [error, setError] = useState("");
   const [errorOwner, setErrorOwner] = useState<ErrorOwner>(null);
   const [busy, setBusy] = useState(false);
@@ -36,11 +37,18 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
   const inFlight = useRef(false);
   const attempt = useRef<{ details: string; token: string } | null>(null);
   const retryLocked = useRef(false);
+  const [retryLockedForRender, setRetryLockedForRender] = useState(false);
+
+  function updateRetryLock(locked: boolean) {
+    retryLocked.current = locked;
+    setRetryLockedForRender(locked);
+  }
   const selectedDollars = amountCents / 100;
   const frequencyLabel = frequency === "monthly" ? "Monthly support" : "One-time gift";
   const overrideMatch = /^(\d{1,6})(?:\.(\d{1,2}))?$/.exec(customAmount.trim());
   const overrideCents = overrideMatch ? Number(overrideMatch[1])*100+Number((overrideMatch[2]??"").padEnd(2,"0")) : 0;
   const visualDollars = overrideCents >= 100 && overrideCents <= 1000000 ? overrideCents/100 : selectedDollars;
+  const overrideInvalid = Boolean(customAmount.trim()) && (overrideCents < 100 || overrideCents > 1000000);
   const displayAmount = new Intl.NumberFormat("en-US", {
     style: "currency", currency: "USD", minimumFractionDigits: visualDollars % 1 ? 2 : 0,
     maximumFractionDigits: 2,
@@ -83,14 +91,14 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
     }
     if (!attempt.current || attempt.current.details !== serialized) attempt.current = { details: serialized, token: crypto.randomUUID() };
     inFlight.current = true; setBusy(true); setError(""); setErrorOwner(null);
-    retryLocked.current = true;
+    updateRetryLock(true);
     try {
       const response = await fetch("/api/donations/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...details, requestToken: attempt.current.token }), signal: AbortSignal.timeout(55000) });
       const body = await response.json();
       if (!response.ok || !body.ok) {
         const code = body.error?.code;
-        if (["invalid_amount", "amount_below_minimum", "amount_above_maximum", "invalid_email", "invalid_name", "purpose_not_allowed", "frequency_not_allowed", "invalid_json", "checkout_disabled", "checkout_not_configured", "checkout_rate_limited", "invalid_request", "campaign_not_found"].includes(code)) retryLocked.current = false;
+        if (["invalid_amount", "amount_below_minimum", "amount_above_maximum", "invalid_email", "invalid_name", "purpose_not_allowed", "frequency_not_allowed", "invalid_json", "checkout_disabled", "checkout_not_configured", "checkout_rate_limited", "invalid_request", "campaign_not_found"].includes(code)) updateRetryLock(false);
         throw new Error(body.error?.message ?? "Checkout could not be opened. Retry with the same details.");
       }
       if(body.mode!==mode)throw new Error("The checkout environment could not be verified. Contact the organizer before retrying.");
@@ -123,14 +131,14 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
     {!enabled && <div className={styles.readiness}>
       <span className={styles.readinessDot} aria-hidden="true" />
       <div>
-        <h3 id="checkout-form-title">Preview only — no payment will be taken.</h3>
-        <p>{giftCopy.previewMessage}</p>
+        <h3 id="checkout-form-title">Online giving is currently unavailable.</h3>
+        <p>You can review options. No payment will be taken.</p>
       </div>
     </div>}
     <aside className={styles.summary} aria-label="Selected campaign gift">
       <div className={styles.selectionAmount}>
         <span>Selected gift · USD</span>
-        <strong>{displayAmount}</strong>
+        <strong>{overrideInvalid ? "Check amount" : displayAmount}</strong>
         <small>{frequencyLabel}</small>
       </div>
       <div className={styles.selectionImpact}>
@@ -141,18 +149,18 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
         {!customAmount.trim() && impactDescription && <p>{impactDescription}</p>}
       </div>
       <dl className={styles.giftDestination}>
-        {(recipientName || givingDetails?.recipientName) && <div>
-          <dt>{live && enabled ? "Payment recipient" : enabled ? "Test checkout organization" : "Campaign organization"}</dt>
-          <dd>{live && enabled ? givingDetails?.recipientName : recipientName || givingDetails?.recipientName}</dd>
-        </div>}
+        {recipientName && <div><dt>Campaign organization</dt><dd>{recipientName}</dd></div>}
+        {live && enabled && givingDetails?.recipientName && <div><dt>Payment recipient</dt><dd>{givingDetails.recipientName}</dd></div>}
+        <div><dt>Payment mode</dt><dd>{enabled ? live ? "Live · one-time" : "Test · no real money" : "Unavailable · no payment"}</dd></div>
         <div><dt>Destination</dt><dd>{giftCopy.fundLabel}</dd></div>
+        <div><dt>Fees</dt><dd>Not estimated here; confirm any charges before paying.</dd></div>
       </dl>
       {impactDisclosure && <p className={styles.sharedFund}>{impactDisclosure}</p>}
       <details className={styles.summaryContext}>
         <summary>About this gift<span className={styles.summaryIndicator} aria-hidden="true" /></summary>
         <p className={styles.sharedFund}>{impactLabel === giftCopy.fundLabel || customAmount.trim() ? giftCopy.pooledDescription : giftCopy.illustrativeDescription}</p>
       </details>
-      <button type="button" className={styles.back} onClick={onChangeAmount}>Change amount <span aria-hidden="true">←</span></button>
+      <button type="button" className={styles.back} onClick={() => { if (!inFlight.current && !retryLocked.current) onChangeAmount(customAmount || undefined); }} disabled={busy || retryLockedForRender}>Change amount <span aria-hidden="true">←</span></button>
     </aside>
 
     <div className={styles.details}>
@@ -194,7 +202,8 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
     {live ? <fieldset disabled={busy}>
       <legend>Your details</legend>
       <div className={styles.fields}>
-        <label>Email <small>optional</small><input name="donorEmail" type="email" autoComplete="email" maxLength={254}/></label>
+        <label>Email for your receipt <small>optional</small><input name="donorEmail" type="email" autoComplete="email" maxLength={254} aria-describedby="donor-receipt-email-hint"/></label>
+        <p id="donor-receipt-email-hint">Provide an email to request a receipt after successful payment. Receipt access is also available from your confirmation page.</p>
         <label>Name <small>optional</small><input name="donorName" autoComplete="name" maxLength={100}/></label>
       </div>
       <label className={styles.anonymous}><input name="anonymous" type="checkbox" defaultChecked={DEFAULT_ANONYMOUS_GIVING} aria-describedby="checkout-recognition-privacy"/> Keep my name private on any future public supporter recognition</label>
@@ -212,7 +221,7 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
         Return to campaign <span aria-hidden="true">→</span>
       </button>}
     </div>
-    {enabled && <p className={styles.note}>Payment details are entered securely on Stripe.</p>}
+    {enabled && <p className={styles.note}>Payment details are entered on Stripe. Any applicable charges must be disclosed before payment; this summary does not estimate fees.</p>}
     {enabled&&live&&givingDetails&&<p className={styles.note}>
       <a href={`mailto:${givingDetails.supportEmail}`}>Contact the organizer</a>{" · "}<a href={givingDetails.privacyUrl}>Privacy policy</a>{" · "}<a href={givingDetails.termsUrl}>Campaign terms</a>
     </p>}

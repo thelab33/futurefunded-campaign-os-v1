@@ -93,7 +93,7 @@
   line-height: 1.18;
   color: inherit;
 }
-.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .level {
   display: grid;
   align-content: center;
@@ -101,13 +101,27 @@
   padding: 10px 6px;
   min-inline-size: 0;
   border: 1px solid var(--page-line, #cfc5b5);
-  border-radius: 6px;
+  border-radius: 9px;
   background: var(--page-surface, #fff);
   text-align: center;
 }
 .level strong { font-size: clamp(21px, 2vw, 27px); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.level span { font-size: 13px; line-height: 1.35; }
-/* Informational levels do not imply selection or recommendation. */
+.level span { font-size: 14px; line-height: 1.4; }
+.level button {
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.level button:hover { background: var(--page-soft, #f5f0e8); }
+.level button:focus-visible { outline: 3px solid var(--page-accent, #b64924); outline-offset: 2px; }
 .row.row.row > [data-signature="partners"] :is(button,a) { min-block-size: 44px; }
 .fundingBand.fundingBand {
   display: grid;

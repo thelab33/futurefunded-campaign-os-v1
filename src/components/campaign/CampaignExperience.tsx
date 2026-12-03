@@ -50,6 +50,7 @@ export function CampaignExperience({
   const [giftStage, setGiftStage] = useState<"choose" | "review">("choose");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [chapter, setChapter] = useState<Chapter>("story");
+  const [sponsorTier, setSponsorTier] = useState("custom");
   const [newsletterRequest, requestNewsletter] = useState(0);
   const hydrated = useSyncExternalStore(
     subscribeHydration,
@@ -125,7 +126,8 @@ export function CampaignExperience({
     setGiftStage("review");
     focusGiftStage();
   }
-  function changeGiftAmount() {
+  function changeGiftAmount(value?: string) {
+    if (value !== undefined) { setCustom(value); setError(""); }
     setGiftStage("choose");
     focusGiftStage(true);
   }
@@ -136,7 +138,7 @@ export function CampaignExperience({
     partners: "Partner with the season",
     share: "Share the campaign",
     support: "Campaign support",
-    give: giftReviewLabel(amount, custom, testGiving),
+    give: giftReviewLabel(amount, custom, testGiving, givingState(checkoutMode, checkoutReady) === "preview"),
     gear: "Official gear",
   };
   return (
@@ -155,6 +157,7 @@ export function CampaignExperience({
       onCustom={changeCustom}
       onGive={() => open("give")}
       onChapter={open}
+      onSponsorTierSelect={(tier) => { setSponsorTier(tier); open("partners"); }}
       onNewsletter={() => requestNewsletter((n) => n + 1)}
       notice={
         returned || cancelled ? (
@@ -168,9 +171,10 @@ export function CampaignExperience({
     >
       <CampaignDialog
         publicInformation={presentation.publicInformation}
+        sponsorshipInquiryConfigured={presentation.sponsorship.inquiryConfigured}
         campaign={campaign}
         chapter={chapter}
-        title={chapter === "give" && giftStage === "choose" ? "Make your impact." : titles[chapter]}
+        title={chapter === "give" && giftStage === "choose" ? "Choose your contribution." : titles[chapter]}
         givingDrawer={chapter === "give"}
         onDismiss={() => setDialogOpen(false)}
         content={chapter === "give" && giftStage === "choose" ? (
@@ -183,6 +187,8 @@ export function CampaignExperience({
         returnFocus={returnFocus}
         onBack={close}
         onChangeAmount={changeGiftAmount}
+        sponsorTier={sponsorTier}
+        onSponsorTierSelect={setSponsorTier}
         amount={chapter === "give" ? (reviewAmount ?? amount) : amount}
         custom={custom}
         purposes={purposes.map((p) => ({

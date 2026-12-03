@@ -28,7 +28,7 @@ test('production policy rejects preview, disabled session, invalid database and 
  }
 });
 test('malformed, duplicated and synthetic allowlists fail closed', () => {
- for(const list of ['', '*', slug+',', slug+','+slug, slug+',ff09c-qa-example', slug+',../foreign']) {
+ for(const list of ['', '*', slug+',', slug+','+slug, slug+',ff09c-qa-example', slug+',ffsc02-qa-example', slug+',ff-qa-example', slug+',../foreign']) {
   assert.equal(allowed(slug,'publication',{...env,FF_PRODUCTION_CAMPAIGN_SLUGS:list}),false);
  }
 });

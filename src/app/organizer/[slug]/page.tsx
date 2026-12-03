@@ -1,3 +1,4 @@
+import { VALID_CAMPAIGN_SLUG } from "@/server/organizer/campaign-authority";
 import { productionRecognitionEnabled, productionSponsorshipEnabled } from "@/server/organizer/production-sponsorship-policy";
 import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
 import { hostedPublicOperationsEnabled } from "@/server/organizer/hosted-public-policy";
@@ -25,7 +26,9 @@ export default async function OrganizerPage({params,searchParams}:{params:Promis
  const configured = organizerAuthConfigured();
  const principal = configured ? await requireOrganizerPrincipal(slug) : null;
  const source = principal ? await readStudioCampaign(slug, principal.actor) : null;
- if (slug !== "connect-atx-elite" && !source) {
+ // A generic sign-in page does not disclose campaign existence or grant access.
+ const showSignIn = configured && !principal && VALID_CAMPAIGN_SLUG.test(slug);
+ if (slug !== "connect-atx-elite" && !source && !showSignIn) {
    if (principal?.role === "owner" && financialRequestAllowed(await headers(),slug)) redirect(`/organizer/${slug}/finances`);
    notFound();
  }
@@ -36,9 +39,9 @@ export default async function OrganizerPage({params,searchParams}:{params:Promis
        // eslint-disable-next-line @next/next/no-html-link-for-pages
        ? <a href="/" className={styles.brand}>FutureFunded <span>Organizer Studio</span></a>
        : <Link href="/" className={styles.brand}>FutureFunded <span>Organizer Studio</span></Link>}
-     <div className={styles.headerAside}>{!principal && "Connect ATX Elite"}<span>Private organizer workspace</span></div></header>
+     <div className={styles.headerAside}>{!principal && (slug === "connect-atx-elite" ? "Connect ATX Elite" : "Organizer access")}<span>Private organizer workspace</span>{principal?.role === "owner" && process.env.VERCEL_ENV === "production" && <Link href={`/organizer/${slug}/launch`}>Launch status</Link>}</div></header>
    {!configured ? <section className={styles.intro}><h1>Organizer sign-in is not configured.</h1><p>Approved credentials, delivery and schema verification are required. No campaign data has been changed.</p></section>
-   : principal && source ? <OrganizerStudio hostedPublicEnabled={hostedPublicOperationsEnabled(slug)} trustEnabled={privateTrustEnabled()} productionSponsorshipEnabled={productionSponsorshipEnabled(slug)} productionRecognitionEnabled={productionRecognitionEnabled(slug)} productionContactEnabled={productionCampaignOperationEnabled(slug,"contact")} productionUpdatesEnabled={productionCampaignOperationEnabled(slug,"updates")} privateOperationsPreview={hostedPrivateOperationsEnabled() && !localTrustEnabled()} localPublicationEnabled={localDispatchRequestAllowed(slug, await headers())} financialReportingAvailable={principal.role === "owner" && financialRequestAllowed(await headers(),slug)} initialView={query.view === "updates" || query.view === "operations" ? query.view : "overview"} slug={slug} organization={source.organization} role={principal.role} journalPreviewUrl={slug === "connect-atx-elite" && localJournalConfigured() ? `/c/${slug}?studio=journal` : undefined}/>
+   : principal && source ? <OrganizerStudio productionRuntime={process.env.VERCEL_ENV === "production"} hostedPublicEnabled={hostedPublicOperationsEnabled(slug)} trustEnabled={privateTrustEnabled()} productionSponsorshipEnabled={productionSponsorshipEnabled(slug)} productionRecognitionEnabled={productionRecognitionEnabled(slug)} productionContactEnabled={productionCampaignOperationEnabled(slug,"contact")} productionUpdatesEnabled={productionCampaignOperationEnabled(slug,"updates")} privateOperationsPreview={hostedPrivateOperationsEnabled() && !localTrustEnabled()} localPublicationEnabled={localDispatchRequestAllowed(slug, await headers())} financialReportingAvailable={principal.role === "owner" && financialRequestAllowed(await headers(),slug)} initialView={query.view === "updates" || query.view === "operations" ? query.view : "overview"} slug={slug} organization={source.organization} role={principal.role} journalPreviewUrl={slug === "connect-atx-elite" && localJournalConfigured() ? `/c/${slug}?studio=journal` : undefined}/>
    : <OrganizerSignIn key={issue??"sign-in"} slug={slug} initialIssue={issue}/>}
  </div></main>;
 }

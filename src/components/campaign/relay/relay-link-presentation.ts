@@ -56,14 +56,14 @@ export function campaignShareUrl(current: string, canonical: string | null): str
   try {
     const page = new URL(current);
     if (page.searchParams.has("studio") || !["http:", "https:"].includes(page.protocol) || page.username || page.password) return "";
-    // Keep the current address for review. Distribution requires an exact match
-    // with the server-approved canonical link, never a different preview host.
-    // This also avoids sharing a public campaign while viewing unpublished edits.
+    // An explicitly approved public URL is the distribution destination.
+    // Private Studio previews remain blocked above; match the campaign path
+    // so a canonical for another campaign can never be used here.
     page.search = ""; page.hash = "";
     if (canonical) {
       try {
         const approved = new URL(canonical);
-        if (isPublicCampaignUrl(approved) && approved.href === page.href) return approved.href;
+        if (isPublicCampaignUrl(approved) && approved.pathname === page.pathname) return approved.href;
       } catch { /* A malformed canonical is not an approved destination. */ }
     }
     return page.href;

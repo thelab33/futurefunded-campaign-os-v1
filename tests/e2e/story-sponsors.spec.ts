@@ -60,7 +60,7 @@ for (const width of [1440, 1280, 768, 390, 320]) {
       if (await sponsors.getByRole("link", { name: "Email campaign support" }).count()) {
         await expect(sponsors.getByText("Contact campaign support by email to discuss availability.")).toBeVisible();
       } else {
-        await expect(sponsors.getByText("Sponsorship inquiries are not configured yet.")).toBeVisible();
+        await expect(sponsors.getByText("Inquiries are currently unavailable. Partnership levels are for information only.")).toBeVisible();
       }
       await info.click();
       await expect(page.locator("#campaign-detail-dialog")).toBeVisible();

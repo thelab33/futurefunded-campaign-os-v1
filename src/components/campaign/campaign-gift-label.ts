@@ -9,9 +9,10 @@ export function displayedGiftAmount(amount: number, custom: string): number | nu
   return parsed >= 1 && parsed <= 10000 ? parsed : null;
 }
 
-export function giftReviewLabel(amount: number, custom: string, test = false): string {
+export function giftReviewLabel(amount: number, custom: string, test = false, preview = false): string {
   const display = displayedGiftAmount(amount, custom);
-  return `Review ${display === null ? "" : `${formatCampaignMoney(display)} `}${test ? "test gift" : "gift"}`;
+  const kind = test && !preview ? "test gift" : "gift";
+  return display === null ? `Review ${kind}` : `Review ${formatCampaignMoney(display)} ${kind}`;
 }
 
 
@@ -32,4 +33,16 @@ export function initialGiftAmount(options: readonly { amount: number; recommende
   const valid = validGivingPresets(options);
   // No hidden $150 default for a tenant that has not configured any valid presets.
   return valid.find(option => option.recommended)?.amount ?? valid[0]?.amount ?? 0;
+}
+
+/** Entry actions open the drawer; they never initiate a payment. */
+export function giftEntryLabel(mode: "live" | "test" | "preview"): string {
+  return mode === "live" ? "Donate now" : mode === "test" ? "Make a test gift" : "View giving options";
+}
+
+/** Availability describes runtime checkout readiness, never publication alone. */
+export function giftAvailabilityLabel(mode: "live" | "test" | "preview"): string {
+  return mode === "live" ? "Online giving is open · One-time gifts"
+    : mode === "test" ? "Test mode · No real money collected."
+    : "Online giving is currently unavailable. You can review gift options; no payment will be taken.";
 }

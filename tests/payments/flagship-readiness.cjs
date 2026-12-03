@@ -1,5 +1,4 @@
 /* Render-level regression checks; these do not replace browser interaction QA. */
-/* eslint-disable @typescript-eslint/no-require-imports -- Match the existing Node payment-test loader. */
 process.env.NODE_ENV = "production";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -125,7 +124,7 @@ test("flagship includes all six exact impact descriptions and six needs tabs", (
     assert.ok(drawer.includes(preview[item.amount].example), `Missing ${item.label} purpose`);
   }
   const testDrawer = render({ surface: "drawer", mode: "test", ready: true });
-  for (const item of source.impact) assert.ok(testDrawer.includes(item.description), `Missing test-mode ${item.label} purpose`);
+  for (const item of source.impact) assert.ok(testDrawer.includes(campaignImpactPreview(source.slug, "test")?.[item.amount]?.example ?? item.description), `Missing test-mode ${item.label} purpose`);
   assert.equal((page.match(/role="tab"/g) || []).length, 6);
   assert.ok(page.includes("More about this need"));
 });
@@ -136,7 +135,7 @@ test("production preview hides unreconciled funding and does not collect donor P
     assert.match(html, /\$20,000/);
     assert.doesNotMatch(html, /11,850|Illustrative figures/);
     assert.doesNotMatch(html, />143(?:<| recorded)/);
-    assert.match(html, /Preview only/);
+    assert.match(html, /Online giving is currently unavailable/);
     assert.doesNotMatch(html, /name="donorEmail"|name="donorName"/);
   }
 });
@@ -194,7 +193,7 @@ test("unconfigured roster, journal, inquiry and updates do not become fabricated
   assert.equal(source.teams.length, 0);
   assert.doesNotMatch(html, /data-program-count="[1-9]/);
   assert.doesNotMatch(html, /id="season-journal"/);
-  assert.match(html, /Sponsorship inquiries are not configured yet/);
+  assert.match(html, /Inquiries are currently unavailable. Partnership levels are for information only/);
   assert.doesNotMatch(html, /Inquire about a partnership|Email about a partnership/);
   assert.doesNotMatch(html, /Get season updates/);
   assert.doesNotMatch(
@@ -291,7 +290,7 @@ test("header and opening panel open the same giving drawer; drawer preserves exa
     const entry = html.match(/<button[^>]*data-donate-entry[^>]*>[\s\S]*?<\/button>/)?.[0];
     for (const button of [header, entry]) {
       assert.ok(button, "Missing giving entry");
-      assert.ok(button.includes(mode === "test" ? "Preview test gift" : "Donate"));
+      assert.ok(button.includes(mode === "test" ? "Make a test gift" : "Donate now"));
       assert.ok(button.includes('aria-haspopup="dialog"'));
       assert.ok(button.includes('aria-controls="campaign-detail-dialog"'));
     }

@@ -1,13 +1,33 @@
 "use client";
 
 import Image from "next/image";
+import { useState, type CSSProperties } from "react";
 import styles from "./ProgramSpotlight.module.css";
 
 type SpotlightImage = {
   src: string;
   alt: string;
   objectPosition?: string;
+  mobileObjectPosition?: string;
 };
+
+function SpotlightPhoto({ image, index }: { image: SpotlightImage; index: number }) {
+  const [state, setState] = useState<"loading" | "ready" | "unavailable">("loading");
+  return <span className={styles.photo} data-archive-photo data-photo-state={state}
+    style={{
+      "--spotlight-position": image.objectPosition || "center 35%",
+      "--spotlight-mobile-position": image.mobileObjectPosition || image.objectPosition || "center 35%",
+    } as CSSProperties}>
+    {state !== "unavailable" && <Image unoptimized src={image.src} alt={image.alt} fill loading="lazy"
+      sizes={index === 0 ? "(min-width: 980px) 38vw, 46vw" : "(min-width: 980px) 24vw, 46vw"}
+      onLoad={() => setState("ready")} onError={() => setState("unavailable")} />}
+    {state !== "ready" && <span className={styles.photoStatus}
+      aria-hidden={state === "loading" ? true : undefined}
+      role={state === "unavailable" ? "status" : undefined}>
+      {state === "loading" ? "Loading photo…" : "Photo unavailable"}
+    </span>}
+  </span>;
+}
 
 export function ProgramSpotlight({
   images,
@@ -36,14 +56,7 @@ export function ProgramSpotlight({
       {preview.map(({ image, label, galleryIndex }, index) => {
         const photo = (
           <>
-            <Image
-              unoptimized
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes={index === 0 ? "(min-width: 980px) 38vw, 46vw" : "(min-width: 980px) 24vw, 46vw"}
-              style={{ objectPosition: image.objectPosition || "center 35%" }}
-            />
+            <SpotlightPhoto key={image.src} image={image} index={index} />
             <span className={styles.caption}>{label}</span>
           </>
         );

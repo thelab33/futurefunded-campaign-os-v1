@@ -30,13 +30,12 @@ for (const width of [1440, 1280, 768, 390, 320]) {
       expect(box!.width).toBeGreaterThanOrEqual(44);
     }
     const expectedUrl = await page.evaluate(() => `${location.origin}${location.pathname}`);
-    await share.getByRole("button", { name: "Copy link", exact: true }).click();
+    await share.getByRole("button", { name: "Copy local link", exact: true }).click();
     await expect.poll(() => page.evaluate(() => sessionStorage.getItem("ff-copied"))).toBe(expectedUrl);
     await expect(share.getByRole("status")).toContainText("Preview link copied");
-    await share.getByRole("button", { name: "Share", exact: true }).click();
-    await expect.poll(() => page.evaluate(() => JSON.parse(sessionStorage.getItem("ff-shared") || "{}").url)).toBe(expectedUrl);
-    await expect(share.getByRole("link", { name: "Text", exact: true })).toHaveAttribute("href", /^sms:\?body=/);
-    await expect(share.getByRole("link", { name: "Email", exact: true })).toHaveAttribute("href", /^mailto:\?subject=/);
+    await expect(share.getByRole("button", { name: "Share", exact: true })).toBeDisabled();
+    await expect(share.locator('[data-signature="shareActions"] a[href]')).toHaveCount(0);
+    expect(await page.evaluate(() => sessionStorage.getItem("ff-shared"))).toBeNull();
     const details = share.locator("details");
     await expect(details).toHaveJSProperty("open", false);
     await details.locator("summary").focus();
@@ -53,25 +52,9 @@ for (const width of [1440, 1280, 768, 390, 320]) {
     for (const name of ["Download QR", "Download card"]) {
       const button = share.getByRole("button", { name, exact: true });
       await expect(button).toBeVisible();
-      const colors = await button.evaluate(node => {
-        const style = getComputedStyle(node);
-        return { foreground: style.color, background: style.backgroundColor };
-      });
-      const luminance = (color: string) => {
-        const rgb = color.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(value => {
-          const channel = value / 255;
-          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-        });
-        return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
-      };
-      const foreground = luminance(colors.foreground);
-      const background = luminance(colors.background);
-      expect((Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05)).toBeGreaterThanOrEqual(4.5);
+      await expect(button).toBeDisabled();
     }
     await expect(share.getByRole("textbox", { name: "Campaign link", exact: true })).toHaveValue(expectedUrl);
-    const download = page.waitForEvent("download");
-    await share.getByRole("button", { name: "Download QR", exact: true }).click();
-    expect((await download).suggestedFilename()).toBe("connect-atx-elite-local-preview-qr.png");
     await details.locator("summary").focus();
     await page.keyboard.press("Enter");
     await expect(details).toHaveJSProperty("open", false);

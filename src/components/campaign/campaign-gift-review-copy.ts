@@ -77,7 +77,7 @@ export const sharedSeasonFundDisclosure =
   "Every gift goes to the same season fund.";
 
 export function campaignImpactPreview(slug: string, mode: string) {
-  return slug === "connect-atx-elite" && mode === "preview"
+  return slug === "connect-atx-elite" && ["preview", "test", "live"].includes(mode)
     ? connectAtxImpactPreview
     : undefined;
 }

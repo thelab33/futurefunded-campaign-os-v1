@@ -25,35 +25,44 @@ async function limit(db:PoolClient,key:string,max:number){
   const r=await db.query<{hits:number}>(`INSERT INTO ff_donations_live.rate_limits(key,starts_at,hits) VALUES($1,date_trunc('hour',now()),1)
   ON CONFLICT(key) DO UPDATE SET starts_at=EXCLUDED.starts_at,hits=CASE WHEN ff_donations_live.rate_limits.starts_at=EXCLUDED.starts_at THEN LEAST(ff_donations_live.rate_limits.hits+1,10000) ELSE 1 END RETURNING hits`,[key]);return r.rows[0].hits<=max;
 }
-export async function liveCheckoutContext(slug:string):Promise<{ready:boolean;funding:{raised:number;gifts:number}|null;details?:PublicGivingDetails|null}>{
+export type LiveCheckoutBlocker = "live_configuration" | "account_verification" | "ledger_mapping" | "ledger_projection" | "checkout_configuration" | "recipient_approval" | "recipient_details" | "provider_readiness" | "connected_mapping" | "connected_readiness" | "service_unavailable";
+export async function liveCheckoutContext(slug:string):Promise<{ready:boolean;funding:{raised:number;gifts:number}|null;details?:PublicGivingDetails|null;blocker?:LiveCheckoutBlocker}>{
   if(slug!=="connect-atx-elite"){
     try{
       const {connectedHistoricalSettings,connectedCheckoutSettings}=await import("./connected-runtime");
-      const scoped=await connectedHistoricalSettings(slug);if(!scoped)return {ready:false,funding:null};
+      const scoped=await connectedHistoricalSettings(slug);if(!scoped)return {ready:false,funding:null,blocker:"connected_mapping"};
       const totals=(await giftPool(scoped).query<{net_cents:string;gifts:string}>(`SELECT COALESCE(t.net_cents,0)::text AS net_cents,COALESCE(t.gifts,0)::text AS gifts FROM ff_donations_live.connected_history_scope c JOIN ff_donations_live.schema_version v ON v.version=1 LEFT JOIN ff_donations_live.campaign_totals t USING(tenant_id,campaign_slug) WHERE c.campaign_slug=$1 AND c.tenant_id=$2 AND c.stripe_account=$3`,[slug,scoped.tenants[slug],scoped.account])).rows;
-      if(totals.length!==1)return {ready:false,funding:null};
+      if(totals.length!==1)return {ready:false,funding:null,blocker:"ledger_mapping"};
       const cents=Number(totals[0].net_cents),gifts=Number(totals[0].gifts);
-      if(!Number.isSafeInteger(cents)||!Number.isSafeInteger(gifts)||cents<0||gifts<0||(cents>0)!==(gifts>0))return {ready:false,funding:null};
+      if(!Number.isSafeInteger(cents)||!Number.isSafeInteger(gifts)||cents<0||gifts<0||(cents>0)!==(gifts>0))return {ready:false,funding:null,blocker:"ledger_projection"};
       const ready=await connectedCheckoutSettings(slug).catch(()=>null);
-      return {ready:!!ready&&ready.settings.account===scoped.account&&ready.settings.tenants[slug]===scoped.tenants[slug],funding:{raised:cents/100,gifts},details:ready?.settings.account===scoped.account&&ready.settings.tenants[slug]===scoped.tenants[slug]?ready.details:null};
-    }catch{return {ready:false,funding:null};}
+      const allowed=!!ready&&ready.settings.account===scoped.account&&ready.settings.tenants[slug]===scoped.tenants[slug];
+      return {ready:allowed,funding:{raised:cents/100,gifts},details:allowed?ready!.details:null,...(!allowed?{blocker:"connected_readiness" as const}:{})};
+    }catch{return {ready:false,funding:null,blocker:"service_unavailable"};}
   }
-  const s=liveCheckoutSettings(false);if(!s?.tenants[slug])return {ready:false,funding:null};
+  const s=liveCheckoutSettings(false);if(!s?.tenants[slug])return {ready:false,funding:null,blocker:"live_configuration"};
+  let blocker:LiveCheckoutBlocker="account_verification";
   try{
     await verifyAccount(s);
+    blocker="ledger_mapping";
     const r=await giftPool(s).query<{net_cents:string;gifts:string;launch_approved:boolean;recipient_label:string}>(`SELECT COALESCE(t.net_cents,0)::text AS net_cents,COALESCE(t.gifts,0)::text AS gifts,c.launch_approved,c.recipient_label FROM ff_donations_live.campaigns c
     JOIN ff_donations_live.schema_version v ON v.version=1 LEFT JOIN ff_donations_live.campaign_totals t USING(tenant_id,campaign_slug)
     WHERE c.tenant_id=$1 AND c.campaign_slug=$2 AND c.stripe_account=$3 AND length(c.recipient_label)>0`,[s.tenants[slug],slug,s.account]);
-    if(r.rowCount!==1)return {ready:false,funding:null};
+    if(r.rowCount!==1)return {ready:false,funding:null,blocker};
+    blocker="ledger_projection";
     const cents=Number(r.rows[0].net_cents),gifts=Number(r.rows[0].gifts);
     if(!Number.isSafeInteger(cents)||!Number.isSafeInteger(gifts)||cents<0||gifts<0||(cents>0)!==(gifts>0))throw new Error('Invalid funding projection');
     let ready=false;
     const details=publicGivingDetails();
-    if(liveCheckoutSettings(true)&&r.rows[0].launch_approved&&details?.recipientName===r.rows[0].recipient_label){
+    if(!r.rows[0].launch_approved)blocker="recipient_approval";
+    else if(!details||details.recipientName!==r.rows[0].recipient_label)blocker="recipient_details";
+    else if(!liveCheckoutSettings(true))blocker="checkout_configuration";
+    else {
+      blocker="provider_readiness";
       try{await verifyLiveReadiness(s);ready=true;}catch{/* Keep verified historical funds visible while new gifts are closed. */}
     }
-    return {ready,funding:{raised:cents/100,gifts},details:details?.recipientName===r.rows[0].recipient_label?details:null};
-  }catch{return {ready:false,funding:null};}
+    return {ready,funding:{raised:cents/100,gifts},details:details?.recipientName===r.rows[0].recipient_label?details:null,...(!ready?{blocker}:{})};
+  }catch{return {ready:false,funding:null,blocker};}
 }
 export async function reserveGift(s:LiveCheckoutSettings,campaign:Campaign,gift:GiftInput){
   const tenant=s.tenants[campaign.slug],candidate=randomUUID(),expires=Math.floor(Date.now()/1000)+3600;

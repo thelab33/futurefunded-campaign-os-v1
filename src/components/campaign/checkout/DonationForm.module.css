@@ -337,8 +337,8 @@
     gap: 0.875rem;
   }
   .summary {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "amount change" "impact impact" "destination destination" "context context";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "amount" "impact" "destination" "disclosure" "context" "change";
     gap: 0.5rem 0.75rem;
     padding: 0.875rem;
   }
@@ -365,18 +365,19 @@
   .selectionImpact > strong {
     font-size: 1rem;
   }
+  .summary > .sharedFund { grid-area: disclosure; }
   .summaryContext {
     grid-area: context;
   }
   .summary > .back {
     grid-area: change;
-    inline-size: auto;
+    inline-size: 100%;
     align-self: center;
     gap: 0.35rem;
     padding-inline: 0.5rem;
   }
   .summary > .back > span {
-    display: none;
+    display: inline;
   }
   .details {
     padding: 0;
@@ -396,7 +397,7 @@
   .summary {
     padding-inline: 0.5rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "amount" "change" "impact" "destination" "context";
+    grid-template-areas: "amount" "impact" "destination" "disclosure" "context" "change";
   }
   .summary > .back {
     inline-size: 100%;
@@ -486,3 +487,9 @@
 @media (max-width: 640px) { .giftDestination {grid-area: destination;} }
 .giftDestination > div {display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px;}
 .giftDestination dd {margin: 0; font-weight: 650; overflow-wrap: anywhere;}
+/* At compact widths, use one consistent label/value reading order for every row. */
+@media (max-width: 359px) {
+  .giftDestination { gap: 0.625rem; }
+  .giftDestination > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .giftDestination dt { color: var(--campaign-muted-on-dark, #d0d5dd); }
+}

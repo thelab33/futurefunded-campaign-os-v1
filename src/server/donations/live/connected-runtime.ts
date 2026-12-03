@@ -101,7 +101,7 @@ async function verifyNewCheckout(base: Base, mapping: LiveConnectedMapping, sett
   const { supportedEvents } = await import("./store");
   if (endpoint.id !== base.settings.webhookId || endpoint.object !== "webhook_endpoint" || endpoint.livemode !== true ||
       endpoint.url !== base.settings.origin+connectedWebhookPath || endpoint.status !== "enabled" || endpoint.api_version !== stripeVersion ||
-      !Array.isArray(endpoint.enabled_events) || ![...supportedEvents].every(e=>endpoint.enabled_events.includes(e))) throw new Error("Connected webhook not ready");
+      !Array.isArray(endpoint.enabled_events) || ![...supportedEvents].every(e=>(endpoint.enabled_events.includes("*") || endpoint.enabled_events.includes(e)))) throw new Error("Connected webhook not ready");
 }
 export async function connectedCheckoutSettings(slug: string): Promise<{settings:LiveCheckoutSettings;details:PublicGivingDetails}|null> {
   if (!independentSlug(slug) || !checkoutEnabled(slug)) return null;

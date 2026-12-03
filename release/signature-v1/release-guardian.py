@@ -13,6 +13,13 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_TESTS = [
+    'tests/organizer/white-label-projection.test.mjs',
+    'tests/organizer/production-test-qualification.test.mjs',
+    'tests/organizer/production-test-service.test.mjs',
+    'tests/organizer/production-v2-contracts.test.mjs',
+    'tests/organizer/live-readiness-reasons.test.mjs',
+    'tests/organizer/production-launch-status.test.mjs',
+    'tests/organizer/live-webhook-readiness.test.mjs',
     'tests/organizer/live-connected-lifecycle.test.cjs',
     'tests/organizer/live-connected-ownership.test.cjs',
     'tests/organizer/live-financial-report-cleanup.test.cjs',

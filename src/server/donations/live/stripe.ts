@@ -30,7 +30,7 @@ export async function verifyLiveReadiness(s:LiveCheckoutSettings){
   const account=await verifyAccount(s);
   if(account.charges_enabled!==true||account.payouts_enabled!==true)throw new Error('Stripe account is not ready');
   const endpoint=await stripeRequest<{id:string;object:string;livemode:boolean;url:string;status:string;api_version:string|null;application:string|null;enabled_events:string[]}>(s,'/v1/webhook_endpoints/'+encodeURIComponent(s.webhookId));
-  const required=['checkout.session.completed','checkout.session.expired','payment_intent.succeeded','charge.refunded','refund.created','refund.updated','refund.failed','charge.dispute.created','charge.dispute.updated','charge.dispute.closed'];
+  const required=['checkout.session.completed','checkout.session.async_payment_succeeded','checkout.session.async_payment_failed','checkout.session.expired','payment_intent.succeeded','charge.refunded','refund.created','refund.updated','refund.failed','charge.dispute.created','charge.dispute.updated','charge.dispute.closed'];
   if(endpoint.id!==s.webhookId||endpoint.object!=='webhook_endpoint'||endpoint.livemode!==true||endpoint.url!==s.origin+'/api/donations/webhook'||endpoint.status!=='enabled'||endpoint.api_version!==stripeVersion||endpoint.application!==null||!Array.isArray(endpoint.enabled_events)||!required.every(e=>endpoint.enabled_events.includes('*')||endpoint.enabled_events.includes(e)))throw new Error('Live webhook configuration mismatch');
 }
 export function checkoutURL(value:unknown):value is string{
@@ -56,7 +56,10 @@ export function sessionForm(s:LiveCheckoutSettings,campaign:Campaign,gift:GiftIn
     p.set('custom_text[submit][message]','Your contribution supports the shared campaign fund; impact amounts are examples, not reserved purchases.');
     for(const prefix of ['metadata','payment_intent_data[metadata]']){p.set(`${prefix}[ff_account]`,s.account);p.set(`${prefix}[ff_platform]`,s.connectedPlatform);}
   }
-  if(gift.donorEmail)p.set('customer_email',gift.donorEmail);
+  if(gift.donorEmail){
+    p.set('customer_email',gift.donorEmail);
+    p.set('payment_intent_data[receipt_email]',gift.donorEmail);
+  }
   return p.toString();
 }
 export function assertSession(value:StripeSession,row:{id:string;tenant_id:string;campaign_slug:string;amount_cents:number},sessionId?:string){

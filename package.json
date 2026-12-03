@@ -53,7 +53,9 @@
     "ff:release:local": "npm run ff:validate && npm run ff:build",
     "ff:release:legacy-status": "npm run ff:checklist",
     "ff:release:guardian": "python3 release/signature-v1/release-guardian.py",
-    "ff:release:guardian:database": "python3 release/signature-v1/release-guardian.py --database"
+    "ff:release:guardian:database": "python3 release/signature-v1/release-guardian.py --database",
+    "ff:publish": "python3 scripts/ff-production-sync.py",
+    "ff:sync": "python3 scripts/ff-production-sync.py --watch"
   },
   "dependencies": {
     "better-auth": "^1.7.7",

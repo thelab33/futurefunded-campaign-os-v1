@@ -1,3 +1,4 @@
+import type { PublicCampaignInformation } from "@/domain/campaigns/public-information";
 import type { Campaign } from "@/domain/campaigns/types";
 export type CampaignChapter = "story" | "plan" | "squads" | "partners" | "share" | "support" | "give" | "gear";
 import type {CheckoutMode,FundingSource,PublicGivingDetails} from "@/domain/campaigns/payment-presentation";
@@ -16,5 +17,9 @@ export type RecordProps = {
     checkoutReady: boolean;
     canonicalUrl: string | null;
     onBack: () => void;
-    onChangeAmount?: () => void;
+    onChangeAmount?: (custom?: string) => void;
+    publicInformation?: PublicCampaignInformation;
+    sponsorshipInquiryConfigured?: boolean;
+    sponsorTier?: string;
+    onSponsorTierSelect?: (tier: string) => void;
 };

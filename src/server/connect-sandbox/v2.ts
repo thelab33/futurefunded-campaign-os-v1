@@ -9,7 +9,7 @@ export function accountCreateBody(organization: string, platform: string, reserv
   return {identity:{country:"us"},dashboard:"full",configuration:{merchant:{capabilities:{card_payments:{requested:true}}}},defaults:{responsibilities:{fees_collector:"stripe",losses_collector:"stripe"}},metadata:{ff_mode:"sandbox",ff_organization:organization,ff_platform:platform,ff_reservation:reservation},include:[...ACCOUNT_INCLUDES]};
 }
 export function accountLinkBody(account: string, origin: string, slug: string) {
-  return {account,use_case:{type:"account_onboarding",account_onboarding:{return_url:`${origin}/organizer/${slug}/stripe?returned=1`,refresh_url:`${origin}/organizer/${slug}/stripe?refresh=1`,collection_options:{fields:"currently_due",future_requirements:"omit"}}}};
+  return {account,use_case:{type:"account_onboarding",account_onboarding:{configurations:["merchant"],return_url:`${origin}/organizer/${slug}/stripe?returned=1`,refresh_url:`${origin}/organizer/${slug}/stripe?refresh=1`,collection_options:{fields:"currently_due",future_requirements:"omit"}}}};
 }
 export function nextAccountPage(value: unknown): string | null {
   if (value === null) return null;

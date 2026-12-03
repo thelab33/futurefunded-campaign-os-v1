@@ -3513,6 +3513,11 @@
 @media(max-width:420px) {
   .root.root[data-campaign-shell="flagship"][data-opening-design] .header .platformWordmark { font-size:18px; }
 }
+@media(max-width:359px) {
+  .root.root[data-campaign-shell="flagship"][data-opening-design] .headerInner { column-gap:6px; }
+  .root.root[data-campaign-shell="flagship"][data-opening-design] .header .platformWordmark { font-size:14px; gap:4px; }
+  .root.root[data-campaign-shell="flagship"][data-opening-design] .header .platformWordmark > svg { width:21px; flex-basis:21px; }
+}
 
 /* FF Layout Patch 02: shared campaign rhythm and editorial alignment. */
 .root.root[data-campaign-shell="flagship"][data-opening-design] {

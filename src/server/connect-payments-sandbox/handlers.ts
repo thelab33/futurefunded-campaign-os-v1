@@ -36,12 +36,11 @@ export async function checkoutPOST(request:Request){
     const campaign=await publishedPaymentCampaign(base.origin,raw?.campaignSlug);
     if(!campaign||!campaign.capabilities.donations)throw new GiftError(404,'campaign_not_found','Campaign is unavailable.');
     const gift=validateGift(raw,campaign);
-    if(base.origin.startsWith("https://")&&(gift.donorName||gift.donorEmail||!gift.anonymous))throw new GiftError(400,"invalid_request","Use anonymous synthetic test gifts without donor details.");
-    if(base.origin===fixtureOrigin&&gift.amountCents!==100)throw new GiftError(400,"invalid_amount","The local fixture permits only a $1 test gift.");
-    if(base.origin===fixtureOrigin&&(gift.donorName||gift.donorEmail||!gift.anonymous))throw new GiftError(400,"invalid_request","Use anonymous synthetic test gifts without donor details.");
+    if(base.origin.startsWith("https://")&&(gift.donorName||gift.donorEmail||!gift.anonymous))throw new GiftError(400,"invalid_request","Use anonymous test gifts without donor details.");
+    if(base.origin===fixtureOrigin&&(gift.donorName||gift.donorEmail||!gift.anonymous))throw new GiftError(400,"invalid_request","Use anonymous test gifts without donor details.");
     const s=await mappedSettings(campaign.slug);if(!s)throw new GiftError(503,"account_not_connected","This organization has no approved sandbox payment account.");
-    if(!(await testCheckoutContext(campaign.slug)).ready)throw new GiftError(503,'checkout_not_configured','Test checkout storage is unavailable.');
     await verifyAccount(s);
+    if(!(await testCheckoutContext(campaign.slug)).ready)throw new GiftError(503,'checkout_not_configured','Test payment ledger readiness could not be verified.');
     const row=await reserveGift(s,campaign,gift);
     const setOwnerCookie=async()=>{(await cookies()).set('ff_connect_test_gift',row.id+'.'+proof(s,row.id),{httpOnly:true,sameSite:'lax',secure:base.origin.startsWith("https://"),path:'/',maxAge:86400});};
     await setOwnerCookie();

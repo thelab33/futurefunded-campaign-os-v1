@@ -49,8 +49,8 @@ button.tile {
   position: absolute;
   z-index: 1;
   inset: auto 0 0;
-  height: 56%;
-  background: linear-gradient(transparent, rgb(10 13 12 / 95%));
+  height: 66%;
+  background: linear-gradient(transparent, rgb(10 13 12 / 98%));
   content: "";
   pointer-events: none;
 }
@@ -58,9 +58,9 @@ button.tile {
 .tile > .caption {
   position: absolute;
   z-index: 2;
-  inset: auto 10px 9px;
+  inset: auto 12px 12px;
   color: #fff;
-  font-size: clamp(12px, 2.5vw, 14px);
+  font-size: clamp(13px, 2.5vw, 15px);
   font-weight: 750;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -132,3 +132,16 @@ button.tile {
     border-color: Highlight;
   }
 }
+
+/* Wave 1: consistent archive captions and spacing, retaining all eight photos. */
+.spread { gap:10px; padding:10px; }
+.tile > .caption { inset-inline:10px; inset-block-end:10px; line-height:1.4; text-shadow:0 1px 3px #000; }
+.tile img { object-position:var(--archive-photo-position, center 35%); }
+@media (max-width:639px) { .tile > .caption { font-size:13px; } }
+
+/* Gallery: explicit loading/error states; approved photography is retained. */
+.photo { position:absolute; inset:0; display:block; background:#eee8de; }
+.photo img { object-fit:cover; object-position:var(--spotlight-position,center 35%); }
+.photoStatus { position:absolute; z-index:2; inset:12px 10px auto; display:block; padding:8px; border:1px solid #d7cbbb; border-radius:6px; text-align:center; background:#fffdf9; color:#535b57; font-size:13px; line-height:1.5; }
+@media(max-width:639px) { .photo img { object-position:var(--spotlight-mobile-position,var(--spotlight-position,center 35%)); } }
+@media(forced-colors:active) { .photo,.photoStatus { background:Canvas; color:CanvasText; } }

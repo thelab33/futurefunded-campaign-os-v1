@@ -4,8 +4,8 @@ import {getCampaign} from "@/data/campaigns";
 import {resolvePublicCampaign} from "@/server/campaigns/public-resolution";
 import type {CheckoutMode,FundingSource,PublicGivingDetails} from "@/domain/campaigns/payment-presentation";
 import {testCheckoutContext} from "./store";
-import {liveCheckoutContext} from "./live/store";
-export type CampaignCheckout = {ready:boolean;mode:CheckoutMode;funding:{source:FundingSource;raised:number;gifts:number}|null;details:PublicGivingDetails|null};
+import {liveCheckoutContext, type LiveCheckoutBlocker} from "./live/store";
+export type CampaignCheckout = {ready:boolean;mode:CheckoutMode;funding:{source:FundingSource;raised:number;gifts:number}|null;details:PublicGivingDetails|null;blocker?:LiveCheckoutBlocker};
 export async function campaignCheckoutContext(slug:string):Promise<CampaignCheckout>{
   const closed: CampaignCheckout = {ready:false,mode:"preview",funding:null,details:null};
   const mode=donationRuntime();
@@ -21,7 +21,7 @@ export async function campaignCheckoutContext(slug:string):Promise<CampaignCheck
     if(slug!=="connect-atx-elite"&&!resolved.persisted)return closed;
     const context=await liveCheckoutContext(slug);
     const ready=context.ready&&campaign.capabilities.donations;
-    return {ready,mode:ready?"live":"preview",funding:context.funding?{...context.funding,source:"live_payment_ledger"}:null,details:context.details??null};
+    return {ready,mode:ready?"live":"preview",funding:context.funding?{...context.funding,source:"live_payment_ledger"}:null,details:context.details??null,...(context.blocker?{blocker:context.blocker}:{})};
   }
   const context=(mode==="local-connect"||mode==="hosted-connect")?await (await import("@/server/connect-payments-sandbox/store")).testCheckoutContext(slug):await testCheckoutContext(slug);
   const ready=context.ready&&campaign.capabilities.donations;

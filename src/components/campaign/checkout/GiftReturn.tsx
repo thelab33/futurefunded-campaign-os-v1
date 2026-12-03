@@ -1,4 +1,5 @@
 "use client";
+import {validGiftReturnPath} from "./return-path";
 import Link from "next/link";
 import { useEffect,useState } from "react";
 import { safeReceiptURL } from "@/domain/campaigns/receipt-url";
@@ -6,8 +7,9 @@ import styles from "./GiftReturn.module.css";
 type Gift={id:string;campaign:string;state:string;amountCents:number;refundedCents:number;disputedCents:number;verified:boolean;resumeURL:string|null};
 const money=(cents:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
 function safeResume(value:string|null){try{if(!value)return null;const u=new URL(value);return u.protocol==='https:'&&u.hostname==='checkout.stripe.com'&&!u.port&&!u.username&&!u.password?value:null;}catch{return null;}}
-export function GiftReturn({slug,organization,attempt,cancelled,supportEmail,receiptEnabled=false,campaignAvailable=true,mode="test",fundLabel}:{mode?:"test"|"live";fundLabel?:string;slug:string;organization:string;supportEmail?:string|null;receiptEnabled?:boolean;campaignAvailable?:boolean;attempt:string|null;cancelled:boolean}){
+export function GiftReturn({slug,organization,attempt,cancelled,supportEmail,receiptEnabled=false,campaignAvailable=true,mode="test",fundLabel,campaignPath}:{campaignPath?:string;mode?:"test"|"live";fundLabel?:string;slug:string;organization:string;supportEmail?:string|null;receiptEnabled?:boolean;campaignAvailable?:boolean;attempt:string|null;cancelled:boolean}){
   const live=mode==="live";
+  const campaignHref=campaignPath&&validGiftReturnPath(campaignPath,slug,mode)?campaignPath:`/c/${slug}`;
   const [gift,setGift]=useState<Gift|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[refresh,setRefresh]=useState(0);
   const [receipt,setReceipt]=useState<{url:string|null;code:string|null;error:string;busy:boolean}>({url:null,code:null,error:"",busy:false});
   async function requestReceipt(){
@@ -46,7 +48,7 @@ export function GiftReturn({slug,organization,attempt,cancelled,supportEmail,rec
   const message=error||(confirmed?(live?'Your payment has been verified and recorded.':'A verified Stripe webhook recorded this test payment. No real money was collected.'):gift?.state==='refunded'?(live?'The recorded payment has been fully refunded.':'The test ledger reflects the recorded refund. No real money was collected.'):gift?.state==='disputed'?'This payment is under review. Disputed amounts are excluded from the campaign funding projection.':gift?.state==='expired'||gift?.state==='failed'?'No completed gift has been recorded for this attempt. If you believe you were charged, contact the organizer with your checkout reference before starting another gift.':'Returning from Stripe does not confirm payment. We are checking the verified payment record. If confirmation remains pending, refresh this page before starting another gift.');
   const resume=campaignAvailable?safeResume(gift?.resumeURL??null):null;
   return <main className={styles.page}>
-    <Link prefetch={false} className={styles.brand} href={campaignAvailable?`/c/${slug}`:"/"}>{organization}<span>FutureFunded · {live?"Gift confirmation":"Test checkout"}</span></Link>
+    <Link prefetch={false} className={styles.brand} href={campaignAvailable?campaignHref:"/"}>{organization}<span>FutureFunded · {live?"Gift confirmation":"Test checkout"}</span></Link>
     <section className={styles.card} aria-labelledby="gift-result-title">
       <p className={styles.eyebrow}>{live?"Gift confirmation · USD":"Test mode · No real money"}</p>
       <h1 id="gift-result-title">{title}</h1>
@@ -68,7 +70,7 @@ export function GiftReturn({slug,organization,attempt,cancelled,supportEmail,rec
         {resume&&<a className={styles.primary} href={resume}>{live?"Resume this checkout":"Resume this test checkout"} <span aria-hidden="true">→</span></a>}
         {(!gift||gift.state==='pending'||error)&&<button type="button" disabled={loading} onClick={()=>{setLoading(true);setError('');setRefresh(v=>v+1);}}>{loading?'Checking…':(live?'Refresh confirmation':'Refresh test confirmation')}</button>}
         {receiptEnabled&&<Link prefetch={false} href="/receipt">Recover a receipt with a saved code <span aria-hidden="true">→</span></Link>}
-        <Link prefetch={false} className={!resume?styles.primary:styles.secondary} href={campaignAvailable?`/c/${slug}#giving`:"/"}>{campaignAvailable?"Back to campaign":"Back to FutureFunded"} <span aria-hidden="true">→</span></Link>
+        <Link prefetch={false} className={!resume?styles.primary:styles.secondary} href={campaignAvailable?campaignHref+"#giving":"/"}>{campaignAvailable?"Back to campaign":"Back to FutureFunded"} <span aria-hidden="true">→</span></Link>
       </div>
       {supportEmail&&<p className={styles.note}><a href={`mailto:${supportEmail}`}>Contact the organizer for receipt or refund support</a>. Receipt delivery is not verified by this page.</p>}
       <p className={styles.note}>{live?"This page confirms the payment record, not tax deductibility. Contact the organizer for receipt or refund questions.":"Test records stay separate from live fundraising. This page is not a tax receipt or a statement of real funds received."}</p>

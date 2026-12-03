@@ -33,8 +33,8 @@ import { campaignMedia } from "./campaign-media";
 import { campaignContrast } from "./campaign-branding";
 import { formatCampaignMoney as money } from "./campaign-format";
 import { useCampaignPhotoRotation } from "./useCampaignPhotoRotation";
-import { relayLinkPresentation } from "./relay/relay-link-presentation";
-import { giftReviewLabel } from "./campaign-gift-label";
+import { campaignShareUrl, relayLinkPresentation } from "./relay/relay-link-presentation";
+import { giftEntryLabel, giftAvailabilityLabel, giftReviewLabel, validGivingPresets } from "./campaign-gift-label";
 import {
   campaignGiftReviewCopy,
   campaignImpactPreview,
@@ -52,6 +52,7 @@ import signature from "./CampaignSignature.module.css";
 import detailStyles from "./Campaign.module.css";
 import openingDesign from "./CampaignOpening.module.css";
 import commercial from "./SignatureCommercial.module.css";
+import upgrade from "./CampaignWaveOne.module.css";
 
 const sans = localFont({
   src: "../home/fonts/dm-sans.woff2",
@@ -294,6 +295,7 @@ function HeroMedia({ campaign }: { campaign: Campaign }) {
                 : "Slideshow: play automatic photographs"
             }
             aria-controls="flagship-hero-media"
+            aria-pressed={rotation.requested}
             disabled={
               !rotation.hydrated || rotation.reduced || rotation.readyCount < 2
             }
@@ -301,7 +303,7 @@ function HeroMedia({ campaign }: { campaign: Campaign }) {
             onClick={(e) => rotation.toggleRotation(e.detail > 0)}
           >
             <Icon name={rotation.requested ? "pause" : "play"} />
-            <span>{rotation.requested ? "Pause" : "Slideshow"}</span>
+            <span>{rotation.requested ? "Pause" : "Play"}</span>
           </button>
           <button
             type="button"
@@ -398,6 +400,7 @@ function Needs({ campaign, onPlan, ready, showPlan }: { campaign: Campaign; onPl
                   alt=""
                   fill
                   sizes="(max-width: 620px) 29vw, 16vw"
+                  style={{ objectPosition: image.objectPosition ?? "center" }}
                 />
               </div>}
               <span>
@@ -418,8 +421,9 @@ function Needs({ campaign, onPlan, ready, showPlan }: { campaign: Campaign; onPl
       >
         <h3>{active.title}</h3>
         <p>{active.summary}</p>
+        <p className={styles.fundNote} data-shared-fund-disclosure>Selecting a need helps explain the season. Every gift supports the shared fund; it is not reserved for this need.</p>
         <details>
-          <summary>More about this need</summary>
+          <summary>More about {campaign.publicPage?.needLabels?.[active.id] ?? active.title}</summary>
           <p>{active.detail}</p>
       <p className={styles.fundNote}>
         {/\bseason\b/i.test(campaign.season)
@@ -452,6 +456,7 @@ type Props = CampaignImpactChooserProps & {
   hydrated: boolean;
   newsletterConfigured: boolean;
   onChapter: (chapter: CampaignChapter) => void;
+  onSponsorTierSelect: (tier: string) => void;
   onNewsletter: () => void;
   notice?: ReactNode;
   children: ReactNode;
@@ -494,49 +499,20 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
       data-impact-preview={showImpactPreview ? "true" : undefined}
     >
       <div className={styles.givingHeading}>
-        <h2 id="giving-title" data-dialog-title tabIndex={-1}>Make your impact.</h2>
+        <h2 id="giving-title" data-dialog-title tabIndex={-1}>Choose your contribution.</h2>
         <span>One-time gifts</span>
       </div>
       <p className={styles.availability} id="checkout-availability" data-mode={state}>
-        {state === "live"
-          ? "One-time gifts · Secure Stripe checkout"
-          : state === "test"
-            ? "Test mode · No real money collected."
-            : "Preview only — no payment will be taken."}
+        {state === "preview" ? "Giving unavailable · Review options only; no payment will be taken." : giftAvailabilityLabel(state)}
       </p>
-      <div className={styles.funding}>
-        <div className={styles.fundingTotal}>
-          <strong>{money(showFunding ? raised : goal)}</strong>
-          <span>
-            {showFunding ? (
-              <>
-                raised / <b>{money(goal)}</b> goal
-              </>
-            ) : (
-              /\bseason\b/i.test(campaign.season) ? "Season goal" : "Campaign goal"
-            )}
-          </span>
-        </div>
-        {showFunding && (
-          <>
-            <progress
-              max={goal}
-              value={funding?.progressValue ?? 0}
-              aria-label={`${funding?.percentLabel === "<0.1" ? "Less than 0.1" : funding?.percentLabel}% funded`}
-            />
-            <div className={styles.fundingStats}>
-              <span>
-                <b>{funding?.percentLabel}%</b> funded
-              </span>
-              <span>
-                <Icon name="users-three" />
-                <b>{funding?.gifts}</b> recorded gifts
-              </span>
-            </div>
-            <p className={styles.caption}>Recorded gifts · before fees</p>
-          </>
-        )}
-      </div>
+      <details data-drawer-funding data-funding-state={funding ? funding.gifts === 0 ? "verified-zero" : "verified-progress" : "unavailable"}>
+        <summary>{showFunding ? `${money(raised)} raised of ${money(goal)} goal` : `${money(goal)} campaign goal · totals unavailable`}</summary>
+        <p>{showFunding
+          ? `${funding?.gifts ?? 0} recorded gifts · before fees; not payouts.`
+          : "Verified fundraising totals are unavailable. This is the campaign goal, not money raised."}</p>
+        {showFunding && <progress max={goal} value={funding?.progressValue ?? 0}
+          aria-label={`${funding?.percentLabel}% funded`} />}
+      </details>
       <fieldset
         className={styles.impactChoices}
         aria-describedby="flagship-fund-note checkout-availability"
@@ -547,18 +523,19 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
           {showImpactPreview && ` ${campaign.organization} decides how to allocate it across season needs.`}
         </p>
         <div>
-          {campaign.impact.map((item) => (
+          {validGivingPresets(presentation.giving.impact).map((item) => (
             <button
               key={item.amount}
               type="button"
               data-contribution-preset={item.amount}
-
+              aria-labelledby={`flagship-impact-label-${item.amount}`}
+              aria-describedby={`flagship-impact-${item.amount}`}
               aria-pressed={!custom.trim() && amount === item.amount}
               disabled={!hydrated}
               onClick={() => onPreset(item.amount)}
             >
-              <Icon name={item.icon ?? "heart"} />
-              <strong>
+              <Icon name={campaign.impact.find(option => option.amount === item.amount)?.icon ?? "heart"} />
+              <strong id={`flagship-impact-label-${item.amount}`}>
                 {money(item.amount)} <span>{impact?.[item.amount]?.label ?? item.label}</span>
               </strong>
               <span
@@ -633,7 +610,7 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
           aria-describedby="checkout-availability"
           data-inline-gift-review
         >
-          {giftReviewLabel(props.amount, props.custom, state === "test")}
+          {giftReviewLabel(props.amount, props.custom, state === "test", state === "preview")}
           <Icon name="arrow-right" />
         </button>
       </div>
@@ -655,12 +632,6 @@ function subscribeLocation(change: () => void) {
   window.addEventListener("popstate", change);
   return () => window.removeEventListener("popstate", change);
 }
-function locationUrl() {
-  const url = new URL(window.location.href);
-  url.search = "";
-  url.hash = "";
-  return url.toString();
-}
 function Share({
   campaign,
   canonicalUrl,
@@ -672,10 +643,13 @@ function Share({
 }) {
   const url = useSyncExternalStore(
     subscribeLocation,
-    () => canonicalUrl ?? locationUrl(),
-    () => canonicalUrl ?? "",
+    () => campaignShareUrl(window.location.href, canonicalUrl),
+    () => "",
   );
   const link = relayLinkPresentation(url, canonicalUrl);
+  const distributable = link.kind === "published";
+  const reviewable = distributable || link.kind === "local";
+  const displayUrl = reviewable ? url : "";
   const identity = campaignPublicIdentity(campaign);
   const logoSrc = identity.logo?.src;
   const [mark, setMark] = useState<{ src: string; png: string } | null>(null);
@@ -695,6 +669,7 @@ function Share({
   const linkDetails = useRef<HTMLDetailsElement>(null);
   const [feedback, setFeedback] = useState("");
   async function copy() {
+    if (!reviewable) return;
     try {
       await navigator.clipboard.writeText(url);
       setFeedback(`${link.copied}.`);
@@ -706,24 +681,25 @@ function Share({
     }
   }
   async function share() {
+    if (!distributable) return;
     const result = await openNativeShare({ title: campaign.organization, text: campaign.headline, url });
     if (result === "unavailable" || result === "failed") await copy();
     else setFeedback(result === "cancelled" ? "Sharing cancelled." : "Share options opened.");
   }
   async function download(kind: "qr" | "card") {
-    if (busy || !url) return;
+    if (busy || !distributable) return;
     const svg = qr.current?.querySelector("svg");
     if (!svg) { setFeedback("The QR code is still preparing. Try again shortly."); return; }
     setBusy(kind);
     setFeedback(`Preparing ${kind === "qr" ? "QR code" : "campaign card"}…`);
-    const name = `${campaign.slug}${link.kind === "local" ? "-local-preview" : ""}-${kind}.png`;
+    const name = `${campaign.slug}-${kind}.png`;
     try {
       if (kind === "qr") await downloadCampaignQr(svg, name);
       else await downloadCampaignCard(svg, {
         organization: campaign.organization, location: campaign.location,
         season: String(campaign.season), headline: campaign.headline,
         subhead: campaign.subhead, url, photo: identity.photo, logo: identity.logo, actionColor: identity.action,
-        local: link.kind === "local", mode,
+        local: false, mode,
         fontFamily: section.current ? getComputedStyle(section.current).fontFamily : "sans-serif",
       }, name);
       setFeedback(`${kind === "qr" ? "QR code" : "Campaign card"} download started.`);
@@ -737,7 +713,7 @@ function Share({
       ref={section}
       id="community-relay"
       className={`${relay.panel} ${closing.share} ${commercial.share}`} data-signature="share"
-      aria-labelledby="share-title"
+      aria-labelledby="share-title" data-share-state={link.kind}
     >
       <div className={`${relay.story} ${closing.body}`} data-share-body>
         <div className={relay.copy} data-share-copy>
@@ -746,26 +722,25 @@ function Share({
               "Help this campaign reach someone new."}
           </h2>
           <p>
-            {campaign.publicPage?.shareSummary ??
-              `Share ${campaign.organization} with your community.`}
+            {distributable ? campaign.publicPage?.shareSummary ?? `Share ${campaign.organization} with your community.` : link.kind === "local" ? "Local review only. Public sharing is not available from this address." : "A public campaign address is required before sharing."}
           </p>
           <div className={relay.actions} data-signature="shareActions">
             <button
               className={styles.primary}
               type="button"
               onClick={copy}
-              disabled={!url}
+              disabled={!reviewable}
             >
               <Icon name="copy" />
-              {feedback === `${link.copied}.` ? "Copied" : "Copy link"}
+              {feedback === `${link.copied}.` ? "Copied" : distributable ? "Copy link" : link.kind === "local" ? "Copy local link" : "Link unavailable"}
             </button>
-            <button className={styles.secondary} type="button" onClick={share} disabled={!url}>
+            <button className={styles.secondary} type="button" onClick={share} disabled={!distributable}>
               <Icon name="share-network" />Share
             </button>
             <a
               className={styles.secondary}
-              href={url ? `sms:?body=${encodeURIComponent(text)}` : undefined}
-              aria-disabled={!url || undefined}
+              href={distributable ? `sms:?body=${encodeURIComponent(text)}` : undefined}
+              aria-disabled={!distributable || undefined}
             >
               <Icon name="chat-text" />
               Text
@@ -773,10 +748,11 @@ function Share({
             <a
               className={styles.secondary}
               href={
-                url
+                distributable
                   ? `mailto:?subject=${encodeURIComponent(campaign.headline)}&body=${encodeURIComponent(text)}`
                   : undefined
               }
+              aria-disabled={!distributable || undefined}
             >
               <Icon name="envelope" />
               Email
@@ -791,13 +767,14 @@ function Share({
               className={styles.shareUrl}
               ref={input}
               id="flagship-share-url"
-              value={url}
+              value={displayUrl}
+              placeholder="Public campaign link unavailable"
               readOnly
               onFocus={(e) => e.target.select()}
             />
             <div className={styles.shareDownloads} aria-busy={busy !== null}>
-              <button type="button" className={styles.secondary} disabled={!url || busy !== null} onClick={() => download("qr")}>{busy === "qr" ? "Preparing QR…" : "Download QR"}</button>
-              <button type="button" className={styles.secondary} disabled={!url || busy !== null} onClick={() => download("card")}>{busy === "card" ? "Preparing card…" : "Download card"}</button>
+              <button type="button" className={styles.secondary} disabled={!distributable || busy !== null} onClick={() => download("qr")}>{busy === "qr" ? "Preparing QR…" : "Download QR"}</button>
+              <button type="button" className={styles.secondary} disabled={!distributable || busy !== null} onClick={() => download("card")}>{busy === "card" ? "Preparing card…" : "Download card"}</button>
             </div>
           </details>
           <p className={styles.shareFeedback} role="status">
@@ -807,9 +784,9 @@ function Share({
       </div>
       <aside className={`${relay.ticket} ${closing.ticket}`} data-qr-ticket aria-label="Campaign QR">
         <div className={relay.code} data-signature="qr" ref={qr}>
-          {url && (
+          {displayUrl && (
             <QRCodeSVG
-              value={url}
+              value={displayUrl}
               size={192}
               level="H"
               imageSettings={mark && mark.src === logoSrc ? {
@@ -822,12 +799,12 @@ function Share({
           )}
           <span>
             {link.kind === "local"
-              ? "Preview QR"
-              : url
+              ? "Local QR"
+              : distributable
                 ? "Campaign QR"
-                : "Preparing QR"}
+                : "QR unavailable"}
           </span>
-          {link.note && <p className={closing.linkNote}>{link.note}</p>}
+          {!distributable && <p className={closing.linkNote}>{link.kind === "local" ? link.note : "Public sharing is unavailable until this campaign address is approved."}</p>}
         </div>
       </aside>
     </section>
@@ -873,10 +850,16 @@ function FlagshipHeadline({ campaign, showNameplate = false }: { campaign: Campa
 function FlagshipStory({ campaign, onOpen }: { campaign: Campaign; onOpen?: () => void }) {
   // Load publisher scripts only after a visitor requests the video.
   const [videoRequested, setVideoRequested] = useState(false);
+  const [videoState, setVideoState] = useState<"loading" | "loaded" | "unavailable">("loading");
   const videoPlayer = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
     if (videoRequested) videoPlayer.current?.focus();
   }, [videoRequested]);
+  useEffect(() => {
+    if (!videoRequested || videoState !== "loading") return;
+    const timer = window.setTimeout(() => setVideoState("unavailable"), 12000);
+    return () => window.clearTimeout(timer);
+  }, [videoRequested, videoState]);
   return (
     <section
       className={styles.story} data-signature="story"
@@ -888,11 +871,15 @@ function FlagshipStory({ campaign, onOpen }: { campaign: Campaign; onOpen?: () =
         <section
           className={styles.storyVideo}
           data-story-press="kvue-split"
+          data-video-state={videoRequested ? videoState : "poster"}
+          aria-busy={videoRequested && videoState === "loading"}
           aria-label="KVUE feature"
         >
           {videoRequested ? (
+            <>
             <iframe
               ref={videoPlayer}
+              hidden={videoState === "unavailable"}
               tabIndex={0}
               className={styles.storyPressPlayer}
               title="KVUE feature on The Connect ATX and Austin basketball"
@@ -900,10 +887,14 @@ function FlagshipStory({ campaign, onOpen }: { campaign: Campaign; onOpen?: () =
               scrolling="no"
               allow="fullscreen; picture-in-picture"
               allowFullScreen
+              onLoad={() => setVideoState("loaded")}
+              onError={() => setVideoState("unavailable")}
             />
+            {videoState !== "loaded" && <div className={commercial.videoNotice} role="status"><p>{videoState === "loading" ? "Loading the publisher’s video…" : "Video may be unavailable. Read the KVUE story below."}</p>{videoState === "unavailable" && <button type="button" className={styles.textLink} onClick={() => { setVideoRequested(false); setVideoState("loading"); }}>Return to video preview</button>}</div>}
+            </>
           ) : (
             <button type="button" className={donation.storyPoster} data-story-poster
-              onClick={() => setVideoRequested(true)}
+              onClick={() => { setVideoState("loading"); setVideoRequested(true); }}
               aria-label="Watch the feature: KVUE video">
               <Image unoptimized fill loading="lazy"
                 src="/media/connect-atx-elite/kvue-feature-preview.webp"
@@ -1098,7 +1089,7 @@ export function CampaignFlagship(props: Props) {
     presentation.giving.checkoutReady,
   );
 
-  const donateLabel = givingMode === "live" ? "Donate" : givingMode === "test" ? "Preview test gift" : "Preview gift";
+  const donateLabel = giftEntryLabel(givingMode);
   const supportEmail = publicContactEmail(presentation.publicInformation?.supportEmail);
   const sponsorInquiryUrl = publicSponsorInquiryUrl(presentation.publicInformation?.sponsorInquiryUrl);
   const sponsorMailto = sponsorshipMailto(supportEmail, campaign.organization);
@@ -1217,7 +1208,7 @@ export function CampaignFlagship(props: Props) {
   return (
     <div
       ref={pageRoot}
-      className={`${styles.root} ${commercial.page} ${signature.root} ${donation.campaign} ${openingDesign.scope} ${completion.polish} ${sans.variable} ${display.variable}`}
+      className={`${styles.root} ${commercial.page} ${signature.root} ${donation.campaign} ${openingDesign.scope} ${completion.polish} ${upgrade.page} ${sans.variable} ${display.variable}`}
       style={style}
       data-flagship-version="panoramic-donation-drawer-v1"
       data-campaign-shell="flagship"
@@ -1288,12 +1279,12 @@ export function CampaignFlagship(props: Props) {
                 <strong>{money(openingFunding?.raised ?? Math.max(0, campaign.goal))}</strong>
                 <span>{openingFunding ? `raised of ${money(openingFunding.goal)} goal` : "Campaign goal"}</span>
               </div>
-              {!openingFunding && <small className={commercial.fundingNote}>Verified fundraising totals are not available yet.</small>}
+              {!openingFunding && <small className={commercial.fundingNote}>Verified totals unavailable. The amount above is the campaign goal.</small>}
               {openingFunding && <>
                 <progress max={openingFunding.goal} value={openingFunding.progressValue}
                   aria-label={`Campaign fundraising progress: ${openingFunding.percentLabel === "<0.1" ? "less than 0.1" : openingFunding.percentLabel}% funded`} />
                 <small>{openingFunding.percentLabel}% funded · {openingFunding.remaining > 0 ? `${money(openingFunding.remaining)} remaining` : openingFunding.exceeded > 0 ? `${money(openingFunding.exceeded)} above goal` : "Goal reached"}</small>
-                <small>{openingFunding.gifts === 0 ? "No recorded gifts currently" : `${openingFunding.gifts} recorded ${openingFunding.gifts === 1 ? "gift" : "gifts"} · before fees`}</small>
+                <small>{openingFunding.gifts === 0 ? "Verified ledger: no recorded gifts" : `${openingFunding.gifts} recorded ${openingFunding.gifts === 1 ? "gift" : "gifts"} · before fees`}</small>
                 {milestoneLabel && <small data-funding-milestone>{milestoneLabel}</small>}
               </>}
             </div>
@@ -1306,10 +1297,12 @@ export function CampaignFlagship(props: Props) {
               <strong>Choose your contribution</strong>
               <p>Every gift supports the shared { /\bseason\b/i.test(campaign.season) ? "season" : "campaign" } fund.</p>
               <div data-signature-preset-row>
-                {presentation.giving.impact.slice(0, 3).map((item) => (
+                {validGivingPresets(presentation.giving.impact).slice(0, 3).map((item) => (
                   <button key={item.amount} type="button" disabled={!hydrated}
                     aria-haspopup="dialog" aria-controls="campaign-detail-dialog"
                     aria-describedby="campaign-giving-availability"
+                    aria-label={`Choose ${money(item.amount)} ${givingMode === "test" ? "test gift" : "gift"}`}
+                    data-entry-preset={item.amount}
                     onClick={() => { props.onPreset(item.amount); onGive(); }}>
                     <strong>{money(item.amount)}</strong>
                     <span className={commercial.presetLabel}>{campaignImpactPreview(campaign.slug, givingMode)?.[item.amount]?.label ?? campaign.impact.find(option => option.amount === item.amount)?.label ?? "Shared fund"}</span>
@@ -1319,16 +1312,20 @@ export function CampaignFlagship(props: Props) {
               <button type="button" className={commercial.moreGifts} onClick={onGive} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog" aria-describedby="campaign-giving-availability">More amounts &amp; custom gift <span aria-hidden="true">→</span></button>
             </div>
             <p id="campaign-giving-availability" className={donation.entryStatus}>
-              {givingMode === "live" ? "One-time gifts · Shared season fund" : givingMode === "test" ? "Test mode · No real money collected." : "Preview only — no payment will be taken."}
+              {giftAvailabilityLabel(givingMode)}
             </p>
             <button type="button" className={styles.primary} onClick={onGive}
               disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog"
               aria-describedby="campaign-giving-availability" data-donate-entry>
               {donateLabel}<Icon name="arrow-right" />
             </button>
-            <div className={`${openingDesign.publicIdentity} ${commercial.trust}`} data-public-identity>
-              <span>Campaign organization: <strong>{campaign.organization}</strong></span>
-              {givingMode === "live" && presentation.giving.details?.recipientName ? <span>Payment recipient: <strong>{presentation.giving.details.recipientName}</strong></span> : <span>{givingMode === "test" ? "Test checkout · no live recipient confirmed" : "Payment recipient not confirmed for live giving"}</span>}
+            <div className={`${openingDesign.publicIdentity} ${commercial.trust}`} data-public-identity aria-label="Campaign status">
+              <strong className={commercial.statusHeading}>Campaign status</strong>
+              <span><b>Sharing</b>{presentation.publicUrl ? "Public link available" : "Public sharing unavailable"}</span>
+              <span><b>Partnerships</b>{nativeInquiry || sponsorInquiryUrl ? "Inquiries available" : sponsorMailto ? "Contact by email" : "Inquiries unavailable"}</span>
+              <span><b>Organization</b>{campaign.organization}</span>
+              <span><b>Giving</b>{givingMode === "live" ? "Live giving open" : givingMode === "test" ? "Test only · no real payment" : "Online giving unavailable"}</span>
+              {givingMode === "live" && presentation.giving.details?.recipientName && <span><b>Payment recipient</b>{presentation.giving.details.recipientName}</span>}
               {supportEmail ? <a href={`mailto:${supportEmail}`}>Contact campaign support</a> : <a href="#support-topic-contact" onClick={() => setSupportTopic("contact")}>Organizer contact</a>}
             </div>
           </section>
@@ -1356,12 +1353,14 @@ export function CampaignFlagship(props: Props) {
                 {tiers.map((tier) => (
                   <div key={tier.slug} role="listitem" className={pair.level}
                     data-featured={tier.featured || undefined}>
-                    <strong>{money(tier.price)}</strong><span>{tier.name}</span>
+                    <button type="button" onClick={() => props.onSponsorTierSelect(tier.slug)} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog" aria-label={`${nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire about" : "View"} ${tier.name} at ${money(tier.price)}`}>
+                      <strong>{money(tier.price)}</strong><span>{tier.name}</span><small>{nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire →" : "View details →"}</small>
+                    </button>
                   </div>
                 ))}
               </div>
               <p>
-                Discuss availability and contribution details with the organizer.
+                Inquiry only · Sponsorship is confirmed separately; no payment is collected here.
               </p>
               <div className={styles.partnerActions}>
                 {nativeInquiry ? (
@@ -1397,17 +1396,17 @@ export function CampaignFlagship(props: Props) {
                   onClick={() => open("partners")}
                   aria-haspopup="dialog"
                 >
-                  Custom or in-kind support
+                  {nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Custom or in-kind support" : "Other ways to support"}
                 </button>
               </div>
               <p>
                 {nativeInquiry
-                  ? "Local preview inquiry · saved in the organizer register. No email is sent."
+                  ? "Send an inquiry to the organizer. Availability and sponsorship details are confirmed separately."
                   : sponsorInquiryUrl
                   ? "Confirm availability and details with the organizer before arranging support."
                   : supportEmail
                     ? "Contact campaign support by email to discuss availability."
-                    : "Sponsorship inquiries are not configured yet."}
+                    : "Inquiries are currently unavailable. Partnership levels are for information only."}
               </p>
             </section>
           )}
@@ -1597,7 +1596,7 @@ export function CampaignFlagship(props: Props) {
           </div>
           <div className={styles.supportPanel} id="support-panel-giving"
             role="region" aria-labelledby="support-topic-giving" hidden={supportTopic !== "giving"}>
-            <p>{givingMode === "live" ? "One-time gifts support the shared season fund." : givingMode === "test" ? "Test mode. No real money is collected." : "Preview only — no payment will be taken."}</p>
+            <p>{giftAvailabilityLabel(givingMode)}</p>
             <button type="button" className={styles.textLink} onClick={() => open("support")}
               aria-haspopup="dialog">Giving information <Icon name="arrow-right" /></button>
           </div>
@@ -1635,6 +1634,7 @@ export function CampaignFlagship(props: Props) {
         </div>
         <nav className={styles.footerSlimLinks} aria-label="Campaign information and policies">
           <a href="#supporter-desk">Questions &amp; contact</a>
+          {supportEmail && <a href={`mailto:${supportEmail}`}>Email campaign support</a>}
           {showPlan && <button type="button" onClick={() => open("plan")} aria-haspopup="dialog">Funding plan</button>}
           <button type="button" onClick={() => open("support")} aria-haspopup="dialog">Campaign information</button>
           <span className={styles.footerPolicies}>
@@ -1655,13 +1655,13 @@ export function CampaignFlagship(props: Props) {
               ? "Giving is open · One-time gifts"
               : givingMode === "test"
                 ? "Test mode · No real money collected"
-                : "Preview only — no payment will be taken"}
+                : "Online giving unavailable"}
           </p>
         </div>
       </footer>
       {showMobileGiving && (
         <aside className={styles.mobileDock} aria-label={/\bseason\b/i.test(campaign.season) ? "Your season gift" : "Your campaign gift"}>
-          <small>{givingMode === "live" ? "One-time gift" : givingMode === "test" ? "Test · No real payment" : "Preview · No payment"}</small>
+          <small>{givingMode === "live" ? "One-time gift" : givingMode === "test" ? "Test · No real payment" : "Giving unavailable"}</small>
           <button type="button" className={styles.primary} onClick={onGive}
             disabled={!hydrated} aria-haspopup="dialog"
             aria-describedby="campaign-giving-availability" aria-controls="campaign-detail-dialog">

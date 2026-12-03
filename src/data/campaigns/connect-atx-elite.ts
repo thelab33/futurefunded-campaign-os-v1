@@ -405,7 +405,7 @@ export const connectAtxElite: Campaign = {
       shortLabel: "Ways to help",
       question: "How can I help if I cannot give today?",
       answer:
-        "Introduce the program to a potential sponsor. Once a public campaign link is available, sharing it is another way to help.",
+        "Share this campaign with family, friends or a local business, or introduce the program to a potential sponsor.",
     },
     {
       slug: "campaign-support",
@@ -413,7 +413,7 @@ export const connectAtxElite: Campaign = {
       shortLabel: "Campaign support",
       question: "Who can help with a campaign or payment question?",
       answer:
-        "A campaign contact has not been published here yet. Do not send card or bank details through messages or social posts.",
+        "Use the approved campaign contact displayed on this page for campaign questions. Do not send card or bank details through messages or social posts.",
     },
   ],
   engagement: {

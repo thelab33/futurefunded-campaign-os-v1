@@ -66,7 +66,7 @@ function CampaignPreview({ audience, draft, logo, preview, large = false }) {
   return <div className={`${s.campaignPreview} ${large ? s.largePreview : ""}`} style={{ "--tenant-color": draft.color, "--tenant-foreground": foreground(draft.color) }}>
     <div className={s.tenantIdentity}>{logo ? <img src={logo} alt="Uploaded organization logo preview" width="32" height="32" /> : <span className={s.tenantMark} aria-hidden="true">{audience.mark}</span>}<strong>{draft.name || "Your organization"}</strong></div>
     <img className={s.schoolPhoto} src={audience.image} width="1200" height="800" alt={audience.alt} loading="lazy" />
-    <div className={s.campaignBody}><h3>{draft.title || "Your campaign title"}</h3><p className={s.campaignSummary}>{draft.story || "Your campaign story will appear here."}</p><div className={s.fundingPreview}><span>FUNDING PRIORITY</span><strong>{draft.priority || "Describe your funding priority"}</strong></div><div className={s.previewBottom}><span>Preview only</span><span className={s.previewCaption}>Changes appear as you edit.</span></div></div>
+    <div className={s.campaignBody}><h3>{draft.title || "Your campaign title"}</h3><p className={s.campaignSummary}>{draft.story || "Your campaign story will appear here."}</p><div className={s.fundingPreview}><span>FUNDING PRIORITY</span><strong>{draft.priority || "Describe your funding priority"}</strong></div><div className={s.previewBottom}><span>Campaign example</span><span className={s.previewCaption}>Changes appear as you edit.</span></div></div>
   </div>;
 }
 function ShareTools({ canonicalCampaignUrl, compact = false }) {

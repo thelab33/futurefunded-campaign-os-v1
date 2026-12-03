@@ -13,3 +13,31 @@ test('guarded financial preview retains read runtime but cannot initiate sandbox
 test('explicit isolated pair permits only its two synthetic campaigns',()=>{assert.ok(hostedConnectSettings(combined));for(const slug of [a,b])assert.equal(hostedSandboxCheckoutAllowed(slug,combined),true);for(const slug of ['connect-atx-elite','ffsc02-qa-other'])assert.equal(hostedSandboxCheckoutAllowed(slug,combined),false);});
 test('malformed pair, production, live flags, wrong project and credentials fail closed',()=>{for(const overrides of [{FF_HOSTED_COMBINED_TEST_CAMPAIGNS:a+','+a},{FF_HOSTED_COMBINED_TEST_CAMPAIGNS:a},{FF_HOSTED_COMBINED_TEST_CAMPAIGNS:a+',connect-atx-elite'},{VERCEL_ENV:'production'},{FF_LIVE_CHECKOUT_ENABLED:'1'},{FF_HOSTED_CONNECT_STRIPE_KEY:'sk_live_fixtureOnly'},{VERCEL_PROJECT_ID:'wrong'},{FF_HOSTED_ORGANIZER_MAIL_APPROVED:'1'},{FF_M3_AUTH_DATABASE_URL:db('ff_org_auth_runtime','fixture1')}])assert.equal(hostedSandboxCheckoutAllowed(a,{...combined,...overrides}),false);});
 test('one-fixture combined mode remains available without independent-pair activation',()=>{assert.equal(hostedSandboxCheckoutAllowed(a,{...combined,FF_HOSTED_TENANT_ACTIVATION:'0',FF_HOSTED_COMBINED_TEST_CAMPAIGNS:a}),true);});
+
+
+test('closure: approved combined authentication requires explicit isolated opt-in', () => {
+  const approved = {
+    ...combined,
+    FF_HOSTED_COMBINED_AUTH_ENABLED: '1',
+    FF_HOSTED_ORGANIZER_MAIL_APPROVED: '1',
+    RESEND_API_KEY: 're_fixture_only',
+    FF_M3_FROM_EMAIL: 'owner@example.invalid',
+  };
+  assert.ok(hostedConnectSettings(approved));
+  for (const slug of [a,b]) {
+    assert.equal(hostedSandboxCheckoutAllowed(slug, approved), true);
+  }
+  assert.equal(hostedSandboxCheckoutAllowed('connect-atx-elite', approved), false);
+  for (const override of [
+    {FF_HOSTED_COMBINED_AUTH_ENABLED:'0'},
+    {FF_HOSTED_ORGANIZER_MAIL_APPROVED:'0'},
+    {FF_HOSTED_TENANT_ACTIVATION:'0'},
+    {RESEND_API_KEY:''},
+    {FF_M3_FROM_EMAIL:'invalid'},
+    {VERCEL_ENV:'production'},
+    {FF_LIVE_CHECKOUT_ENABLED:'1'},
+    {FF_HOSTED_COMBINED_TEST_CAMPAIGNS:a+',connect-atx-elite'},
+  ]) {
+    assert.equal(hostedConnectSettings({...approved,...override}), null);
+  }
+});

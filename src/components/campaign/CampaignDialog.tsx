@@ -31,6 +31,9 @@ export function CampaignDialog({
   returnFocus: returnFocusRef,
   onBack,
   onChangeAmount,
+  sponsorshipInquiryConfigured,
+  sponsorTier,
+  onSponsorTierSelect,
   amount,
   custom,
   purposes,
@@ -143,6 +146,10 @@ export function CampaignDialog({
           canonicalUrl={canonicalUrl}
           onBack={onBack}
           onChangeAmount={onChangeAmount}
+          publicInformation={publicInformation}
+          sponsorshipInquiryConfigured={sponsorshipInquiryConfigured}
+          sponsorTier={sponsorTier}
+          onSponsorTierSelect={onSponsorTierSelect}
         />}
         {chapter === "give" && publicInformation && (publicInformation.supportEmail || publicInformation.privacyUrl || publicInformation.termsUrl) && <nav className={finish.supportLinks} aria-label="Published campaign support">
           {publicInformation.supportEmail && <a href={`mailto:${publicInformation.supportEmail}`}>Contact campaign support</a>}

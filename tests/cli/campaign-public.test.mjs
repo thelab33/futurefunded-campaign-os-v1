@@ -20,8 +20,8 @@ test("invalid publication cutoff fails closed", () => assert.deepEqual(published
 test("unknown campaign never falls back to the flagship", () => {
  for(const slug of ["missing-campaign","../connect-atx-elite","CONNECT-ATX-ELITE"]) assert.equal(getCampaign(slug),null);
 });
-test("presentation identifies demonstration totals as unreconciled", () => {
- const value=toCampaignPresentationV1(getCampaign("connect-atx-elite"),{checkoutReady:false,purposes:[],canonicalUrl:null});
+test("presentation keeps arbitrary campaign-record totals unreconciled", () => {
+ const value=toCampaignPresentationV1({...getCampaign("connect-atx-elite"), raised:11850, supporters:143},{checkoutReady:false,purposes:[],canonicalUrl:null});
  assert.equal(value.funding.isVerifiedSettlement,false);assert.equal(value.funding.source,"campaign_record_unreconciled");
  assert.equal(value.giving.checkoutReady,false);assert.equal(value.publicUrl,null);
  assert.equal(value.funding.raised,11850);assert.equal(value.funding.goal,20000);

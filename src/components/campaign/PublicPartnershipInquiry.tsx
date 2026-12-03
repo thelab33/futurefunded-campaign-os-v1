@@ -5,7 +5,7 @@ import styles from "./PublicPartnershipInquiry.module.css";
 const subscribe = () => () => {};
 const client = () => true;
 const server = () => false;
-export function PublicPartnershipInquiry({ slug, tiers }: { slug: string; tiers: readonly PartnershipTier[] }) {
+export function PublicPartnershipInquiry({ slug, tiers, selectedTier = "custom", onTierSelect }: { slug: string; tiers: readonly PartnershipTier[]; selectedTier?: string; onTierSelect?: (tier: string) => void }) {
   const hydrated = useSyncExternalStore(subscribe, client, server);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -40,9 +40,9 @@ export function PublicPartnershipInquiry({ slug, tiers }: { slug: string; tiers:
     <h3>Support the mission.</h3>
     <p>Express interest in supporting the organization. No payment or commitment is required.</p>
     {sent ? <div ref={confirmation} tabIndex={-1} role="status" className={styles.success}><strong>Inquiry saved.</strong><p>Your inquiry is in the organizer register for follow-up. No payment was collected and no email was sent.</p></div> :
-      <form onSubmit={submit}>
+      <form className="campaign-partnership-form" tabIndex={-1} onSubmit={submit}>
         <fieldset disabled={!hydrated || busy} className={styles.fields}>
-          <label>Partnership opportunity<select name="tier" required defaultValue="custom">{tiers.map(t => <option key={t.slug} value={t.slug}>{t.name} · {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(t.price)}</option>)}<option value="custom">Custom or in-kind</option></select></label>
+          <label>Partnership opportunity<select name="tier" required value={tiers.some(t => t.slug === selectedTier) ? selectedTier : "custom"} onChange={event => onTierSelect?.(event.target.value)}>{tiers.map(t => <option key={t.slug} value={t.slug}>{t.name} · {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(t.price)}</option>)}<option value="custom">Custom or in-kind</option></select></label>
           <label>Business or organization name<input name="business" required maxLength={120} autoComplete="organization" /></label>
           <label>Contact email<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
           <label>Partnership interests<textarea name="note" rows={3} maxLength={500} /></label>

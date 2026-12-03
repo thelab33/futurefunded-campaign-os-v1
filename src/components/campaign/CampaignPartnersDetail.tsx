@@ -1,6 +1,8 @@
+"use client";
 import Image from "next/image";
 import recognitionStyles from "./CampaignSponsorRecognition.module.css";
-import { sponsorshipMailto } from "@/domain/campaigns/public-trust-links";
+import type { PublicCampaignInformation } from "@/domain/campaigns/public-information";
+import { publicSponsorInquiryUrl, sponsorshipMailto } from "@/domain/campaigns/public-trust-links";
 import type { Campaign } from "@/domain/campaigns/types";
 import styles from "@/components/campaign/Campaign.module.css";
 import { formatCampaignMoney as money } from "@/components/campaign/campaign-format";
@@ -8,9 +10,11 @@ import { formatCampaignMoney as money } from "@/components/campaign/campaign-for
 import layout from "./CampaignPartnersDetail.module.css";
 import { PublicPartnershipInquiry } from "./PublicPartnershipInquiry";
 
-export function CampaignPartnersDetail({ campaign }: { campaign: Campaign }) {
+export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSponsorTierSelect, publicInformation, sponsorshipInquiryConfigured }: { campaign: Campaign; sponsorTier?: string; onSponsorTierSelect?: (tier: string) => void; publicInformation?: PublicCampaignInformation; sponsorshipInquiryConfigured?: boolean }) {
   const sponsorship = campaign.sponsorship;
-  const inquiryEmail = sponsorshipMailto(campaign.publicInformation?.supportEmail, campaign.organization);
+  const inquiryEmail = sponsorshipMailto(publicInformation?.supportEmail, campaign.organization);
+  const inquiryUrl = publicSponsorInquiryUrl(publicInformation?.sponsorInquiryUrl);
+  const nativeInquiry = Boolean(sponsorship?.localInquiryEnabled && sponsorshipInquiryConfigured);
 
   return <div className={styles.recordPartners} data-partner-record="true">
     <p className={styles.recordLede}>Help keep the season within reach. Compare partnership levels below; recognition and availability are confirmed with the organizer.</p>
@@ -20,12 +24,13 @@ export function CampaignPartnersDetail({ campaign }: { campaign: Campaign }) {
         <div className={`${styles.recordTierHeading} ${layout.heading}`}><h3>{tier.name}</h3><strong>{money(tier.price)}</strong></div>
         <p className={`${styles.recordTierFocus} ${layout.focus}`}>{tier.focus}</p>
         <p className={`${styles.recordTierSummary} ${layout.summary}`}>{tier.summary}</p>
+        {nativeInquiry && <button type="button" onClick={() => { onSponsorTierSelect?.(tier.slug); document.querySelector<HTMLElement>(".campaign-partnership-form")?.focus(); }}>Inquire about {tier.name}</button>}
       </li>)}
     </ul>}
     <div className={styles.recordPartnerNext}>
       <strong>Build the season together.</strong>
-      {sponsorship?.localInquiryEnabled ? <PublicPartnershipInquiry slug={campaign.slug} tiers={sponsorship.tiers} />
-        : sponsorship?.inquiryUrl ? <a href={sponsorship.inquiryUrl}>Start a partnership conversation <span aria-hidden="true">↗</span></a>
+      {nativeInquiry && sponsorship ? <PublicPartnershipInquiry slug={campaign.slug} tiers={sponsorship.tiers} selectedTier={sponsorTier} onTierSelect={onSponsorTierSelect} />
+        : inquiryUrl ? <a href={inquiryUrl}>Start a partnership conversation <span aria-hidden="true">↗</span></a>
         : inquiryEmail ? <a href={inquiryEmail}>Email campaign support about sponsorship <span aria-hidden="true">↗</span></a>
         : <p>Sponsor inquiries are not available here yet. These levels describe opportunities; no sponsorship is reserved or confirmed on this page.</p>}
       {sponsorship?.recognitionNote && <p>{sponsorship.recognitionNote}</p>}

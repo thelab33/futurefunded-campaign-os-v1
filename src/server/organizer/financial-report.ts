@@ -75,8 +75,10 @@ async function closeReportingTransaction(
   client.release();
 }
 
-export async function readFinancialReport(slug:string) {
+export type FinancialOperation=(scope:{organization_id:string;display_name:string;connected_account:string;platform_account:string;reservation_id:string},db:PoolClient,actor:string)=>Promise<Record<string,unknown>>;
+export async function readFinancialReport(slug:string,operation?:FinancialOperation) {
   if (process.env.VERCEL_ENV === "production") {
+    if(operation) return deny(); // Live financial writes require separate activation.
     const result = await readLiveFinancialReport(slug);
     if (!result) return deny();
     return result;
@@ -111,9 +113,10 @@ export async function readFinancialReport(slug:string) {
         if(mismatch.rows.length) throw new Error("Ledger routing mismatch");
         const records=await db.query<LedgerRow>(`SELECT id,state,amount_cents,gross_cents,refunded_cents,disputed_cents,verified_at FROM ff_donations_connect_test.attempts WHERE campaign_slug=$1 AND tenant_id=$2 AND stripe_account=$3 AND platform_account=$4 AND reservation_id=$5 ORDER BY created_at DESC,id LIMIT 501`,args);
         const model=projectLedger(records.rows,id=>createHash("sha256").update(id).digest("hex").slice(0,16));
+        const operationResult=operation?await operation(s,db,identity.actor.subject):undefined;
         const finalScope=await authority.query<Scope>(scopeSQL,[slug,identity.actor.subject]);
         if(finalScope.rows.length!==1||!sameScope(s,finalScope.rows[0])) return deny();
-        return {organization:s.display_name,campaignSlug:slug,environment:"sandbox" as const,currency:"usd" as const,...model,providerAccounting:null,payoutReconciled:false,receiptDeliveryVerified:false};
+        return {organization:s.display_name,campaignSlug:slug,environment:"sandbox" as const,currency:"usd" as const,...model,providerAccounting:null,payoutReconciled:false,receiptDeliveryVerified:false,...(operationResult?{operationResult}:{})};
       } finally {await closeReportingTransaction(db, "Reporting transaction cleanup failed");}
     } finally {await closeReportingTransaction(authority, "Reporting authority cleanup failed");}
   });

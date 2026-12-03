@@ -72,7 +72,7 @@ function createAuth() {
             "Organizer sign-in unavailable."
           );
         }
-        const mail = process.env.NODE_ENV === "production"
+        const mail = process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview"
           ? productionOrganizerMail()
           : {
               apiKey: process.env.RESEND_API_KEY!,

@@ -78,7 +78,7 @@ export async function resolveCampaignRecord(db: SqlExecutor | null, slug: string
       const media = { ...campaign.media };
       for (const slot of ["logo", "hero"] as const) {
         const asset = row.approved_media[slot];
-        if (!asset) continue;
+        if (!asset || (slot === "logo" && row.approved_brand?.mark === "none")) continue;
         const focus = `${asset.focalX}% ${asset.focalY}%`;
         media[slot] = { src: `/c/${slug}/media/${slot}?revision=${row.revision}`, alt: asset.alt,
           objectPosition: focus, mobileObjectPosition: focus };

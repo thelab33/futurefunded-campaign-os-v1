@@ -1,4 +1,5 @@
 import "server-only";
+import { qualificationSettings } from "@/server/qualification/config";
 
 /** Engine selection is not authorization. Existing engine settings remain mandatory. */
 
@@ -20,6 +21,7 @@ export function combinedTenantActivationAllowed(slug: string, env: NodeJS.Proces
 }
 /** null preserves non-combined behavior; an empty array fails closed in combined mode. */
 export function combinedLedgerSlugs(env: NodeJS.ProcessEnv = process.env): string[] | null {
+  if(env.FF_QUALIFICATION_ENABLED==="1"){const q=qualificationSettings(env);return q?Object.values(q.campaigns):[];}
   if (env.FF_HOSTED_COMBINED_TEST !== "1") return null;
   const slugs = (env.FF_HOSTED_COMBINED_TEST_CAMPAIGNS ?? "").split(",");
   return slugs.every(slug => combinedTestCampaignAllowed(slug, env)) ? slugs : [];
@@ -36,6 +38,15 @@ export function hostedConnectSettings(env: NodeJS.ProcessEnv = process.env) {
       env.FF_CONNECT_PAYMENTS_LOCAL_RUNTIME || env.FF_V743_LOCAL_STUDIO === "1" ||
       env.FF_DEVELOPMENT_STUDIO === "1" || env.FF_CONNECT_PAYMENTS_TEST_FIXTURE === "1") return null;
   const combined = env.FF_HOSTED_COMBINED_TEST === "1";
+  // Separate opt-in: preserve the existing mail-disabled financial preview.
+  const approvedCombinedMail =
+    combined &&
+    env.FF_HOSTED_TENANT_ACTIVATION === "1" &&
+    env.FF_HOSTED_COMBINED_AUTH_ENABLED === "1" &&
+    env.FF_HOSTED_ORGANIZER_MAIL_APPROVED === "1" &&
+    /^re_[A-Za-z0-9_-]+$/.test(env.RESEND_API_KEY ?? "") &&
+    /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(env.FF_M3_FROM_EMAIL ?? "");
+  if (env.FF_HOSTED_COMBINED_AUTH_ENABLED === "1" && !approvedCombinedMail) return null;
   if (env.FF_HOSTED_TENANT_ACTIVATION === "1" && (!combined || (env.FF_HOSTED_COMBINED_TEST_CAMPAIGNS ?? "").split(",").length !== 2)) return null;
   const origin = combined && !env.FF_HOSTED_CONNECT_ORIGIN ? `https://${env.VERCEL_URL ?? ""}` : env.FF_HOSTED_CONNECT_ORIGIN ?? "";
   const key = env.FF_HOSTED_CONNECT_STRIPE_KEY ?? "", platform = env.FF_HOSTED_CONNECT_PLATFORM ?? "";
@@ -56,7 +67,7 @@ export function hostedConnectSettings(env: NodeJS.ProcessEnv = process.env) {
       const first = (env.FF_HOSTED_COMBINED_TEST_CAMPAIGNS ?? "").split(",")[0];
       if (env.FF_HOSTED_ORGANIZER_PREVIEW !== "1" || env.FF_HOSTED_COMMERCIAL_PREVIEW !== "1" ||
           env.FF_HOSTED_ORGANIZER_DB_VERIFIED !== "1" || env.FF_HOSTED_CONNECT_DB_VERIFIED !== "1" ||
-          env.FF_HOSTED_PUBLIC_OPERATIONS !== "0" || env.FF_HOSTED_ORGANIZER_MAIL_APPROVED !== "0" ||
+          env.FF_HOSTED_PUBLIC_OPERATIONS !== "0" || (env.FF_HOSTED_ORGANIZER_MAIL_APPROVED !== "0" && !approvedCombinedMail) ||
           !combinedTestCampaignAllowed(first, env) || host !== env.FF_HOSTED_ORGANIZER_DB_HOST ||
           env.FF_HOSTED_ORGANIZER_ORIGIN_MODE !== "deployment" || origin !== `https://${env.VERCEL_URL}` ||
           !/^[a-f0-9]{64}$/.test(env.BETTER_AUTH_SECRET ?? "") || secret === env.BETTER_AUTH_SECRET ||
@@ -99,6 +110,6 @@ export function donationRuntime(env: NodeJS.ProcessEnv = process.env): DonationR
   return env.FF_CONNECT_PAYMENTS_SANDBOX_ENABLED === "1" ? "local-connect" : "local-legacy-test";
 }
 export function previewDonationDenied(): Response {
-  return Response.json({ok:false,error:{code:"checkout_disabled",message:"Payments are unavailable in this preview."}},
+  return Response.json({ok:false,error:{code:"checkout_disabled",message:"Online giving is not available for this campaign yet."}},
     {status:503,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 }

@@ -178,13 +178,13 @@ export async function downloadCampaignCard(svg: SVGSVGElement, data: CampaignCar
   textLines(ctx, data.subhead, 1072, 2).forEach((line, index) => ctx.fillText(line, 64, 1158 + index * 38));
   ctx.fillStyle = "#dedfdc"; ctx.fillRect(64, 1230, 1072, 2);
   ctx.fillStyle = "#1c242c"; ctx.font = `700 27px ${data.fontFamily}`;
-  ctx.fillText(data.mode === "live" && !data.local ? "Explore the campaign" : "Explore this campaign preview", 64, 1294);
+  ctx.fillText(!data.local && data.mode !== "test" ? "Explore the campaign" : "Explore this campaign preview", 64, 1294);
   ctx.font = `500 24px ${data.fontFamily}`;
   textLines(ctx, data.url, 790, 2).forEach((line, index) => ctx.fillText(line, 64, 1350 + index * 34));
   ctx.fillStyle = "#4d5863"; ctx.font = `500 22px ${data.fontFamily}`;
   const status = data.local ? "Local preview · This link opens on this device only."
     : data.mode === "test" ? "Test mode · No real money collected."
-    : data.mode === "preview" ? "Preview only · Payments are not being accepted."
+    : data.mode === "preview" ? "Online giving is currently unavailable."
     : "One shared fund · Powered by FutureFunded";
   textLines(ctx, status, 790, 2).forEach((line, index) => ctx.fillText(line, 64, 1434 + index * 30));
   ctx.drawImage(qr, 920, 1264, 216, 216);

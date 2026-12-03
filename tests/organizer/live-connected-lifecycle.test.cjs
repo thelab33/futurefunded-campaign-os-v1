@@ -76,7 +76,7 @@ function fixture(overrides={}){
     }
     if(route==='/v1/webhook_endpoints/we_Connected'){
       assert.equal(scope,undefined);
-      return Response.json({object:'webhook_endpoint',id:'we_Connected',livemode:true,url:origin+'/api/donations/connect-webhook',status:controls.webhook?'enabled':'disabled',api_version:'2025-09-30.clover',enabled_events:[...load('src/server/donations/live/store.ts').supportedEvents]});
+      return Response.json({object:'webhook_endpoint',id:'we_Connected',livemode:true,url:origin+'/api/donations/connect-webhook',status:controls.webhook?'enabled':'disabled',api_version:'2025-09-30.clover',enabled_events:controls.wildcard?['*']:[...load('src/server/donations/live/store.ts').supportedEvents]});
     }
     assert.equal(scope,account);
     if(route==='/v1/checkout/sessions'&&options.method==='POST'){
@@ -189,3 +189,5 @@ test('receipt lookup and recovery use original connected account, reject cross-c
 test('owner reporting returns scoped ledger; different owner and tenant never get financial rows',async()=>{
   const f=fixture();await pay(f);const report=f.load('src/server/organizer/live-financial-report.ts');const r=await report.readLiveFinancialReport(slug);assert.equal(r.totals.grossCents,7500);f.controls.owner=false;assert.equal(await report.readLiveFinancialReport(slug),null);f.controls.owner=true;f.controls.organization='other';assert.equal(await report.readLiveFinancialReport(slug),null);
 });
+
+test('connected readiness accepts the provider all-events subscription',async()=>{const f=fixture();f.controls.wildcard=true;await response(await f.checkout());});

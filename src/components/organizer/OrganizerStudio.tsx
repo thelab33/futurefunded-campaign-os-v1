@@ -8,6 +8,7 @@ import { PartnershipWorkspace } from "./PartnershipWorkspace";
 import { CampaignTrustSettings } from "./CampaignTrustSettings";
 import { SubscriberSummary } from "./SubscriberSummary";
 import { PaymentConnectionSummary } from "./PaymentConnectionSummary";
+import { LivePaymentConnectionSummary } from "./LivePaymentConnectionSummary";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { validateDispatchDraft, DispatchValidationError, type DispatchCategory } from "@/domain/organizer/dispatch-rules";
@@ -112,15 +113,15 @@ function CampaignReadinessInner({ slug, hostedPublicEnabled, busy, onOperations,
   return <section className={styles.panel} aria-labelledby="studio-readiness-title" aria-busy={state.kind === "loading"}>
     <div className={styles.panelHead}>
       <div><p className={styles.eyebrow}>Campaign control</p><h2 id="studio-readiness-title">Campaign readiness</h2>
-        <p className={styles.panelSubline}>Saved settings and next steps. A saved configuration does not confirm public visibility or payment availability.</p></div>
+        <p className={styles.panelSubline}>Campaign settings and next steps. Check the public page separately; giving stays disabled until recipient and financial verification are complete.</p></div>
       <button className={styles.outline} type="button" disabled={busy || state.kind === "loading" || state.kind === "denied"}
         onClick={() => { setRevision(value => value + 1); }}>Refresh settings</button>
     </div>
     <p className={styles.panelSubline} role="status">{state.kind === "loading" ? "Checking saved campaign settings…" : state.kind === "available" ? "Saved configuration retrieved." : "Saved configuration unavailable. Refresh settings to retry."}</p>
     <dl className={styles.overviewStats}>
       <div><dt>Saved fundraising goal</dt><dd>{record ? (record.goalCents > 0 ? new Intl.NumberFormat("en-US", {style:"currency",currency:"USD",minimumFractionDigits:0,maximumFractionDigits:2}).format(record.goalCents / 100) : "Not set") : "—"}<small>Target, not money raised</small></dd></div>
-      <div><dt>Publication record</dt><dd className={styles.overviewRole}>{record ? readinessPublicationLabel(record, hostedPublicEnabled) : "Unavailable"}<small>Public availability requires separate verification</small></dd></div>
-      <div><dt>Giving &amp; reporting</dt><dd className={styles.overviewRole}>Review setup<small>No verified financial totals shown here</small></dd></div>
+      <div><dt>Publication record</dt><dd className={styles.overviewRole}>{record ? readinessPublicationLabel(record, hostedPublicEnabled) : "Unavailable"}<small>Open the public campaign to verify visibility</small></dd></div>
+      <div><dt>Giving &amp; reporting</dt><dd className={styles.overviewRole}>Review setup<small>Giving disabled until verified; no financial totals shown here</small></dd></div>
     </dl>
     <div className={styles.actions}><button type="button" className={styles.outline} disabled={busy || state.kind === "denied"} onClick={onOperations}>Review contact, access &amp; payment setup</button></div>
   </section>;
@@ -129,6 +130,7 @@ function CampaignReadinessInner({ slug, hostedPublicEnabled, busy, onOperations,
 const organizerAuthClient = createAuthClient();
 
 type StudioProps = {
+  productionRuntime?: boolean;
   financialReportingAvailable?: boolean;
   slug: string;
   organization: string;
@@ -173,7 +175,7 @@ export function OrganizerStudio(props: StudioProps) {
   return <StudioWorkspace {...props} onAccessChange={closeWorkspace} />;
 }
 
-function StudioWorkspace({ slug, organization, role, financialReportingAvailable = false, journalPreviewUrl, previewMode = false, trustEnabled = false, productionSponsorshipEnabled = false, productionRecognitionEnabled = false, productionContactEnabled = false, productionUpdatesEnabled = false, privateOperationsPreview = false, localPublicationEnabled = false, hostedPublicEnabled = false, initialView = "overview", onAccessChange }:
+function StudioWorkspace({ productionRuntime = false, slug, organization, role, financialReportingAvailable = false, journalPreviewUrl, previewMode = false, trustEnabled = false, productionSponsorshipEnabled = false, productionRecognitionEnabled = false, productionContactEnabled = false, productionUpdatesEnabled = false, privateOperationsPreview = false, localPublicationEnabled = false, hostedPublicEnabled = false, initialView = "overview", onAccessChange }:
   StudioProps & { onAccessChange: (change: StudioAccessChange) => void }) {
   const categories = slug === "connect-atx-elite" ? seasonCategories : communityCategories;
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -781,10 +783,10 @@ function StudioWorkspace({ slug, organization, role, financialReportingAvailable
         {trustEnabled && role === "owner" && !previewMode && slug === "connect-atx-elite" && <SubscriberSummary key={slug} slug={slug} hostedPreview={privateOperationsPreview} />}
         <div className={styles.operationsSetupGrid}>
           <PeoplePermissions slug={slug} role={role} previewMode={previewMode} onAccessChange={onAccessChange} />
-          <PaymentConnectionSummary slug={slug} role={role} previewMode={previewMode} onBeforeNavigate={beforeNavigation} />
+          {productionRuntime ? <LivePaymentConnectionSummary key={slug + role} slug={slug} role={role} onBeforeNavigate={beforeNavigation} /> : <PaymentConnectionSummary slug={slug} role={role} previewMode={previewMode} onBeforeNavigate={beforeNavigation} />}
           {financialReportingAvailable && role === "owner" && !previewMode && <section className={styles.operationsSetupItem} aria-label="Financial reporting">
             <div><p className={styles.eyebrow}>Financial administration</p><h4>Transaction ledger</h4>
-              <p>Review verified test gifts, refunds, disputes and export the existing ledger. Retained principal is not a payout balance.</p>
+              <p>{productionRuntime ? "Review verified live gifts, refunds, disputes and export the existing ledger. Retained principal is not a payout balance." : "Review verified test gifts, refunds, disputes and export the existing ledger. Retained principal is not a payout balance."}</p>
               <a className={styles.connectAction} href={`/organizer/${encodeURIComponent(slug)}/finances`} onClick={event=>{if(!beforeNavigation())event.preventDefault();}}>Open financial report <span aria-hidden="true">→</span></a>
             </div>
           </section>}
