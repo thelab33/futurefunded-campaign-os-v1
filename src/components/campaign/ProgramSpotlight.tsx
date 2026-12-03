@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./ProgramSpotlight.module.css";
 
 type SpotlightImage = {
@@ -13,12 +13,23 @@ type SpotlightImage = {
 
 function SpotlightPhoto({ image, index }: { image: SpotlightImage; index: number }) {
   const [state, setState] = useState<"loading" | "ready" | "unavailable">("loading");
+  const photoRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const photo = photoRef.current;
+    if (!photo) return;
+    const frame = requestAnimationFrame(() => {
+      if (photo.complete) {
+        setState(photo.naturalWidth > 0 ? "ready" : "unavailable");
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   return <span className={styles.photo} data-archive-photo data-photo-state={state}
     style={{
       "--spotlight-position": image.objectPosition || "center 35%",
       "--spotlight-mobile-position": image.mobileObjectPosition || image.objectPosition || "center 35%",
     } as CSSProperties}>
-    {state !== "unavailable" && <Image unoptimized src={image.src} alt={image.alt} fill loading="lazy"
+    {state !== "unavailable" && <Image ref={photoRef} unoptimized src={image.src} alt={image.alt} fill loading="lazy"
       sizes={index === 0 ? "(min-width: 980px) 38vw, 46vw" : "(min-width: 980px) 24vw, 46vw"}
       onLoad={() => setState("ready")} onError={() => setState("unavailable")} />}
     {state !== "ready" && <span className={styles.photoStatus}
@@ -88,3 +99,5 @@ export function ProgramSpotlight({
     </div>
   );
 }
+
+/* FF_CAMPAIGN_REFINEMENT_DIRECT_V1 */

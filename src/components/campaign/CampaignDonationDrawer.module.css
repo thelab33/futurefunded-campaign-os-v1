@@ -421,11 +421,11 @@
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-dialog-title] { margin:0 0 10px; font-size:26px; line-height:1.15; letter-spacing:-.025em; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] { gap:10px; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset > div { gap:8px; }
-.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset button { grid-template-columns:minmax(0,1fr); min-block-size:0; padding:10px; gap:4px; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset button { grid-template-columns:minmax(0,1fr); min-block-size:104px; padding:12px; gap:5px; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset button > img:first-child { display:none; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset button > strong { grid-column:1/-1; grid-row:auto; display:block; font-size:24px; line-height:1.12; padding-inline-end:16px; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset button strong span { display:block; margin-block-start:3px; font-size:14px; line-height:1.3; }
-.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset button > span { grid-column:1/-1; font-size:13px; line-height:1.4; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset button > span { grid-column:1/-1; font-size:14px; line-height:1.45; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] > form { gap:12px; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside { padding:14px; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside > div:first-child { gap:3px; }
@@ -444,3 +444,14 @@
 /* Density finish: the title itself owns heading height, without legacy padding. */
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] > div:first-child { min-block-size:0; block-size:auto; padding:0; margin:0; border:0; background:transparent; align-items:baseline; gap:6px; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-dialog-title] { min-block-size:0; block-size:auto; margin:0; padding:0; border:0; background:transparent; line-height:1.15; }
+
+/* FF_CAMPAIGN_REFINEMENT_DIRECT_V1 */
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] {
+  scrollbar-gutter:auto;
+}
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] {
+  gap:12px;
+}
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] input {
+  min-block-size:48px; font-size:16px;
+}

@@ -145,3 +145,12 @@ button.tile {
 .photoStatus { position:absolute; z-index:2; inset:12px 10px auto; display:block; padding:8px; border:1px solid #d7cbbb; border-radius:6px; text-align:center; background:#fffdf9; color:#535b57; font-size:13px; line-height:1.5; }
 @media(max-width:639px) { .photo img { object-position:var(--spotlight-mobile-position,var(--spotlight-position,center 35%)); } }
 @media(forced-colors:active) { .photo,.photoStatus { background:Canvas; color:CanvasText; } }
+
+/* FF_CAMPAIGN_REFINEMENT_DIRECT_V1: quiet loading; explicit errors remain visible. */
+.photo[data-photo-state="loading"] .photoStatus {
+  inline-size:1px; block-size:1px; padding:0;
+  overflow:hidden; clip-path:inset(50%);
+}
+.photo[data-photo-state="unavailable"] .photoStatus {
+  inset:auto 10px 48px; padding:6px 8px;
+}
