@@ -6,6 +6,9 @@
   "devCommand": "npm run dev",
   "public": false,
   "git": {
-    "deploymentEnabled": false
+    "deploymentEnabled": {
+      "**": false,
+      "release/signature-v1": true
+    }
   }
 }
