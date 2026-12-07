@@ -66,3 +66,19 @@
  .tiers.tiers > .tier,.tiers.tiers > .tier[data-featured='true'] {background:Canvas;color:CanvasText;border-color:CanvasText;}
  .tiers.tiers .focus,.tiers.tiers [data-featured='true'] .focus {border-color:CanvasText;}
 }
+
+/* Sponsorship customer closure: content-driven cards and explicit selection. */
+.tiers.tiers.tiers > .tier { grid-row:auto; grid-template-rows:none; display:flex; flex-direction:column; gap:12px; min-width:0; }
+.tiers.tiers.tiers .heading { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+.tiers.tiers.tiers .heading h3,.tiers.tiers.tiers .kicker { min-block-size:0; }
+.tiers.tiers.tiers .summary { display:block; }
+.tiers.tiers.tiers > .tier[data-partnership-selected="true"] { outline:2px solid #a58a50; outline-offset:-2px; }
+.tiers.tiers.tiers .benefits { font-size:14px; line-height:1.5; color:inherit; }
+.tiers.tiers.tiers .benefits ul { display:block; list-style:disc; padding-inline-start:18px; margin:6px 0; }
+.tiers.tiers.tiers .benefits li { display:list-item; padding:0; margin:4px 0; color:inherit; background:transparent; border:0; }
+.tiers.tiers.tiers > .tier > button.inquire { appearance:none; display:block; width:100%; min-height:48px; height:auto; padding:12px; margin-top:auto; border:1px solid #272b25; border-radius:7px; background:#272b25; color:#fff; font:600 14px/1.4 var(--campaign-font-body); cursor:pointer; text-align:center; }
+.tiers.tiers.tiers > .tier[data-featured="true"] > button.inquire { background:#ead19a; color:#20231f; border-color:#ead19a; }
+.tiers.tiers.tiers > .tier > button.inquire:hover { filter:brightness(1.12); }
+.tiers.tiers.tiers > .tier > button.inquire:focus-visible { outline:3px solid #a58a50; outline-offset:3px; }
+.tiers.tiers.tiers > .tier > button.inquire[aria-pressed="true"] { background:#ead19a; color:#20231f; border-color:#a58a50; }
+@media(max-width: 640px) { .tiers.tiers.tiers { grid-template-columns:minmax(0,1fr); } }
