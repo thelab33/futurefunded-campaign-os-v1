@@ -17,7 +17,7 @@ def selected(repo):
    if p.is_symlink():raise RuntimeError('Source symlink rejected: '+str(p.relative_to(repo)))
    if p.is_file() and p.suffix in EXT and '.private' not in p.name and not any(x.startswith('.env') or x in ('node_modules','__pycache__') for x in p.relative_to(repo).parts):files.add(str(p.relative_to(repo)))
  files.update(n for n in ROOTFILES if (repo/n).is_file())
- return sorted(files)
+ return sorted(n for n in files if n not in ['release/signature-v1/CURRENT-HANDOFF.md', 'release/signature-v1/archive-index.json', 'release/signature-v1/candidate-evidence.json', 'release/signature-v1/evidence-register.json', 'release/signature-v1/release-status.json'] and not n.startswith('release/signature-v1/archive/'))
 def fingerprint(repo):
  return hashlib.sha256(json.dumps({n:hashlib.sha256((repo/n).read_bytes()).hexdigest() for n in selected(repo) if n!=MARKER},sort_keys=True,separators=(',',':')).encode()).hexdigest()
 def origin_identity(origin):

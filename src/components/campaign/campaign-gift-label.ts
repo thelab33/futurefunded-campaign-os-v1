@@ -37,7 +37,7 @@ export function initialGiftAmount(options: readonly { amount: number; recommende
 
 /** Entry actions open the drawer; they never initiate a payment. */
 export function giftEntryLabel(mode: "live" | "test" | "preview"): string {
-  return mode === "live" ? "Donate now" : mode === "test" ? "Make a test gift" : "View giving options";
+  return mode === "live" ? "Choose a gift" : mode === "test" ? "Choose a test gift" : "View giving options";
 }
 
 /** Availability describes runtime checkout readiness, never publication alone. */

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { CampaignView } from "@/domain/campaigns/public-view";
 import type { Campaign } from "@/domain/campaigns/types";
 import type { CampaignPresentationV1 } from "@/domain/campaigns/presentation-contract";
 import type { CampaignChapter } from "@/components/campaign/campaign-types";
@@ -21,12 +22,16 @@ export function CampaignExperience({
   returned,
   cancelled,
   newsletterConfigured,
+  view = "overview",
+  studio,
 }: {
   campaign: Campaign;
   presentation: CampaignPresentationV1;
   returned: boolean;
   cancelled: boolean;
   newsletterConfigured: boolean;
+  view?: CampaignView;
+  studio?: string;
 }) {
   const {
     checkoutReady,
@@ -84,8 +89,8 @@ export function CampaignExperience({
       if (customField) target?.scrollIntoView({ block: "nearest" });
     });
   }
-  function open(id: Chapter) {
-    if (id === "give") setGiftStage("choose");
+  function open(id: Chapter, stage: "choose" | "review" = "choose") {
+    if (id === "give") setGiftStage(stage);
     returnFocus.current =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
@@ -135,7 +140,7 @@ export function CampaignExperience({
     story: campaign.story?.heading ?? "Our story",
     plan: "Funding priorities",
     squads: "The program. The opportunity.",
-    partners: "Partner with the season",
+    partners: /\bseason\b/i.test(campaign.season) ? "Partner with the season" : "Partner with the mission",
     share: "Share the campaign",
     support: "Campaign support",
     give: giftReviewLabel(amount, custom, testGiving, givingState(checkoutMode, checkoutReady) === "preview"),
@@ -143,6 +148,8 @@ export function CampaignExperience({
   };
   return (
     <CampaignFlagship
+      view={view}
+      studio={studio}
       campaign={campaign}
       presentation={presentation}
       hydrated={hydrated}
@@ -156,6 +163,10 @@ export function CampaignExperience({
       onPreset={selectPreset}
       onCustom={changeCustom}
       onGive={() => open("give")}
+      onReviewGift={() => {
+        setError("");
+        open("give", reviewAmount === null ? "choose" : "review");
+      }}
       onChapter={open}
       onSponsorTierSelect={(tier) => { setSponsorTier(tier); open("partners"); }}
       onNewsletter={() => requestNewsletter((n) => n + 1)}

@@ -11,13 +11,14 @@ import layout from "./CampaignPartnersDetail.module.css";
 import { PublicPartnershipInquiry } from "./PublicPartnershipInquiry";
 
 export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSponsorTierSelect, publicInformation, sponsorshipInquiryConfigured }: { campaign: Campaign; sponsorTier?: string; onSponsorTierSelect?: (tier: string) => void; publicInformation?: PublicCampaignInformation; sponsorshipInquiryConfigured?: boolean }) {
+  const seasonal = /\bseason\b/i.test(campaign.season);
   const sponsorship = campaign.sponsorship;
   const inquiryEmail = sponsorshipMailto(publicInformation?.supportEmail, campaign.organization);
   const inquiryUrl = publicSponsorInquiryUrl(publicInformation?.sponsorInquiryUrl);
   const nativeInquiry = Boolean(sponsorship?.localInquiryEnabled && sponsorshipInquiryConfigured);
 
   return <div className={styles.recordPartners} data-partner-record="true">
-    <p className={styles.recordLede}>Help keep the season within reach. Compare partnership levels below; recognition and availability are confirmed with the organizer.</p>
+    <p className={styles.recordLede}>{seasonal ? "Help keep the season within reach." : "Help bring the mission within reach."} Compare partnership levels below; recognition and availability are confirmed with the organizer.</p>
     {Boolean(sponsorship?.tiers.length) && <ul className={`${styles.recordTiers} ${layout.tiers}`} aria-label="Partnership levels">
       {sponsorship?.tiers.map((tier) => <li key={tier.slug} data-featured={tier.featured ? "true" : undefined} className={`${layout.tier} ${tier.featured ? styles.recordFeatured : ""}`}>
         <span className={`${styles.recordTierKicker} ${layout.kicker}`}>{tier.featured ? "Lead partnership" : "Program partnership"}</span>
@@ -28,7 +29,7 @@ export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSpo
       </li>)}
     </ul>}
     <div className={styles.recordPartnerNext}>
-      <strong>Build the season together.</strong>
+      <strong>{seasonal ? "Build the season together." : "Support the mission together."}</strong>
       {nativeInquiry && sponsorship ? <PublicPartnershipInquiry slug={campaign.slug} tiers={sponsorship.tiers} selectedTier={sponsorTier} onTierSelect={onSponsorTierSelect} />
         : inquiryUrl ? <a href={inquiryUrl}>Start a partnership conversation <span aria-hidden="true">↗</span></a>
         : inquiryEmail ? <a href={inquiryEmail}>Email campaign support about sponsorship <span aria-hidden="true">↗</span></a>

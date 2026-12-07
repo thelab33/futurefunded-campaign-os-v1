@@ -1,0 +1,68 @@
+/* Public campaign product opening. Gift state and checkout remain owned by CampaignExperience. */
+.page { --hero-accent: var(--page-action, #b44722); }
+.mission {
+  grid-column: 2; display: grid; justify-items: center; align-content: center; gap: 7px;
+  padding: 24px 0; text-align: center; min-inline-size: 0;
+}
+.identity { color: var(--page-ink); font: 800 clamp(21px,2.2vw,28px)/1.15 var(--page-body); letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+.identity > span { color: var(--nameplate-accent,#8c4b2e); }
+.mission .metadata { margin: 0 0 4px; color: var(--page-muted); font: 550 14px/1.5 var(--page-body); }
+.mission :global(#campaign-title) { max-inline-size: 32ch; margin: 0; font: 770 clamp(30px,3.4vw,44px)/1.13 var(--page-body); letter-spacing: -.045em; text-wrap: balance; }
+.mission > p:last-child { max-inline-size: 78ch; margin: 2px 0 0; color: var(--page-muted); font: 450 clamp(15px,1.25vw,17px)/1.55 var(--page-body); text-wrap: pretty; }
+.productOpening { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(340px,1fr); gap: 20px; align-items: stretch; min-inline-size: 0; }
+.panorama { overflow: hidden; border-radius: 14px; min-inline-size: 0; background: var(--page-black,#151918); }
+.panorama > section { display: flex; flex-direction: column; block-size: 100%; margin: 0; border-radius: 0; box-shadow: none; }
+.frame { position: relative; inline-size: 100%; flex: 1; min-block-size: 320px; overflow: hidden; background: var(--page-black); touch-action: pan-y pinch-zoom; }
+.frame img { object-fit: cover; object-position: var(--hero-position,center 30%); }
+.mediaControls { display: flex; gap: 0; align-items: center; min-block-size: 46px; padding: 0 5px; border: 0; background: var(--page-black,#151918); }
+.mediaControls > button { display: inline-flex; justify-content: center; align-items: center; gap: 6px; background: transparent; color: #fff; border: 0; cursor: pointer; font: 650 13px/1.4 var(--page-body); flex: 0 0 auto; min-inline-size: 44px; min-block-size: 44px; padding: 8px 10px; }
+.photoCaption { flex: 1; padding: 8px; color: #f5f4ef; font: 550 13px/1.4 var(--page-body); min-inline-size: 0; }
+.photoTray { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; background: #fff; border: 1px solid var(--page-line); border-block-start: 0; }
+.thumbnails { display: flex; gap: 7px; min-inline-size: 0; }
+.thumbnails > button { display: block; inline-size: 84px; block-size: 56px; padding: 2px; overflow: hidden; border: 2px solid transparent; border-radius: 6px; background: transparent; cursor: pointer; }
+.thumbnails > button[aria-pressed="true"] { border-color: var(--hero-accent); }
+.thumbnails > button:hover:not(:disabled) { border-color: var(--hero-accent); }
+.thumbnails > button:disabled { opacity: .4; cursor: not-allowed; }
+.thumbnails img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 2px; }
+.viewPhotos { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-block-size: 44px; padding: 8px 10px; border: 1px solid var(--page-line); border-radius: 6px; background: #fff; color: var(--page-ink); font: 650 13px/1.3 var(--page-body); cursor: pointer; }
+.viewPhotos img { inline-size: 17px; block-size: 17px; }
+.information { padding: 0; margin: -4px 0 0; border: 0; border-block: 1px solid var(--page-line); border-radius: 0; background: transparent; }
+.information > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 44px; padding-block: 9px; font-size: 14px; font-weight: 600; list-style: none; cursor: pointer; }
+.information > summary::-webkit-details-marker { display: none; }
+.information [data-public-identity] { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 24px; padding: 10px 0 18px; margin: 0; border: 0; font-size: 14px; }
+.information [data-public-identity] > strong { display: none; }
+.information [data-public-identity] > span { display: grid; gap: 3px; }
+.information a { display: inline-flex; min-block-size: 44px; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+.page :is(.panorama,.information) :is(button,a,summary):focus-visible { outline: 3px solid var(--page-focus,#8c4b2e); outline-offset: 3px; }
+
+@media (max-width: 899px) {
+ .productOpening { grid-template-columns: minmax(0,1fr); gap: 16px; }
+ .frame { flex: auto; aspect-ratio: 1.9; min-block-size: 0; }
+ .mission { padding-block: 22px; }
+}
+@media (max-width: 639px) {
+ .mission { padding-block: 18px; }
+ .identity { font-size: clamp(21px,5.5vw,26px); }
+ .mission .metadata { font-size: 13px; }
+ .mission :global(#campaign-title) { font-size: clamp(28px,7.2vw,36px); max-inline-size: 24ch; }
+ .mission > p:last-child { max-inline-size: 43ch; font-size: 15px; }
+ .frame { aspect-ratio: 1.45; }
+ .frame img { object-position: var(--hero-mobile-position,var(--hero-position,center)); }
+ .thumbnails { gap: 4px; }
+ .thumbnails > button { inline-size: clamp(44px,15vw,72px); block-size: 48px; }
+ .photoTray { padding: 8px; gap: 6px; }
+ .viewPhotos { padding: 8px; font-size: 12px; gap: 5px; }
+ .viewPhotos img { display: none; }
+ .photoCaption { font-size: 12px; padding-inline: 3px; }
+ .mediaControls > button { padding: 8px; }
+ .information [data-public-identity] { grid-template-columns: minmax(0,1fr); }
+}
+@media (forced-colors: active) {
+ .information,.thumbnails > button { border-color: CanvasText; }
+ .thumbnails > button[aria-pressed="true"] { border-color: Highlight; outline: 2px solid Highlight; }
+ .page :focus-visible { outline-color: Highlight; }
+}
+
+.mediaControls > button img { inline-size: 18px; block-size: 18px; filter: brightness(0) invert(1); }
+.mediaControls > button:hover:not(:disabled) { background: #ffffff18; }
+.mediaControls > button:disabled { opacity: .5; cursor: not-allowed; }

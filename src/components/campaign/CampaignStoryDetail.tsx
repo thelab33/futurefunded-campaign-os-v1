@@ -1,10 +1,10 @@
 import type { Campaign } from "@/domain/campaigns/types";
 import Image from "next/image";
+import { publicCampaignUpdates } from "@/domain/campaigns/public-updates";
 import styles from "@/components/campaign/Campaign.module.css";
 
 export function CampaignStoryDetail({ campaign }: { campaign: Campaign }) {
-  // Server-rendered CampaignPage passes only the approved public snapshot.
-  const updates = campaign.community?.updates ?? [];
+  const updates = publicCampaignUpdates(campaign);
   const story = campaign.story;
   const photo = campaign.media?.story;
 

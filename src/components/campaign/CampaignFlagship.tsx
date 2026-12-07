@@ -1,5 +1,7 @@
 "use client";
 
+import archiveImages from "./CampaignArchiveImages.module.css";
+import { CampaignShare } from "./CampaignShare";
 import { ProgramSpotlight } from "./ProgramSpotlight";
 import { CampaignUpdates } from "./CampaignUpdates";
 import { publicFundingPriorities } from "@/domain/campaigns/funding-overview";
@@ -17,7 +19,6 @@ import {
   type ReactNode,
   type KeyboardEvent,
 } from "react";
-import { QRCodeSVG } from "qrcode.react";
 import { campaignStorySummary } from "@/domain/campaigns/story-copy";
 import type { Campaign, CampaignMediaAsset } from "@/domain/campaigns/types";
 import type { CampaignPresentationV1 } from "@/domain/campaigns/presentation-contract";
@@ -27,23 +28,22 @@ import {
   givingState,
   publicFundingSnapshot,
 } from "@/domain/campaigns/payment-presentation";
-import { fundingMilestoneLabel } from "@/domain/campaigns/funding-milestones";
 import { campaignPublicIdentity } from "./campaign-public-identity";
 import { campaignMedia } from "./campaign-media";
 import { campaignContrast } from "./campaign-branding";
 import { formatCampaignMoney as money } from "./campaign-format";
 import { useCampaignPhotoRotation } from "./useCampaignPhotoRotation";
 import { campaignShareUrl, relayLinkPresentation } from "./relay/relay-link-presentation";
-import { giftEntryLabel, giftAvailabilityLabel, giftReviewLabel, validGivingPresets } from "./campaign-gift-label";
+import { giftEntryLabel, giftAvailabilityLabel, giftReviewLabel, displayedGiftAmount, validGivingPresets } from "./campaign-gift-label";
 import {
   campaignGiftReviewCopy,
   campaignImpactPreview,
   sharedSeasonFundDisclosure,
 } from "./campaign-gift-review-copy";
-import { openNativeShare, campaignQrMark, downloadCampaignQr, downloadCampaignCard } from "./campaign-share-downloads";
 import styles from "./CampaignFlagship.module.css";
 import { PlatformWordmark } from "../shared/PlatformWordmark";
-import relay from "./CampaignRelay.module.css";
+import { ApprovedCampaignHeaderIdentity, ApprovedCampaignOpening } from "./CampaignApprovedOpening";
+import approvedOpening from "./CampaignApprovedOpening.module.css";
 import donation from "./CampaignDonationDrawer.module.css";
 import pair from "./CampaignStorySponsors.module.css";
 import recognitionStyles from "./CampaignSponsorRecognition.module.css";
@@ -53,6 +53,14 @@ import detailStyles from "./Campaign.module.css";
 import openingDesign from "./CampaignOpening.module.css";
 import commercial from "./SignatureCommercial.module.css";
 import upgrade from "./CampaignWaveOne.module.css";
+import heroLayout from "./CampaignHeroComposition.module.css";
+import launch from "./CampaignLaunch.module.css";
+import courtside from "./CampaignCourtside.module.css";
+import launchPolish from "./CampaignLaunchPolish.module.css";
+import { CampaignContributionRibbon } from "./CampaignContributionRibbon";
+import { resolveCampaignView, type CampaignView } from "@/domain/campaigns/public-view";
+import { publicCampaignUpdates } from "@/domain/campaigns/public-updates";
+import { CampaignSupportPanel } from "./CampaignSupportPanel";
 
 const sans = localFont({
   src: "../home/fonts/dm-sans.woff2",
@@ -96,6 +104,7 @@ function Icon({ name, className }: { name: string; className?: string }) {
       alt=""
       width={24}
       height={24}
+      data-campaign-icon={name}
       className={`${styles.icon} ${className ?? ""}`}
     />
   );
@@ -105,11 +114,13 @@ function Photo({
   className,
   priority = false,
   onError,
+  onLoad,
 }: {
   image?: CampaignMediaAsset;
   className?: string;
   priority?: boolean;
   onError?: () => void;
+  onLoad?: () => void;
 }) {
   if (!image) return null;
   return (
@@ -121,6 +132,7 @@ function Photo({
       height={650}
       preload={priority}
       onError={onError}
+      onLoad={onLoad}
       loading={priority ? undefined : "lazy"}
       className={`${signature.photo} ${className ?? ""}`}
       style={{
@@ -130,13 +142,15 @@ function Photo({
     />
   );
 }
-function ArchiveThumbnail({ image }: { image: CampaignMediaAsset }) {
-  const [unavailable, setUnavailable] = useState(false);
-  return unavailable
-    ? <span className={styles.photoUnavailable}>Photo unavailable</span>
-    : <Photo image={image} onError={() => setUnavailable(true)} />;
+/** The frame reserves the original tile geometry while native lazy loading runs. */
+function ArchiveCardPhoto({ image }: { image: CampaignMediaAsset }) {
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  return <div className={archiveImages.frame} data-archive-image-state={state}>
+    {state !== "error" && <Photo image={image} onLoad={() => setState("ready")} onError={() => setState("error")} />}
+    {state === "loading" && <span className={archiveImages.notice} aria-hidden="true">Loading photo…</span>}
+    {state === "error" && <span className={archiveImages.notice} role="status">Photo unavailable. Open gallery to browse other photos.</span>}
+  </div>;
 }
-
 function ArchiveStage({ image }: { image: CampaignMediaAsset }) {
   const [unavailable, setUnavailable] = useState(false);
   return unavailable ? <p className={styles.photoUnavailable} role="status">
@@ -178,7 +192,8 @@ function Nameplate({ campaign, showMark }: { campaign: Campaign; showMark?: bool
     </div>
   );
 }
-function HeroMedia({ campaign }: { campaign: Campaign }) {
+function HeroMedia({ campaign, editorial = false, onViewPhotos }: { campaign: Campaign; editorial?: boolean; onViewPhotos?: () => void }) {
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [leadPhotoReady, setLeadPhotoReady] = useState(false);
   const media = campaignMedia(campaign);
   const ref = useRef<HTMLElement>(null);
@@ -206,7 +221,21 @@ function HeroMedia({ campaign }: { campaign: Campaign }) {
       onMouseLeave={rotation.onMouseLeave}
       onFocusCapture={rotation.onFocusCapture}
     >
-      <div className={styles.heroImage} id="flagship-hero-media">
+      <div className={editorial ? heroLayout.frame : styles.heroImage} id="flagship-hero-media"
+        onTouchStart={(event) => {
+          const touch = event.touches[0];
+          touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+        }}
+        onTouchEnd={(event) => {
+          const start = touchStart.current;
+          touchStart.current = null;
+          const touch = event.changedTouches[0];
+          if (!start || !touch) return;
+          const dx = touch.clientX - start.x;
+          const dy = touch.clientY - start.y;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) rotation.step(dx < 0 ? 1 : -1);
+        }}
+        onTouchCancel={() => { touchStart.current = null; }}>
         <div className={styles.heroVisual} data-lead-photo-ready={leadPhotoReady}
           style={{ position: "absolute", inset: 0 }}>
         {media.heroFrames.map((frame, i) => (
@@ -222,7 +251,7 @@ function HeroMedia({ campaign }: { campaign: Campaign }) {
             fetchPriority={i === 0 ? "high" : "low"}
             style={
               {
-                "--hero-position": frame.objectPosition,
+                "--hero-position": editorial && i === 0 && campaign.slug === "connect-atx-elite" ? "center 22%" : frame.objectPosition,
                 "--hero-mobile-position": frame.mobileObjectPosition,
                 opacity: i === active ? 1 : 0,
               } as CSSProperties
@@ -247,9 +276,9 @@ function HeroMedia({ campaign }: { campaign: Campaign }) {
       </div>
       {media.heroFrames.length > 1 && !allPhotosFailed && (
         <div
-          className={styles.mediaControls}
+          className={editorial ? heroLayout.mediaControls : styles.mediaControls} data-v2-media-controls
           role="group"
-          aria-label="Photograph controls"
+          aria-label={editorial ? "Team gallery controls" : "Photograph controls"}
         >
           <button
             type="button"
@@ -261,7 +290,10 @@ function HeroMedia({ campaign }: { campaign: Campaign }) {
           >
             <Icon name="arrow-left" />
           </button>
-          <div
+          {editorial && <span className={heroLayout.photoCaption} aria-live={rotation.running ? "off" : "polite"} aria-atomic="true">
+            {active + 1} / {media.heroFrames.length} · {campaign.publicPage?.heroFrameLabels?.[active] ?? media.heroFrames[active]?.label}
+          </span>}
+          {!editorial && <div
             className={styles.mediaChapterLabels}
             role="group"
             aria-label="Choose a program photograph"
@@ -280,7 +312,7 @@ function HeroMedia({ campaign }: { campaign: Campaign }) {
                 {campaign.publicPage?.heroFrameLabels?.[index] ?? frame.label}
               </button>
             ))}
-          </div>
+          </div>}
           <span
             className={styles.srOnly}
             aria-live={rotation.running ? "off" : "polite"}
@@ -317,6 +349,22 @@ function HeroMedia({ campaign }: { campaign: Campaign }) {
           </button>
         </div>
       )}
+      {editorial && <div className={heroLayout.photoTray}>
+        <div className={heroLayout.thumbnails} data-hero-thumbnails role="group" aria-label={campaign.slug === "connect-atx-elite" ? "Choose a team photograph" : "Choose a campaign photograph"}>
+          {media.heroFrames.map((frame, index) => <button type="button" key={frame.src}
+            aria-label={`Show ${campaign.publicPage?.heroFrameLabels?.[index] ?? frame.label}`}
+            aria-pressed={active === index} aria-controls="flagship-hero-media"
+            disabled={!rotation.hydrated || !rotation.loadedPhotos.has(index)}
+            onClick={() => rotation.select(index)}>
+            <Image unoptimized src={frame.src} alt="" width={112} height={72}
+              style={{ objectPosition: frame.objectPosition }} />
+          </button>)}
+        </div>
+        {onViewPhotos && <button className={heroLayout.viewPhotos} data-gallery-opener type="button" onClick={onViewPhotos}
+          disabled={!rotation.hydrated} aria-haspopup="dialog" aria-controls="flagship-gallery-dialog">
+          <Icon name="image" /> All photos
+        </button>}
+      </div>}
       {media.hero?.credit && (
         <p className={styles.caption}>{media.hero.credit}</p>
       )}
@@ -324,7 +372,7 @@ function HeroMedia({ campaign }: { campaign: Campaign }) {
   );
 }
 // This entry exposes public narrative priorities, never the private allocation plan.
-function Needs({ campaign, onPlan, ready, showPlan }: { campaign: Campaign; onPlan: () => void; ready: boolean; showPlan: boolean }) {
+function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaign: Campaign; onPlan: () => void; ready: boolean; showPlan: boolean; compact?: boolean }) {
   const seasonPriorities = campaign.seasonMission?.priorities ?? [];
   const playerAccess = campaign.slug === "connect-atx-elite"
     ? seasonPriorities.find((item) => item.id === "access")
@@ -364,10 +412,11 @@ function Needs({ campaign, onPlan, ready, showPlan }: { campaign: Campaign; onPl
         <span>{campaign.seasonMission?.title ?? "Where your gift goes."}</span>
       </div>
       <div
-        className={styles.needTabs}
+        className={styles.needTabs} data-v2-need-tabs
         role="tablist"
+        data-courtside-needs
         data-need-count={priorities.length}
-        aria-label={`Explore ${campaign.publicPage?.needsHeading ?? "season needs"}`}
+        aria-label={`Explore ${campaign.publicPage?.needsHeading ?? (/\bseason\b/i.test(campaign.season) ? "season needs" : "campaign priorities")}`}
         aria-orientation="horizontal"
       >
         {priorities.map((item, i) => {
@@ -413,7 +462,7 @@ function Needs({ campaign, onPlan, ready, showPlan }: { campaign: Campaign; onPl
       </div>
       <div
         key={active.id}
-        className={styles.needDetail}
+        className={styles.needDetail} data-v2-need-detail data-courtside-need-detail
         role="tabpanel"
         id={`need-detail-${active.id}`}
         aria-labelledby={`need-tab-${active.id}`}
@@ -421,7 +470,7 @@ function Needs({ campaign, onPlan, ready, showPlan }: { campaign: Campaign; onPl
       >
         <h3>{active.title}</h3>
         <p>{active.summary}</p>
-        <p className={styles.fundNote} data-shared-fund-disclosure>Selecting a need helps explain the season. Every gift supports the shared fund; it is not reserved for this need.</p>
+        <p className={styles.fundNote} data-shared-fund-disclosure>Every gift supports the shared fund, rather than a single need.</p>
         <details>
           <summary>More about {campaign.publicPage?.needLabels?.[active.id] ?? active.title}</summary>
           <p>{active.detail}</p>
@@ -437,8 +486,9 @@ function Needs({ campaign, onPlan, ready, showPlan }: { campaign: Campaign; onPl
         )}
       </p>
         </details>
+        {showPlan && compact && <button type="button" className={styles.textLink} data-courtside-plan onClick={onPlan} disabled={!ready} aria-haspopup="dialog" aria-controls="campaign-detail-dialog">View funding plan <Icon name="arrow-right" /></button>}
       </div>
-      {showPlan && <div className={openingDesign.planAccess} data-public-funding-plan>
+      {showPlan && !compact && <div className={openingDesign.planAccess} data-public-funding-plan>
         <span>One shared {/\bseason\b/i.test(campaign.season) ? "season" : "campaign"} fund</span>
         <button type="button" className={styles.textLink} onClick={onPlan} disabled={!ready} aria-haspopup="dialog" aria-controls="campaign-detail-dialog">View funding plan <Icon name="arrow-right" /></button>
       </div>}
@@ -456,8 +506,11 @@ type Props = CampaignImpactChooserProps & {
   hydrated: boolean;
   newsletterConfigured: boolean;
   onChapter: (chapter: CampaignChapter) => void;
+  onReviewGift: () => void;
   onSponsorTierSelect: (tier: string) => void;
   onNewsletter: () => void;
+  view?: CampaignView;
+  studio?: string;
   notice?: ReactNode;
   children: ReactNode;
 };
@@ -490,7 +543,7 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
   const raised = funding?.raised ?? 0;
   return (
     <section
-      className={`${styles.giving} ${donation.giving}`}
+      className={`${styles.giving} ${donation.giving}` }
       id="giving"
       data-detailed-giving
       aria-labelledby="giving-title"
@@ -498,6 +551,7 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
       data-giving-state={state}
       data-impact-preview={showImpactPreview ? "true" : undefined}
     >
+      <p data-gift-step>01 / Your contribution</p>
       <div className={styles.givingHeading}>
         <h2 id="giving-title" data-dialog-title tabIndex={-1}>Choose your contribution.</h2>
         <span>One-time gifts</span>
@@ -551,10 +605,11 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
           ))}
         </div>
       </fieldset>
-      <p className={styles.selectionNote} aria-live="polite" aria-atomic="true">
+      <p className={styles.selectionNote} data-v21-selection-note aria-live="polite" aria-atomic="true">
         {custom.trim()
           ? `Your amount supports the ${giftCopy.fundLabel.toLowerCase()}.`
           : (impact?.[amount]?.detail
+            ?? presentation.giving.impact.find((item) => item.amount === amount)?.description
             ?? campaign.impact.find((item) => item.amount === amount)?.description)}
       </p>
       <div className={styles.givingReview}>
@@ -592,10 +647,18 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
           </p>
         )}
         <dl className={styles.giftSummary}>
-          <div>
-            <dt>{state === "preview" ? "Campaign organization" : "Payment recipient"}</dt>
-            <dd>{state === "preview" ? campaign.organization : state === "test" ? "Test checkout — no live recipient confirmed" : presentation.giving.details?.recipientName || "Not confirmed for live giving"}</dd>
+          <div data-selected-gift>
+            <dt>Selected gift · USD</dt>
+            <dd>{displayedGiftAmount(amount, custom) === null ? "Enter a valid amount" : money(displayedGiftAmount(amount, custom)!)}</dd>
           </div>
+          <div>
+            <dt>Campaign organization</dt>
+            <dd>{campaign.organization}</dd>
+          </div>
+          {state === "live" && presentation.giving.details?.recipientName && <div>
+            <dt>Payment recipient</dt>
+            <dd>{presentation.giving.details.recipientName}</dd>
+          </div>}
           <div>
             <dt>Destination</dt>
             <dd>{giftCopy.fundLabel}</dd>
@@ -606,7 +669,6 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
           type="button"
           onClick={onGive}
           disabled={!hydrated}
-          aria-haspopup="dialog"
           aria-describedby="checkout-availability"
           data-inline-gift-review
         >
@@ -632,185 +694,6 @@ function subscribeLocation(change: () => void) {
   window.addEventListener("popstate", change);
   return () => window.removeEventListener("popstate", change);
 }
-function Share({
-  campaign,
-  canonicalUrl,
-  mode,
-}: {
-  campaign: Campaign;
-  canonicalUrl: string | null;
-  mode: "preview" | "test" | "live";
-}) {
-  const url = useSyncExternalStore(
-    subscribeLocation,
-    () => campaignShareUrl(window.location.href, canonicalUrl),
-    () => "",
-  );
-  const link = relayLinkPresentation(url, canonicalUrl);
-  const distributable = link.kind === "published";
-  const reviewable = distributable || link.kind === "local";
-  const displayUrl = reviewable ? url : "";
-  const identity = campaignPublicIdentity(campaign);
-  const logoSrc = identity.logo?.src;
-  const [mark, setMark] = useState<{ src: string; png: string } | null>(null);
-  useEffect(() => {
-    let active = true;
-    if (logoSrc) {
-      campaignQrMark(logoSrc).then(png => {
-        if (active) setMark({ src: logoSrc, png });
-      }).catch(() => { /* An unavailable mark leaves the complete QR visible. */ });
-    }
-    return () => { active = false; };
-  }, [logoSrc]);
-  const section = useRef<HTMLElement>(null);
-  const qr = useRef<HTMLDivElement>(null);
-  const [busy, setBusy] = useState<"qr" | "card" | null>(null);
-  const input = useRef<HTMLInputElement>(null);
-  const linkDetails = useRef<HTMLDetailsElement>(null);
-  const [feedback, setFeedback] = useState("");
-  async function copy() {
-    if (!reviewable) return;
-    try {
-      await navigator.clipboard.writeText(url);
-      setFeedback(`${link.copied}.`);
-    } catch {
-      if (linkDetails.current) linkDetails.current.open = true;
-      input.current?.focus();
-      input.current?.select();
-      setFeedback("Link selected. Copy it manually.");
-    }
-  }
-  async function share() {
-    if (!distributable) return;
-    const result = await openNativeShare({ title: campaign.organization, text: campaign.headline, url });
-    if (result === "unavailable" || result === "failed") await copy();
-    else setFeedback(result === "cancelled" ? "Sharing cancelled." : "Share options opened.");
-  }
-  async function download(kind: "qr" | "card") {
-    if (busy || !distributable) return;
-    const svg = qr.current?.querySelector("svg");
-    if (!svg) { setFeedback("The QR code is still preparing. Try again shortly."); return; }
-    setBusy(kind);
-    setFeedback(`Preparing ${kind === "qr" ? "QR code" : "campaign card"}…`);
-    const name = `${campaign.slug}-${kind}.png`;
-    try {
-      if (kind === "qr") await downloadCampaignQr(svg, name);
-      else await downloadCampaignCard(svg, {
-        organization: campaign.organization, location: campaign.location,
-        season: String(campaign.season), headline: campaign.headline,
-        subhead: campaign.subhead, url, photo: identity.photo, logo: identity.logo, actionColor: identity.action,
-        local: false, mode,
-        fontFamily: section.current ? getComputedStyle(section.current).fontFamily : "sans-serif",
-      }, name);
-      setFeedback(`${kind === "qr" ? "QR code" : "Campaign card"} download started.`);
-    } catch {
-      setFeedback("The download could not be prepared. Try again or copy the campaign link.");
-    } finally { setBusy(null); }
-  }
-  const text = `${campaign.headline} ${url}`;
-  return (
-    <section
-      ref={section}
-      id="community-relay"
-      className={`${relay.panel} ${closing.share} ${commercial.share}`} data-signature="share"
-      aria-labelledby="share-title" data-share-state={link.kind}
-    >
-      <div className={`${relay.story} ${closing.body}`} data-share-body>
-        <div className={relay.copy} data-share-copy>
-          <h2 id="share-title">
-            {campaign.publicPage?.shareHeading ??
-              "Help this campaign reach someone new."}
-          </h2>
-          <p>
-            {distributable ? campaign.publicPage?.shareSummary ?? `Share ${campaign.organization} with your community.` : link.kind === "local" ? "Local review only. Public sharing is not available from this address." : "A public campaign address is required before sharing."}
-          </p>
-          <div className={relay.actions} data-signature="shareActions">
-            <button
-              className={styles.primary}
-              type="button"
-              onClick={copy}
-              disabled={!reviewable}
-            >
-              <Icon name="copy" />
-              {feedback === `${link.copied}.` ? "Copied" : distributable ? "Copy link" : link.kind === "local" ? "Copy local link" : "Link unavailable"}
-            </button>
-            <button className={styles.secondary} type="button" onClick={share} disabled={!distributable}>
-              <Icon name="share-network" />Share
-            </button>
-            <a
-              className={styles.secondary}
-              href={distributable ? `sms:?body=${encodeURIComponent(text)}` : undefined}
-              aria-disabled={!distributable || undefined}
-            >
-              <Icon name="chat-text" />
-              Text
-            </a>
-            <a
-              className={styles.secondary}
-              href={
-                distributable
-                  ? `mailto:?subject=${encodeURIComponent(campaign.headline)}&body=${encodeURIComponent(text)}`
-                  : undefined
-              }
-              aria-disabled={!distributable || undefined}
-            >
-              <Icon name="envelope" />
-              Email
-            </a>
-          </div>
-          <details className={`${styles.shareDetails} ${closing.downloads}`} ref={linkDetails} data-share-downloads>
-            <summary>Campaign link &amp; downloads</summary>
-            <label className={styles.srOnly} htmlFor="flagship-share-url">
-              Campaign link
-            </label>
-            <input
-              className={styles.shareUrl}
-              ref={input}
-              id="flagship-share-url"
-              value={displayUrl}
-              placeholder="Public campaign link unavailable"
-              readOnly
-              onFocus={(e) => e.target.select()}
-            />
-            <div className={styles.shareDownloads} aria-busy={busy !== null}>
-              <button type="button" className={styles.secondary} disabled={!distributable || busy !== null} onClick={() => download("qr")}>{busy === "qr" ? "Preparing QR…" : "Download QR"}</button>
-              <button type="button" className={styles.secondary} disabled={!distributable || busy !== null} onClick={() => download("card")}>{busy === "card" ? "Preparing card…" : "Download card"}</button>
-            </div>
-          </details>
-          <p className={styles.shareFeedback} role="status">
-            {feedback}
-          </p>
-        </div>
-      </div>
-      <aside className={`${relay.ticket} ${closing.ticket}`} data-qr-ticket aria-label="Campaign QR">
-        <div className={relay.code} data-signature="qr" ref={qr}>
-          {displayUrl && (
-            <QRCodeSVG
-              value={displayUrl}
-              size={192}
-              level="H"
-              imageSettings={mark && mark.src === logoSrc ? {
-                src: mark.png, width: 34, height: 34, excavate: true,
-              } : undefined}
-              marginSize={4}
-              role="img"
-              aria-label={`QR code for ${campaign.organization} ${link.kind === "local" ? "local preview" : "campaign"}`}
-            />
-          )}
-          <span>
-            {link.kind === "local"
-              ? "Local QR"
-              : distributable
-                ? "Campaign QR"
-                : "QR unavailable"}
-          </span>
-          {!distributable && <p className={closing.linkNote}>{link.kind === "local" ? link.note : "Public sharing is unavailable until this campaign address is approved."}</p>}
-        </div>
-      </aside>
-    </section>
-  );
-}
-
 function flagshipStyle(campaign: Campaign) {
   const accent =
     /^#[\da-f]{6}$/i.test(campaign.branding?.accent ?? "") &&
@@ -822,32 +705,40 @@ function flagshipStyle(campaign: Campaign) {
     campaignContrast(actionCandidate, "#ffffff") >= 4.5 &&
     campaignContrast(actionCandidate, "#fff3eb") >= 4.5 ? actionCandidate : undefined;
   return {
-    ...(actionColor ? { "--page-action": actionColor, "--page-action-hover": actionColor } : {}),
+    ...(campaign.slug === "connect-atx-elite" ? {
+      "--page-action": actionColor ?? "#151816", "--page-action-hover": actionColor ?? "#343a35",
+      "--page-soft-action": "#f7f5ef", "--page-focus": "#775b30",
+      "--page-canvas": "#f7f5ef", "--page-paper": "#f7f5ef",
+      "--page-line": "#e5e4df", "--page-ink": "#151816",
+    } : actionColor ? { "--page-action": actionColor, "--page-action-hover": actionColor } : {}),
     "--flagship-brand": accent,
+    "--campaign-highlight": campaign.slug === "connect-atx-elite" ? "#c6a65f" : accent,
+    "--campaign-detail-accent": campaign.slug === "connect-atx-elite" ? "#775b30" : campaignPublicIdentity(campaign).action,
     "--flagship-heading":
       campaign.branding?.typography === "modern"
         ? "var(--flagship-sans), sans-serif"
         : "var(--flagship-display), Georgia, serif",
-  } as CSSProperties;
+  } as CSSProperties & Record<`--${string}`, string | number>;
 }
 
 function FlagshipHeadline({ campaign, showNameplate = false }: { campaign: Campaign; showNameplate?: boolean }) {
   const highlight = campaign.publicPage?.nameplateHighlight?.trim();
   const highlightIndex = highlight ? campaign.organization.toLowerCase().lastIndexOf(highlight.toLowerCase()) : -1;
   return (
-    <section className={`${styles.headline} ${commercial.headline}`} data-signature="headline" aria-labelledby="campaign-title">
-      {showNameplate && <div className={`${openingDesign.missionIdentity} ${commercial.identity}`} data-campaign-nameplate
+    <section className={showNameplate ? heroLayout.mission : `${styles.headline} ${commercial.headline}`} data-signature={showNameplate ? undefined : "headline"} data-campaign-mission={showNameplate || undefined} aria-labelledby="campaign-title">
+      {showNameplate && <div className={heroLayout.identity} data-hero-organization
         data-nameplate-length={campaign.organization.length > 75 ? "extended" : campaign.organization.length > 42 ? "long" : "standard"}
-        style={{ "--nameplate-accent": campaign.branding?.actionColor ? campaignPublicIdentity(campaign).action : "#8c4b2e" } as CSSProperties}>
+        style={{ "--nameplate-accent": campaign.branding?.actionColor ? campaignPublicIdentity(campaign).action : campaign.slug === "connect-atx-elite" ? "#775b30" : "#8c4b2e" } as CSSProperties}>
         {highlightIndex >= 0 ? <>{campaign.organization.slice(0, highlightIndex)}<span>{campaign.organization.slice(highlightIndex)}</span></> : campaign.organization}
       </div>}
-      <h1 id="campaign-title">{campaign.headline}</h1>
+      {showNameplate && <p className={heroLayout.metadata} data-hero-metadata>{campaign.season} · {campaign.location}</p>}
+      <h1 id="campaign-title" data-view-heading tabIndex={-1}>{campaign.headline}</h1>
       <p>{campaign.subhead}</p>
     </section>
   );
 }
 
-function FlagshipStory({ campaign, onOpen }: { campaign: Campaign; onOpen?: () => void }) {
+function FlagshipStory({ campaign, onOpen, cinematic = false }: { campaign: Campaign; onOpen?: () => void; cinematic?: boolean }) {
   // Load publisher scripts only after a visitor requests the video.
   const [videoRequested, setVideoRequested] = useState(false);
   const [videoState, setVideoState] = useState<"loading" | "loaded" | "unavailable">("loading");
@@ -863,6 +754,7 @@ function FlagshipStory({ campaign, onOpen }: { campaign: Campaign; onOpen?: () =
   return (
     <section
       className={styles.story} data-signature="story"
+      data-courtside-story={cinematic || undefined}
       data-story-media={Boolean(campaignMedia(campaign).story || campaign.slug === "connect-atx-elite")}
       id="program-story" tabIndex={-1}
       aria-labelledby="bridge-title"
@@ -871,6 +763,7 @@ function FlagshipStory({ campaign, onOpen }: { campaign: Campaign; onOpen?: () =
         <section
           className={styles.storyVideo}
           data-story-press="kvue-split"
+          id={cinematic ? "courtside-kvue-feature" : undefined}
           data-video-state={videoRequested ? videoState : "poster"}
           aria-busy={videoRequested && videoState === "loading"}
           aria-label="KVUE feature"
@@ -904,7 +797,7 @@ function FlagshipStory({ campaign, onOpen }: { campaign: Campaign; onOpen?: () =
               </span>
             </button>
           )}
-          <div className={styles.storyVideoMeta}>
+          <div className={styles.storyVideoMeta} data-v2-video-meta>
             <span>Video hosted by KVUE</span>
             <a
               href="https://www.kvue.com/article/features/the-connect-atx-austin-barbershop-basketball/269-e18054d5-ea8e-4250-a7c5-530ae391c3fc"
@@ -918,22 +811,31 @@ function FlagshipStory({ campaign, onOpen }: { campaign: Campaign; onOpen?: () =
       ) : (
         <Photo image={campaignMedia(campaign).story} />
       )}
-      <div>
+      <div data-courtside-story-copy={cinematic || undefined}>
         <p className={signature.eyebrow}>Our story</p>
         <h2 id="bridge-title">
-          {campaign.story?.heading ?? "Our story"}
+          {cinematic ? <>The game is only<br />the beginning.</> : campaign.story?.heading ?? "Our story"}
         </h2>
         <p>
-          {campaignStorySummary(campaign)}
+          {campaign.slug === "connect-atx-elite"
+            ? cinematic ? "A place to develop, compete and belong." : "A place to develop, compete and belong. Meet the community helping Austin athletes stay in the game."
+            : campaignStorySummary(campaign)}
         </p>
+        <div data-courtside-story-actions={cinematic || undefined}>
+        {cinematic && <button type="button" data-courtside-watch
+          onClick={() => { setVideoState("loading"); setVideoRequested(true); }}
+          aria-controls="courtside-kvue-feature">
+          <Icon name="play" /> Watch the feature
+        </button>}
         {onOpen && <button
           type="button"
           className={`${styles.textLink} ${pair.about}`}
           onClick={onOpen}
           aria-haspopup="dialog"
         >
-          About the program <Icon name="article" />
+          About the program <Icon name={cinematic ? "arrow-right" : "article"} />
         </button>}
+        </div>
       </div>
     </section>
   );
@@ -971,6 +873,17 @@ export function CampaignFlagship(props: Props) {
   } = props;
   const media = campaignMedia(campaign);
   const copy = campaign.publicPage;
+  const view = resolveCampaignView(props.view);
+  const courtsideOverview = campaign.slug === "connect-atx-elite" && view === "overview";
+  const publishedUpdates = publicCampaignUpdates(campaign);
+  const latestUpdate = publishedUpdates[0];
+  const viewHref = (target: CampaignView) => {
+    const query = new URLSearchParams();
+    if (target !== "overview") query.set("view", target);
+    if (props.studio !== undefined) query.set("studio", props.studio);
+    return `/c/${encodeURIComponent(campaign.slug)}${query.size ? `?${query}` : ""}`;
+  };
+  const seasonal = /\bseason\b/i.test(campaign.season);
   const showProgram = Boolean(campaign.teams.length || copy?.programGroups === undefined || copy.programGroups.length);
   const showProgramSpread = Boolean(!campaign.teams.length && copy?.programGroupImages?.some(
     (image) => image.src,
@@ -984,10 +897,10 @@ export function CampaignFlagship(props: Props) {
   const [supportTopic, setSupportTopic] = useState<string | null>(null);
   useEffect(() => {
     const root = pageRoot.current;
-    const hero = root?.querySelector(`.${styles.hero}`);
+
     const header = root?.querySelector(":scope > header");
-    const action = root?.querySelector("[data-donate-entry]");
-    if (!root || !hero || !header || !action) return;
+    const action = root?.querySelector("[data-summary-give]");
+    if (!root || !header || !action) return;
 
     let frame = 0;
     const update = () => {
@@ -1000,20 +913,16 @@ export function CampaignFlagship(props: Props) {
         actionBox.top >= headerBottom - 1 &&
         actionBox.bottom <= viewportBottom + 1;
 
-      // The giving dock yields while readers use story and sponsorship actions.
-      const chapterBox = root.querySelector("[data-story-sponsors-row]")?.getBoundingClientRect();
-      const chapterInView = Boolean(chapterBox && chapterBox.bottom > headerBottom && chapterBox.top < viewportBottom);
-      const closingControls = root.querySelectorAll<HTMLElement>(
-        '#community-relay :is(button,a,summary,input), #supporter-desk :is(button,a,summary), section[aria-labelledby="program-title"] :is(button,a)',
-      );
-      const closingControlAtDock = Array.from(closingControls).some((control) => {
-        const box = control.getBoundingClientRect();
-        return box.width > 0 && box.height > 0 && box.top < viewportBottom && box.bottom > viewportBottom - 104;
+      // Track both the public sharing rail and relay detail. Retire the dock so
+      // sharing, FAQ controls and keyboard focus never compete with the overlay.
+      const closingInView = Array.from(root.querySelectorAll<HTMLElement>(
+        '[data-community-relay], #relay, #supporter-desk, :scope > footer',
+      )).some((section) => {
+        const box = section.getBoundingClientRect();
+        return box.width > 0 && box.height > 0 && box.bottom > headerBottom && box.top < viewportBottom;
       });
-      const footerBox = root.querySelector(":scope > footer")?.getBoundingClientRect();
-      const footerInView = Boolean(footerBox && footerBox.bottom > headerBottom && footerBox.top < viewportBottom);
       setInlineReviewVisible(inlineVisible);
-      setShowMobileGiving(hero.getBoundingClientRect().bottom <= 0 && !inlineVisible && !chapterInView && !closingControlAtDock && !footerInView);
+      setShowMobileGiving(actionBox.bottom <= headerBottom && !inlineVisible && !closingInView);
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -1033,22 +942,22 @@ export function CampaignFlagship(props: Props) {
       window.removeEventListener("resize", schedule);
       window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [view]);
   // Only approved campaign archive assets are shown. Never infer a current roster.
   const gallery = (campaign.athleteGallery ?? []).filter((photo) => Boolean(photo.src));
-  const featuredPhotoSources = new Set([
-    ...media.heroFrames.map((image) => image.src),
-    media.story?.src,
-    copy?.opportunity?.image?.src ?? media.chapters.story?.src,
-    ...(copy?.programGroupImages ?? []).map((image) => image.src),
-    ...campaign.teams.map((team) => team.media?.src),
-  ]);
-  const galleryPreview = gallery
-    .map((image, index) => ({ image, index }))
-    .filter(({ image }) => !featuredPhotoSources.has(image.src))
-    .slice(0, 3);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const galleryDialog = useRef<HTMLDialogElement>(null);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  useEffect(() => {
+    if (!galleryOpen) return;
+    const body = document.body;
+    const overflow = body.style.overflow;
+    const padding = body.style.paddingRight;
+    const gutter = window.innerWidth - document.documentElement.clientWidth;
+    body.style.overflow = "hidden";
+    if (gutter > 0) body.style.paddingRight = `${(parseFloat(getComputedStyle(body).paddingRight) || 0) + gutter}px`;
+    return () => { body.style.overflow = overflow; body.style.paddingRight = padding; };
+  }, [galleryOpen]);
   const galleryReturnFocus = useRef<HTMLElement | null>(null);
   const activeGalleryPhoto = gallery[galleryIndex] ?? gallery[0];
   const updatesEnabled =
@@ -1079,6 +988,7 @@ export function CampaignFlagship(props: Props) {
     setGalleryIndex(Math.min(Math.max(0, index), gallery.length - 1));
     closeMenu();
     dialog.showModal();
+    setGalleryOpen(true);
   };
   const closeGallery = () => galleryDialog.current?.close();
   const moveGallery = (direction: number) => {
@@ -1090,6 +1000,12 @@ export function CampaignFlagship(props: Props) {
   );
 
   const donateLabel = giftEntryLabel(givingMode);
+  const resolvedShareUrl = useSyncExternalStore(
+    subscribeLocation,
+    () => campaignShareUrl(window.location.href, presentation.publicUrl),
+    () => "",
+  );
+  const shareState = relayLinkPresentation(resolvedShareUrl, presentation.publicUrl);
   const supportEmail = publicContactEmail(presentation.publicInformation?.supportEmail);
   const sponsorInquiryUrl = publicSponsorInquiryUrl(presentation.publicInformation?.sponsorInquiryUrl);
   const sponsorMailto = sponsorshipMailto(supportEmail, campaign.organization);
@@ -1098,97 +1014,35 @@ export function CampaignFlagship(props: Props) {
   const tiers = [...(campaign.sponsorship?.tiers ?? [])].sort(
     (a, b) => a.price - b.price,
   );
-  const openingFunding = publicFundingSnapshot(presentation.funding);
-  const milestoneLabel = fundingMilestoneLabel(presentation.funding);
   const style = flagshipStyle(campaign);
-  const showPlan = publicFundingPriorities(campaign).length > 0;
+  const publicPriorities = publicFundingPriorities(campaign);
+  const showPlan = publicPriorities.length > 0;
   const open = (chapter: CampaignChapter) => {
     if (chapter === "plan" && !showPlan) return;
     if (menu.current) menu.current.open = false;
     onChapter(chapter);
   };
-  const navItems = [
-    { id: "season-needs", label: "Impact" },
-    { id: "program-story", label: "Story" },
-    ...(campaign.capabilities.sponsorships && tiers.length
-      ? [{ id: "partnerships", label: "Partners" }] : []),
-    ...(showProgram ? [{ id: "program-squads", label: campaign.slug === "connect-atx-elite" ? "Photos" : "Program" }] : []),
-    { id: "supporter-desk", label: "FAQ" },
+  const navItems: { id: CampaignView; label: string }[] = [
+    { id: "overview", label: "Overview" },
+    { id: "impact", label: "Impact" },
+    { id: "program", label: "Program" },
+    { id: "updates", label: "Updates" },
+    ...(campaign.capabilities.sponsorships && tiers.length ? [{ id: "partners" as const, label: "Partners" }] : []),
   ];
-  const sectionIds = navItems.map((item) => item.id).join("|");
-  const [activeSection, setActiveSection] = useState<string | null>(null);
-  const navigationIntent = useRef<string | null>(null);
+  const previousView = useRef(view);
   useEffect(() => {
-    const sections = sectionIds.split("|").map((id) =>
-      pageRoot.current?.querySelector<HTMLElement>(`#${id}`),
-    ).filter((element): element is HTMLElement => Boolean(element));
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const header = pageRoot.current?.querySelector<HTMLElement>("header");
-      const headerHeight = header?.getBoundingClientRect().height ?? 64;
-      pageRoot.current?.style.setProperty("--campaign-header-height", `${headerHeight}px`);
-      const edge = headerHeight + 28;
-      let current: string | null = null;
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= edge) current = section.id;
-      }
-      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
-        const requested = sections.find((section) => section.id === navigationIntent.current);
-        const bounds = requested?.getBoundingClientRect();
-        current = requested && bounds && bounds.bottom > edge && bounds.top < window.innerHeight
-          ? requested.id : sections.at(-1)?.id ?? current;
-      }
-      // Story and Partners share a horizontal row. Keep an explicit destination
-      // current while it remains visible; manual scrolling clears that intent.
-      const requested = sections.find((section) => section.id === navigationIntent.current);
-      const requestedBounds = requested?.getBoundingClientRect();
-      if (requested && requestedBounds && requestedBounds.bottom > edge && requestedBounds.top < window.innerHeight) {
-        current = requested.id;
-      }
-      setActiveSection(current);
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const followHash = () => {
-      const id = window.location.hash.slice(1);
-      navigationIntent.current = sections.some((section) => section.id === id) ? id : null;
-      schedule();
-    };
-    const clearIntent = () => { navigationIntent.current = null; schedule(); };
-    const onScrollKey = (event: globalThis.KeyboardEvent) => {
-      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) clearIntent();
-    };
-    const headerObserver = new ResizeObserver(schedule);
-    const observedHeader = pageRoot.current?.querySelector("header");
-    if (observedHeader) headerObserver.observe(observedHeader);
-    followHash();
-    window.addEventListener("pointerdown", clearIntent, { passive: true });
-    window.addEventListener("wheel", clearIntent, { passive: true });
-    window.addEventListener("touchstart", clearIntent, { passive: true });
-    window.addEventListener("keydown", onScrollKey);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("hashchange", followHash);
-    return () => {
-      headerObserver.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("hashchange", followHash);
-      window.removeEventListener("pointerdown", clearIntent);
-      window.removeEventListener("wheel", clearIntent);
-      window.removeEventListener("touchstart", clearIntent);
-      window.removeEventListener("keydown", onScrollKey);
-    };
-  }, [sectionIds]);
+    if (previousView.current === view) return;
+    previousView.current = view;
+    pageRoot.current?.querySelector<HTMLElement>("[data-view-heading]")?.focus({ preventScroll: true });
+  }, [view]);
   const nav = (
     <ul className={styles.navList}>
       {navItems.map((item) => (
         <li key={item.id}>
-          <a href={`#${item.id}`} onClick={() => { navigationIntent.current = item.id; setActiveSection(item.id); closeMenu(); }}
-            aria-current={activeSection === item.id ? "location" : undefined}>
+          <Link href={viewHref(item.id)} onClick={closeMenu}
+            aria-current={view === item.id ? "page" : undefined}>
             {item.label}
-          </a>
+          </Link>
         </li>
       ))}
     </ul>
@@ -1208,10 +1062,17 @@ export function CampaignFlagship(props: Props) {
   return (
     <div
       ref={pageRoot}
-      className={`${styles.root} ${commercial.page} ${signature.root} ${donation.campaign} ${openingDesign.scope} ${completion.polish} ${upgrade.page} ${sans.variable} ${display.variable}`}
+      id="campaign-app"
+      data-public-view={view}
+      data-courtside={campaign.slug === "connect-atx-elite" ? "v1" : undefined}
+      data-approved-opening={campaign.slug === "connect-atx-elite" ? "01" : undefined}
+      data-signature-launch="v2"
+      data-signature-flagship={campaign.slug === "connect-atx-elite" ? "true" : undefined}
+      className={`${styles.root} ${courtside.page} ${launchPolish.page} ${approvedOpening.approved} ${launch.page} ${heroLayout.page} ${commercial.page} ${signature.root} ${donation.campaign} ${openingDesign.scope} ${completion.polish} ${upgrade.page} ${sans.variable} ${display.variable}`}
       style={style}
+      data-hero-composition="compact-campaign-v1"
       data-flagship-version="panoramic-donation-drawer-v1"
-      data-campaign-shell="flagship"
+      data-campaign-shell="flagship" data-experience-version="2.4"
       data-opening-design="mission-commerce-v1"
       data-signature-campaign="s6-s9-v1"
       data-campaign-ready={hydrated ? "true" : "false"}
@@ -1223,9 +1084,13 @@ export function CampaignFlagship(props: Props) {
       </a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link href="/" className={styles.platformWordmark} data-platform-logo aria-label="FutureFunded home">
-            <PlatformWordmark/>
-          </Link>
+          {campaign.slug === "connect-atx-elite" ? (
+            <ApprovedCampaignHeaderIdentity campaign={campaign} href={viewHref("overview")} />
+          ) : (
+            <Link href="/" className={styles.platformWordmark} data-platform-logo aria-label="FutureFunded home">
+              <PlatformWordmark/>
+            </Link>
+          )}
           <nav className={styles.desktopNav} aria-label="Campaign navigation">
             {nav}
           </nav>
@@ -1238,7 +1103,7 @@ export function CampaignFlagship(props: Props) {
               onClick={onGive}
               disabled={!hydrated}
               aria-haspopup="dialog"
-              aria-describedby="campaign-giving-availability"
+              aria-describedby="hero-giving-availability"
               aria-controls="campaign-detail-dialog"
             >
               {donateLabel} <Icon name="arrow-right" />
@@ -1268,101 +1133,91 @@ export function CampaignFlagship(props: Props) {
         </div>
       </header>
       <main id="campaign-main" tabIndex={-1} className={styles.main}>
-        <FlagshipHeadline campaign={campaign} showNameplate />
+        {view === "overview" ? (campaign.slug === "connect-atx-elite"
+          ? <ApprovedCampaignOpening campaign={campaign} />
+          : <FlagshipHeadline campaign={campaign} showNameplate />) : (
+          <section className={launch.viewHeading} aria-labelledby="campaign-title">
+            <p>{campaign.organization} · {campaign.season}</p>
+            <h1 id="campaign-title" data-view-heading tabIndex={-1}>{view === "impact" ? "What your support makes possible." : view === "program" ? (seasonal ? "The program behind the season." : "The people behind the mission.") : view === "partners" ? (seasonal ? "Stand behind their season." : "Stand behind the mission.") : "From the program."}</h1>
+            <p>{view === "impact" ? "Explore the published priorities behind the shared fund." : view === "program" ? (seasonal ? "Meet the community helping athletes develop, compete and belong." : "Meet the people bringing this campaign to life.") : view === "partners" ? "Explore ways your business can support the shared fund." : "Published news and progress, directly from the organizer."}</p>
+          </section>
+        )}
         {props.notice}
         <div className={`${styles.opening} ${donation.opening}`} data-campaign-opening>
-          <div className={donation.arrival} data-campaign-arrival>
-          {media.heroFrames.length > 0 && <div className={donation.heroStage} data-panoramic-hero><HeroMedia campaign={campaign} /></div>}
-          <section className={`${donation.entry} ${commercial.giving}`} data-funding-entry aria-label={/\bseason\b/i.test(campaign.season) ? "Support the season" : "Support the campaign"}>
-            <div className={donation.entryFunding} data-funding-summary data-funding-state={openingFunding ? openingFunding.gifts === 0 ? "verified-zero" : "verified-progress" : "unavailable"}>
-              <div className={donation.entryGoal}>
-                <strong>{money(openingFunding?.raised ?? Math.max(0, campaign.goal))}</strong>
-                <span>{openingFunding ? `raised of ${money(openingFunding.goal)} goal` : "Campaign goal"}</span>
-              </div>
-              {!openingFunding && <small className={commercial.fundingNote}>Verified totals unavailable. The amount above is the campaign goal.</small>}
-              {openingFunding && <>
-                <progress max={openingFunding.goal} value={openingFunding.progressValue}
-                  aria-label={`Campaign fundraising progress: ${openingFunding.percentLabel === "<0.1" ? "less than 0.1" : openingFunding.percentLabel}% funded`} />
-                <small>{openingFunding.percentLabel}% funded · {openingFunding.remaining > 0 ? `${money(openingFunding.remaining)} remaining` : openingFunding.exceeded > 0 ? `${money(openingFunding.exceeded)} above goal` : "Goal reached"}</small>
-                <small>{openingFunding.gifts === 0 ? "Verified ledger: no recorded gifts" : `${openingFunding.gifts} recorded ${openingFunding.gifts === 1 ? "gift" : "gifts"} · before fees`}</small>
-                {milestoneLabel && <small data-funding-milestone>{milestoneLabel}</small>}
-              </>}
-            </div>
-              <div className={openingDesign.metadata} data-campaign-meta>
-                <span>{campaign.season}{/\bfund\b/i.test(campaign.season) ? "" : " fund"}</span>
-                <span aria-hidden="true">·</span>
-                <span>{campaign.location}</span>
-              </div>
-            <div data-signature-gift-options>
-              <strong>Choose your contribution</strong>
-              <p>Every gift supports the shared { /\bseason\b/i.test(campaign.season) ? "season" : "campaign" } fund.</p>
-              <div data-signature-preset-row>
-                {validGivingPresets(presentation.giving.impact).slice(0, 3).map((item) => (
-                  <button key={item.amount} type="button" disabled={!hydrated}
-                    aria-haspopup="dialog" aria-controls="campaign-detail-dialog"
-                    aria-describedby="campaign-giving-availability"
-                    aria-label={`Choose ${money(item.amount)} ${givingMode === "test" ? "test gift" : "gift"}`}
-                    data-entry-preset={item.amount}
-                    onClick={() => { props.onPreset(item.amount); onGive(); }}>
-                    <strong>{money(item.amount)}</strong>
-                    <span className={commercial.presetLabel}>{campaignImpactPreview(campaign.slug, givingMode)?.[item.amount]?.label ?? campaign.impact.find(option => option.amount === item.amount)?.label ?? "Shared fund"}</span>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={commercial.moreGifts} onClick={onGive} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog" aria-describedby="campaign-giving-availability">More amounts &amp; custom gift <span aria-hidden="true">→</span></button>
-            </div>
-            <p id="campaign-giving-availability" className={donation.entryStatus}>
-              {giftAvailabilityLabel(givingMode)}
-            </p>
-            <button type="button" className={styles.primary} onClick={onGive}
-              disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog"
-              aria-describedby="campaign-giving-availability" data-donate-entry>
-              {donateLabel}<Icon name="arrow-right" />
-            </button>
-            <div className={`${openingDesign.publicIdentity} ${commercial.trust}`} data-public-identity aria-label="Campaign status">
-              <strong className={commercial.statusHeading}>Campaign status</strong>
-              <span><b>Sharing</b>{presentation.publicUrl ? "Public link available" : "Public sharing unavailable"}</span>
+          <div className={heroLayout.productOpening} data-campaign-product="signature-launch-v1">
+            {courtsideOverview && <CampaignContributionRibbon campaign={campaign} presentation={presentation} amount={props.amount} custom={props.custom} onPreset={props.onPreset}
+              onGive={onGive} onReviewGift={props.onReviewGift} onShare={() => open("share")} onSupport={() => open("support")} hydrated={hydrated} />}
+            {view === "overview" && media.heroFrames.length > 0 && <div className={heroLayout.panorama} data-hero-panorama>
+              <HeroMedia campaign={campaign} editorial onViewPhotos={gallery.length ? () => openGallery() : undefined} />
+            </div>}
+            {!courtsideOverview && <CampaignSupportPanel campaign={campaign} presentation={presentation} amount={props.amount} custom={props.custom} onPreset={props.onPreset}
+              onGive={onGive} onReviewGift={props.onReviewGift} onShare={() => open("share")} onSupport={() => open("support")} hydrated={hydrated} />}
+          </div>
+          {!courtsideOverview && <nav className={launch.viewNav} aria-label="Campaign views">{nav}</nav>}
+          {view === "overview" && showPlan && <div className={launch.signatureImpact} data-signature-impact>
+            <div className={launch.sectionIntro} data-courtside-mission-heading={courtsideOverview || undefined}><div><p className={launch.eyebrow}>The mission</p><h2>{seasonal ? "Make a season possible." : campaign.seasonMission?.rallyingCry ?? "Make the mission possible."}</h2></div><Link href={viewHref("impact")}>Explore impact <Icon name="arrow-right" /></Link></div>
+            {campaign.seasonMission?.priorities.length ? <Needs campaign={campaign} onPlan={() => open("plan")} ready={hydrated} showPlan={showPlan} compact={courtsideOverview} /> : <div className={launch.priorityGrid}>{publicPriorities.slice(0,3).map(priority => <article key={priority.title}><h3>{priority.title}</h3><p>{priority.summary}</p></article>)}</div>}
+          </div>}
+          {view === "impact" && <>
+            <Needs campaign={campaign} onPlan={() => open("plan")} ready={hydrated} showPlan={showPlan} />
+            {!campaign.seasonMission?.priorities?.length && <section className={launch.impactSummary} aria-labelledby="impact-priorities-title">
+              <h2 id="impact-priorities-title">Funding priorities</h2>
+              {showPlan ? <><div className={launch.priorityGrid}>{publicFundingPriorities(campaign).map(priority => <article key={priority.title}><h3>{priority.title}</h3><p>{priority.summary}</p></article>)}</div><button type="button" className={styles.textLink} disabled={!hydrated} onClick={() => open("plan")}>View funding plan</button></> : <p>The organizer has not published funding priorities yet.</p>}
+              <p className={launch.fundDisclosure}>Every gift supports the shared fund.</p>
+            </section>}
+          </>}
+          {view === "overview" && latestUpdate && <section className={launch.latestUpdate} data-latest-update aria-labelledby="latest-update-title">
+            <div><p className={launch.eyebrow}>Latest from the program</p><time dateTime={latestUpdate.publishedAt}>{new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }).format(new Date(latestUpdate.publishedAt!))}</time></div>
+            <h2 id="latest-update-title">{latestUpdate.title}</h2><p>{latestUpdate.summary}</p><Link href={viewHref("updates")}>Read campaign updates</Link>
+          </section>}
+            {!courtsideOverview && <details className={heroLayout.information} data-campaign-information>
+              <summary>Campaign information &amp; contact <span aria-hidden="true">+</span></summary>
+            <div className={`${openingDesign.publicIdentity} ${commercial.trust}`} data-public-identity aria-label="Campaign information">
+              <strong className={commercial.statusHeading}>Campaign information</strong>
+              <span data-campaign-sharing-status><b>Sharing</b>{shareState.kind === "published" ? "Public link available" : shareState.kind === "local" ? "Local review only" : "Public link unavailable"}</span>
               <span><b>Partnerships</b>{nativeInquiry || sponsorInquiryUrl ? "Inquiries available" : sponsorMailto ? "Contact by email" : "Inquiries unavailable"}</span>
               <span><b>Organization</b>{campaign.organization}</span>
               <span><b>Giving</b>{givingMode === "live" ? "Live giving open" : givingMode === "test" ? "Test only · no real payment" : "Online giving unavailable"}</span>
               {givingMode === "live" && presentation.giving.details?.recipientName && <span><b>Payment recipient</b>{presentation.giving.details.recipientName}</span>}
               {supportEmail ? <a href={`mailto:${supportEmail}`}>Contact campaign support</a> : <a href="#support-topic-contact" onClick={() => setSupportTopic("contact")}>Organizer contact</a>}
             </div>
-          </section>
-          </div>
-          <Needs campaign={campaign} onPlan={() => open("plan")} ready={hydrated} showPlan={showPlan} />
-          <div className={pair.row} data-story-sponsors-row
-            data-has-sponsors={Boolean(campaign.capabilities.sponsorships && tiers.length)}>
-            <FlagshipStory campaign={campaign} onOpen={() => open("story")} />
-          {campaign.capabilities.sponsorships && tiers.length > 0 && (
+            </details>}
+
+          {(view === "overview" || view === "program" || view === "partners") && <div className={pair.row} data-story-sponsors-row
+            data-has-sponsors={view !== "program" && campaign.capabilities.sponsorships && tiers.length > 0}>
+            {(view === "program" || view === "overview") && <FlagshipStory campaign={campaign} onOpen={() => open("story")} cinematic={courtsideOverview} />}
+          {(view === "partners" || view === "overview") && campaign.capabilities.sponsorships && tiers.length > 0 && (
             <section
               className={`${styles.partners} ${commercial.partners}`} data-signature="partners"
               id="partnerships" tabIndex={-1}
               aria-labelledby="partner-title"
             >
-              <p className={pair.eyebrow}>Season partnerships</p>
-              <h2 id="partner-title">
-                {copy?.partnershipHeading ?? "Stand behind the mission."}
-              </h2>
-              {campaign.slug === "connect-atx-elite" && (
+              {courtsideOverview ? <div data-courtside-partner-heading>
+                <p className={pair.eyebrow}>{seasonal ? "Season partnerships" : "Campaign partnerships"}</p>
+                <h2 id="partner-title">{copy?.partnershipHeading ?? "Stand behind the mission."}</h2>
+              </div> : <>
+              <p className={pair.eyebrow}>{seasonal ? "Season partnerships" : "Campaign partnerships"}</p>
+              <h2 id="partner-title">{copy?.partnershipHeading ?? "Stand behind the mission."}</h2>
+              </>}
+              {campaign.slug === "connect-atx-elite" && !courtsideOverview && (
                 <p className={styles.scholarshipIntro}>
                   Sponsorship can support scholarships that help families with AAU season fees.
                 </p>
               )}
-              <div className={pair.levels} data-tier-count={tiers.length} role="list" aria-label="Sponsorship levels">
+              <div className={pair.levels} data-v2-tiers data-tier-count={tiers.length} role="list" aria-label="Sponsorship levels">
                 {tiers.map((tier) => (
                   <div key={tier.slug} role="listitem" className={pair.level}
                     data-featured={tier.featured || undefined}>
                     <button type="button" onClick={() => props.onSponsorTierSelect(tier.slug)} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog" aria-label={`${nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire about" : "View"} ${tier.name} at ${money(tier.price)}`}>
-                      <strong>{money(tier.price)}</strong><span>{tier.name}</span><small>{nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire →" : "View details →"}</small>
+                      <strong>{money(tier.price)}</strong><span>{tier.name}</span><small data-tier-action>{courtsideOverview ? <>{nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire" : "View details"}<Icon name="arrow-right" /></> : nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire →" : "View details →"}</small>
                     </button>
                   </div>
                 ))}
               </div>
-              <p>
-                Inquiry only · Sponsorship is confirmed separately; no payment is collected here.
-              </p>
-              <div className={styles.partnerActions}>
+              {!courtsideOverview && <p>
+                Sponsorship is confirmed directly with the program. No payment is collected here.
+              </p>}
+              <div className={styles.partnerActions} data-v2-partner-actions>
                 {nativeInquiry ? (
                   <button className={styles.sponsorAction} type="button" onClick={() => open("partners")} aria-haspopup="dialog">
                     Inquire about a partnership <Icon name="arrow-right" />
@@ -1399,9 +1254,11 @@ export function CampaignFlagship(props: Props) {
                   {nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Custom or in-kind support" : "Other ways to support"}
                 </button>
               </div>
-              <p>
-                {nativeInquiry
-                  ? "Send an inquiry to the organizer. Availability and sponsorship details are confirmed separately."
+              <p data-partnership-note>
+                {courtsideOverview && !nativeInquiry && !sponsorInquiryUrl && !supportEmail
+                  ? "Partnership information only. Inquiries are unavailable; no payment is collected here."
+                  : nativeInquiry
+                  ? "Send an inquiry to start a conversation with the organizer."
                   : sponsorInquiryUrl
                   ? "Confirm availability and details with the organizer before arranging support."
                   : supportEmail
@@ -1410,10 +1267,10 @@ export function CampaignFlagship(props: Props) {
               </p>
             </section>
           )}
-          </div>
-          {campaign.capabilities.sponsorships && Boolean(campaign.sponsorship?.recognizedSponsors.length) &&
+          </div>}
+          {view === "partners" && campaign.capabilities.sponsorships && Boolean(campaign.sponsorship?.recognizedSponsors.length) &&
             <section className={recognitionStyles.root} aria-labelledby="recognized-partners-title">
-              <h2 id="recognized-partners-title">Community behind the season</h2>
+              <h2 id="recognized-partners-title">{seasonal ? "Community behind the season" : "Community behind the mission"}</h2>
               <p>Recognizing confirmed relationships. Recognition is not a statement of payment received.</p>
               <ul aria-label="Approved sponsor recognition">
                 {campaign.sponsorship?.recognizedSponsors.map(sponsor=><li key={sponsor.slug}>{sponsor.logo&&<Image unoptimized src={sponsor.logo} alt="" width={112} height={56} className={recognitionStyles.logo}/>}<span>{sponsor.url
@@ -1421,8 +1278,15 @@ export function CampaignFlagship(props: Props) {
                   : sponsor.name}</span></li>)}
               </ul>
             </section>}
-          <CampaignUpdates campaign={campaign} className={completion.journal} onShare={() => open("share")} />
-        {showProgram && <section className={styles.program} data-program-spread={showProgramSpread || undefined} aria-labelledby="program-title">
+          {view === "overview" && gallery.length > 0 && <section className={launch.archivePreview} data-signature-archive aria-labelledby="signature-archive-title">
+            <div className={launch.sectionIntro}><div><p className={launch.eyebrow}>{seasonal ? "Behind the season" : "Behind the mission"}</p><h2 id="signature-archive-title">{seasonal ? "Team photos" : "Community photos"}</h2><p>{copy?.galleryCaption ?? "Photographs from the program archive."}</p></div><button type="button" className={styles.textLink} onClick={() => openGallery()} disabled={!hydrated} aria-haspopup="dialog">View all {gallery.length} photos <Icon name="arrow-right" /></button></div>
+            <div className={launch.archiveGrid}>{gallery.slice(0,4).map((photo,index) => <button type="button" key={`${photo.src}-${index}`} onClick={() => openGallery(index)} disabled={!hydrated} aria-haspopup="dialog" aria-label={`Open photo: ${photo.alt}`}><ArchiveCardPhoto key={photo.src} image={photo}/><span data-photo-caption>{campaign.slug === "connect-atx-elite" ? ["Medals & trophy", "Tournament team", "Courtside huddle", "Players & coaches"][index] ?? photo.alt : photo.alt}</span></button>)}</div>
+          </section>}
+          {view === "overview" && <div className={launch.distribution} data-signature-distribution><CampaignShare campaign={campaign} canonicalUrl={presentation.publicUrl} newsletterConfigured={newsletterConfigured} onShare={() => open("share")} onNewsletter={onNewsletter} premium={courtsideOverview}/>{shareState.kind === "published" && <div className={launch.distributionActions}><a href={`sms:?&body=${encodeURIComponent(resolvedShareUrl)}`}>Text campaign</a><a href={`mailto:?subject=${encodeURIComponent(campaign.organization)}&body=${encodeURIComponent(resolvedShareUrl)}`}>Email campaign</a></div>}</div>}
+          {view === "updates" && (publishedUpdates.length ? <CampaignUpdates campaign={campaign} className={completion.journal} onShare={() => open("share")} /> : (
+            <section className={launch.emptyUpdates} data-updates-empty aria-labelledby="updates-empty-title"><h2 id="updates-empty-title">The next chapter starts here.</h2><p>No campaign updates have been published yet. This is where the program will share its news and progress.</p><Link href={viewHref("overview")}>Return to the campaign</Link></section>
+          ))}
+        {view === "program" && showProgram && <section className={styles.program} data-program-spread={showProgramSpread || undefined} aria-labelledby="program-title">
           <header className={styles.programHeading} data-signature="programHeading" id="program-squads" tabIndex={-1}>
 
             <h2 id="program-title">
@@ -1525,60 +1389,21 @@ export function CampaignFlagship(props: Props) {
         </div>
         <div className={styles.campaignChapters} data-campaign-chapters>
 
-        <div className={styles.communityRow} data-signature="communityRow" data-gallery={!showProgram && gallery.length > 0}>
-          <Share
-            campaign={campaign}
-            canonicalUrl={presentation.publicUrl}
-            mode={givingMode}
-          />
-          {!showProgram && gallery.length > 0 && <section className={styles.gallery} data-signature="gallery" aria-labelledby="gallery-title">
-            <div className={styles.sectionHeading}>
-              <h2 id="gallery-title">
-                <Icon name="image" />
-                Photo archive
-              </h2>
-              <button
-                className={styles.textLink}
-                type="button"
-                onClick={() => openGallery()}
-                disabled={!hydrated || gallery.length === 0}
-                aria-haspopup="dialog"
-              >
-                View program photos
-                <Icon name="arrow-right" />
-              </button>
-            </div>
-            {galleryPreview.length > 0 && <div className={styles.galleryImages} data-signature="galleryImages" data-photo-count={galleryPreview.length}>
-              {galleryPreview.map(({ image, index }) => (
-                <button key={image.src} type="button" onClick={() => openGallery(index)}
-                  disabled={!hydrated}
-                  aria-label={`Open program gallery: ${image.alt}`}
-                  aria-haspopup="dialog">
-                  <ArchiveThumbnail image={image} />
-                </button>
-              ))}
-            </div>}
-            <p className={styles.caption}>
-              {copy?.galleryCaption ?? "Historical program photos."}
-            </p>
-          </section>}
-        </div>
-
         <section
           className={`${styles.support} ${closing.support}`}
           id="supporter-desk" tabIndex={-1}
           aria-labelledby="support-title"
         >
           <div className={styles.supportMasthead}>
-            <h2 id="support-title">Questions about giving?</h2>
+            <h2 id="support-title">Giving &amp; campaign FAQ</h2>
           </div>
-          <div className={`${styles.supportGrid} ${closing.topics}`} role="group" aria-label="Campaign information topics">
+          <div className={`${styles.supportGrid} ${closing.topics}`} data-v2-support-topics role="group" aria-label="Campaign information topics">
             {[
               { id: "funding", label: "Funding & oversight" },
               { id: "giving", label: "Giving details" },
               { id: "faq", label: "Common questions" },
               { id: "contact", label: supportEmail ? "Campaign contact" : "Organizer contact" },
-              ...(updatesEnabled ? [{ id: "updates", label: "Follow the season" }] : []),
+              ...(updatesEnabled ? [{ id: "updates", label: seasonal ? "Follow the season" : "Follow campaign updates" }] : []),
             ].map((topic) => (
               <button key={topic.id} id={`support-topic-${topic.id}`} type="button"
                 aria-expanded={supportTopic === topic.id}
@@ -1590,7 +1415,7 @@ export function CampaignFlagship(props: Props) {
           </div>
           <div className={styles.supportPanel} id="support-panel-funding"
             role="region" aria-labelledby="support-topic-funding" hidden={supportTopic !== "funding"}>
-            <p>All gifts support one organizer-directed season fund. Explore how shared support helps cover program needs across the season.</p>
+            <p>{seasonal ? "All gifts support one organizer-directed season fund. Explore how shared support helps cover program needs across the season." : "All gifts support one organizer-directed campaign fund. Explore the published funding priorities and allocation details."}</p>
             {showPlan && <button type="button" className={styles.textLink} onClick={() => open("plan")}
               aria-haspopup="dialog">Explore the funding plan <Icon name="arrow-right" /></button>}
           </div>
@@ -1627,16 +1452,16 @@ export function CampaignFlagship(props: Props) {
         </section>
         </div>
       </main>
-      <footer className={styles.footer}>
+      <footer className={styles.footer} data-courtside-footer={courtsideOverview || undefined} aria-label="Campaign footer">
         <div className={styles.footerSlimIdentity}>
-          <strong>{campaign.organization}</strong>
+          <strong><Link href={viewHref("overview")}>{campaign.organization}</Link></strong>
           <span>{campaign.location} · {campaign.season}</span>
         </div>
         <nav className={styles.footerSlimLinks} aria-label="Campaign information and policies">
           <a href="#supporter-desk">Questions &amp; contact</a>
           {supportEmail && <a href={`mailto:${supportEmail}`}>Email campaign support</a>}
-          {showPlan && <button type="button" onClick={() => open("plan")} aria-haspopup="dialog">Funding plan</button>}
-          <button type="button" onClick={() => open("support")} aria-haspopup="dialog">Campaign information</button>
+          {showPlan && <button type="button" disabled={!hydrated} onClick={() => open("plan")} aria-haspopup="dialog">Funding plan</button>}
+          <button type="button" disabled={!hydrated} onClick={() => open("support")} aria-haspopup="dialog">Campaign information</button>
           <span className={styles.footerPolicies}>
             {presentation.publicInformation?.privacyUrl && (
               <a href={presentation.publicInformation.privacyUrl}>Privacy</a>
@@ -1660,12 +1485,12 @@ export function CampaignFlagship(props: Props) {
         </div>
       </footer>
       {showMobileGiving && (
-        <aside className={styles.mobileDock} aria-label={/\bseason\b/i.test(campaign.season) ? "Your season gift" : "Your campaign gift"}>
-          <small>{givingMode === "live" ? "One-time gift" : givingMode === "test" ? "Test · No real payment" : "Giving unavailable"}</small>
-          <button type="button" className={styles.primary} onClick={onGive}
+        <aside className={styles.mobileDock} data-mobile-gift-dock aria-label={/\bseason\b/i.test(campaign.season) ? "Your season gift" : "Your campaign gift"}>
+          <small>{campaign.organization}<br />{displayedGiftAmount(props.amount, props.custom) !== null ? `${money(displayedGiftAmount(props.amount, props.custom)!)} selected` : "Choose your gift"}</small>
+          <button type="button" className={styles.primary} onClick={props.onReviewGift}
             disabled={!hydrated} aria-haspopup="dialog"
-            aria-describedby="campaign-giving-availability" aria-controls="campaign-detail-dialog">
-            {donateLabel} <Icon name="arrow-right" />
+            aria-describedby="hero-giving-availability" aria-controls="campaign-detail-dialog">
+            {displayedGiftAmount(props.amount, props.custom) === null ? donateLabel : giftReviewLabel(props.amount, props.custom, givingMode === "test", givingMode === "preview")} <Icon name="arrow-right" />
           </button>
         </aside>
       )}
@@ -1678,6 +1503,7 @@ export function CampaignFlagship(props: Props) {
           aria-labelledby="flagship-gallery-heading"
           aria-describedby="flagship-gallery-description"
           onClose={() => {
+            setGalleryOpen(false);
             const previous = galleryReturnFocus.current;
             galleryReturnFocus.current = null;
             if (previous?.isConnected) previous.focus();

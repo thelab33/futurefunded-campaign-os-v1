@@ -1,3 +1,4 @@
+import type { PublicCampaignInformation } from "@/domain/campaigns/public-information";
 import type {PublicGivingDetails} from "@/domain/campaigns/payment-presentation";
 import type { Campaign, SupporterDeskItem } from "@/domain/campaigns/types";
 import { campaignSupportCopy } from "@/components/campaign/campaign-support-copy";
@@ -9,8 +10,11 @@ const groups: ReadonlyArray<{ category: SupporterDeskItem["category"]; heading: 
   { category: "help", heading: "More ways to help", description: "Sponsorship, sharing, and campaign questions." },
 ];
 
-export function CampaignSupportDetail({ campaign, givingDetails }: { campaign: Campaign;givingDetails?:PublicGivingDetails|null }) {
+export function CampaignSupportDetail({ campaign, givingDetails, publicInformation }: { campaign: Campaign;givingDetails?:PublicGivingDetails|null;publicInformation?:PublicCampaignInformation }) {
   const copy = campaignSupportCopy(campaign);
+  const email = publicInformation?.supportEmail ?? givingDetails?.supportEmail;
+  const privacy = publicInformation?.privacyUrl ?? givingDetails?.privacyUrl;
+  const terms = publicInformation?.termsUrl ?? givingDetails?.termsUrl;
   return (
     <div className={styles.supportDetail} data-wave6-support="true">
       <p className={styles.serviceNote} data-campaign-support-summary>
@@ -42,10 +46,12 @@ export function CampaignSupportDetail({ campaign, givingDetails }: { campaign: C
       })}
       <aside className={styles.supportAvailability} aria-label="Published support availability">
         <strong>Contact & policies</strong>
-        {!givingDetails && campaign.slug === "connect-atx-elite" && (
-          <p>Campaign prepared by Angel · Ninth-grade coach.</p>
-        )}
-        {givingDetails?<><p>Recipient: {givingDetails.recipientName}</p><p><a href={`mailto:${givingDetails.supportEmail}`}>Contact the organizer</a></p><p><a href={givingDetails.privacyUrl}>Privacy policy</a>{" · "}<a href={givingDetails.termsUrl}>Campaign terms</a></p></>:<p>Organizer contact details, the privacy policy, and campaign terms have not been published here yet.</p>}
+        <p>Campaign organization: {campaign.organization}</p>
+        <div data-published-trust-links>
+          {email ? <p><a href={`mailto:${email}`}>Contact the organizer</a></p> : <p>Organizer contact details have not been published here yet.</p>}
+          {privacy ? <p><a href={privacy}>Privacy policy</a></p> : <p>The privacy policy has not been published here yet.</p>}
+          {terms ? <p><a href={terms}>Campaign terms</a></p> : <p>Campaign terms have not been published here yet.</p>}
+        </div>
         <p>Keep card and bank details out of messages and social posts.</p>
       </aside>
     </div>

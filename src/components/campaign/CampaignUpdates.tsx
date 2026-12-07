@@ -1,4 +1,5 @@
 import type { Campaign } from "@/domain/campaigns/types";
+import { publicCampaignUpdates } from "@/domain/campaigns/public-updates";
 import { CampaignUpdateCard } from "./CampaignUpdateCard";
 import styles from "./CampaignUpdates.module.css";
 import polish from "./CampaignJournalV11.module.css";
@@ -8,10 +9,7 @@ const date = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short",
 
 /** Receives the server's public projection; never reads private organizer records. */
 export function CampaignUpdates({ campaign, onShare, className = "" }: Props) {
-  const updates = (campaign.community?.updates ?? []).filter(update =>
-    update.status === "published" && Boolean(update.title?.trim()) && Boolean(update.summary?.trim()) &&
-    typeof update.publishedAt === "string" && Number.isFinite(Date.parse(update.publishedAt))
-  ).sort((a, b) => Date.parse(b.publishedAt!) - Date.parse(a.publishedAt!) || a.id.localeCompare(b.id));
+  const updates = publicCampaignUpdates(campaign);
   if (!updates.length) return null;
   const [latest, ...older] = updates;
   return (

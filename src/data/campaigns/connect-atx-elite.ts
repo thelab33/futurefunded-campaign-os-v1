@@ -440,7 +440,7 @@ export const connectAtxElite: Campaign = {
         price: 1500,
         focus: "Season support",
         summary:
-          "Contact the organizer to discuss a Season Partner contribution and confirm availability.",
+          "Help support the shared season fund. Recognition: Featured sponsor placement; Business logo and website link; Social media acknowledgment; Season-end appreciation.",
         featured: true,
       },
       {
@@ -448,14 +448,14 @@ export const connectAtxElite: Campaign = {
         name: "Community Partner",
         price: 750,
         focus: "Community support",
-        summary: "Ask about helping with tournament meals and other game-day costs.",
+        summary: "Help support tournament meals and game-day costs. Recognition: Business logo and website link; Social media acknowledgment; Community Partner listing.",
       },
       {
         slug: "supporting-sponsor",
         name: "Supporting Sponsor",
         price: 300,
         focus: "Accessible support",
-        summary: "Ask about helping cover gym rentals and practice essentials.",
+        summary: "Help support gym rentals and practice essentials. Recognition: Campaign website acknowledgment; Supporting Sponsor listing.",
       },
     ],
     recognizedSponsors: [],

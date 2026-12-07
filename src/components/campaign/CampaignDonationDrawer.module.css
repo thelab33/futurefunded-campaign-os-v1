@@ -455,3 +455,56 @@
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] input {
   min-block-size:48px; font-size:16px;
 }
+
+
+/* V2.1: compact selection, with accessible descriptions retained. */
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] { padding:16px; border:1px solid #ded5c6; border-radius:12px; gap:12px; box-shadow:none; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset { min-inline-size:0; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] fieldset > div { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] { position:relative; min-block-size:76px; padding:10px; align-content:start; grid-template-columns:minmax(0,1fr); }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] > strong { font-size:22px; padding-inline-end:12px; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] > strong span { font-size:13px; overflow-wrap:break-word; word-break:normal; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] > span { position:absolute; inline-size:1px; block-size:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-v21-selection-note] { display:block; margin:0; padding:12px; border:1px solid #ded5c6; border-radius:8px; background:#f8f5ef; color:#202724; font-size:14px; line-height:1.45; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-inline-gift-review] { min-block-size:48px; }
+@media(max-width:639px) {
+ .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] { padding:10px; gap:10px; }
+ .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] { padding:8px; min-block-size:76px; }
+ .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] > strong { font-size:21px; }
+}
+@media(forced-colors:active) {
+ .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-v21-selection-note] { background:Canvas; color:CanvasText; border-color:CanvasText; }
+}
+
+/* V2.2: contribution and review share one readable column. */
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] > [data-gift-step] {
+  margin:0; padding:0; border:0; background:transparent; color:var(--page-muted,#535b57);
+  font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+}
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-selected-gift] {
+  align-items:baseline; padding-block:10px; border-block-end:1px solid var(--page-line,#ded5c6);
+}
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-selected-gift] dd {
+  font-size:23px; line-height:1.2; font-variant-numeric:tabular-nums; letter-spacing:-.025em;
+}
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] input { scroll-margin-block:88px 32px; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] > form { display:flex; flex-direction:column; gap:14px; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] > form > aside { order:0; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] > form > div { order:1; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] dl { font-size:14px; line-height:1.5; }
+@media (forced-colors:active) {
+ .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-gift-step] { color:CanvasText; }
+}
+
+/* V2.3: readable gift details without large artificial gaps. */
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside { display:flex; flex-direction:column; gap:16px; min-block-size:0; block-size:auto; padding:20px; background:#f8f5ef; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside > * { flex:none; margin:0; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside :is(p,dt,dd,summary,button,small) { font-size:16px; line-height:1.5; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside dl { gap:0; margin:0; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside dl > div { padding-block:10px; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside details { margin:0; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside details > summary { min-block-size:48px; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] > strong span { font-size:15px; line-height:1.4; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] { min-block-size:86px; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] :is(label,legend,[data-v21-selection-note]) { font-size:16px; line-height:1.5; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] :is(small,[data-gift-step],[data-drawer-funding]) { font-size:14px; line-height:1.5; }

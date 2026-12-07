@@ -1,3 +1,5 @@
+import { campaignSearchData } from "@/server/campaigns/public-search-data";
+import { resolveCampaignView } from "@/domain/campaigns/public-view";
 import { productionRecognitionEnabled, productionSponsorshipEnabled } from "@/server/organizer/production-sponsorship-policy";
 import { productionCampaignOperationEnabled } from "@/server/organizer/production-publication-policy";
 import { productionOrganizerRuntimeConfig } from "@/server/organizer/production-config";
@@ -25,13 +27,14 @@ import { withPublicContactRecord } from "@/server/campaigns/public-information";
 import { localJournalPreview } from "@/server/campaigns/local-journal";
 import journalStyles from "@/components/campaign/CampaignJournalPreview.module.css";
 export const dynamic = "force-dynamic";
-type Props = {params: Promise<{slug: string}>; searchParams: Promise<{checkout?: string; studio?: string|string[]}>};
+type Props = {params: Promise<{slug: string}>; searchParams: Promise<{checkout?: string; view?: string|string[]; studio?: string|string[]}>};
 export async function generateMetadata({params,searchParams}: Props): Promise<Metadata> {
   const {slug} = await params;
   const result = await resolvePublicCampaign(slug);
   if (result.state !== "published") return { robots: { index: false, follow: false } };
   const { campaign } = result;
-  const previewRequested = (await searchParams).studio !== undefined;
+  const metadataQuery = await searchParams;
+  const previewRequested = metadataQuery.studio !== undefined || metadataQuery.checkout !== undefined;
   const canonical = campaignPublicLink(slug, result.persisted, previewRequested);
   const imageOrigin = canonical ? new URL(canonical).origin : await campaignMetadataOrigin(true);
   return campaignPublicMetadata(campaign, canonical, imageOrigin,
@@ -123,7 +126,10 @@ export default async function CampaignPage({params,searchParams}: Props) {
     ...(inquiryUnavailable ? ["Sponsorship inquiry availability could not be confirmed."] : []),
     ...(sponsorsUnavailable ? ["Sponsor recognition is temporarily unavailable."] : []),
   ] : [];
+  const searchData = campaignSearchData(publishedCampaign, presentation.publicUrl ?? null,
+    query.studio === undefined && query.checkout === undefined && campaignIndexingEnabled());
   return <>
+    {searchData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: searchData }} />}
     {journal.state !== "off" && <aside className={journalStyles.banner} aria-label="Organizer journal preview">
       <strong>Local organizer preview</strong>
       <span>{journal.state === "unavailable" ? "Updates could not be loaded. Return to Studio and retry." : "Studio journal preview · Signed-in organizers only. Local public approval is managed separately."}</span>
@@ -134,6 +140,7 @@ export default async function CampaignPage({params,searchParams}: Props) {
       {publicNotices.map(notice => <span key={notice}>{notice}</span>)}
     </aside>}
     <CampaignExperience campaign={publishedCampaign} presentation={presentation}
+    view={resolveCampaignView(query.view)} studio={typeof query.studio === "string" ? query.studio : undefined}
     returned={query.checkout === "returned"} cancelled={query.checkout === "cancelled"}
     newsletterConfigured={journal.state === "off" && query.studio === undefined && await newsletterReady(slug)} />
   </>;

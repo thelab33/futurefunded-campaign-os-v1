@@ -7,6 +7,7 @@ import styles from "@/components/campaign/Campaign.module.css";
 import drawer from "./CampaignDonationDrawer.module.css";
 import finish from "./CampaignDialogFinish.module.css";
 import giftStyles from "@/components/campaign/checkout/CampaignCheckout.module.css";
+import givingFinish from "./CampaignGivingFinish.module.css";
 import completion from "./CampaignPublicCompletion.module.css";
 
 type Props = RecordProps & {
@@ -62,10 +63,11 @@ export function CampaignDialog({
   return (
     <dialog
       id="campaign-detail-dialog"
+      data-premium-giving={givingDrawer && campaign.slug === "connect-atx-elite" ? "v1" : undefined}
       data-chapter={chapter}
       data-giving-stage={givingDrawer ? content ? "choose" : "review" : undefined}
       ref={dialogRef}
-      className={`${styles.campaignDialog} ${finish.dialog}${givingDrawer ? ` ${drawer.drawer}` : ""}${chapter === "give" ? ` ${giftStyles.dialog}` : ""}${chapter === "plan" ? ` ${completion.fundingDialog}` : ""}`}
+      className={`${styles.campaignDialog} ${finish.dialog}${givingDrawer ? ` ${drawer.drawer} ${campaign.slug === "connect-atx-elite" ? givingFinish.drawer : ""}` : ""}${chapter === "give" ? ` ${giftStyles.dialog}` : ""}${chapter === "plan" ? ` ${completion.fundingDialog}` : ""}`}
       aria-labelledby={content ? "giving-title" : "chapter-title"}
       onClose={restoreFocus}
       onKeyDown={(event) => {

@@ -19,7 +19,8 @@ export function campaignPublicMetadata(campaign: Campaign, canonical: string | n
   return {
     title: {absolute: identity.title}, description: identity.description,
     alternates: canonical ? {canonical} : undefined,
-    robots: {index:allowIndexing,follow:allowIndexing},
+    robots: {index:Boolean(canonical) && allowIndexing,follow:Boolean(canonical) && allowIndexing,
+      googleBot:{index:Boolean(canonical) && allowIndexing,follow:Boolean(canonical) && allowIndexing,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}},
     icons: identity.logo ? {icon:[{url:icon,sizes:"64x64",type:"image/png"}],shortcut:[icon]} : undefined,
     openGraph: {title:identity.title,description:identity.description,siteName:identity.organization,type:"website",url:canonical ?? undefined,
       ...(image ? {images:[{url:image,width:1200,height:630,alt:`${identity.organization} · ${identity.headline}`}]} : {})},

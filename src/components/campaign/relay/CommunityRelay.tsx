@@ -3,6 +3,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { campaignShareUrl, campaignShareMessage, relayLinkPresentation } from "./relay-link-presentation";
+import { campaignMedia } from "../campaign-media";
 import { openNativeShare } from "../campaign-share-downloads";
 import type { Campaign } from "@/domain/campaigns/types";
 import styles from "@/components/campaign/relay/CommunityRelay.module.css";
@@ -34,6 +35,7 @@ export function CommunityRelay({ campaign, canonicalUrl, variant }: { campaign: 
   );
   const [feedback, setFeedback] = useState({ url: "", message: "" });
   const linkInput = useRef<HTMLInputElement>(null);
+  const logo = campaignMedia(campaign).identity;
   const textToGive = campaign.engagement?.textToGive;
   const presentation = relayLinkPresentation(runtimeUrl, canonicalUrl);
   const link = variant === "dialog" && presentation.kind === "local"
@@ -102,6 +104,7 @@ export function CommunityRelay({ campaign, canonicalUrl, variant }: { campaign: 
           </div>
 
           <div className={styles.actions}>
+            {distributable && <><a className={styles.textAction} href={`sms:?&body=${encodeURIComponent(`${shareText}\n${runtimeUrl}`)}`}>Text campaign</a><a className={styles.textAction} href={`mailto:?subject=${encodeURIComponent(campaign.organization)}&body=${encodeURIComponent(`${shareText}\n${runtimeUrl}`)}`}>Email campaign</a></>}
             {distributable && <button type="button" className={styles.primary} onClick={shareCampaign}>{link.share}</button>}
             <button type="button" onClick={copyLink} disabled={!available}>{distributable ? "Copy link" : available ? "Copy local link" : "Link unavailable"}</button>
           </div>
@@ -109,7 +112,7 @@ export function CommunityRelay({ campaign, canonicalUrl, variant }: { campaign: 
           <div className={styles.giveTools}>
             <div id="campaign-qr" className={styles.qrPanel}>
               <div className={styles.qrFrame}>
-                {available ? <QRCodeSVG aria-label={`QR code: ${link.qrTitle} for ${campaign.organization}`} value={runtimeUrl} size={164} level="M" marginSize={4} bgColor="#ffffff" fgColor="#111315" /> : null}
+                {available ? <QRCodeSVG aria-label={`QR code: ${link.qrTitle} for ${campaign.organization}`} value={runtimeUrl} size={164} level="H" marginSize={4} imageSettings={logo ? {src:logo.src,width:34,height:30,excavate:true} : undefined} bgColor="#ffffff" fgColor="#111315" /> : null}
               </div>
               <div>
                 <span className={styles.toolKicker}>{link.qrKicker}</span>
