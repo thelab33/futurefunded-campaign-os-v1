@@ -328,3 +328,11 @@
  .page:global(#campaign-app)[data-courtside="v1"][data-signature-flagship="true"][data-public-view="overview"] [data-premium-relay] [data-relay-updates] { grid-column:1; }
 }
 @media(forced-colors:active) { .page:global(#campaign-app)[data-courtside="v1"][data-signature-flagship="true"][data-public-view="overview"] [data-premium-relay] [data-relay-updates] button { background:ButtonFace; color:ButtonText; border-color:ButtonText; } }
+
+/* Approved cinematic composition restoration */
+.page:global(#campaign-app)[data-courtside="v1"][data-signature-flagship="true"][data-public-view="overview"] [data-restored-hero-copy] { position:absolute; inset:auto 0 0; z-index:3; padding:clamp(24px,5vw,72px) 16px 20px; background:linear-gradient(transparent,rgba(15,18,15,.94)); color:#fff; text-align:center; pointer-events:none; }
+.page:global(#campaign-app)[data-courtside="v1"][data-signature-flagship="true"][data-public-view="overview"] [data-restored-hero-copy] h1 { margin:0; color:#fff; font:750 clamp(24px,3vw,44px)/1.12 var(--page-body); letter-spacing:-.035em; text-wrap:balance; }
+.page:global(#campaign-app)[data-courtside="v1"][data-signature-flagship="true"][data-public-view="overview"] [data-restored-hero-copy] p { margin:8px auto 0; color:#fff; font-size:clamp(13px,1.3vw,17px); max-width:75ch; }
+.page:global(#campaign-app)[data-courtside="v1"][data-signature-flagship="true"][data-public-view="overview"] [data-signature-impact], .page:global(#campaign-app)[data-courtside="v1"][data-signature-flagship="true"][data-public-view="overview"] [data-courtside-story] { background:#fffdf8; border:1px solid #e4dfd3; border-radius:10px; padding:16px; }
+.page:global(#campaign-app)[data-courtside="v1"][data-signature-flagship="true"][data-public-view="overview"] [data-courtside-need-detail] { background:#20221f; color:#fff; border:0; border-radius:0; padding:14px 18px; }
+.page:global(#campaign-app)[data-courtside="v1"][data-signature-flagship="true"][data-public-view="overview"] [data-courtside-need-detail] :is(h3,p) { color:#f7f5ee; }

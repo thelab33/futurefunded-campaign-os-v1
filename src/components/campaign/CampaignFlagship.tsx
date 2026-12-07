@@ -192,7 +192,7 @@ function Nameplate({ campaign, showMark }: { campaign: Campaign; showMark?: bool
     </div>
   );
 }
-function HeroMedia({ campaign, editorial = false, onViewPhotos }: { campaign: Campaign; editorial?: boolean; onViewPhotos?: () => void }) {
+function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay = false }: { campaign: Campaign; editorial?: boolean; onViewPhotos?: () => void; headlineOverlay?: boolean }) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [leadPhotoReady, setLeadPhotoReady] = useState(false);
   const media = campaignMedia(campaign);
@@ -270,6 +270,7 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos }: { campaign: Ca
           />
         ))}
         </div>
+        {headlineOverlay && <div data-restored-hero-copy><h1 id="campaign-title" data-view-heading tabIndex={-1}>{campaign.headline}</h1><p>{campaign.subhead}</p></div>}
         {rotation.failedPhotos.has(active) && <p className={styles.heroPhotoUnavailable} role="status">
           Program photo unavailable
         </p>}
@@ -1134,7 +1135,7 @@ export function CampaignFlagship(props: Props) {
       </header>
       <main id="campaign-main" tabIndex={-1} className={styles.main}>
         {view === "overview" ? (campaign.slug === "connect-atx-elite"
-          ? <ApprovedCampaignOpening campaign={campaign} />
+          ? <ApprovedCampaignOpening campaign={campaign} nameplateOnly={media.heroFrames.length > 0} />
           : <FlagshipHeadline campaign={campaign} showNameplate />) : (
           <section className={launch.viewHeading} aria-labelledby="campaign-title">
             <p>{campaign.organization} · {campaign.season}</p>
@@ -1145,11 +1146,11 @@ export function CampaignFlagship(props: Props) {
         {props.notice}
         <div className={`${styles.opening} ${donation.opening}`} data-campaign-opening>
           <div className={heroLayout.productOpening} data-campaign-product="signature-launch-v1">
+            {view === "overview" && media.heroFrames.length > 0 && <div className={heroLayout.panorama} data-hero-panorama>
+              <HeroMedia campaign={campaign} editorial headlineOverlay={courtsideOverview} onViewPhotos={gallery.length ? () => openGallery() : undefined} />
+            </div>}
             {courtsideOverview && <CampaignContributionRibbon campaign={campaign} presentation={presentation} amount={props.amount} custom={props.custom} onPreset={props.onPreset}
               onGive={onGive} onReviewGift={props.onReviewGift} onShare={() => open("share")} onSupport={() => open("support")} hydrated={hydrated} />}
-            {view === "overview" && media.heroFrames.length > 0 && <div className={heroLayout.panorama} data-hero-panorama>
-              <HeroMedia campaign={campaign} editorial onViewPhotos={gallery.length ? () => openGallery() : undefined} />
-            </div>}
             {!courtsideOverview && <CampaignSupportPanel campaign={campaign} presentation={presentation} amount={props.amount} custom={props.custom} onPreset={props.onPreset}
               onGive={onGive} onReviewGift={props.onReviewGift} onShare={() => open("share")} onSupport={() => open("support")} hydrated={hydrated} />}
           </div>

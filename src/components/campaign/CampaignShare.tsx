@@ -38,6 +38,11 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
   const available = Boolean(url) && link.kind !== "loading";
   const message = feedback.url === url ? feedback.message : "";
   const updatesEnabled = link.kind === "published" && Boolean(campaign.engagement?.newsletter?.enabled && newsletterConfigured);
+  const updatesVisible = updatesEnabled || (
+    process.env.NODE_ENV === "development" &&
+    link.kind === "local" &&
+    Boolean(campaign.engagement?.newsletter?.enabled)
+  );
   const textNumberPublished = link.kind === "published" && Boolean(campaign.engagement?.textToGive?.publicNumber?.trim());
   const logo = premium ? campaignMedia(campaign).identity : undefined;
   const qrCaption = link.kind === "local" ? "Preview QR" : link.kind === "loading" ? "QR unavailable" : "Scan to open";
@@ -67,7 +72,7 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
 
   return (
     <section className={`${styles.shareRail} ${finish.relay}`} aria-labelledby="campaign-share-title" data-orbit-share-rail="v9" data-community-relay="v1-8" data-premium-relay={premium || undefined}>
-      <div data-relay-inner className={styles.shareInner} data-updates={updatesEnabled ? "true" : "false"}>
+      <div data-relay-inner className={styles.shareInner} data-updates={updatesVisible ? "true" : "false"}>
         <div data-relay-intro className={styles.shareIntro}>
           <div data-relay-heading className={styles.shareIntroCopy}>
             <span className={styles.shareKicker}>Community relay</span>
@@ -94,13 +99,13 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
           </div>
           <span className={styles.shareStatus} role="status" aria-atomic="true">{message}</span>
         </div>
-        {updatesEnabled ? (
+        {updatesVisible ? (
           <div data-relay-updates className={`${styles.seasonUpdatesInvite} ${finish.invite}`}>
             <div>
               <strong>Stay close to the season.</strong>
               <p>Milestones, tournament news, and ways to help.</p>
             </div>
-            <button type="button" onClick={onNewsletter} aria-haspopup="dialog" aria-controls="newsletter-updates-dialog">Get season updates <span aria-hidden="true">→</span></button>
+            <button type="button" onClick={onNewsletter} disabled={!updatesEnabled} title={!updatesEnabled ? "Newsletter available on the published campaign" : undefined} aria-haspopup="dialog" aria-controls="newsletter-updates-dialog">Get season updates <span aria-hidden="true">→</span></button>
           </div>
         ) : null}
 

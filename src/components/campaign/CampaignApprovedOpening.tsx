@@ -19,15 +19,15 @@ export function ApprovedCampaignHeaderIdentity({ campaign, href }: { campaign: C
   </div>;
 }
 
-export function ApprovedCampaignOpening({ campaign }: { campaign: Campaign }) {
-  return <section className={opening.opening} data-approved-introduction aria-labelledby="campaign-title">
+export function ApprovedCampaignOpening({ campaign, nameplateOnly = false }: { campaign: Campaign; nameplateOnly?: boolean }) {
+  return <section className={opening.opening} data-approved-introduction aria-label={nameplateOnly ? campaign.organization : undefined} aria-labelledby={nameplateOnly ? undefined : "campaign-title"}>
     <div className={opening.nameplate}>
       <div className={opening.organization}><OrganizationName campaign={campaign} /></div>
       <p className={opening.metadata}>{campaign.season}{/\bfund\b/i.test(campaign.season) ? "" : " fund"} <span aria-hidden="true">·</span> {campaign.location}</p>
     </div>
-    <div className={opening.mission}>
+    {!nameplateOnly && <div className={opening.mission}>
       <h1 id="campaign-title" data-view-heading tabIndex={-1}>{campaign.headline}</h1>
       <p>{campaign.subhead}</p>
-    </div>
+    </div>}
   </section>;
 }
