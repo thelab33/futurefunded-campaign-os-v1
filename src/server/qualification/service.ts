@@ -23,7 +23,26 @@ async function rowFor(s:NonNullable<Awaited<ReturnType<typeof mappedSettings>>>,
 }
 // Same owner, production origin, connected account and test-only policy as the existing workspace.
 export async function ownerCampaignTestReady(request:Request,slug:string):Promise<boolean>{
- try{const {s}=await scope(request,slug,false);await verifyAccount(s);return true;}catch{return false;}
+ let stage = "qualification";
+ try {
+   stage = "qualification-config";
+   if (!qualificationSettings()) throw new Error();
+
+   stage = "organizer-config";
+   if (!productionOrganizerRuntimeConfig()) throw new Error();
+
+   stage = "authorization-and-mapping";
+   const {s} = await scope(request,slug,false);
+
+   stage = "stripe-account-verification";
+   await verifyAccount(s);
+
+   console.info("[FF_CHECKOUT] READY");
+   return true;
+ } catch {
+   console.warn("[FF_CHECKOUT] BLOCKED:", stage);
+   return false;
+ }
 }
 export async function getQualification(request:Request,slug:string){
  try{
