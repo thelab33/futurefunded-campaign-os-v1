@@ -5,18 +5,28 @@ export type NewsletterSettings = { origin: string; databaseUrl: string; apiKey: 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function newsletterSettings(): NewsletterSettings | null {
   try {
-    if (process.env.NODE_ENV==="production" || !sandboxEmailRecipient() || process.env.FF_NEWSLETTER_ENABLED !== "1") return null;
+    const production = process.env.NODE_ENV === "production";
+    if (process.env.FF_NEWSLETTER_ENABLED !== "1") return null;
+    if (production) {
+      if (process.env.FF_NEWSLETTER_PRODUCTION_ENABLED !== "1") return null;
+    } else if (!sandboxEmailRecipient()) return null;
     const origin = new URL(process.env.FF_NEWSLETTER_ORIGIN ?? "");
     const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(origin.hostname);
-    if(!loopback||origin.protocol!=="http:")return null;
+    if (production) {
+      const approvedOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+      if (origin.protocol !== "https:" || loopback || origin.port ||
+          origin.origin !== approvedOrigin) return null;
+    } else if (!loopback || origin.protocol !== "http:") return null;
     if(origin.username||origin.password||origin.pathname!=="/"||origin.search||origin.hash)return null;
     const databaseUrl = process.env.FF_NEWSLETTER_DATABASE_URL ?? "";
     const db = new URL(databaseUrl);
     if (!["postgres:", "postgresql:"].includes(db.protocol) || !db.hostname || !db.pathname.slice(1)) return null;
     if (!["127.0.0.1", "localhost", "[::1]"].includes(db.hostname) && db.searchParams.get("sslmode") !== "verify-full") return null;
     // Newsletter delivery stays local and test-recipient-only for this product phase.
-    const apiKey = process.env.RESEND_API_KEY?.trim() ?? "";
-    const from = (process.env.FF_NEWSLETTER_FROM_EMAIL || process.env.FF_M3_FROM_EMAIL)?.trim() ?? "";
+    const apiKey = (process.env.RESEND_API_KEY ||
+      (production ? process.env.FF_PLATFORM_MAIL_KEY : ""))?.trim() ?? "";
+    const from = (process.env.FF_NEWSLETTER_FROM_EMAIL ||
+      (production ? process.env.FF_PLATFORM_MAIL_FROM : process.env.FF_M3_FROM_EMAIL))?.trim() ?? "";
     const secret = process.env.FF_NEWSLETTER_SECRET ?? "";
     if (!apiKey || !from || /[\r\n]/.test(from) || secret.length < 48) return null;
     const campaigns: NewsletterSettings["campaigns"] = JSON.parse(process.env.FF_NEWSLETTER_CAMPAIGNS ?? "{}");

@@ -22,7 +22,9 @@ export async function POST(request: Request) {
     const { email, campaignSlug, company } = parsed.data;
     const campaign = getCampaign(campaignSlug);
     if (!campaign?.engagement?.newsletter?.enabled || !settings.campaigns[campaignSlug]) throw new NewsletterInputError(404, "Campaign updates are unavailable.");
-    if (company || !isSandboxEmailRecipient(email)) return accepted();
+    if (company) return accepted();
+    if (process.env.NODE_ENV !== "production" &&
+        !isSandboxEmailRecipient(email)) return accepted();
     if (!await newsletterReady(campaignSlug)) return json({ ok: false, message: "Email signup is temporarily unavailable." }, 503);
     const reservation = await reserve(settings, campaignSlug, campaign.organization, email);
     if (reservation.accepted === "limited") return json({ ok: false, message: "Please try again later." }, 429);
