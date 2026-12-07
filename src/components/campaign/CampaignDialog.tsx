@@ -39,6 +39,7 @@ export function CampaignDialog({
   custom,
   purposes,
   checkoutReady,
+  ownerTest,
   checkoutMode, fundingSource, givingDetails,
   canonicalUrl,
 }: Props) {
@@ -143,6 +144,7 @@ export function CampaignDialog({
           purposes={purposes}
           checkoutReady={checkoutReady}
           checkoutMode={checkoutMode}
+          ownerTest={ownerTest}
           fundingSource={fundingSource}
           givingDetails={givingDetails}
           canonicalUrl={canonicalUrl}

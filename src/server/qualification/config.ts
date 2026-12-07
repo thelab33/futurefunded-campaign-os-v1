@@ -1,4 +1,5 @@
 import "server-only";
+import {productionOrganizerMail} from "@/server/organizer/production-mail-config";
 export type QualificationSettings={key:string;platform:string;secret:string;webhookSecret:string;databaseUrl:string;origin:string;campaigns:Record<string,string>;recipient:string;mailKey:string;mailFrom:string};
 /** This contract does not change the public donation runtime or organizer authentication. */
 export function qualificationSettings(env:NodeJS.ProcessEnv=process.env):QualificationSettings|null{
@@ -15,6 +16,8 @@ export function qualificationSettings(env:NodeJS.ProcessEnv=process.env):Qualifi
   if(pairs.length<1||pairs.length>2||pairs.some(([slug,fixture])=>!/^[a-z0-9][a-z0-9-]{1,79}$/.test(slug)||typeof fixture!=="string"||!/^ff(?:[a-z0-9]{1,12})?-qa-[a-z0-9][a-z0-9-]{2,60}$/.test(fixture))||new Set(pairs.map(([,v])=>v)).size!==pairs.length)return null;
   const recipient=env.FF_QUALIFICATION_RECIPIENT??"";
   if(recipient!=="arodgps@gmail.com")return null;
-  return {key,platform,secret,webhookSecret,databaseUrl,origin:"https://getfuturefunded.com",campaigns:campaigns as Record<string,string>,recipient,mailKey:env.FF_QUALIFICATION_MAIL_KEY??"",mailFrom:env.FF_QUALIFICATION_MAIL_FROM??""};
+  const dedicated=Boolean(env.FF_QUALIFICATION_MAIL_KEY||env.FF_QUALIFICATION_MAIL_FROM);
+  const existingMail=dedicated?null:productionOrganizerMail(env);
+  return {key,platform,secret,webhookSecret,databaseUrl,origin:"https://getfuturefunded.com",campaigns:campaigns as Record<string,string>,recipient,mailKey:dedicated?(env.FF_QUALIFICATION_MAIL_KEY??""):(existingMail?.apiKey??""),mailFrom:dedicated?(env.FF_QUALIFICATION_MAIL_FROM??""):(existingMail?.from??"")};
  }catch{return null;}
 }

@@ -22,6 +22,7 @@ export function CampaignExperience({
   returned,
   cancelled,
   newsletterConfigured,
+  ownerTest = false,
   view = "overview",
   studio,
 }: {
@@ -30,6 +31,7 @@ export function CampaignExperience({
   returned: boolean;
   cancelled: boolean;
   newsletterConfigured: boolean;
+  ownerTest?: boolean;
   view?: CampaignView;
   studio?: string;
 }) {
@@ -208,6 +210,7 @@ export function CampaignExperience({
         }))}
         checkoutReady={checkoutReady}
         checkoutMode={checkoutMode}
+        ownerTest={ownerTest}
         canonicalUrl={canonicalUrl}
         givingDetails={chapter === "support" ? (publicSupportDetails ?? givingDetails) : givingDetails}
         fundingSource={presentation.funding.source}

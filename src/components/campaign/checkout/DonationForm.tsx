@@ -9,8 +9,9 @@ import styles from "@/components/campaign/checkout/DonationForm.module.css";
 type GivingFrequency = "one_time" | "monthly";
 type ErrorOwner = "customAmount" | "form" | null;
 
-export function DonationForm({ campaignSlug, amountCents, purposeId, configured, frequency, impactLabel, impactDescription, impactDisclosure, giftCopy, onBack, onChangeAmount = onBack, mode="test", givingDetails, recipientName, initialCustomAmount }: {
+export function DonationForm({ campaignSlug, amountCents, purposeId, configured, frequency, impactLabel, impactDescription, impactDisclosure, giftCopy, onBack, onChangeAmount = onBack, mode="test", givingDetails, recipientName, initialCustomAmount, ownerTest=false }: {
   mode?: "test" | "live";
+  ownerTest?:boolean;
   givingDetails?:PublicGivingDetails|null;
   recipientName?: string;
   initialCustomAmount?: string;
@@ -27,6 +28,7 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
   onChangeAmount?: (custom?: string) => void;
 }) {
   const live=mode==="live";
+  const qualification=ownerTest&&!live;
   const enabled=configured&&(!live||Boolean(givingDetails));
   const [recoveryReady,setRecoveryReady]=useState(false);
   const [customAmount, setCustomAmount] = useState(initialCustomAmount ?? "");
@@ -56,7 +58,7 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (inFlight.current || !enabled || !recoveryReady || frequency!=="one_time") return;
+    if (inFlight.current || !enabled || (!recoveryReady&&!qualification) || frequency!=="one_time") return;
     const form = new FormData(event.currentTarget);
     let chosenCents = amountCents;
     if (customAmount.trim()) {
@@ -93,6 +95,24 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
     inFlight.current = true; setBusy(true); setError(""); setErrorOwner(null);
     updateRetryLock(true);
     try {
+      if (qualification) {
+        // Retain one request token per amount for reload/retry safety. The existing
+        // owner-authorized service handles payment binding and duplicate requests.
+        const key=`ff-owner-campaign-test:${campaignSlug}:${chosenCents}`;
+        let token=sessionStorage.getItem(key);
+        if(!token){token=crypto.randomUUID();sessionStorage.setItem(key,token);}
+        const response=await fetch(`/api/organizer/${encodeURIComponent(campaignSlug)}/qualification`,{
+          method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({action:"campaign-checkout",amountCents:chosenCents,requestToken:token}),signal:AbortSignal.timeout(55000)
+        });
+        const body=await response.json();
+        if(!response.ok||body.ok!==true||body.mode!=="test")throw new Error(typeof body.error==="string"?body.error:"Owner test checkout unavailable. No live payment was initiated.");
+        if(typeof body.attemptId!=="string"||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(body.attemptId))throw new Error("Test attempt reference could not be verified.");
+        if(body.returnOnly===true){window.location.assign(`/organizer/${encodeURIComponent(campaignSlug)}/qualification?attempt=${encodeURIComponent(body.attemptId)}`);return;}
+        const target=new URL(body.url);
+        if(target.protocol!=="https:"||target.hostname!=="checkout.stripe.com"||target.username||target.password||target.port)throw new Error("Test checkout destination could not be verified.");
+        window.location.assign(target.href);return;
+      }
       const response = await fetch("/api/donations/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...details, requestToken: attempt.current.token }), signal: AbortSignal.timeout(55000) });
       const body = await response.json();
@@ -170,7 +190,8 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
         <p>{live ? "Continue to Stripe to enter payment details for your one-time gift." : "Use Stripe test details. No real money is collected."}</p>
       </header>}
 
-    {enabled&&<CheckoutRecovery slug={campaignSlug} mode={mode} onReady={setRecoveryReady}/> }
+    {enabled&&!qualification&&<CheckoutRecovery slug={campaignSlug} mode={mode} onReady={setRecoveryReady}/> }
+    {enabled&&qualification&&<p className={styles.note}>Owner-only test checkout. After payment, the existing financial qualification workspace shows verified status and test receipts. Retrying the same amount in this tab resumes the same attempt.</p>}
     {enabled && <>
     <fieldset disabled={busy}>
       <legend>Gift amount</legend>
@@ -214,7 +235,7 @@ export function DonationForm({ campaignSlug, amountCents, purposeId, configured,
     {frequency === "monthly" && <p className={styles.note}>Monthly giving is not available. Return to the campaign and choose a one-time gift.</p>}
     {error && <p role={errorOwner === "form" ? "alert" : undefined} id={errorOwner === "customAmount" ? "checkout-custom-amount-error" : "checkout-error"} className={styles.error}>{error}</p>}
     <div className={styles.actions}>
-      {enabled ? <button className={styles.submit} type="submit" disabled={busy||!recoveryReady||frequency!=="one_time"}>
+      {enabled ? <button className={styles.submit} type="submit" disabled={busy||(!recoveryReady&&!qualification)||frequency!=="one_time"}>
         {busy ? (live?"Opening checkout…":"Opening test checkout…") : (live?"Continue to Stripe checkout":"Continue to Stripe test checkout")}
         {!busy && <span aria-hidden="true">→</span>}
       </button> : <button className={styles.returnButton} type="button" onClick={onBack}>

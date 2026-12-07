@@ -8,7 +8,7 @@ import {
 import { givingState } from "@/domain/campaigns/payment-presentation";
 
 export function CampaignGiveDetail({
-  campaign, amount, custom, purposes, checkoutReady, checkoutMode, givingDetails, onBack, onChangeAmount,
+  campaign, amount, custom, purposes, checkoutReady, checkoutMode, givingDetails, onBack, onChangeAmount, ownerTest,
 }: Omit<RecordProps, "chapter" | "canonicalUrl">) {
   const giftCopy = campaignGiftReviewCopy(campaign);
   const selected = campaign.impact.find(option => option.amount === amount);
@@ -28,6 +28,7 @@ export function CampaignGiveDetail({
       purposeId={purposeId}
       configured={checkoutReady && (checkoutMode==="live"||checkoutMode==="test")}
       mode={checkoutMode==="live"?"live":"test"}
+      ownerTest={ownerTest}
       givingDetails={givingDetails}
       recipientName={campaign.organization}
       initialCustomAmount={isCustom ? custom : undefined}

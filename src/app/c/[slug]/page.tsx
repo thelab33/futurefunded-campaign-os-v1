@@ -14,6 +14,7 @@ import { getOrganizerDispatchDatabase } from "@/server/organizer/dispatch-databa
 import { campaignMetadataOrigin, campaignPublicMetadata } from "@/server/campaigns/public-metadata";
 import { notFound } from "next/navigation";
 import { campaignCheckoutContext } from "@/server/donations/context";
+import { ownerCampaignTestReady } from "@/server/qualification/service";
 import { newsletterReady } from "@/server/newsletter-store";
 import { publicCampaignSnapshot } from "@/domain/campaigns/season-dispatch";
 import { campaignIndexingEnabled } from "@/config/site";
@@ -48,9 +49,14 @@ export default async function CampaignPage({params,searchParams}: Props) {
   const source = result.campaign;
   const query = await searchParams;
   const journal = await localJournalPreview(source, query.studio);
-  const checkout = query.studio === undefined
+  const regularCheckout = query.studio === undefined
     ? await campaignCheckoutContext(slug)
     : { ready: false, mode: "preview" as const, funding: null, details: null };
+  const ownerTest = !regularCheckout.ready && query.studio === undefined && result.persisted &&
+    source.capabilities.donations && slug === "connect-atx-elite" &&
+    await ownerCampaignTestReady(new Request("https://getfuturefunded.com/c/connect-atx-elite", {headers: new Headers(await headers())}), slug);
+  // Never project qualification ledger totals into the published campaign.
+  const checkout = ownerTest ? {...regularCheckout, ready:true, mode:"test" as const} : regularCheckout;
   const now = new Date();
   // Private preview and public local approval are separate channels.
   const hostedPublic=hostedPublicOperationsEnabled(slug);
@@ -139,7 +145,8 @@ export default async function CampaignPage({params,searchParams}: Props) {
       <strong>Campaign information</strong>
       {publicNotices.map(notice => <span key={notice}>{notice}</span>)}
     </aside>}
-    <CampaignExperience campaign={publishedCampaign} presentation={presentation}
+    {ownerTest && <aside className={journalStyles.banner} role="status"><strong>Owner payment testing · No real money</strong><span>Use Stripe test card details only. Test gifts do not count toward public fundraising totals.</span></aside>}
+    <CampaignExperience campaign={publishedCampaign} presentation={presentation} ownerTest={ownerTest}
     view={resolveCampaignView(query.view)} studio={typeof query.studio === "string" ? query.studio : undefined}
     returned={query.checkout === "returned"} cancelled={query.checkout === "cancelled"}
     newsletterConfigured={journal.state === "off" && query.studio === undefined && await newsletterReady(slug)} />

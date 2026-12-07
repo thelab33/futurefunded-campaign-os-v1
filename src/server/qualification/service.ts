@@ -21,6 +21,10 @@ async function rowFor(s:NonNullable<Awaited<ReturnType<typeof mappedSettings>>>,
  const r=await giftPool(s).query<GiftRow>("SELECT * FROM ff_donations_connect_test.attempts WHERE id=$1 AND campaign_slug=$2 AND tenant_id=$3 AND stripe_account=$4 AND platform_account=$5 AND reservation_id=$6 AND origin=$7",[attempt,Object.keys(s.tenants)[0],s.organization,s.account,s.platform,s.reservation,s.origin]);
  if(r.rows.length!==1)throw new Error("Attempt unavailable");return r.rows[0];
 }
+// Same owner, production origin, connected account and test-only policy as the existing workspace.
+export async function ownerCampaignTestReady(request:Request,slug:string):Promise<boolean>{
+ try{const {s}=await scope(request,slug,false);await verifyAccount(s);return true;}catch{return false;}
+}
 export async function getQualification(request:Request,slug:string){
  try{
   const {s}=await scope(request,slug,false),u=new URL(request.url),attempt=u.searchParams.get("attempt");
@@ -44,8 +48,8 @@ export async function postQualification(request:Request,slug:string){
   const input:unknown=JSON.parse((await boundedBody(request,2048)).toString("utf8"));
   if(!input||typeof input!=="object"||Array.isArray(input))return fail();
   const b=input as Record<string,unknown>;
-  if(b.action==="checkout"){
-   if(Object.keys(b).some(k=>!["action","requestToken","amountCents"].includes(k))||!uuid(b.requestToken)||!Number.isSafeInteger(b.amountCents)||Number(b.amountCents)<100||Number(b.amountCents)>1000)return fail();
+  if(b.action==="checkout"||b.action==="campaign-checkout"){
+   if(Object.keys(b).some(k=>!["action","requestToken","amountCents"].includes(k))||!uuid(b.requestToken)||!Number.isSafeInteger(b.amountCents)||Number(b.amountCents)<100||Number(b.amountCents)>(b.action==="campaign-checkout"?1000000:1000))return fail();
    const source=await resolvePublicCampaign(slug);if(source.state!=="published")return fail();
    await verifyAccount(s);
    const campaign={...source.campaign,slug:q.campaigns[slug]};

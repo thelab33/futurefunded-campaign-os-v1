@@ -4,6 +4,7 @@ export type CampaignChapter = "story" | "plan" | "squads" | "partners" | "share"
 import type {CheckoutMode,FundingSource,PublicGivingDetails} from "@/domain/campaigns/payment-presentation";
 export type RecordProps = {
     checkoutMode?:CheckoutMode;
+    ownerTest?:boolean;
     fundingSource?:FundingSource;
     givingDetails?:PublicGivingDetails|null;
     chapter: CampaignChapter;
