@@ -28,7 +28,7 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
   const url = useSyncExternalStore(
     subscribeToLocation,
     () => currentCampaignUrl(canonicalUrl),
-    () => "",
+    () => canonicalUrl ?? "",
   );
   const [feedback, setFeedback] = useState({ url: "", message: "" });
   const input = useRef<HTMLInputElement>(null);
