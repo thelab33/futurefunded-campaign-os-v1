@@ -82,3 +82,11 @@
 .tiers.tiers.tiers > .tier > button.inquire:focus-visible { outline:3px solid #a58a50; outline-offset:3px; }
 .tiers.tiers.tiers > .tier > button.inquire[aria-pressed="true"] { background:#ead19a; color:#20231f; border-color:#a58a50; }
 @media(max-width: 640px) { .tiers.tiers.tiers { grid-template-columns:minmax(0,1fr); } }
+
+/* Compact recognition comparison; preserve native inquiry controls. */
+.tiers.tiers.tiers > .tier { gap:8px; padding:16px; }
+.tiers.tiers.tiers .heading strong { font-size:32px; }
+.tiers.tiers.tiers .summary,.tiers.tiers.tiers .benefits { font-size:13px; line-height:1.45; }
+.tiers.tiers.tiers .benefits li { margin:3px 0; }
+.tiers.tiers.tiers > .tier > button.inquire { min-height:44px; padding:9px 12px; }
+@media(forced-colors:active) { .tiers.tiers.tiers > .tier > button.inquire { background:ButtonFace; color:ButtonText; border-color:ButtonText; } }

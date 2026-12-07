@@ -30,7 +30,7 @@ export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSpo
         <span className={`${styles.recordTierKicker} ${layout.kicker}`}>{tier.featured ? "Lead partnership" : "Program partnership"}</span>
         <div className={`${styles.recordTierHeading} ${layout.heading}`}><h3>{tier.name}</h3><strong>{money(tier.price)}</strong></div>
         <p className={`${styles.recordTierFocus} ${layout.focus}`}>{tier.focus}</p>
-        <p className={`${styles.recordTierSummary} ${layout.summary}`}>{tier.summary}</p>
+        <p className={`${styles.recordTierSummary} ${layout.summary}`}>{campaign.slug === "connect-atx-elite" && approvedBenefits[tier.name] ? tier.summary.split(/\s*Recognition:/i)[0].trim() : tier.summary}</p>
         {campaign.slug === "connect-atx-elite" && approvedBenefits[tier.name] && <div className={layout.benefits}><strong>Recognition</strong><ul>{approvedBenefits[tier.name].map(benefit => <li key={benefit}>{benefit}</li>)}</ul></div>}
         {nativeInquiry && <button className={layout.inquire} type="button" aria-pressed={sponsorTier === tier.slug} onClick={(event) => { onSponsorTierSelect?.(tier.slug); const form = event.currentTarget.closest("[data-partner-record]")?.querySelector<HTMLElement>(".campaign-partnership-form"); form?.scrollIntoView({block:"start", behavior:"instant"}); form?.focus({preventScroll:true}); }}>{sponsorTier === tier.slug ? "Selected · " : "Inquire about "}{tier.name}</button>}
       </li>)}

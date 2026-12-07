@@ -95,7 +95,7 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
           <span className={styles.shareStatus} role="status" aria-atomic="true">{message}</span>
         </div>
         {updatesEnabled ? (
-          <div className={`${styles.seasonUpdatesInvite} ${finish.invite}`}>
+          <div data-relay-updates className={`${styles.seasonUpdatesInvite} ${finish.invite}`}>
             <div>
               <strong>Stay close to the season.</strong>
               <p>Milestones, tournament news, and ways to help.</p>
