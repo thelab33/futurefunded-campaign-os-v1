@@ -1145,7 +1145,7 @@ export function CampaignFlagship(props: Props) {
           : <FlagshipHeadline campaign={campaign} showNameplate />) : (
           <section className={launch.viewHeading} aria-labelledby="campaign-title">
             <p>{campaign.organization} · {campaign.season}</p>
-            <h1 id="campaign-title" data-view-heading tabIndex={-1}>{view === "impact" ? "What your support makes possible." : view === "program" ? (seasonal ? "The program behind the season." : "The people behind the mission.") : view === "partners" ? (seasonal ? "Stand behind their season." : "Stand behind the mission.") : "From the program."}</h1>
+            <h1 id="campaign-title" data-view-heading tabIndex={-1}>{view === "impact" ? "What your support makes possible." : view === "program" ? (seasonal ? "The program behind the season." : "The people behind the mission.") : view === "partners" ? (seasonal ? "Stand behind their season." : "Stand behind the mission.") : "Season Journal"}</h1>
             <p>{view === "impact" ? "Explore the published priorities behind the shared fund." : view === "program" ? (seasonal ? "Meet the community helping athletes develop, compete and belong." : "Meet the people bringing this campaign to life.") : view === "partners" ? "Explore ways your business can support the shared fund." : "Published news and progress, directly from the organizer."}</p>
           </section>
         )}

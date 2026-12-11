@@ -177,3 +177,14 @@ body:has(#campaign-app[data-signature-flagship="true"]) #campaign-detail-dialog[
     color: var(--sp-ink, #25282c);
   }
 }
+
+/* R5 complete presentation finish */
+/* Keep secondary-page navigation in normal flow; overview retains its existing behavior. */
+#campaign-app#campaign-app[data-signature-flagship="true"]:not([data-public-view="overview"]) > header {position:relative!important;inset-block-start:auto!important;}
+#campaign-app[data-signature-flagship="true"] [data-view-heading] {scroll-margin-block-start:96px;overflow-wrap:anywhere;}
+#campaign-app[data-signature-flagship="true"] :is([data-quick-gift],[data-v2-tiers] button) {min-inline-size:0;overflow-wrap:anywhere;}
+#campaign-app[data-signature-flagship="true"] [data-community-relay] .cr-action {min-height:44px;text-align:start;}
+#campaign-app[data-signature-flagship="true"] [data-community-relay] .cr-center {min-width:0;justify-self:center;}
+#campaign-app[data-signature-flagship="true"] [data-community-relay] .cr-qr svg {display:block;max-width:100%;height:auto;}
+#campaign-app[data-signature-flagship="true"] footer {overflow-wrap:anywhere;}
+@media(max-width:640px){#campaign-app[data-signature-flagship="true"] [data-view-heading]{scroll-margin-block-start:24px;} #campaign-app[data-signature-flagship="true"] [data-r7-workspace]{min-width:0;}}

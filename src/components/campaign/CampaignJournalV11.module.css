@@ -35,11 +35,12 @@
 .share.share { justify-self:start; display:inline-flex; gap:.55rem; align-items:center; justify-content:center; min-block-size:44px; padding:.6rem .9rem; border:1px solid var(--ff-journal-line); border-radius:8px; background:var(--campaign-paper, #fff); color:var(--ff-journal-ink); font-size:.8rem; font-weight:750; box-shadow:none; cursor:pointer; }
 .share.share:hover { border-color:var(--campaign-accent, #86611c); }
 .share.share:focus-visible,.older.older > summary:focus-visible { outline:3px solid var(--campaign-focus, #1c67aa); outline-offset:3px; }
-@container ff-journal (min-width: 740px) {
- .inner.inner { grid-template-columns:minmax(185px, .43fr) minmax(0, 1fr); gap: .62rem 1.35rem; }
- .heading.heading { grid-column:1; grid-row:1 / span 3; padding-block-start:.1rem; }
- .card.card, .older.older, .share.share { grid-column:2; }
-}
+/* R5: single editorial reading column at every viewport. */
+.inner.inner { grid-template-columns:minmax(0,1fr); max-inline-size:76ch; gap:1rem; }
+.heading.heading,.card.card,.older.older,.share.share { grid-column:1; grid-row:auto; }
+.card.card > p,.olderItem p { font-size:1rem; line-height:1.7; white-space:pre-line; }
+.card.card h3 { font-size:clamp(1.2rem,2vw,1.55rem); }
+.meta.meta { font-size:.8rem; }
 @media (max-width: 420px) { .section.section { padding:.8rem; border-radius:10px; } .meta.meta { display:grid; } }
 @media (prefers-reduced-motion: reduce) { .section.section * { scroll-behavior:auto; transition-duration:0.01ms; animation-duration:0.01ms; } }
 @media (forced-colors: active) { .card.card::before { background:CanvasText; } .section.section,.card.card,.olderItem.olderItem,.share.share { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; } .heading.heading p,.meta.meta,.card.card > p,.olderItem time,.olderItem p { color:CanvasText; } .share.share:focus-visible,.older.older > summary:focus-visible { outline-color:Highlight; } }

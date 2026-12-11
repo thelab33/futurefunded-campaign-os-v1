@@ -305,3 +305,8 @@
 .page:global(#campaign-app):global([data-public-view]:not([data-public-view="overview"])) .r8Footer {padding-block:20px;}
 .page:global(#campaign-app) .emptyUpdates {border-color:#d9d1c0;background:#fffdf8;}
 .page:global(#campaign-app) .emptyUpdates .eyebrow {color:#765526;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;}
+
+/* R5 complete presentation finish */
+.page:global(#campaign-app):not([data-public-view="overview"]) .viewHeading {padding-block:clamp(18px,2.5vw,30px) 14px;}
+.page:global(#campaign-app) .viewHeading > p {max-inline-size:70ch;overflow-wrap:anywhere;}
+.page:global(#campaign-app) .r7Actions {gap:12px;flex-wrap:wrap;}

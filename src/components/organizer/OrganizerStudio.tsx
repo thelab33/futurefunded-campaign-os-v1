@@ -668,7 +668,7 @@ function StudioWorkspace({ financeSetupAvailable = false, canonicalSandbox = fal
       {view === "updates" && <section className={`${styles.panel} ${styles.signatureUpdates}`} aria-labelledby="dispatch-list-title" aria-busy={loading}>
         <div className={styles.panelHead}>
           <div>
-            <p className={styles.eyebrow}>{slug === "connect-atx-elite" ? "Season dispatch" : "Campaign updates"}</p>
+            <p className={styles.eyebrow}>{slug === "connect-atx-elite" ? "Season Journal" : "Campaign updates"}</p>
             <h2 ref={listHeading} tabIndex={-1} id="dispatch-list-title">Publishing Studio</h2><p className={styles.panelSubline}>Keep your community connected with campaign news and milestones.</p>
             {recordsCurrent && <p className={styles.panelSubline}>{drafts} {drafts === 1 ? "draft" : "drafts"} <span aria-hidden="true">·</span> {published} {published === 1 ? publishedLabel : archivedLabel.toLowerCase()}</p>}
           </div>
@@ -747,7 +747,7 @@ function StudioWorkspace({ financeSetupAvailable = false, canonicalSandbox = fal
       {view === "editor" && <section className={`${styles.panel} ${styles.editorPanel} ${styles.signatureComposer}`} aria-labelledby="dispatch-edit-title">
         <button type="button" className={styles.link} disabled={busy} onClick={() => leaveEditor("updates")}>← Back to updates</button>
         <div className={styles.panelHead}>
-          <div><p className={styles.eyebrow}>{slug === "connect-atx-elite" ? "Season dispatch" : "Campaign updates"}</p><h2 id="dispatch-edit-title">{editing ? "Edit your story" : "Compose update"}</h2></div>
+          <div><p className={styles.eyebrow}>{slug === "connect-atx-elite" ? "Season Journal" : "Campaign updates"}</p><h2 id="dispatch-edit-title">{editing ? "Edit your story" : "Compose update"}</h2></div>
           <span role="status" className={dirty ? styles.saveState : styles.published}>{busy ? "Working…" : dirty ? "Unsaved changes" : editing ? `Saved · v${editing.version}` : "Private draft"}</span>
         </div>
         {(requiresReview || reviewedUncertainCreate) && !uncertain && <div className={styles.recovery}>

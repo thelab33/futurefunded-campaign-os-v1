@@ -120,3 +120,18 @@
 /* R4: scoped Platinum palette; preserve layout and focus behavior. */
 .dialog { --campaign-navy:#25282b; --campaign-ink:#25282b; --campaign-gold:#e7b95f; --campaign-accent:#a65313; --campaign-on-dark:#ffffff; --campaign-muted-on-dark:#e1e5e7; }
 .form button, .success button { background:#a65313; color:#fff; }
+
+/* R5: maintain visible viewport and prevent long titles touching close control. */
+.content h2 { padding-inline-end:clamp(22px,4vw,32px); overflow-wrap:anywhere; }
+.dialog { max-height:calc(100dvh - 24px); }
+.form .consent { min-height:44px; }
+
+/* R5 complete presentation finish */
+@media (forced-colors:none) {
+.dialog {--campaign-paper:#faf9f6;--campaign-ink:#25282c;--campaign-muted:#515960;--campaign-focus:#963f00;--campaign-line:#cdd2d7;}
+.dialog::backdrop {background:rgba(37,40,44,.68);}
+.form .consent {align-items:flex-start;padding-block:6px;}
+.form .error {padding:10px 12px;border:1px solid #d8a9a0;border-radius:8px;background:#fff2ed;color:#842e20;}
+.success,.readiness {padding:14px;border:1px solid #cdd2d7;border-radius:10px;}
+.back {background:#25282c;color:white;}
+}

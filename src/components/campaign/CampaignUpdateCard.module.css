@@ -4,3 +4,9 @@
 .card > p { margin:0; max-inline-size:68ch; color:var(--campaign-muted,var(--os-muted,#526176)); font-size:.9375rem; line-height:1.65; white-space:pre-line; overflow-wrap:anywhere; }
 @media(max-width:48rem) { .card { padding:.9375rem; } }
 @media(forced-colors:active) { .card { border-color:CanvasText; background:Canvas; color:CanvasText; } .meta,.card > p { color:CanvasText; } }
+
+/* R5 complete presentation finish */
+.card.card {padding:clamp(16px,2vw,24px);}
+.card.card h3 {font:750 clamp(1.15rem,2vw,1.5rem)/1.3 var(--campaign-font-body,var(--os-font-body,system-ui));}
+.card.card > p {font-size:1rem;line-height:1.7;white-space:pre-line;}
+.meta.meta {font-size:.8rem;}

@@ -1315,3 +1315,20 @@
 .identityNotice{background:#f5eee5;border-left:3px solid #b5411b;padding:12px;border-radius:6px;font-size:13px;color:#633d2b}
 .signatureIdentity [data-ff-draft-editor]{max-width:none;width:100%;margin:20px 0}.identityCompose{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}.identityCompose fieldset{min-width:0}.identityCompose textarea{resize:vertical;line-height:1.6}.identityPreview{min-width:0;background:#f7f6f2;border:1px solid #dedbd3;border-radius:12px;padding:16px}.identityPreviewTop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.identityPreviewTop button{min-height:44px;padding:8px;border:1px solid #dedbd3;background:#fff;color:#171d1b;border-radius:6px}.identityPreviewTop button[aria-pressed=true]{background:#171d1b;color:#fff}.identityPreview>p{font-size:12px;color:#535b56}.identityPreview article{background:white;border:1px solid #dedbd3;border-radius:10px;padding:20px;overflow-wrap:anywhere;margin:auto}.identityPreview article h2{font:700 24px/1.2 Georgia,serif;color:#171d1b}.identityPreview article p{white-space:pre-wrap;line-height:1.6}.identityMobile{max-width:300px}.identitySettings{border:1px solid #dedbd3;border-radius:10px;padding:16px;margin-top:24px}.identitySettings summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:44px}.identitySettings .form{max-width:none}.signatureIdentity :is(button,a,input,textarea,summary):focus-visible{outline:3px solid #b5411b;outline-offset:3px}
 @media(max-width:1100px){.identityCompose{grid-template-columns:minmax(0,1fr)}}
+
+/* R5 complete presentation finish */
+/* Avoid stretching readiness cards to the height of the payment summary. */
+.studio[data-ff-overview="v53"] .signatureReadinessGrid {align-items:start;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);}
+.studio[data-ff-overview="v53"] .workspace .panel {padding:clamp(14px,1.6vw,22px);}
+.studio[data-ff-overview="v53"] .signatureMetrics>div {padding:12px;}
+.studio[data-ff-overview="v53"] .signatureReadinessGrid .overviewStats {grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));}
+.studio[data-signature-studio] .workspaceNav .navControl {min-height:44px;white-space:normal;overflow-wrap:anywhere;}
+.studio[data-signature-studio] .workspace[data-publishing] .panel {margin-bottom:14px;}
+.studio[data-signature-studio] .signatureComposer .form input[id="dispatch-title"] {font-size:clamp(16px,1.5vw,20px);}
+.studio[data-signature-studio] .signatureComposer .form textarea {font-size:15px;line-height:1.65;min-height:260px;}
+.studio[data-signature-studio] .composerPreview {padding:clamp(12px,1.5vw,20px);}
+.studio[data-signature-studio] .publishingSearch input {border:1px solid var(--os-strong-line);border-radius:8px;padding:10px 12px;font:inherit;}
+.studio[data-signature-studio] .publishingPreviewFrame[data-device="desktop"] {max-width:100%;}
+.studio[data-signature-studio] .publishingPreviewFrame[data-device="mobile"] {max-width:390px;}
+@media(max-width:1100px){.studio[data-ff-overview="v53"] .signatureReadinessGrid{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:650px){.studio[data-signature-studio] .publishingFilters{width:100%;}.studio[data-signature-studio] .publishingFilters button{flex:1 1 auto;}.studio[data-signature-studio] .signatureActivity li{align-items:flex-start;flex-wrap:wrap;}.studio[data-signature-studio] .publishingSearch{max-width:none;}}
