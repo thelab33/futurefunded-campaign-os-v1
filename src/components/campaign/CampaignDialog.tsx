@@ -132,9 +132,9 @@ export function CampaignDialog({
         </button>
       </div>
       <div className={`${styles.campaignDialogBody} ${finish.body}${chapter === "give" ? ` ${giftStyles.body}` : ""}`}>
-        <p className={`${styles.campaignDialogEyebrow} ${finish.eyebrow}`}>
+        {eyebrow.toLowerCase() !== title.trim().toLowerCase() && <p className={`${styles.campaignDialogEyebrow} ${finish.eyebrow}`}>
           {eyebrow}
-        </p>
+        </p>}
         {!content && <h2 id="chapter-title" data-dialog-title tabIndex={-1}>{title}</h2>}
         {content ?? <CampaignRecord
           chapter={chapter}

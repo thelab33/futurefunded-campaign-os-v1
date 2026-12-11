@@ -1,7 +1,9 @@
 /* Season updates: compact editorial header, honest pending state and explicit actions. */
 .dialog {
   box-sizing:border-box;
-  position:relative;
+  position:fixed;
+  inset:0;
+  margin:auto;
   width:min(600px, calc(100vw - 24px));
   max-width:calc(100vw - 24px);
   max-height:calc(100dvh - 24px);
@@ -15,7 +17,7 @@
   overscroll-behavior:contain;
   scrollbar-gutter:auto;
   scrollbar-width:thin;
-  scrollbar-color:#879cba transparent;
+  scrollbar-color:#788189 transparent;
 }
 .dialog::backdrop { background:rgba(12,24,38,.68); backdrop-filter:blur(5px); }
 .content { min-width:0; padding:0 0 clamp(20px,3vw,28px); }
@@ -35,7 +37,7 @@
 }
 .content h2 {
   padding-block:12px 6px;
-  font:700 clamp(1.85rem,4vw,2.4rem)/1.1 var(--campaign-font-display, Georgia, serif);
+  font:700 clamp(1.85rem,4vw,2.4rem)/1.1 var(--campaign-font-body, system-ui, sans-serif);
   letter-spacing:-.035em;
   text-wrap:balance;
 }

@@ -382,7 +382,7 @@
 }
 .galleryDialogEyebrow {
   font: 650 0.8rem/1.35 var(--page-body);
-  color: #e8bb67;
+  color: var(--page-silver, #cdd2d7);
 }
 .galleryDialogHeader h2 {
   margin-top: 0.25rem;

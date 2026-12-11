@@ -477,10 +477,6 @@
 }
 
 /* V2.2: contribution and review share one readable column. */
-.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] > [data-gift-step] {
-  margin:0; padding:0; border:0; background:transparent; color:var(--page-muted,#535b57);
-  font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-}
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-selected-gift] {
   align-items:baseline; padding-block:10px; border-block-end:1px solid var(--page-line,#ded5c6);
 }
@@ -492,9 +488,6 @@
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] > form > aside { order:0; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] > form > div { order:1; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] dl { font-size:14px; line-height:1.5; }
-@media (forced-colors:active) {
- .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-gift-step] { color:CanvasText; }
-}
 
 /* V2.3: readable gift details without large artificial gaps. */
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-campaign-gift-review] aside { display:flex; flex-direction:column; gap:16px; min-block-size:0; block-size:auto; padding:20px; background:#f8f5ef; }
@@ -507,4 +500,4 @@
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] > strong span { font-size:15px; line-height:1.4; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] [data-contribution-preset] { min-block-size:86px; }
 .drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] :is(label,legend,[data-v21-selection-note]) { font-size:16px; line-height:1.5; }
-.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] :is(small,[data-gift-step],[data-drawer-funding]) { font-size:14px; line-height:1.5; }
+.drawer.drawer.drawer.drawer.drawer.drawer[id="campaign-detail-dialog"] [data-detailed-giving] :is(small,[data-drawer-funding]) { font-size:14px; line-height:1.5; }

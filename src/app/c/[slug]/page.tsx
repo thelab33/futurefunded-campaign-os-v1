@@ -1,3 +1,4 @@
+import { canonicalInquiryRequestAllowed } from "@/server/organizer/publication-policy";
 
 import type { Metadata } from "next";
 import { headers } from "next/headers";
@@ -695,7 +696,8 @@ export default async function CampaignPage({
 
   const sponsorshipAuthorized =
     productionInquiry ||
-    localTrustRequestAllowed;
+    localTrustRequestAllowed ||
+    canonicalInquiryRequestAllowed(slug, requestHeaders);
 
   const productionRecognition =
     result.persisted &&

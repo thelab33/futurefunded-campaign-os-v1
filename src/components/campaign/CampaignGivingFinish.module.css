@@ -6,7 +6,6 @@
 .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] > div:first-child button { min-block-size:44px; min-inline-size:44px; padding:8px 12px; border:1px solid #c7bead; border-radius:7px; background:#fffdf8; color:#20221f; }
 .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] > div:nth-child(2) { padding:20px; }
 .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] [data-detailed-giving] { padding:0; gap:14px; border:0; border-radius:0; box-shadow:none; background:transparent; }
-.drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] [data-gift-step] { margin:0; color:#796034; font-size:11px; font-weight:750; letter-spacing:.09em; }
 .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] [data-dialog-title] { font:750 clamp(25px,3vw,31px)/1.12 var(--page-body); letter-spacing:-.03em; }
 .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] [data-detailed-giving] > div:first-of-type { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; padding:0 0 10px; border-block-end:1px solid #e5dfd3; }
 .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] [data-detailed-giving] > div:first-of-type > span { font-size:13px; color:#5a6256; }

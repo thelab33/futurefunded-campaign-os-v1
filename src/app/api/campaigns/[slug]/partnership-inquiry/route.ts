@@ -1,3 +1,4 @@
+import { canonicalInquiryRequestAllowed } from "@/server/organizer/publication-policy";
 import { productionSponsorshipEnabled } from "@/server/organizer/production-sponsorship-policy";
 import { authorizedOrganizerRuntime } from "@/server/organizer/authorized-runtime";
 import { localInquiryConfigured, submitLocalInquiry } from "@/server/organizer/public-partnership-inquiry";
@@ -31,7 +32,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
   if (!localInquiryConfigured(slug)) return reply(403);
   const production=productionSponsorshipEnabled(slug);
   const hosted=hostedPublicOperationsEnabled(slug);
-  const origin=production ? authorizedOrganizerRuntime()?.origin : hosted ? hostedOrganizerPreviewConfig()?.origin : process.env.BETTER_AUTH_URL;
+  const localOrigin = canonicalInquiryRequestAllowed(slug, request.headers)
+    ? "http://127.0.0.1:3400"
+    : process.env.BETTER_AUTH_URL;
+  const origin = production ? authorizedOrganizerRuntime()?.origin
+    : hosted ? hostedOrganizerPreviewConfig()?.origin : localOrigin;
   if (!origin || request.headers.get("origin") !== origin || request.headers.get("host") !== new URL(origin).host ||
       (request.headers.has("x-forwarded-host") && request.headers.get("x-forwarded-host") !== new URL(origin).host) ||
       (request.headers.has("x-forwarded-proto") && request.headers.get("x-forwarded-proto") !== (hosted || production ? "https" : "http")) || request.headers.get("sec-fetch-site")==="cross-site") return reply(403);

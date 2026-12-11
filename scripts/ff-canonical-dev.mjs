@@ -230,6 +230,15 @@ async function main() {
     FF_PAYMENT_DIAGNOSTICS: "1"
   };
 
+  // Local confirmation links must return to this running campaign.
+  env.FF_NEWSLETTER_ORIGIN = ORIGIN;
+  if (!env.RESEND_API_KEY && env.FF_PLATFORM_MAIL_KEY) {
+    env.RESEND_API_KEY = env.FF_PLATFORM_MAIL_KEY;
+  }
+  if (!env.FF_NEWSLETTER_FROM_EMAIL && !env.FF_M3_FROM_EMAIL && env.FF_PLATFORM_MAIL_FROM) {
+    env.FF_NEWSLETTER_FROM_EMAIL = env.FF_PLATFORM_MAIL_FROM;
+  }
+
   delete env.VERCEL;
   delete env.VERCEL_ENV;
 

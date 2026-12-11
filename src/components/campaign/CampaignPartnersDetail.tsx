@@ -23,10 +23,29 @@ export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSpo
   const inquiryUrl = publicSponsorInquiryUrl(publicInformation?.sponsorInquiryUrl);
   const nativeInquiry = Boolean(sponsorship?.localInquiryEnabled && sponsorshipInquiryConfigured);
 
+  const selectedTier = sponsorship?.tiers.find((tier) => tier.slug === sponsorTier);
+  const inquiryFirst = nativeInquiry && !onOpenTier && sponsorship;
+  const inquiry = inquiryFirst && (
+    <PublicPartnershipInquiry slug={campaign.slug} tiers={sponsorship.tiers}
+      selectedTier={sponsorTier} onTierSelect={onSponsorTierSelect} />
+  );
+
+  const comparisonTiers = [...(sponsorship?.tiers ?? [])].sort((a, b) => {
+    if (!onOpenTier && !nativeInquiry) {
+      if (a.slug === sponsorTier && b.slug !== sponsorTier) return -1;
+      if (b.slug === sponsorTier && a.slug !== sponsorTier) return 1;
+    }
+    return a.price - b.price;
+  });
+
   return <div className={styles.recordPartners} data-partner-record="true">
     <p className={styles.recordLede}>{seasonal ? "Help keep the season within reach." : "Help bring the mission within reach."} Compare partnership levels and recognition benefits. Inquiries do not reserve a sponsorship or collect payment; availability is confirmed with the organizer.</p>
+    {inquiry && <div className={styles.recordPartnerNext}>
+      <strong>{selectedTier ? `${selectedTier.name} · ${money(selectedTier.price)}` : "Partnership inquiry"}</strong>
+      {inquiry}
+    </div>}
     {Boolean(sponsorship?.tiers.length) && <ul className={`${styles.recordTiers} ${layout.tiers}`} aria-label="Partnership levels">
-      {[...(sponsorship?.tiers ?? [])].sort((a, b) => a.price - b.price).map((tier) => <li key={tier.slug} data-featured={tier.featured ? "true" : undefined} className={`${layout.tier} ${tier.featured ? styles.recordFeatured : ""}`} data-partnership-selected={sponsorTier === tier.slug ? "true" : undefined}>
+      {comparisonTiers.map((tier) => <li key={tier.slug} data-featured={tier.featured ? "true" : undefined} className={`${layout.tier} ${tier.featured ? styles.recordFeatured : ""}`} data-partnership-selected={sponsorTier === tier.slug ? "true" : undefined}>
         <span className={`${styles.recordTierKicker} ${layout.kicker}`}>{tier.featured ? "Lead partnership" : "Program partnership"}</span>
         <div className={`${styles.recordTierHeading} ${layout.heading}`}><h3>{tier.name}</h3><strong>{money(tier.price)}</strong></div>
         <p className={`${styles.recordTierFocus} ${layout.focus}`}>{tier.focus}</p>
@@ -36,8 +55,8 @@ export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSpo
       </li>)}
     </ul>}
     <div className={styles.recordPartnerNext}>
-      <strong>{seasonal ? "Build the season together." : "Support the mission together."}</strong>
-      {nativeInquiry && onOpenTier ? <p>Select a partnership level to contact the organizer. No payment is collected.</p> : nativeInquiry && sponsorship ? <PublicPartnershipInquiry slug={campaign.slug} tiers={sponsorship.tiers} selectedTier={sponsorTier} onTierSelect={onSponsorTierSelect} />
+      {!inquiryFirst && <strong>{seasonal ? "Build the season together." : "Support the mission together."}</strong>}
+      {nativeInquiry && onOpenTier ? <p>Select a partnership level to contact the organizer. No payment is collected.</p> : inquiryFirst ? null
         : inquiryUrl ? <a href={inquiryUrl}>Start a partnership conversation <span aria-hidden="true">↗</span></a>
         : inquiryEmail ? <a href={inquiryEmail}>Email campaign support about sponsorship <span aria-hidden="true">↗</span></a>
         : <p>Sponsor inquiries are not available here yet. These levels describe opportunities; no sponsorship is reserved or confirmed on this page.</p>}

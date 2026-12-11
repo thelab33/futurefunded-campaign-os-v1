@@ -169,3 +169,11 @@ body:has(#campaign-app[data-signature-flagship="true"]) #campaign-detail-dialog[
 @media(prefers-reduced-motion:reduce){
  #campaign-app#campaign-app#campaign-app[data-signature-flagship="true"] #flagship-hero-media img, #campaign-app#campaign-app#campaign-app[data-signature-flagship="true"] [data-signature-archive] button img, #campaign-app#campaign-app#campaign-app[data-signature-flagship="true"] #supporter-desk [role="region"]:not([hidden]) {animation:none!important;transition:none!important;transform:none!important;}
 }
+
+/* Keep featured partnership text readable on the Platinum surface. */
+@media (forced-colors: none) {
+  #campaign-app[data-signature-flagship="true"] [data-partner-record]
+    > ul > li[data-featured="true"] :is(h3, strong, p, span, li) {
+    color: var(--sp-ink, #25282c);
+  }
+}

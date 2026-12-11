@@ -556,7 +556,6 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
       data-giving-state={state}
       data-impact-preview={showImpactPreview ? "true" : undefined}
     >
-      <p data-gift-step>01 / Your contribution</p>
       <div className={styles.givingHeading}>
         <h2 id="giving-title" data-dialog-title tabIndex={-1}>Choose your contribution.</h2>
         <span>One-time gifts</span>
@@ -1630,7 +1629,7 @@ export function CampaignFlagship(props: Props) {
               <button type="button" onClick={() => moveGallery(-1)} disabled={gallery.length < 2}>
                 Previous photo
               </button>
-              <span>Use arrows, Home / End, or select a thumbnail</span>
+              <span>Choose a thumbnail or use the arrow keys</span>
               <button type="button" onClick={() => moveGallery(1)} disabled={gallery.length < 2}>
                 Next photo
               </button>
