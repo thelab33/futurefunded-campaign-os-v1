@@ -62,7 +62,8 @@
     "ff:enrollment:migrate": "node scripts/ff-enrollment-migrate.cjs",
     "ff:commercial:connect:migrate": "node scripts/ff-commercial-connect-migrate.cjs",
     "ff:commercial:enable": "node scripts/ff-commercial-enable.cjs",
-    "ff:commercial:financial": "node scripts/ff-commercial-financial-v4.cjs"
+    "ff:commercial:financial": "node scripts/ff-commercial-financial-v4.cjs",
+    "prebuild": "node scripts/ff-build-identity.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",
