@@ -6,6 +6,8 @@ import { CampaignUpdateCard } from "@/components/campaign/CampaignUpdateCard";
 import { PeoplePermissions } from "./PeoplePermissions";
 import { PartnershipWorkspace } from "./PartnershipWorkspace";
 import { CampaignTrustSettings } from "./CampaignTrustSettings";
+import { CanonicalSandboxPanel } from "./CanonicalSandboxPanel";
+import { CommunicationsPanel } from "./CommunicationsPanel";
 import { SubscriberSummary } from "./SubscriberSummary";
 import { PaymentConnectionSummary } from "./PaymentConnectionSummary";
 import { LivePaymentConnectionSummary } from "./LivePaymentConnectionSummary";
@@ -113,7 +115,7 @@ function CampaignReadinessInner({ slug, hostedPublicEnabled, busy, onOperations,
   return <section className={styles.panel} aria-labelledby="studio-readiness-title" aria-busy={state.kind === "loading"}>
     <div className={styles.panelHead}>
       <div><p className={styles.eyebrow}>Campaign control</p><h2 id="studio-readiness-title">Campaign readiness</h2>
-        <p className={styles.panelSubline}>Campaign settings and next steps. Check the public page separately; giving stays disabled until recipient and financial verification are complete.</p></div>
+        <p className={styles.panelSubline}>Campaign settings and next steps. Review payment administration for current checkout availability and financial reporting.</p></div>
       <button className={styles.outline} type="button" disabled={busy || state.kind === "loading" || state.kind === "denied"}
         onClick={() => { setRevision(value => value + 1); }}>Refresh settings</button>
     </div>
@@ -121,15 +123,42 @@ function CampaignReadinessInner({ slug, hostedPublicEnabled, busy, onOperations,
     <dl className={styles.overviewStats}>
       <div><dt>Saved fundraising goal</dt><dd>{record ? (record.goalCents > 0 ? new Intl.NumberFormat("en-US", {style:"currency",currency:"USD",minimumFractionDigits:0,maximumFractionDigits:2}).format(record.goalCents / 100) : "Not set") : "—"}<small>Target, not money raised</small></dd></div>
       <div><dt>Publication record</dt><dd className={styles.overviewRole}>{record ? readinessPublicationLabel(record, hostedPublicEnabled) : "Unavailable"}<small>Open the public campaign to verify visibility</small></dd></div>
-      <div><dt>Giving &amp; reporting</dt><dd className={styles.overviewRole}>Review setup<small>Giving disabled until verified; no financial totals shown here</small></dd></div>
+      <div><dt>Giving &amp; reporting</dt><dd className={styles.overviewRole}>Review setup<small>See Payments for current checkout status; see Finances for ledger totals</small></dd></div>
     </dl>
     <div className={styles.actions}><button type="button" className={styles.outline} disabled={busy || state.kind === "denied"} onClick={onOperations}>Review contact, access &amp; payment setup</button></div>
+  </section>;
+}
+
+function OverviewLedger({slug, onNavigate}: {slug:string; onNavigate:()=>boolean}) {
+  type Summary = {environment:"sandbox"|"live"; gross:number; retained:number; payments:number; refunded:number};
+  const [result,setResult]=useState<{slug:string; revision:number; summary:Summary|null}|null>(null);
+  const [revision,setRevision]=useState(0);
+  const current=result?.slug===slug && result.revision===revision ? result : null;
+  useEffect(()=>{
+    const controller=new AbortController();
+    void fetch(`/api/organizer/${encodeURIComponent(slug)}/finances`,{credentials:"same-origin",cache:"no-store",signal:AbortSignal.any([controller.signal,AbortSignal.timeout(20000)])}).then(async response=>{
+      if(!response.ok) throw Error("Unavailable");
+      const report=await response.json();
+      const t=report.totals;
+      if(report.campaignSlug!==slug || report.currency!=="usd" || !["sandbox","live"].includes(report.environment) || !t || ![t.grossCents,t.remainingPrincipalCents,t.successfulPayments,t.refundedCents].every(v=>Number.isSafeInteger(v)&&v>=0)) throw Error("Invalid report");
+      if(!controller.signal.aborted)setResult({slug,revision,summary:{environment:report.environment,gross:t.grossCents,retained:t.remainingPrincipalCents,payments:t.successfulPayments,refunded:t.refundedCents}});
+    }).catch(()=>{if(!controller.signal.aborted)setResult({slug,revision,summary:null});});
+    return ()=>controller.abort();
+  },[slug,revision]);
+  const summary=current?.summary;
+  const money=(v:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(v/100);
+  return <section className={`${styles.panel} ${styles.signatureLedger}`} aria-labelledby="signature-ledger" aria-busy={!current}>
+    <div className={styles.panelHead}><div><p className={styles.eyebrow}>Financial performance</p><h2 id="signature-ledger">Contribution ledger</h2><p className={styles.panelSubline}>{summary?.environment==="sandbox"?"Sandbox · Test transactions only":summary?.environment==="live"?"Live · Verified ledger":"Verified financial reporting"}</p></div><button type="button" className={styles.outline} disabled={!current} onClick={()=>setRevision(v=>v+1)}>Refresh</button></div>
+    <dl className={styles.signatureMetrics}>{[["Lifetime gross",summary?money(summary.gross):"—"],["Retained principal",summary?money(summary.retained):"—"],["Successful payments",summary?String(summary.payments):"—"],["Refunded",summary?money(summary.refunded):"—"]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    <p className={styles.panelSubline} role="status">{!current?"Loading verified ledger…":!summary?"Financial report unavailable. Review Finances or retry.":summary.payments===0?"No successful payments recorded.":"Ledger totals exclude fees and payouts. Payments are not unique supporters."}</p>
+    <a className={styles.signatureLink} href={`/organizer/${encodeURIComponent(slug)}/finances`} onClick={event=>{if(!onNavigate())event.preventDefault();}}>Open financial report →</a>
   </section>;
 }
 
 const organizerAuthClient = createAuthClient();
 
 type StudioProps = {
+  canonicalSandbox?: boolean;
   productionRuntime?: boolean;
   financialReportingAvailable?: boolean;
   slug: string;
@@ -145,6 +174,7 @@ type StudioProps = {
   privateOperationsPreview?: boolean;
   localPublicationEnabled?: boolean;
   hostedPublicEnabled?: boolean;
+  financeSetupAvailable?: boolean;
   initialView?: "overview" | "updates" | "operations";
 };
 
@@ -175,7 +205,7 @@ export function OrganizerStudio(props: StudioProps) {
   return <StudioWorkspace {...props} onAccessChange={closeWorkspace} />;
 }
 
-function StudioWorkspace({ productionRuntime = false, slug, organization, role, financialReportingAvailable = false, journalPreviewUrl, previewMode = false, trustEnabled = false, productionSponsorshipEnabled = false, productionRecognitionEnabled = false, productionContactEnabled = false, productionUpdatesEnabled = false, privateOperationsPreview = false, localPublicationEnabled = false, hostedPublicEnabled = false, initialView = "overview", onAccessChange }:
+function StudioWorkspace({ financeSetupAvailable = false, canonicalSandbox = false, productionRuntime = false, slug, organization, role, financialReportingAvailable = false, journalPreviewUrl, previewMode = false, trustEnabled = false, productionSponsorshipEnabled = false, productionRecognitionEnabled = false, productionContactEnabled = false, productionUpdatesEnabled = false, privateOperationsPreview = false, localPublicationEnabled = false, hostedPublicEnabled = false, initialView = "overview", onAccessChange }:
   StudioProps & { onAccessChange: (change: StudioAccessChange) => void }) {
   const categories = slug === "connect-atx-elite" ? seasonCategories : communityCategories;
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -188,10 +218,12 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<WorkspaceView>(initialView);
+  const [operationsSection, setOperationsSection] = useState("overview");
   const [conflict, setConflict] = useState(false);
   const [reviewedUncertainCreate, setReviewedUncertainCreate] = useState(false);
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
+  const [publishingDevice, setPublishingDevice] = useState<"desktop" | "mobile">("desktop");
   const [confirmation, setConfirmation] = useState<Entry | null>(null);
   const [uncertain, setUncertain] = useState(false);
   const lock = useRef(false);
@@ -498,7 +530,7 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
     return true;
   }
 
-  return <div className={styles.studio} data-signature-studio="s13-v1">
+  return <div className={styles.studio} data-signature-studio="s13-v1" data-ff-overview={view === "overview" ? "v53" : undefined}>
     <aside className={styles.sidebar} aria-label="Workspace navigation">
       <div className={styles.identity}>
         <p className={styles.eyebrow}>Campaign workspace</p>
@@ -517,6 +549,8 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
       </nav>
       {!previewMode && <div className={styles.account}>
         <p className={styles.navCaption}>Campaign management</p>
+        {role === "owner" && (financialReportingAvailable || canonicalSandbox || financeSetupAvailable) && <a href={`/organizer/${encodeURIComponent(slug)}/finances`} onClick={event=>{if(!beforeNavigation())event.preventDefault();}}>Finances</a>}
+        {role === "owner" && canonicalSandbox && <a href={`/organizer/${encodeURIComponent(slug)}/stripe`} onClick={event=>{if(!beforeNavigation())event.preventDefault();}}>Payments</a>}
         <Link href={`/organizer/${encodeURIComponent(slug)}/identity`} prefetch={false} onNavigate={event => {
           if (lock.current || !mayDiscard()) event.preventDefault();
         }}>Campaign Identity &amp; Story</Link>
@@ -536,7 +570,7 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
       </div>}
     </aside>
 
-    <div className={styles.workspace}>
+    <div className={styles.workspace} data-operations={view === "operations" ? "v55" : undefined} data-partnerships={view === "partnerships" ? "true" : undefined} data-publishing={view === "updates" || view === "editor" || view === "preview" ? "true" : undefined}>
       <header className={`${styles.workspaceHeader} ${styles.campaignMasthead}`}>
         <div>
           <p className={styles.eyebrow}>Organizer Studio</p>
@@ -544,7 +578,7 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
             <h1>{organization}</h1>
             <span className={styles.role}>{role}</span>
           </div>
-          <p>{previewMode ? "Sample workspace" : "Private campaign workspace"}</p>
+          <p>{previewMode ? "Sample workspace" : view === "overview" ? "Campaign overview · Private organizer workspace" : "Private campaign workspace"}</p>
         </div>
       </header>
       <p className={styles.notice}>{previewMode ? "Explore the workspace with sample updates." : productionUpdatesEnabled ? "Authorized public updates require review. Public visibility depends on campaign publication." : hostedPublicEnabled ? "Synthetic staging campaign: reviewed updates can be published here. Payments remain disabled." : localPublicationEnabled ? slug === "connect-atx-elite" ? "Local campaign updates require owner or publisher approval. Internet publication and payments remain disabled." : "Public updates require owner or publisher approval." : slug === "connect-atx-elite" ? "Public publishing is disabled. Drafts are available for private review." : "Review saved story and brand in Brand & Media to manage campaign publication."}</p>
@@ -559,11 +593,15 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
         <button type="button" className={styles.outline} disabled={busy || loading} onClick={() => void refresh()}>Retry loading updates</button>
       </div>}
 
+      {view === "overview" && !previewMode && role === "owner" && (financialReportingAvailable || canonicalSandbox || financeSetupAvailable) && <OverviewLedger key={slug} slug={slug} onNavigate={beforeNavigation}/>}
+      {view === "overview" && !previewMode && <div className={styles.signatureReadinessGrid}>
       {view === "overview" && !previewMode && <CampaignReadiness key={`${slug}:${role}`} slug={slug} hostedPublicEnabled={hostedPublicEnabled} busy={busy} onAccessChange={onAccessChange} onOperations={() => leaveEditor("operations")} />}
+      {view === "overview" && !previewMode && canonicalSandbox && <CanonicalSandboxPanel key={slug} slug={slug}/>}
+      </div>}
 
       {view === "overview" && !previewMode && (
         <section className={`${styles.panel} ${styles.campaignSetup}`} aria-labelledby="studio-campaign-setup">
-          <h2 id="studio-campaign-setup">Campaign setup</h2>
+          <h2 id="studio-campaign-setup">Campaign management</h2>
           <div className={styles.setupGrid}>
             <div className={`${styles.setupCard} ${styles.setupLead}`}>
               <h3>Story &amp; private preview</h3>
@@ -595,7 +633,7 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
 
       {view === "overview" && <section className={styles.panel} aria-labelledby="studio-overview" aria-busy={loading}>
         <div className={styles.panelHead}>
-          <div><p className={styles.eyebrow}>Workspace snapshot</p><h2 ref={overviewHeading} tabIndex={-1} id="studio-overview">Overview</h2><p className={styles.panelSubline}>Review your updates and choose the next step for your campaign.</p></div>
+          <div><p className={styles.eyebrow}>Content &amp; activity</p><h2 ref={overviewHeading} tabIndex={-1} id="studio-overview">Updates overview</h2><p className={styles.panelSubline}>Review your updates and choose the next step for your campaign.</p></div>
         </div>
         {!recordsCurrent && <p className={styles.panelSubline} role="status">{loading ? "Refreshing workspace totals…" : "Current totals unavailable. Retry loading updates before making changes."}</p>}
         <dl className={styles.overviewStats}>
@@ -603,6 +641,10 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
           <div><dt>{archivedLabel}</dt><dd>{recordsCurrent ? published : "—"}<small>{productionUpdatesEnabled ? "Public visibility requires production approval" : hostedPublicEnabled ? "Publication records · campaign visibility also applies" : localPublicationEnabled ? "Journal records · approval shown per entry" : localJournal ? "In your private journal" : "Outside your draft queue"}</small></dd></div>
           <div><dt>Your role</dt><dd className={styles.overviewRole}>{role}<small>For this campaign</small></dd></div>
         </dl>
+        {!previewMode && recordsCurrent && <section className={styles.signatureActivity} aria-label="Recent update activity">
+          <h3>Recent update activity</h3>
+          {entries.length === 0 ? <p>No campaign updates recorded yet.</p> : <ul>{[...entries].sort((a,b)=>b.updated_at.localeCompare(a.updated_at)).slice(0,3).map(entry=><li key={entry.id}><div><strong>{entry.title}</strong><small>{updatedLabel(entry.updated_at)}</small></div><span>{entry.status === "draft" ? "Private draft" : "Publication record"}</span></li>)}</ul>}
+        </section>}
         <div className={styles.overviewCards}>
           <section className={`${styles.overviewCard} ${styles.nextAction}`} aria-labelledby="studio-next-action">
             <p className={styles.eyebrow}>Your next step</p>
@@ -623,11 +665,11 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
         </div>
       </section>}
 
-      {view === "updates" && <section className={styles.panel} aria-labelledby="dispatch-list-title" aria-busy={loading}>
+      {view === "updates" && <section className={`${styles.panel} ${styles.signatureUpdates}`} aria-labelledby="dispatch-list-title" aria-busy={loading}>
         <div className={styles.panelHead}>
           <div>
             <p className={styles.eyebrow}>{slug === "connect-atx-elite" ? "Season dispatch" : "Campaign updates"}</p>
-            <h2 ref={listHeading} tabIndex={-1} id="dispatch-list-title">Your updates</h2>
+            <h2 ref={listHeading} tabIndex={-1} id="dispatch-list-title">Publishing Studio</h2><p className={styles.panelSubline}>Keep your community connected with campaign news and milestones.</p>
             {recordsCurrent && <p className={styles.panelSubline}>{drafts} {drafts === 1 ? "draft" : "drafts"} <span aria-hidden="true">·</span> {published} {published === 1 ? publishedLabel : archivedLabel.toLowerCase()}</p>}
           </div>
           <div className={styles.actions}>
@@ -639,15 +681,16 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
           <p ref={retryNotice} role="alert" tabIndex={-1}>{loadError} {loaded && "Previously loaded updates remain below."}</p>
           <button type="button" className={styles.outline} disabled={busy || loading} onClick={() => void refresh(true)}>Retry loading updates</button>
         </div>}
-        <div className={styles.listTools}>
-          <label htmlFor="dispatch-search">Find an update
-            <input id="dispatch-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search headlines and text" />
-          </label>
-          <label htmlFor="dispatch-filter">Show
-            <select id="dispatch-filter" value={filter} onChange={event => setFilter(event.target.value as Filter)}>
-              <option value="all">All updates</option><option value="draft">Drafts</option><option value="published">{archivedLabel}</option>
-            </select>
-          </label>
+        <dl className={styles.updateMetrics} aria-label="Update collection totals">
+          <div><dt>All updates</dt><dd>{recordsCurrent ? entries.length : "—"}</dd></div>
+          <div><dt>Private drafts</dt><dd>{recordsCurrent ? drafts : "—"}</dd></div>
+          <div><dt>{archivedLabel}</dt><dd>{recordsCurrent ? published : "—"}</dd></div>
+        </dl>
+        <div className={styles.publishingTools}>
+          <div role="group" aria-label="Filter updates" className={styles.publishingFilters}>
+            {([ ["all", "All updates"], ["draft", "Drafts"], ["published", archivedLabel] ] as const).map(([value,label]) => <button key={value} type="button" aria-pressed={filter === value} className={styles.outline} onClick={() => setFilter(value)}>{label}</button>)}
+          </div>
+          <label className={styles.publishingSearch}><span className={styles.srOnly}>Search updates</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search updates…" /></label>
         </div>
         {recordsCurrent && <p className={styles.resultCount} role="status">
           {visible.length} {visible.length === 1 ? "update" : "updates"} shown
@@ -694,10 +737,17 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
         </div>
       </section>}
 
-      {view === "editor" && <section className={`${styles.panel} ${styles.editorPanel}`} aria-labelledby="dispatch-edit-title">
+      {view === "updates" && <section className={`${styles.panel} ${styles.storyStarters}`} aria-labelledby="story-starters">
+        <p className={styles.eyebrow}>Writing toolkit</p><h2 id="story-starters">Start with a story</h2>
+        <p className={styles.panelSubline}>Choose a starting point, then make it your own. Nothing is saved or published automatically.</p>
+        <div className={styles.starterGrid}>
+          {([ ["Milestone", "Celebrate a meaningful achievement", "competition"], ["Supporter thank-you", "Recognize the people behind your campaign", "community"], ["Program news", "Share what your community is working on", "practice"], ["Fundraising progress", "Explain what contributions make possible", "access"] ] as const).map(([title,description,category],index) => <button key={title} type="button" className={styles.starterCard} disabled={blocked} onClick={() => {openEditor(null);setForm({...blank,title,category});}}><span aria-hidden="true" className={styles.starterNumber}>0{index+1}</span><strong>{title}</strong><span>{description}</span><span aria-hidden="true">Start writing →</span></button>)}
+        </div>
+      </section>}
+      {view === "editor" && <section className={`${styles.panel} ${styles.editorPanel} ${styles.signatureComposer}`} aria-labelledby="dispatch-edit-title">
         <button type="button" className={styles.link} disabled={busy} onClick={() => leaveEditor("updates")}>← Back to updates</button>
         <div className={styles.panelHead}>
-          <div><p className={styles.eyebrow}>{slug === "connect-atx-elite" ? "Season dispatch" : "Campaign updates"}</p><h2 id="dispatch-edit-title">{editing ? "Edit draft" : slug === "connect-atx-elite" ? "New season update" : "New campaign update"}</h2></div>
+          <div><p className={styles.eyebrow}>{slug === "connect-atx-elite" ? "Season dispatch" : "Campaign updates"}</p><h2 id="dispatch-edit-title">{editing ? "Edit your story" : "Compose update"}</h2></div>
           <span role="status" className={dirty ? styles.saveState : styles.published}>{busy ? "Working…" : dirty ? "Unsaved changes" : editing ? `Saved · v${editing.version}` : "Private draft"}</span>
         </div>
         {(requiresReview || reviewedUncertainCreate) && !uncertain && <div className={styles.recovery}>
@@ -723,7 +773,7 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
               onClick={() => { setReviewedUncertainCreate(false); setError(""); }}>Review and retry save</button>}
           </>}
         </div>}
-        <form onSubmit={save} className={styles.form} onKeyDown={event => {
+        <div className={styles.composerGrid}><form onSubmit={save} className={styles.form} onKeyDown={event => {
           if (event.key !== "Enter" || !(event.ctrlKey || event.metaKey) || event.nativeEvent.isComposing) return;
           if (!(event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)) return;
           const submit = event.currentTarget.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -753,6 +803,11 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
             <span className={styles.saveShortcut}>Ctrl or ⌘ + Enter to save</span>
           </div>
         </form>
+        <aside className={styles.composerPreview} aria-label="Composition preview">
+          <div className={styles.previewToolbar}><p className={styles.eyebrow}>Supporter preview</p><div role="group" aria-label="Preview size" className={styles.publishingFilters}>{(["desktop","mobile"] as const).map(device => <button key={device} type="button" className={styles.outline} aria-pressed={publishingDevice === device} onClick={() => setPublishingDevice(device)}>{device === "desktop" ? "Desktop" : "Mobile"}</button>)}</div></div>
+          <p className={styles.panelSubline}>Unsaved text is not public. Use Preview draft for the existing review workflow.</p>
+          <div className={styles.publishingPreviewFrame} data-device={publishingDevice}><CampaignUpdateCard organization={organization} title={form.title || "Your headline"} summary={form.summary || "Your update will appear here."} preview /></div>
+        </aside></div>
       </section>}
 
       {view === "preview" && <section className={styles.panel} aria-labelledby="dispatch-preview">
@@ -762,31 +817,50 @@ function StudioWorkspace({ productionRuntime = false, slug, organization, role, 
           <span className={styles.saveState}>{dirty || !editing ? "Unsaved preview" : `Saved draft · v${editing.version}`}</span>
         </div>
         <p className={styles.panelSubline}>Only visible in this Studio session. {dirty || !editing ? "This preview includes unsaved edits." : "You are reviewing the saved draft."}</p>
-        <div className={styles.preview}>
+        <div role="group" aria-label="Preview size" className={styles.publishingFilters}>{(["desktop","mobile"] as const).map(device => <button key={device} type="button" className={styles.outline} aria-pressed={publishingDevice === device} onClick={() => setPublishingDevice(device)}>{device === "desktop" ? "Desktop" : "Mobile"}</button>)}</div>
+        <div className={`${styles.preview} ${styles.publishingPreviewFrame}`} data-device={publishingDevice}>
           <CampaignUpdateCard organization={organization} title={form.title || "Your headline"}
             summary={form.summary || "Your update will appear here."} preview />
         </div>
       </section>}
 
       {view === "partnerships" && (trustEnabled || productionSponsorshipEnabled) && role === "owner" && !previewMode && <section className={styles.panel} aria-labelledby="partnerships-title">
-        <h2 id="partnerships-title" ref={partnershipsHeading} tabIndex={-1}>{slug === "connect-atx-elite" ? "Season partnerships" : "Campaign partnerships"}</h2>
+        <h2 id="partnerships-title" ref={partnershipsHeading} tabIndex={-1}>Partnership Studio</h2>
         <PartnershipWorkspace key={slug} slug={slug} production={productionSponsorshipEnabled} recognitionEnabled={productionRecognitionEnabled} privateOnly={(productionSponsorshipEnabled && !productionRecognitionEnabled) || (privateOperationsPreview && !hostedPublicEnabled)} publicPreview={hostedPublicEnabled} />
       </section>}
-      {view === "operations" && <section className={styles.panel} aria-labelledby="operations-title">
-        <div className={styles.panelHead}>
-          <div>
-            <h2 id="operations-title" ref={operationsHeading} tabIndex={-1}>Campaign operations</h2>
-            <p className={styles.panelSubline}>Manage campaign trust, access and payment setup availability.</p>
+      {view === "operations" && <section className={`${styles.panel} ${styles.signatureOperations}`} aria-labelledby="operations-title">
+        <div className={styles.panelHead}><div><p className={styles.eyebrow}>Workspace management</p>
+          <h2 id="operations-title" ref={operationsHeading} tabIndex={-1}>Campaign operations</h2>
+          <p className={styles.panelSubline}>Manage your organization, community and team.</p></div></div>
+        <nav className={styles.opsNav} aria-label="Operations sections">
+          {[["overview","Overview"], ...((trustEnabled || productionContactEnabled) && role === "owner" && !previewMode ? [["organization","Organization"]] : []), ...((productionRuntime || (trustEnabled && slug === "connect-atx-elite")) && role === "owner" && !previewMode ? [["community","Community"]] : []), ["team","Team"], ["readiness","Readiness"]].map(([id,label]) => <button key={id} type="button" aria-current={operationsSection === id ? "page" : undefined} onClick={() => setOperationsSection(id)}>{label}</button>)}
+        </nav>
+        <div className={styles.opsSection} hidden={operationsSection !== "overview"}>
+          <h3>Manage your workspace</h3>
+          {!previewMode && <CampaignReadiness key={`${slug}:${role}`} slug={slug} hostedPublicEnabled={hostedPublicEnabled} busy={busy} onAccessChange={onAccessChange} onOperations={() => setOperationsSection("readiness")} />}
+          <div className={styles.opsCards}>
+            {[["organization","Organization profile","Public contact and disclosure"], ["community","Supporter community","Subscribers and private communications"], ["team","People & permissions","Manage campaign access"], ["readiness","Operational readiness","Payment status and financial reporting"]].filter(([id]) => id === "organization" ? (trustEnabled || productionContactEnabled) && role === "owner" && !previewMode : id === "community" ? (productionRuntime || (trustEnabled && slug === "connect-atx-elite")) && role === "owner" && !previewMode : true).map(([id,title,description]) => <button type="button" key={id} onClick={() => setOperationsSection(id)}><strong>{title}</strong><span>{description}</span><span aria-hidden="true">Open →</span></button>)}
           </div>
         </div>
-        {(trustEnabled || productionContactEnabled) && role === "owner" && !previewMode && <CampaignTrustSettings production={productionContactEnabled} slug={slug} organization={organization} privateOnly={privateOperationsPreview && !hostedPublicEnabled} publicPreview={hostedPublicEnabled} />}
-        {trustEnabled && role === "owner" && !previewMode && slug === "connect-atx-elite" && <SubscriberSummary key={slug} slug={slug} hostedPreview={privateOperationsPreview} />}
-        <div className={styles.operationsSetupGrid}>
+        <div className={styles.opsSection} hidden={operationsSection !== "organization"}>
+          <h3>Organization profile</h3>
+          {(trustEnabled || productionContactEnabled) && role === "owner" && !previewMode && <CampaignTrustSettings production={productionContactEnabled} slug={slug} organization={organization} privateOnly={privateOperationsPreview && !hostedPublicEnabled} publicPreview={hostedPublicEnabled} />}
+        </div>
+        <div className={styles.opsSection} hidden={operationsSection !== "community"}>
+          <h3>Supporter community</h3>
+                  {(productionRuntime || (trustEnabled && slug === "connect-atx-elite")) && role === "owner" && !previewMode && <SubscriberSummary key={slug} slug={slug} hostedPreview={privateOperationsPreview} production={productionRuntime} />}
+        {productionRuntime && role === "owner" && !previewMode && <CommunicationsPanel key={slug} slug={slug} />}
+        </div>
+        <div className={styles.opsSection} hidden={operationsSection !== "team"}>
+          <h3>Team management</h3>
           <PeoplePermissions slug={slug} role={role} previewMode={previewMode} onAccessChange={onAccessChange} />
-          {productionRuntime ? <LivePaymentConnectionSummary key={slug + role} slug={slug} role={role} onBeforeNavigate={beforeNavigation} /> : <PaymentConnectionSummary slug={slug} role={role} previewMode={previewMode} onBeforeNavigate={beforeNavigation} />}
-          {financialReportingAvailable && role === "owner" && !previewMode && <section className={styles.operationsSetupItem} aria-label="Financial reporting">
+        </div>
+        <div className={styles.opsSection} hidden={operationsSection !== "readiness"}>
+          <h3>Operational readiness</h3>
+          {canonicalSandbox ? <CanonicalSandboxPanel key={slug} slug={slug}/> : productionRuntime ? <LivePaymentConnectionSummary key={slug + role} slug={slug} role={role} onBeforeNavigate={beforeNavigation} /> : <PaymentConnectionSummary slug={slug} role={role} previewMode={previewMode} onBeforeNavigate={beforeNavigation} />}
+{financialReportingAvailable && role === "owner" && !previewMode && <section className={styles.operationsSetupItem} aria-label="Financial reporting">
             <div><p className={styles.eyebrow}>Financial administration</p><h4>Transaction ledger</h4>
-              <p>{productionRuntime ? "Review verified live gifts, refunds, disputes and export the existing ledger. Retained principal is not a payout balance." : "Review verified test gifts, refunds, disputes and export the existing ledger. Retained principal is not a payout balance."}</p>
+              <p>{productionRuntime ? "Review verified gifts, refunds, disputes and export the existing ledger. Retained principal is not a payout balance." : "Review verified test gifts, refunds, disputes and export the existing ledger. Retained principal is not a payout balance."}</p>
               <a className={styles.connectAction} href={`/organizer/${encodeURIComponent(slug)}/finances`} onClick={event=>{if(!beforeNavigation())event.preventDefault();}}>Open financial report <span aria-hidden="true">→</span></a>
             </div>
           </section>}

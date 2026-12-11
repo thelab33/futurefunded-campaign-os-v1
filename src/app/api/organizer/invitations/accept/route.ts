@@ -1,4 +1,4 @@
-import { acceptanceSlug, hostedInvitationsEnabled, hostedPublicOperationsEnabled } from "@/server/organizer/hosted-public-policy";
+import { invitationAcceptanceEnabled, invitationEnabled } from "@/server/organizer/production-invitation-policy";
 import { headers } from "next/headers";
 
 import {
@@ -26,7 +26,7 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   // Development-only until production authority is certified.
   if (
-    (!hostedInvitationsEnabled(acceptanceSlug)&&(process.env.NODE_ENV !== "development" ||
+    (!invitationAcceptanceEnabled()&&(process.env.NODE_ENV !== "development" ||
     process.env.FF_DEVELOPMENT_STUDIO !== "1")) ||
     !organizerAuthConfigured()
   ) {
@@ -75,7 +75,7 @@ export async function POST(request: Request) {
         email: session.user.email,
         emailVerified: true,
       },
-      process.env.NODE_ENV === "production" ? hostedPublicOperationsEnabled : undefined
+      process.env.NODE_ENV === "production" ? invitationEnabled : undefined
     );
 
     return studioResponse({

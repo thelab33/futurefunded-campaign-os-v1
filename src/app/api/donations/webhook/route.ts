@@ -1,23 +1,66 @@
-import { donationRuntime, previewDonationDenied } from "@/server/donations/runtime-policy";
-import { POST as livePOST } from "@/server/donations/live/webhook";
-import { testCheckoutSettings } from "@/server/donations/config";
-import { boundedBody,errorResponse,GiftError,json,signedEvent } from "@/server/donations/protocol";
-import { processGiftEvent } from "@/server/donations/store";
-import { verifyAccount } from "@/server/donations/stripe";
-export const runtime='nodejs';
-export const maxDuration=60;
-export async function POST(request:Request){
-  const mode=donationRuntime();
-  if(mode==="preview")return previewDonationDenied();
-  if(mode==="live") return livePOST(request);
-  if((mode==="local-connect"||mode==="hosted-connect"))return (await import("@/server/connect-payments-sandbox/handlers")).webhookPOST(request);
-  try{
-    const s=testCheckoutSettings();if(!s)throw new GiftError(503,'checkout_disabled','Test webhook is not configured.');
-    // Raw bytes are bounded and authenticated before JSON parsing or any database/provider call.
-    const raw=await boundedBody(request,262144);
-    const event=signedEvent(raw,request.headers.get('stripe-signature'),s.webhookSecret);
-    await verifyAccount(s);
-    const outcome=await processGiftEvent(s,event);
-    return json({received:true,outcome});
-  }catch(error){return errorResponse(error);}
+
+import {
+  POST as canonicalWebhookPOST,
+} from "@/server/donations/live/webhook";
+
+/**
+ * FUTUREFUNDED
+ * Canonical Stripe Webhook API
+ *
+ * Single public entry point for direct-account
+ * Stripe payment lifecycle events.
+ *
+ * Supports:
+ *
+ * - Local Stripe test payments
+ * - Production-hosted Stripe test payments
+ * - Authorized live payment confirmations
+ * - Checkout completion
+ * - Payment intent confirmation
+ * - Checkout expiration
+ * - Refund reconciliation
+ * - Dispute reconciliation
+ *
+ * The canonical webhook service is responsible for:
+ *
+ * - Raw request body validation
+ * - Cryptographic signature verification
+ * - Stripe payment mode verification
+ * - Stripe account verification
+ * - Tenant and transaction ownership
+ * - Duplicate event protection
+ * - Financial ledger reconciliation
+ *
+ * Webhook processing must remain independent
+ * of authorization to create new checkout sessions.
+ *
+ * Existing financial events must still be processed
+ * when new contributions are temporarily suspended.
+ *
+ * No legacy payment-engine dispatch.
+ * No preview routing.
+ * No synthetic campaign routing.
+ */
+
+export const runtime = "nodejs";
+
+export const dynamic = "force-dynamic";
+
+export const revalidate = 0;
+
+export const maxDuration = 60;
+
+/**
+ * POST /api/donations/webhook
+ *
+ * Forward the original request without reading,
+ * parsing or modifying the signed request body.
+ *
+ * Stripe signature verification must operate
+ * on the exact original request bytes.
+ */
+export async function POST(
+  request: Request
+): Promise<Response> {
+  return canonicalWebhookPOST(request);
 }

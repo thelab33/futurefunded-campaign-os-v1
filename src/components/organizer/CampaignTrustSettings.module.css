@@ -20,3 +20,17 @@
 .root .confirm { display: flex; align-items: center; min-height: 44px; gap: 10px; margin-bottom: 8px; }
 .error { color: #9c2b1b; }
 @media(max-width: 540px) { .identity { grid-template-columns: 1fr; } .actions > button { flex: 1 1 100%; } }
+
+.partnershipStudio{background:#fff;min-width:0;padding:clamp(16px,3vw,28px);gap:16px}.partnershipStudio [hidden]{display:none!important}.partnerNav,.partnerFilters{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.partnerNav button[aria-pressed=true]{background:#171d1b;color:white;border-color:#171d1b}.partnerNav button{min-height:44px}.partnerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:16px 0}.partnerGrid button{display:grid;gap:8px;text-align:left;padding:16px;min-height:60px;text-transform:capitalize}.partnerGrid strong{font-size:24px}.partnerFilters label{flex:1 1 180px;min-width:0}.partnershipStudio button:focus-visible{outline:3px solid #b5411b;outline-offset:3px}.partnershipStudio article{overflow-wrap:anywhere}.partnershipStudio h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em}.partnershipStudio form{margin:16px 0;padding:16px;border:1px solid #dedbd3;border-radius:12px}
+
+/* V5.6.1 partnership presentation only */
+.root.partnershipStudio{border:0;padding:0;margin:0;background:transparent}
+.partnershipStudio .partnerToolbar{justify-content:flex-end;margin:12px 0}
+.partnershipStudio .partnerToolbar button:first-child{background:#fff;color:#171d1b;border-color:#bcbab3}
+.partnershipStudio .partnerToolbar button:last-child{background:#b5411b;color:#fff;border-color:#b5411b}
+.partnershipStudio .partnerNav{border-bottom:1px solid #e4dfd5;padding-bottom:16px}
+.partnershipStudio .partnerNav button:not([aria-pressed=true]),.partnershipStudio .partnerGrid button{background:#fff;color:#171d1b;border-color:#dedbd3}
+.partnershipStudio .partnerGrid button:hover{border-color:#b5411b;background:#f7f6f2}
+.partnershipStudio .partnerGrid button strong{color:#171d1b}
+.partnershipStudio .identity{background:#f7f6f2;padding:18px}
+.partnershipStudio .identity strong{font-size:24px}

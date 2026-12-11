@@ -1,3 +1,4 @@
+import { commercialFinanceSetupAllowed } from "@/server/organizer/commercial-finance-access";
 import { FinancialReportDenied, financialRequestAllowed, readFinancialReport } from "@/server/organizer/financial-report";
 import { ledgerCSV } from "@/server/organizer/financial-report-model";
 export const runtime="nodejs";
@@ -6,7 +7,11 @@ const privateHeaders={"Cache-Control":"private, no-store, max-age=0","Referrer-P
 const denied=()=>Response.json({error:"Financial workspace unavailable."},{status:404,headers:privateHeaders});
 export async function GET(request:Request,{params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;
-  if(!financialRequestAllowed(request.headers,slug)) return denied();
+  const setup=()=>Response.json({error:"Verified financial report unavailable. Complete sandbox financial setup.",code:"financial_setup_required"},{status:409,headers:privateHeaders});
+  if(!financialRequestAllowed(request.headers,slug)) {
+    try { if(await commercialFinanceSetupAllowed(request.headers,slug)) return setup(); } catch { return denied(); }
+    return denied();
+  }
   try {
     const format=new URL(request.url).searchParams.get("format");
     if(format!==null&&format!=="csv") return Response.json({error:"Invalid format."},{status:400,headers:privateHeaders});
@@ -14,7 +19,10 @@ export async function GET(request:Request,{params}:{params:Promise<{slug:string}
     if(format==="csv") return new Response(ledgerCSV(report),{headers:{...privateHeaders,"Content-Type":"text/csv; charset=utf-8","Content-Disposition":`attachment; filename="futurefunded-${report.environment}-transactions.csv"`}});
     return Response.json(report,{headers:privateHeaders});
   } catch(e) {
-    if(e instanceof FinancialReportDenied) return denied();
+    if(e instanceof FinancialReportDenied) {
+      try { if(await commercialFinanceSetupAllowed(request.headers,slug)) return setup(); } catch { return denied(); }
+      return denied();
+    }
     console.error("Financial report unavailable; private values withheld.");
     return Response.json({error:"Financial report temporarily unavailable."},{status:503,headers:privateHeaders});
   }

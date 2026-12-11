@@ -95,6 +95,10 @@
 .emptyUpdates { padding: 32px; border: 1px solid var(--page-line); border-radius: 12px; background: #fff; }
 .emptyUpdates h2 { margin: 0 0 8px; font: 750 26px/1.25 var(--page-body); }
 .emptyUpdates p { max-inline-size: 65ch; margin: 0; color: var(--page-muted); }
+.journalActions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-block-start:20px; }
+.journalActions button { min-block-size:44px; padding:10px 16px; border:1px solid var(--page-line); border-radius:8px; background:var(--page-ink); color:white; font-weight:650; }
+.journalActions button:disabled { opacity:.55; cursor:not-allowed; }
+.journalActions button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 .page:global(#campaign-app) [data-season-journal] { margin: 0; padding: 24px; border-color: var(--page-line); background: #fff; }
 .page:global(#campaign-app) [data-season-journal] :is(h2, h3) { font-family: var(--page-body); }
 .page:global(#campaign-app) [data-season-journal] p { font-size: 16px; }
@@ -250,76 +254,54 @@
 @media(prefers-reduced-motion:reduce) {.quickGifts button {transition:none;}}
 @media(forced-colors:active) {.archiveGrid button,.distributionActions a {border:1px solid ButtonText;}.page:global(#campaign-app)[data-signature-flagship="true"] .quickGifts button[aria-pressed="true"] {outline:2px solid Highlight;border-color:Highlight;}}
 
-/* SIGNATURE V2.2 — RESPONSIVE MISSION CLOSURE */
+/* R6: secondary destination workspace only; no overview geometry overrides. */
+.r6Workspace,.r6Content { margin: 1rem auto; width: calc(100% - 2rem); max-width: 72rem; min-width:0; padding: clamp(1rem,2vw,1.75rem); border:1px solid var(--campaign-line); border-radius:12px; background:var(--campaign-paper); color:var(--campaign-ink); box-sizing:border-box; }
+.r6Nav { display:flex; flex-wrap:wrap; gap:.5rem; padding-bottom:1rem; border-bottom:1px solid var(--campaign-line); }
+.r6Nav a,.r6Actions button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65rem 1rem; border:1px solid var(--campaign-line); border-radius:7px; color:var(--campaign-ink); background:var(--campaign-paper); font:600 .875rem/1.4 var(--campaign-font-body); text-decoration:none; cursor:pointer; }
+.r6Nav a[aria-current="page"],.r6Actions button:first-of-type { background:var(--campaign-navy); color:var(--campaign-on-dark); }
+.r6Actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding-top:1rem; }
+.r6Actions > div { flex:1 1 15rem; min-width:0; }
+.r6Actions p { margin:.3rem 0 0; color:var(--campaign-muted); }
+.r6Actions button:disabled { opacity:.55; cursor:default; }
+.r6Nav a:focus-visible,.r6Actions button:focus-visible { outline:3px solid var(--campaign-focus); outline-offset:3px; }
+.r6Content h2 { margin:0 0 1rem; }
+@media(max-width:480px) { .r6Actions button { flex:1 1 100%; } .r6Nav a { flex:1 1 auto; } }
 
-:global([data-signature-impact]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: none;
-    grid-template-rows: none;
-    grid-auto-flow: row;
-    grid-auto-rows: auto;
-    width: 100%;
-    min-width: 0;
-    align-items: start;
-}
+/* R7: destination-first, scoped to secondary campaign views. */
+.page:global(#campaign-app):not([data-public-view="overview"]) .viewHeading {padding-block:clamp(20px,3vw,36px) 12px;}
+.page:global(#campaign-app) .r7Workspace {display:grid;gap:12px;min-width:0;margin:0 0 16px;padding:0;}
+.page:global(#campaign-app) .r7Nav {display:flex;gap:4px;overflow-x:auto;max-width:100%;border-bottom:1px solid var(--page-line,#deddd6);}
+.page:global(#campaign-app) .r7Nav a {flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border-bottom:3px solid transparent;font-size:14px;text-decoration:none;color:var(--page-ink,#202724);}
+.page:global(#campaign-app) .r7Nav a[aria-current="page"] {border-color:#a58a50;font-weight:750;}
+@media(min-width:1100px){.page:global(#campaign-app) .r7Workspace .r7Nav {display:none;}}
+.page:global(#campaign-app) .r7Actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;}
+.page:global(#campaign-app) .r7Actions > div {flex:1 1 220px;min-width:0;}
+.page:global(#campaign-app) .r7Actions p {margin:4px 0;color:var(--page-muted,#535b57);font-size:14px;}
+.page:global(#campaign-app) :is(.r7Actions,.r7Giving) button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid #292d28;border-radius:7px;background:#20231f;color:#fff;font:inherit;font-weight:650;cursor:pointer;}
+.page:global(#campaign-app) .r7Actions button:last-child:not(:first-child) {background:#fff;color:#20231f;border-color:#c8c2b4;}
+.page:global(#campaign-app) :is(.r7Actions,.r7Giving) button:disabled {opacity:.55;cursor:default;}
+.page:global(#campaign-app) .r7Content {min-width:0;padding:16px 0 24px;}
+.page:global(#campaign-app) .r7Content h2 {margin:0 0 12px;font-size:clamp(24px,3vw,34px);}
+.page:global(#campaign-app) .r7Content [data-partner-record] > ul[aria-label="Partnership levels"] {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:20px 0;list-style:none;}
+.page:global(#campaign-app) .r7Content [data-partner-record] > ul[aria-label="Partnership levels"] > li {display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;border:1px solid #d9d1c0;border-radius:10px;background:#fffefa;color:#20231f;}
+.page:global(#campaign-app) .r7Content [data-partner-record] > ul[aria-label="Partnership levels"] > li[data-featured="true"] {background:#eee3c8;border-color:#a58a50;}
+.page:global(#campaign-app) .r7Content [data-partner-record] > ul[aria-label="Partnership levels"] > li :is(h3,strong,p,span) {color:inherit;overflow-wrap:normal;}
+.page:global(#campaign-app) .r7Content [data-partner-record] > ul[aria-label="Partnership levels"] > li h3 {font-size:18px;line-height:1.3;}
+.page:global(#campaign-app) .r7Giving {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px;border:1px solid #d9d1c0;border-radius:10px;background:#fffefa;color:#20231f;margin-block:16px;}
+.page:global(#campaign-app) .r7Giving h2 {font-size:22px;margin:4px 0;}
+.page:global(#campaign-app) .r7Giving p:not(.eyebrow) {font-size:14px;margin:4px 0;color:#535b57;}
+@media(max-width:760px){.page:global(#campaign-app) .r7Content [data-partner-record] > ul[aria-label="Partnership levels"] {grid-template-columns:minmax(0,1fr);}.page:global(#campaign-app) .r7Giving button {width:100%;}}
+@media(max-width:480px){.page:global(#campaign-app) .r7Nav a {font-size:12px;padding-inline:6px;}.page:global(#campaign-app) .r7Actions button {flex:1 1 auto;}}
 
-:global([data-signature-impact]) > * {
-    grid-area: auto;
-    grid-column: 1 / -1;
-    grid-row: auto;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-}
-
-:global([data-signature-impact]) > :global(#season-needs) {
-    grid-area: auto;
-    grid-column: 1 / -1;
-    grid-row: auto;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-}
-
-:global([data-signature-impact])
-:global(#season-needs)
-[role="tablist"] {
-    width: 100%;
-    min-width: 0;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-:global([data-signature-impact])
-:global(#season-needs)
-[role="tabpanel"] {
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-}
-
-@media (max-width: 767px) {
-    :global([data-signature-impact])
-    :global(#season-needs)
-    [role="tablist"] {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    :global([data-signature-impact])
-    :global(#season-needs)
-    [role="tabpanel"]:not([hidden]) {
-        grid-template-columns: minmax(0, 1fr);
-        width: 100%;
-    }
-}
-
-@media (max-width: 359px) {
-    :global([data-signature-impact])
-    :global(#season-needs)
-    [role="tablist"] {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* END SIGNATURE V2.2 */
+/* R8: destination-specific polish; no runtime policy changes. */
+.page:global(#campaign-app) .r8OverviewNav {margin: 0 auto 12px; width:100%;}
+@media(min-width:1100px){.page:global(#campaign-app) .r8OverviewNav {display:none;}}
+.page:global(#campaign-app) .r7Nav a:focus-visible {outline-offset:-4px;}
+.page:global(#campaign-app) .r7Content [data-partner-record] > div {padding:16px; border:1px solid #d9d1c0; border-radius:10px; background:#fffdf8;}
+.page:global(#campaign-app) .r7Content [data-partner-record] > ul > li > button:disabled {opacity:.55;cursor:default;}
+.page:global(#campaign-app) .r7Giving button svg,.page:global(#campaign-app) .r7Actions button svg {color:currentColor;stroke:currentColor;}
+.page:global(#campaign-app) .r8Information {margin-block:12px;}
+.page:global(#campaign-app):global([data-public-view]:not([data-public-view="overview"])) .r7Giving {padding:16px;margin-block:12px;}
+.page:global(#campaign-app):global([data-public-view]:not([data-public-view="overview"])) .r8Footer {padding-block:20px;}
+.page:global(#campaign-app) .emptyUpdates {border-color:#d9d1c0;background:#fffdf8;}
+.page:global(#campaign-app) .emptyUpdates .eyebrow {color:#765526;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;}

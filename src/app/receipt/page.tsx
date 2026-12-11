@@ -5,5 +5,5 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Recover payment receipt · FutureFunded", robots: { index: false, follow: false }, referrer: "no-referrer" };
 export default function ReceiptRecoveryPage() {
   const mode = donationRuntime();
-  return <ReceiptRecoveryForm mode={mode === "live" ? "live" : mode === "hosted-connect" || mode === "local-connect" ? "test" : "unavailable"}/>;
+  return <ReceiptRecoveryForm mode={mode === "live" ? (process.env.FF_PAYMENT_MODE === "test" ? "test" : "live") : mode === "hosted-connect" || mode === "local-connect" ? "test" : "unavailable"}/>;
 }

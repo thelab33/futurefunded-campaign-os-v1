@@ -34,3 +34,6 @@
 @media(max-width:380px){.card{padding:22px 18px;margin-top:22px}.introduction h1{font-size:30px}.card .form button{padding-inline:12px}.field label{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.card *{transition:none!important}}
 @media(forced-colors:active){.card,.stepNumber,.feedback{border:1px solid CanvasText;box-shadow:none}.card .field input,.card .form button{border:1px solid ButtonText;box-shadow:none}.card :is(input,button,summary):focus-visible{outline-color:Highlight}}
+
+/* V6.0 compact access */
+.card{box-sizing:border-box;max-width:480px;padding:clamp(20px,3vw,32px);margin:32px auto 20px;box-shadow:0 12px 32px -24px #18201e55}.introduction h1{font:750 32px/1.15 var(--os-font-body,system-ui,sans-serif)}.description{margin-top:10px;line-height:1.5}.steps{display:none}.form{margin-top:24px}.card .form button:not(:disabled){background:#963b20;border-color:#963b20;color:white}.card .form button:not(:disabled):hover{background:#783019;border-color:#783019}.help{margin-top:16px;padding-top:12px}.card .field input,.card .form button{min-height:48px}.help summary{color:#555e59}

@@ -1,4 +1,5 @@
 import "server-only";
+import { publicTestReturnSlug } from "@/server/donations/runtime-policy";
 import { createHash } from "node:crypto";
 export const fixtureSlug = "futurefunded-sandbox";
 export const fixtureOrganization = "futurefunded-sandbox";
@@ -18,5 +19,5 @@ export function fixtureRouting(slug:string,organization:string,account:string,pl
   return fixtureEnabled()&&slug===fixtureSlug&&organization===fixtureOrganization&&ref(account)===fixtureCandidate&&ref(platform)===fixturePlatform;
 }
 export function giftReturnPath(slug:string,id:string,state:"returned"|"cancelled"){
-  return `${slug===fixtureSlug?fixturePath:`/c/${slug}/gift`}?attempt=${encodeURIComponent(id)}&state=${state}`;
+  return `${slug===fixtureSlug?fixturePath:`/c/${publicTestReturnSlug(slug)}/gift`}?attempt=${encodeURIComponent(id)}&state=${state}`;
 }

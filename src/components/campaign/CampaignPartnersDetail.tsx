@@ -16,7 +16,7 @@ const approvedBenefits: Record<string, readonly string[]> = {
   "Supporting Sponsor": ["Campaign website acknowledgment", "Supporting Sponsor listing"],
 };
 
-export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSponsorTierSelect, publicInformation, sponsorshipInquiryConfigured }: { campaign: Campaign; sponsorTier?: string; onSponsorTierSelect?: (tier: string) => void; publicInformation?: PublicCampaignInformation; sponsorshipInquiryConfigured?: boolean }) {
+export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSponsorTierSelect, publicInformation, sponsorshipInquiryConfigured, onOpenTier, tierActionsReady = true }: { campaign: Campaign; sponsorTier?: string; onSponsorTierSelect?: (tier: string) => void; publicInformation?: PublicCampaignInformation; sponsorshipInquiryConfigured?: boolean; onOpenTier?: (tier: string) => void; tierActionsReady?: boolean }) {
   const seasonal = /\bseason\b/i.test(campaign.season);
   const sponsorship = campaign.sponsorship;
   const inquiryEmail = sponsorshipMailto(publicInformation?.supportEmail, campaign.organization);
@@ -24,20 +24,20 @@ export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSpo
   const nativeInquiry = Boolean(sponsorship?.localInquiryEnabled && sponsorshipInquiryConfigured);
 
   return <div className={styles.recordPartners} data-partner-record="true">
-    <p className={styles.recordLede}>{seasonal ? "Help keep the season within reach." : "Help bring the mission within reach."} Compare partnership levels below; recognition and availability are confirmed with the organizer.</p>
+    <p className={styles.recordLede}>{seasonal ? "Help keep the season within reach." : "Help bring the mission within reach."} Compare partnership levels and recognition benefits. Inquiries do not reserve a sponsorship or collect payment; availability is confirmed with the organizer.</p>
     {Boolean(sponsorship?.tiers.length) && <ul className={`${styles.recordTiers} ${layout.tiers}`} aria-label="Partnership levels">
-      {sponsorship?.tiers.map((tier) => <li key={tier.slug} data-featured={tier.featured ? "true" : undefined} className={`${layout.tier} ${tier.featured ? styles.recordFeatured : ""}`} data-partnership-selected={sponsorTier === tier.slug ? "true" : undefined}>
+      {[...(sponsorship?.tiers ?? [])].sort((a, b) => a.price - b.price).map((tier) => <li key={tier.slug} data-featured={tier.featured ? "true" : undefined} className={`${layout.tier} ${tier.featured ? styles.recordFeatured : ""}`} data-partnership-selected={sponsorTier === tier.slug ? "true" : undefined}>
         <span className={`${styles.recordTierKicker} ${layout.kicker}`}>{tier.featured ? "Lead partnership" : "Program partnership"}</span>
         <div className={`${styles.recordTierHeading} ${layout.heading}`}><h3>{tier.name}</h3><strong>{money(tier.price)}</strong></div>
         <p className={`${styles.recordTierFocus} ${layout.focus}`}>{tier.focus}</p>
         <p className={`${styles.recordTierSummary} ${layout.summary}`}>{campaign.slug === "connect-atx-elite" && approvedBenefits[tier.name] ? tier.summary.split(/\s*Recognition:/i)[0].trim() : tier.summary}</p>
-        {campaign.slug === "connect-atx-elite" && approvedBenefits[tier.name] && <div className={layout.benefits}><strong>Recognition</strong><ul>{approvedBenefits[tier.name].map(benefit => <li key={benefit}>{benefit}</li>)}</ul></div>}
-        {nativeInquiry && <button className={layout.inquire} type="button" aria-pressed={sponsorTier === tier.slug} onClick={(event) => { onSponsorTierSelect?.(tier.slug); const form = event.currentTarget.closest("[data-partner-record]")?.querySelector<HTMLElement>(".campaign-partnership-form"); form?.scrollIntoView({block:"start", behavior:"instant"}); form?.focus({preventScroll:true}); }}>{sponsorTier === tier.slug ? "Selected · " : "Inquire about "}{tier.name}</button>}
+        {campaign.slug === "connect-atx-elite" && approvedBenefits[tier.name] && <div className={layout.benefits}><strong>Recognition benefits</strong><ul>{approvedBenefits[tier.name].map(benefit => <li key={benefit}>{benefit}</li>)}</ul></div>}
+        {onOpenTier ? <button className={layout.inquire} type="button" disabled={!tierActionsReady} aria-haspopup="dialog" aria-controls="campaign-detail-dialog" onClick={() => onOpenTier(tier.slug)}>{nativeInquiry ? "Inquire about " : "View options for "}{tier.name}</button> : nativeInquiry && <button className={layout.inquire} type="button" aria-pressed={sponsorTier === tier.slug} onClick={(event) => { onSponsorTierSelect?.(tier.slug); const form = event.currentTarget.closest("[data-partner-record]")?.querySelector<HTMLElement>(".campaign-partnership-form"); form?.scrollIntoView({block:"start", behavior:"instant"}); form?.focus({preventScroll:true}); }}>{sponsorTier === tier.slug ? "Selected · " : "Inquire about "}{tier.name}</button>}
       </li>)}
     </ul>}
     <div className={styles.recordPartnerNext}>
       <strong>{seasonal ? "Build the season together." : "Support the mission together."}</strong>
-      {nativeInquiry && sponsorship ? <PublicPartnershipInquiry slug={campaign.slug} tiers={sponsorship.tiers} selectedTier={sponsorTier} onTierSelect={onSponsorTierSelect} />
+      {nativeInquiry && onOpenTier ? <p>Select a partnership level to contact the organizer. No payment is collected.</p> : nativeInquiry && sponsorship ? <PublicPartnershipInquiry slug={campaign.slug} tiers={sponsorship.tiers} selectedTier={sponsorTier} onTierSelect={onSponsorTierSelect} />
         : inquiryUrl ? <a href={inquiryUrl}>Start a partnership conversation <span aria-hidden="true">↗</span></a>
         : inquiryEmail ? <a href={inquiryEmail}>Email campaign support about sponsorship <span aria-hidden="true">↗</span></a>
         : <p>Sponsor inquiries are not available here yet. These levels describe opportunities; no sponsorship is reserved or confirmed on this page.</p>}

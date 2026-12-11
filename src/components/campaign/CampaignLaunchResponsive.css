@@ -1,0 +1,73 @@
+/* SIGNATURE V2.2 — RESPONSIVE MISSION CLOSURE */
+
+[data-signature-impact] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    grid-auto-rows: auto;
+    width: 100%;
+    min-width: 0;
+    align-items: start;
+}
+
+[data-signature-impact] > * {
+    grid-area: auto;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+[data-signature-impact] > #season-needs {
+    grid-area: auto;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+[data-signature-impact]
+#season-needs
+[role="tablist"] {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+[data-signature-impact]
+#season-needs
+[role="tabpanel"] {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+    [data-signature-impact]
+    #season-needs
+    [role="tablist"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    [data-signature-impact]
+    #season-needs
+    [role="tabpanel"]:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+}
+
+@media (max-width: 359px) {
+    [data-signature-impact]
+    #season-needs
+    [role="tablist"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* END SIGNATURE V2.2 */

@@ -16,7 +16,7 @@ export default defineConfig({
   outputDir: "./test-results/public-acceptance",
 
   use: {
-    baseURL: "http://127.0.0.1:3386",
+    baseURL: "http://127.0.0.1:3400",
     trace: "off",
     screenshot: "off",
     video: "off",

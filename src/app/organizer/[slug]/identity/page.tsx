@@ -53,16 +53,13 @@ export default async function CampaignIdentityPage({ params, searchParams }: {
 
   const configuration = (slug !== "connect-atx-elite" || process.env.VERCEL_ENV === "production") ? await readPrivateConfiguration(database, slug, principal.actor) : null;
   return <StudioEditorFrame slug={slug} organization={source.organization} role={principal.role} active="identity">
-    <section className={`${styles.panel} ${styles.studio} ${styles.copyPanel}`} aria-labelledby="campaign-copy-heading">
-      <div className={styles.workspace}>
-        <h1 id="campaign-copy-heading">Campaign Identity &amp; Story</h1>
-        <p className={styles.editorOrganization}>{source.organization}</p>
-        <p className={styles.notice}>Save a private draft, then preview it in the campaign layout. The public campaign shows the published copy.</p>
-        <CampaignCopyEditor slug={slug} initial={draft ?? { ...campaignCopyDefaults(source), revision: 0 }} />
-        {configuration && <CampaignConfigurationForm slug={slug} revision={configuration.revision} published={configuration.visibility === "published"}
+    <section className={styles.signatureIdentity} aria-labelledby="campaign-copy-heading">
+      <header className={styles.identityHeader}><div><p>CAMPAIGN CREATION</p><h1 id="campaign-copy-heading">Campaign Studio</h1><p>{source.organization} · Shape your message and tell your story.</p></div><a href={`/organizer/${encodeURIComponent(slug)}/brand`}>Brand &amp; Media →</a></header>
+      <p className={styles.identityNotice}>Private story edits do not change published copy. Save your draft before reviewing the full campaign.</p>
+        <CampaignCopyEditor signature slug={slug} initial={draft ?? { ...campaignCopyDefaults(source), revision: 0 }} />
+        {configuration && <details className={styles.identitySettings}><summary>Campaign settings · Name, goal &amp; initial copy</summary><CampaignConfigurationForm slug={slug} revision={configuration.revision} published={configuration.visibility === "published"}
           initial={{ campaignName: configuration.display_name, headline: configuration.headline, summary: configuration.summary,
-            goalCents: Number(configuration.goal_cents) }} />}
-      </div>
+            goalCents: Number(configuration.goal_cents) }} /></details>}
     </section>
   </StudioEditorFrame>;
 }

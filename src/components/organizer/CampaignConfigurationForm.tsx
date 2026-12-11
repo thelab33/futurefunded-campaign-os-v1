@@ -27,6 +27,7 @@ export function CampaignConfigurationForm({ slug, initial, revision, published }
       setMessage("Enter a goal in dollars with up to two decimal places.");
       return;
     }
+    if (isPublished && !window.confirm("Saving these details will withdraw the public campaign until a publisher approves it again. Continue?")) return;
     lock.current = true;
     setBusy(true);
     setMessage("");
@@ -63,7 +64,7 @@ export function CampaignConfigurationForm({ slug, initial, revision, published }
   return <form className={styles.form} onSubmit={save}>
     <h2>Campaign details</h2>
     <p>Campaign name and goal apply to this campaign. The headline and summary below are used until story copy is approved.</p>
-    {isPublished && <p>Saving campaign details withdraws the public campaign. A publisher must approve it again.</p>}
+    {isPublished && <p className={styles.identityNotice}>Saving campaign details withdraws the public campaign. A publisher must approve it again.</p>}
     <fieldset disabled={!hydrated || busy || reload}>
       <label>Campaign name<input name="campaignName" defaultValue={initial.campaignName} required minLength={2} maxLength={160} /></label>
       <label>Initial headline<input name="headline" defaultValue={initial.headline} required minLength={2} maxLength={180} /></label>

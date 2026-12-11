@@ -15,7 +15,7 @@ export function ApprovedCampaignHeaderIdentity({ campaign, href }: { campaign: C
     <Link href={href} className={opening.headerOrganization} aria-label={`${campaign.organization} campaign overview`}>
       <OrganizationName campaign={campaign} />
     </Link>
-    <Link href="/" className={opening.powered} aria-label="FutureFunded home">Powered by <span>FutureFunded</span></Link>
+    <Link href="/" className={opening.powered} aria-label="Powered by FutureFunded">Powered by <span>FutureFunded</span></Link>
   </div>;
 }
 

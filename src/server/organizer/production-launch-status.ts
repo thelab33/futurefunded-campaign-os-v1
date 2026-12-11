@@ -8,7 +8,6 @@ import { readApprovedTrust } from "./campaign-trust";
 import { liveFinancialReportSettings } from "./live-financial-report";
 import { resolvePublicCampaign } from "@/server/campaigns/public-resolution";
 import { campaignCheckoutContext } from "@/server/donations/context";
-import type { LiveCheckoutBlocker } from "@/server/donations/live/store";
 import { VALID_CAMPAIGN_SLUG } from "./campaign-authority";
 
 type Check = { id: string; label: string; detail: string | null; status: "PASS" | "BLOCKED" | "UNAVAILABLE" };
@@ -32,7 +31,7 @@ export async function readProductionLaunchStatus(slug: string) {
     const record = await resolvePublicCampaign(slug);
     return record.state === "published" && record.persisted && record.campaign.slug === slug;
   });
-  const reasons: Record<LiveCheckoutBlocker, string> = {
+  const reasons: Partial<Record<NonNullable<Awaited<ReturnType<typeof campaignCheckoutContext>>["blocker"]>, string>> = {
     live_configuration: "Confirm the approved live payment account, webhook and ledger configuration.",
     account_verification: "The provider could not confirm the configured recipient account.",
     ledger_mapping: "The campaign's approved live ledger mapping could not be confirmed.",
@@ -48,7 +47,7 @@ export async function readProductionLaunchStatus(slug: string) {
   try {
     const checkout = await campaignCheckoutContext(slug);
     add("progress", "Verified live fundraising totals available", checkout.funding?.source === "live_payment_ledger", "The live ledger has not returned a verified funding projection.");
-    add("giving", "Live checkout availability", checkout.ready && checkout.mode === "live" && Boolean(checkout.details), checkout.blocker ? reasons[checkout.blocker] : "Confirm live checkout activation, the recipient and provider readiness.");
+    add("giving", "Live checkout availability", checkout.ready && checkout.mode === "live" && Boolean(checkout.details), checkout.blocker ? (reasons[checkout.blocker] ?? "Payment readiness requirements have not been met. Review organizer payment configuration.") : "Confirm live checkout activation, the recipient and provider readiness.");
   } catch {
     for (const [id, label] of [["progress", "Verified live fundraising totals available"], ["giving", "Live checkout availability"]]) {
       checks.push({ id, label, status: "UNAVAILABLE", detail: "The payment service could not be checked. Retry or review the private server logs." });

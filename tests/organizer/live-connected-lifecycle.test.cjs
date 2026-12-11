@@ -19,7 +19,7 @@ const gift={campaignSlug:slug,amountCents:7500,purposeId:'shared-season-fund',fr
 function fixture(overrides={}){
   const dbHost='ep-fixture.us-east-1.aws.neon.tech';
   const dbURL=(role,pw)=>`postgresql://${role}:${pw}@${dbHost}/futurefunded_prod?sslmode=verify-full`;
-  const e={NODE_ENV:'production',VERCEL:'1',VERCEL_ENV:'production',VERCEL_PROJECT_ID:'prj_fixture',FF_PRODUCTION_ORGANIZER_PROJECT_ID:'prj_fixture',
+  const e={NODE_ENV:'production',FF_PAYMENT_MODE:'live',FF_LIVE_RECIPIENT_NAME:'Flagship Legal',FF_LIVE_SUPPORT_EMAIL:'support@example.invalid',FF_LIVE_PRIVACY_URL:origin+'/privacy',FF_LIVE_TERMS_URL:origin+'/terms',FF_LIVE_CHECKOUT_ENABLED:'1',FF_PRODUCTION_TEST_CHECKOUT_ENABLED:'0',VERCEL:'1',VERCEL_ENV:'production',VERCEL_PROJECT_ID:'prj_fixture',FF_PRODUCTION_ORGANIZER_PROJECT_ID:'prj_fixture',
     FF_PRODUCTION_ORGANIZER_DB_HOST:dbHost,FF_PRODUCTION_ORGANIZER_DB_NAME:'futurefunded_prod',
     FF_LIVE_CHECKOUT_DATABASE_URL:dbURL('payment','fixture'),FF_LIVE_CHECKOUT_TENANTS:JSON.stringify({'connect-atx-elite':'org-flagship'}),FF_LIVE_CHECKOUT_ORIGIN:origin,
     FF_LIVE_STRIPE_KEY:'sk_live_'+'DirectFixture',FF_LIVE_STRIPE_ACCOUNT:flagship,FF_LIVE_STRIPE_WEBHOOK_SECRET:'whsec_'+'DirectFixture',FF_LIVE_STRIPE_WEBHOOK_ID:'we_Direct',FF_LIVE_CHECKOUT_SECRET:'a'.repeat(64),
@@ -32,11 +32,12 @@ function fixture(overrides={}){
   const runtime={origin,authUrl:dbURL('auth','auth'),dispatchUrl:dbURL('dispatch','dispatch'),publicUrl:dbURL('public','public')};
   const scopeRows=()=>controls.history?[mapping]:[];
   const query=async(sql,args=[])=>{
+    sql=sql.replace(/\s+/g," ").replace(/,\s+/g,",").replace(/\s*=\s*/g,"=").replace(/\(\s+/g,"(").replace(/\s+\)/g,")").trim();
     queries.push({sql,args});
     if(/^(BEGIN|COMMIT|ROLLBACK|SET LOCAL)/.test(sql))return result();
     if(sql.includes('connected_checkout_scope')){
       if(!controls.approved||!controls.public||!controls.history)return result();
-      return sql.startsWith('SELECT 1')?result(args[0]===mapping.tenant_id&&args[1]===slug&&args[2]===mapping.stripe_account&&args[3]===mapping.recipient_label&&args[4]===platform?[{}]:[]):result(args[0]===slug&&args[1]===platform?[mapping]:[]);
+      return sql.trimStart().startsWith('SELECT 1')?result(args[0]===mapping.tenant_id&&args[1]===slug&&args[2]===mapping.stripe_account&&args[3]===mapping.recipient_label&&args[4]===platform?[{}]:[]):result(args[0]===slug&&args[1]===platform?[mapping]:[]);
     }
     if(sql.includes('connected_history_scope')){
       if(sql.includes('campaign_totals'))return result(scopeRows().filter(r=>args[0]===r.campaign_slug&&args[1]===r.tenant_id&&args[2]===r.stripe_account).map(()=>({net_cents:String(rows.reduce((a,r)=>a+r.gross_cents-r.refunded_cents-r.disputed_cents,0)),gifts:String(rows.filter(r=>r.gross_cents-r.refunded_cents-r.disputed_cents>0).length)})));
@@ -92,6 +93,8 @@ function fixture(overrides={}){
   const mods={
     'server-only':{},'node:crypto':crypto,pg:{Pool},'next/headers':{cookies:async()=>({set(_name,value){cookie=value;},get(){return cookie?{value:cookie}:undefined;}})},
     '@/server/organizer/production-publication-policy':{productionCampaignOperationEnabled:(s)=>s===slug&&controls.public},
+    '@/server/connect-sandbox/config':{commercialConnectSettings:()=>{throw Error('Unexpected sandbox settings in live fixture');}},
+    '@/server/organizer/provisioning-database':{getProvisioningDatabase:()=>{throw Error('Unexpected provisioning database in live fixture');}},
     '@/server/organizer/production-config':{productionOrganizerRuntimeConfig:()=>runtime},
     '@/server/campaigns/public-resolution':{resolvePublicCampaign:async s=>controls.public&&s===slug?{state:'published',persisted:true,campaign}:{state:'private'}},
     '@/data/campaigns':{getCampaign:()=>null},
@@ -102,7 +105,7 @@ function fixture(overrides={}){
     '@/server/organizer/studio-session':{readVerifiedOrganizerIdentity:async()=>({actor:{subject:'fixture'}})},
     '@/server/organizer/campaign-authority':{readCampaignAuthority:async()=>controls.owner?'owner':'editor'},
   };
-  const context=vm.createContext({URL,URLSearchParams,Buffer,Request,Response,Headers,AbortSignal,console:{error(){},log(){}},process:{env:e},fetch,Date,setTimeout,clearTimeout});
+  const context=vm.createContext({URL,URLSearchParams,Buffer,Request,Response,Headers,AbortSignal,console:{error(){},log(){},warn(){}},process:{env:e},fetch,Date,setTimeout,clearTimeout});
   const loaded=new Map();
   function load(rel){
     const normalized=path.posix.normalize(rel);if(loaded.has(normalized))return loaded.get(normalized).exports;
@@ -127,7 +130,7 @@ function fixture(overrides={}){
 }
 const scope=(f)=>f.mod().connectedLiveBase();
 const writes=f=>f.calls.filter(c=>c.method==='POST');
-const response=async r=>{assert.equal(r.status,200);return r.json();};
+const response=async r=>{assert.equal(r.status,200,await r.clone().text());return r.json();};
 const pay=async f=>{await response(await f.checkout());f.controls.paid=true;assert.equal((await response(await f.webhook())).outcome,'processed');return f.rows[0];};
 test('runtime is disabled without explicit approval; preview and credential reuse fail closed',()=>{
   assert.ok(scope(fixture()));for(const change of [{FF_LIVE_CONNECTED_RUNTIME_ENABLED:'0'},{FF_LIVE_CONNECTED_DB_VERIFIED:'0'},{VERCEL_ENV:'preview'},{FF_LIVE_CONNECTED_STRIPE_KEY:'sk_test_Fixture'},{FF_LIVE_CONNECTED_WEBHOOK_SECRET:'whsec_DirectFixture'},{FF_LIVE_CONNECTED_WEBHOOK_ID:'we_Direct'},{FF_PRODUCTION_ORGANIZER_DB_NAME:'staging'}])assert.equal(scope(fixture(change)),null);
@@ -141,7 +144,7 @@ test('disabled checkout makes no Stripe or database request; history remains res
   const f=fixture({FF_LIVE_CONNECTED_CHECKOUT_ENABLED:'0'});assert.equal(await f.mod().connectedCheckoutSettings(slug),null);assert.equal(f.calls.length,0);assert.equal(f.queries.length,0);assert.equal((await f.mod().connectedHistoricalSettings(slug)).account,account);assert.equal(f.calls.length,0);
 });
 test('direct Stripe transport is unscoped; Connect transport uses the exact account',async()=>{
-  const f=fixture(),stripe=f.load('src/server/donations/live/stripe.ts'),base=scope(f);await stripe.verifyAccount(base.settings);await stripe.verifyAccount(f.mod().historicalScope(base,[f.mapping],account));assert.equal(f.calls[0].scope,undefined);assert.equal(f.calls[1].scope,account);await assert.rejects(stripe.verifyAccount({...base.settings,connectedPlatform:platform}));assert.equal(f.calls.length,2);
+  const f=fixture(),stripe=f.load('src/server/donations/live/stripe.ts'),base=scope(f);await stripe.verifyAccount(base.settings);await stripe.verifyAccount(f.mod().historicalScope(base,[f.mapping],account));assert.equal(f.calls[0].scope,undefined);assert.equal(f.calls[1].scope,undefined);assert.equal(f.calls[2].scope,account);await assert.rejects(stripe.verifyAccount({...base.settings,connectedPlatform:platform}));assert.equal(f.calls.length,3);
 });
 test('signature verification separates direct, connected, sandbox and stale events',()=>{
   const f=fixture(),p=f.load('src/server/donations/live/protocol.ts'),secret=f.e.FF_LIVE_CONNECTED_WEBHOOK_SECRET,now=1700000000;

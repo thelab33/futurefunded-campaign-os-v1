@@ -23,12 +23,12 @@ export default async function GiftReturnPage({params,searchParams}:{params:Promi
     const jar=await cookies();
     const direct=mode==="live"?liveCheckoutSettings(false):null;
     const base=mode==="hosted-connect"||mode==="local-connect"?baseSettings():null;
-    const owned=direct?ownsLiveCookie(jar.get("__Host-ff_live_gift")?.value,direct,query.attempt)&&!!(await (await import("@/server/donations/live/connected-runtime")).liveAttemptSettings(direct,slug,query.attempt).catch(()=>null)):base?ownsConnectCookie(jar.get("ff_connect_test_gift")?.value,base,query.attempt):false;
+    const owned=direct?ownsLiveCookie(jar.get(direct.origin.startsWith("https:")?"__Host-ff_live_gift":"ff_local_canonical_test_gift")?.value,direct,query.attempt)&&!!(await (await import("@/server/donations/live/connected-runtime")).liveAttemptSettings(direct,slug,query.attempt).catch(()=>null)):base?ownsConnectCookie(jar.get("ff_connect_test_gift")?.value,base,query.attempt):false;
     if(!owned)notFound();
-    return <GiftReturn mode={mode==="live"?"live":"test"} key={slug+query.attempt} slug={slug} organization="FutureFunded" campaignAvailable={false} receiptEnabled attempt={query.attempt} cancelled={query.state==='cancelled'}/>;
+    return <GiftReturn mode={mode==="live"&&process.env.FF_PAYMENT_MODE!=="test"?"live":"test"} key={slug+query.attempt} slug={slug} organization="FutureFunded" campaignAvailable={false} receiptEnabled attempt={query.attempt} cancelled={query.state==='cancelled'}/>;
   }
   if(
     (slug!=="connect-atx-elite"&&((mode!=="hosted-connect"&&mode!=="live")||!result.persisted)))notFound();
   const { campaign } = result;
-  return <GiftReturn mode={mode==="live"?"live":"test"} key={slug+String(query.attempt??'')} slug={slug} organization={campaign.organization} fundLabel={campaignGiftReviewCopy(campaign).fundLabel} receiptEnabled={mode==="live"||mode==="hosted-connect"||mode==="local-connect"} supportEmail={mode==="live"?(slug==="connect-atx-elite"?publicGivingDetails()?.supportEmail:(await (await import("@/server/organizer/campaign-trust")).readApprovedTrust(slug).catch(()=>null))?.supportEmail):null} attempt={uuid(query.attempt)?query.attempt:null} cancelled={query.state==='cancelled'}/>;
+  return <GiftReturn mode={mode==="live"&&process.env.FF_PAYMENT_MODE!=="test"?"live":"test"} key={slug+String(query.attempt??'')} slug={slug} organization={campaign.organization} fundLabel={campaignGiftReviewCopy(campaign).fundLabel} receiptEnabled={mode==="live"||mode==="hosted-connect"||mode==="local-connect"} supportEmail={mode==="live"?(slug==="connect-atx-elite"?publicGivingDetails()?.supportEmail:(await (await import("@/server/organizer/campaign-trust")).readApprovedTrust(slug).catch(()=>null))?.supportEmail):null} attempt={uuid(query.attempt)?query.attempt:null} cancelled={query.state==='cancelled'}/>;
 }

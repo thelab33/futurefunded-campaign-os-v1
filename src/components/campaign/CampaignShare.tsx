@@ -1,5 +1,7 @@
 "use client";
 
+import { campaignQrMark, downloadCampaignQr } from "./campaign-share-downloads";
+import "./CarbonReserve.css";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import type { Campaign } from "@/domain/campaigns/types";
@@ -17,8 +19,11 @@ function currentCampaignUrl(canonicalUrl: string | null) {
   return campaignShareUrl(window.location.href, canonicalUrl);
 }
 
-export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, onShare, onNewsletter, premium = false }: {
+export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, onShare, onNewsletter, premium = false, carbon = false, onFaq, journalHref }: {
   premium?: boolean;
+  carbon?: boolean;
+  onFaq?: () => void;
+  journalHref?: string;
   campaign: Campaign;
   canonicalUrl: string | null;
   newsletterConfigured: boolean;
@@ -32,8 +37,11 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
   );
   const [feedback, setFeedback] = useState({ url: "", message: "" });
   const input = useRef<HTMLInputElement>(null);
+  const qrFrame = useRef<HTMLDivElement>(null);
+  const [saving, setSaving] = useState(false);
   const copying = useRef(false);
   const [busy, setBusy] = useState(false);
+  const [prestigePaused, setPrestigePaused] = useState(false);
   const link = relayLinkPresentation(url, canonicalUrl);
   const available = Boolean(url) && link.kind !== "loading";
   const message = feedback.url === url ? feedback.message : "";
@@ -55,7 +63,7 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       await Promise.race([
-        navigator.clipboard.writeText(url),
+        navigator.clipboard?.writeText ? navigator.clipboard.writeText(url) : Promise.reject(new Error("Clipboard unavailable")),
         new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("Clipboard timeout")), 5000); }),
       ]);
       setFeedback({ url, message: `${link.copied}.` });
@@ -70,6 +78,41 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
     }
   }
 
+  async function saveQr() {
+    const svg = qrFrame.current?.querySelector("svg");
+    if (!svg || !available || saving) return;
+    setSaving(true);
+    try {
+      const clone = svg.cloneNode(true) as SVGSVGElement;
+      const mark = clone.querySelector("image");
+      if (mark && logo) {
+        const embedded = await campaignQrMark(logo.src);
+        mark.setAttribute("href", embedded);
+        mark.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", embedded);
+      }
+      await downloadCampaignQr(clone, `${campaign.slug}-qr.png`);
+      setFeedback({url, message: "QR download prepared."});
+    } catch {
+      setFeedback({url, message: "QR download failed. Please try again."});
+    } finally { setSaving(false); }
+  }
+  if (carbon) return (
+    <section data-carbon-reserve data-prestige-paused={prestigePaused ? "true" : "false"} data-community-relay="carbon" id="supporter-desk" tabIndex={-1} aria-labelledby="campaign-share-title">
+      <header className="cr-heading"><span>Community relay</span><h2 id="campaign-share-title">Great seasons are built together.</h2><p>One campaign. One community. More opportunities.</p></header>
+      <div className="cr-grid">
+        <div className="cr-side">
+          <button type="button" className="cr-action" onClick={onShare} aria-haspopup="dialog"><i aria-hidden="true">↗</i><span><strong>Share campaign</strong><small>{link.kind === "published" ? "Invite your community" : link.kind === "local" ? "Local link · sharing disabled" : "Review sharing availability"}</small></span><b aria-hidden="true">→</b></button>
+          <button type="button" className="cr-action" onClick={saveQr} disabled={!available || saving}><i aria-hidden="true">↓</i><span><strong>{saving ? "Preparing QR…" : "Save QR code"}</strong><small>{link.kind === "published" ? "Take the campaign anywhere" : "Preview QR only"}</small></span><b aria-hidden="true">→</b></button>
+        </div>
+        <div className="cr-center"><div className="cr-orbit"><div className="cr-qr" ref={qrFrame}>{available ? <QRCodeSVG value={url} size={176} level="H" marginSize={4} imageSettings={logo ? {src:logo.src,width:34,height:34,excavate:true} : undefined} bgColor="#ffffff" fgColor="#25282C" role="img" aria-label={`QR code: ${link.qrTitle} for ${campaign.organization}`} /> : <span>QR unavailable</span>}</div></div><small className="cr-prestige-caption">{link.kind === "published" ? "Scan to support" : qrCaption}<button type="button" className="cr-prestige-pause" aria-label="Pause decorative motion" aria-pressed={prestigePaused} onClick={() => setPrestigePaused(value => !value)}>{prestigePaused ? "▶" : "Ⅱ"}</button></small><span className="cr-inline-status" role="status">{message}</span></div>
+        <div className="cr-side">
+          <button type="button" className="cr-action" onClick={onFaq} aria-haspopup="dialog"><i aria-hidden="true">?</i><span><strong>Giving &amp; campaign FAQ</strong><small>Support with confidence</small></span><b aria-hidden="true">→</b></button>
+          {updatesEnabled ? <button type="button" className="cr-action cr-journal" onClick={onNewsletter} aria-haspopup="dialog"><i aria-hidden="true">✉</i><span><strong>Season Journal</strong><small>Stay in the game.</small></span><b aria-hidden="true">→</b></button> : <a className="cr-action cr-journal" href={journalHref}><i aria-hidden="true">✉</i><span><strong>Season Journal</strong><small>Stay in the game.</small></span><b aria-hidden="true">→</b></a>}
+        </div>
+      </div>
+
+    </section>
+  );
   return (
     <section className={`${styles.shareRail} ${finish.relay}`} aria-labelledby="campaign-share-title" data-orbit-share-rail="v9" data-community-relay="v1-8" data-premium-relay={premium || undefined}>
       <div data-relay-inner className={styles.shareInner} data-updates={updatesVisible ? "true" : "false"}>

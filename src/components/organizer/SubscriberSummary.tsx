@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import type { SubscriberCounts } from "@/domain/organizer/subscriber-summary";
 import styles from "./SubscriberSummary.module.css";
-export function SubscriberSummary({ slug, hostedPreview = false }: { slug: string; hostedPreview?: boolean }) {
+export function SubscriberSummary({ slug, hostedPreview = false, production = false }: { slug: string; hostedPreview?: boolean; production?: boolean }) {
   const [counts, setCounts] = useState<SubscriberCounts | null>(null);
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(true);
@@ -22,7 +22,7 @@ export function SubscriberSummary({ slug, hostedPreview = false }: { slug: strin
   return <section className={styles.root} aria-labelledby="subscriber-summary-title" aria-busy={busy}>
     <div className={styles.header}><div><p className={styles.eyebrow}>Campaign community</p><h3 id="subscriber-summary-title">Campaign subscribers</h3></div>
       <button type="button" disabled={busy} onClick={() => { setCounts(null); setError(false); setBusy(true); setRevision(n => n + 1); }}>Refresh counts</button></div>
-    <p className={styles.note}>{hostedPreview ? "Protected Preview consent counts only." : "Local consent records only."} Email signup and delivery are not enabled.</p>
+    <p className={styles.note}>{production ? "Hosted campaign consent records. Counts do not establish email delivery readiness." : hostedPreview ? "Protected Preview consent counts only. Email signup and delivery are not enabled." : "Local consent records only. Email signup and delivery are not enabled."}</p>
     {busy ? <p role="status">Loading subscription counts…</p> : error || !counts ? <p role="alert">Subscriber counts unavailable. Refresh to retry.</p> :
       <><dl className={styles.metrics}>
         <div><dt>Active</dt><dd>{counts.active}</dd></div><div><dt>Suppressed</dt><dd>{counts.suppressed}</dd></div>

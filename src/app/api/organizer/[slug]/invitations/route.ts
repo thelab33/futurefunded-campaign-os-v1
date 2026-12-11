@@ -1,4 +1,4 @@
-import { hostedInvitationsEnabled, acceptanceRecipient } from "@/server/organizer/hosted-public-policy";
+import { invitationEnabled, invitationRecipientAllowed, productionInvitationDirectory } from "@/server/organizer/production-invitation-policy";
 import { hostedPrivateOperationsEnabled } from "@/server/organizer/commercial-preview-policy";
 import { getOrganizerDispatchDatabase } from "@/server/organizer/dispatch-database";
 import { readInvitationDirectory } from "@/server/organizer/owner-directory";
@@ -41,7 +41,7 @@ function issuanceEnabled(): boolean {
 }
 
 export async function GET(_request: Request, context: Context) {
-  if (!developmentOnly() && !hostedPrivateOperationsEnabled()) {
+  if (!developmentOnly() && !hostedPrivateOperationsEnabled() && !productionInvitationDirectory()) {
     return studioResponse({ error: "Invitation management unavailable." }, 503);
   }
   try {
@@ -66,7 +66,7 @@ export async function GET(_request: Request, context: Context) {
 
 export async function POST(request: Request, context: Context) {
   const {slug:requested}=await context.params;
-  const hosted=hostedInvitationsEnabled(requested);
+  const hosted=invitationEnabled(requested);
   if (!hosted && (!developmentOnly() || !issuanceEnabled())) {
     return studioResponse({ error: "Invitation issuance unavailable." }, 503);
   }
@@ -99,7 +99,7 @@ export async function POST(request: Request, context: Context) {
       return studioResponse({ error: "Invalid invitation request." }, 422);
     }
 
-    if(hosted&&email!==acceptanceRecipient)return studioResponse({error:"Test recipient not approved."},403);
+    if(hosted&&!invitationRecipientAllowed(email))return studioResponse({error:"Test recipient not approved."},403);
     const result = await issueOrganizerInvitation(
       getOrganizerDispatchDatabase(),
       {

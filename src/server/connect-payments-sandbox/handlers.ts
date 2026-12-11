@@ -1,4 +1,4 @@
-import { hostedSandboxCheckoutAllowed } from "@/server/donations/runtime-policy";
+import { hostedSandboxCheckoutAllowed, publicTestFixture, publicTestLedgerSlug, publicTestReturnSlug } from "@/server/donations/runtime-policy";
 import { resolvePublicCampaign } from "@/server/campaigns/public-resolution";
 import { recoverTestCheckout } from "./recovery";
 import { cookies } from "next/headers";
@@ -11,7 +11,7 @@ async function publishedPaymentCampaign(origin:string,slug:unknown):Promise<Paym
   if(typeof slug!=="string"||!/^[a-z0-9][a-z0-9-]{1,79}$/.test(slug))return null;
   if(origin===fixtureOrigin)return fixtureCampaign(slug);
   if(slug===fixtureSlug)return null;
-  if(origin.startsWith("https://")&&!hostedSandboxCheckoutAllowed(slug))return null;
+  if(origin.startsWith("https://")&&!hostedSandboxCheckoutAllowed(slug)&&!publicTestFixture(slug))return null;
   const result=await resolvePublicCampaign(slug);
   if(result.state!=="published"||!result.campaign.capabilities.donations)return null;
   if(origin.startsWith("https://")&&!result.persisted)return null;
@@ -21,7 +21,7 @@ async function publishedPaymentCampaign(origin:string,slug:unknown):Promise<Paym
 async function canResume(origin:string,slug:string,previous:PaymentSettings){
   try {
     if(!await publishedPaymentCampaign(origin,slug))return false;
-    const current=await mappedSettings(slug);
+    const current=await mappedSettings(publicTestLedgerSlug(slug));
     if(!current||current.origin!==origin||current.account!==previous.account||current.organization!==previous.organization||current.reservation!==previous.reservation||current.platform!==previous.platform)return false;
     await verifyAccount(current);
     return true;
@@ -35,13 +35,15 @@ export async function checkoutPOST(request:Request){
     let raw;try{raw=JSON.parse((await boundedBody(request,4096)).toString('utf8'));}catch(error){if(error instanceof GiftError)throw error;throw new GiftError(400,'invalid_json','Invalid checkout request.');}
     const campaign=await publishedPaymentCampaign(base.origin,raw?.campaignSlug);
     if(!campaign||!campaign.capabilities.donations)throw new GiftError(404,'campaign_not_found','Campaign is unavailable.');
-    const gift=validateGift(raw,campaign);
+    const validated=validateGift(raw,campaign);
+    const ledgerSlug=publicTestLedgerSlug(campaign.slug);
+    const gift={...validated,campaignSlug:ledgerSlug};
     if(base.origin.startsWith("https://")&&(gift.donorName||gift.donorEmail||!gift.anonymous))throw new GiftError(400,"invalid_request","Use anonymous test gifts without donor details.");
     if(base.origin===fixtureOrigin&&(gift.donorName||gift.donorEmail||!gift.anonymous))throw new GiftError(400,"invalid_request","Use anonymous test gifts without donor details.");
-    const s=await mappedSettings(campaign.slug);if(!s)throw new GiftError(503,"account_not_connected","This organization has no approved sandbox payment account.");
+    const s=await mappedSettings(ledgerSlug);if(!s)throw new GiftError(503,"account_not_connected","This organization has no approved sandbox payment account.");
     await verifyAccount(s);
-    if(!(await testCheckoutContext(campaign.slug)).ready)throw new GiftError(503,'checkout_not_configured','Test payment ledger readiness could not be verified.');
-    const row=await reserveGift(s,campaign,gift);
+    if(!(await testCheckoutContext(ledgerSlug)).ready)throw new GiftError(503,'checkout_not_configured','Test payment ledger readiness could not be verified.');
+    const row=await reserveGift(s,{...campaign,slug:ledgerSlug},gift);
     const setOwnerCookie=async()=>{(await cookies()).set('ff_connect_test_gift',row.id+'.'+proof(s,row.id),{httpOnly:true,sameSite:'lax',secure:base.origin.startsWith("https://"),path:'/',maxAge:86400});};
     await setOwnerCookie();
     // Never recreate an old ambiguous request after Stripe's retry window.
@@ -67,8 +69,9 @@ export async function statusGET(request:Request){
   const url=new URL(request.url),slug=url.searchParams.get('campaign')??'',id=url.searchParams.get('attempt')??'';
   const cookie=(await cookies()).get('ff_connect_test_gift')?.value;
   if(!uuid(id)||!ownsCookie(cookie,base,id))throw new GiftError(404,'confirmation_unavailable','Use the browser that started this checkout.');
-  const s=await ownedAttemptSettings(base,slug,id);if(!s)throw new GiftError(404,'confirmation_unavailable','Confirmation is unavailable.');
-  const gift=await giftStatus(s,slug,id);
+  const s=await ownedAttemptSettings(base,publicTestLedgerSlug(slug),id);if(!s)throw new GiftError(404,'confirmation_unavailable','Confirmation is unavailable.');
+  const stored=await giftStatus(s,publicTestLedgerSlug(slug),id);
+  const gift=stored?{...stored,campaign:publicTestReturnSlug(stored.campaign)}:null;
   if(!gift)throw new GiftError(404,'confirmation_unavailable','Confirmation is unavailable.');
   const open=gift.resumeURL?await canResume(base.origin,slug,s):false;
   return json({ok:true,mode:'test',gift:open?gift:{...gift,resumeURL:null}});
@@ -80,8 +83,9 @@ export async function recoveryGET(request:Request){
   sameOrigin(request,base.origin,false);
   const slug=new URL(request.url).searchParams.get('campaign')??'',cookie=(await cookies()).get('ff_connect_test_gift')?.value,id=cookie?.split('.')[0]??'';
   if(!ownsCookie(cookie,base,id))return json({ok:true,mode:'test',available:true,gift:null});
-  const s=await ownedAttemptSettings(base,slug,id);
-  const gift=s?await giftStatus(s,slug,id):null;
+  const s=await ownedAttemptSettings(base,publicTestLedgerSlug(slug),id);
+  const stored=s?await giftStatus(s,publicTestLedgerSlug(slug),id):null;
+  const gift=stored?{...stored,campaign:publicTestReturnSlug(stored.campaign)}:null;
   const open=gift?.resumeURL&&s?await canResume(base.origin,slug,s):false;
   return json({ok:true,mode:'test',available:true,gift:gift&&!open?{...gift,resumeURL:null}:gift});
  }catch(error){return errorResponse(error);}
@@ -95,10 +99,10 @@ export async function recoveryPOST(request:Request){
   if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).length!==1||typeof raw.campaignSlug!=='string')throw new GiftError(400,'invalid_request','Invalid recovery request.');
   const cookie=(await cookies()).get('ff_connect_test_gift')?.value,id=cookie?.split('.')[0]??'';
   if(!ownsCookie(cookie,base,id))throw new GiftError(404,'confirmation_unavailable','Use the browser that started this checkout.');
-  const s=await ownedAttemptSettings(base,raw.campaignSlug,id);if(!s)throw new GiftError(404,'confirmation_unavailable','Recovery is unavailable.');
+  const s=await ownedAttemptSettings(base,publicTestLedgerSlug(raw.campaignSlug),id);if(!s)throw new GiftError(404,'confirmation_unavailable','Recovery is unavailable.');
   if(!await publishedPaymentCampaign(base.origin,raw.campaignSlug))throw new GiftError(409,'campaign_not_found','Giving is closed. Check your existing confirmation.');
   if(!await canResume(base.origin,raw.campaignSlug,s))throw new GiftError(409,'account_mapping_changed','Payment routing or account availability changed. Check your existing confirmation.');
-  return json({ok:true,mode:'test',checkout:await recoverTestCheckout(s,raw.campaignSlug,id)});
+  return json({ok:true,mode:'test',checkout:await recoverTestCheckout(s,publicTestLedgerSlug(raw.campaignSlug),id)});
  }catch(error){return errorResponse(error);}
 }
 export async function webhookPOST(request:Request){

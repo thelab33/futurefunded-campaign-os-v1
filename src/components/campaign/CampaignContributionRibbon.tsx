@@ -38,8 +38,8 @@ export function CampaignContributionRibbon({ campaign, presentation, amount, cus
       </div>
     </fieldset>
     <div className={styles.actions}>
-      <button type="button" className={styles.preview} data-summary-give onClick={selected === null ? onGive : onReviewGift} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog" aria-describedby="hero-giving-availability">{label}<Arrow /></button>
-      <button type="button" className={styles.custom} data-more-gifts aria-describedby="ribbon-other-amounts-note" onClick={onGive} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog">Other amounts</button>
+      <button type="button" className={styles.preview} data-summary-give onClick={selected === null ? onGive : onReviewGift} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog" aria-describedby="hero-giving-availability courtside-shared-fund">{label}<Arrow /></button>
+      <button type="button" className={styles.custom} data-more-gifts aria-describedby="ribbon-other-amounts-note" onClick={onGive} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog">Custom gift</button>
       <span id="ribbon-other-amounts-note" className={styles.srOnly}>Choose another suggested amount or enter a custom gift.</span>
       <span className={styles.srOnly} role="status" aria-live="polite">{selected === null ? "Choose a valid contribution in giving options." : `${money(selected)} selected · One-time gift`}</span>
     </div>

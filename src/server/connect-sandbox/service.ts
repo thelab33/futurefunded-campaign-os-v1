@@ -35,6 +35,10 @@ export function stripeSandboxProvider(settings: ConnectSandboxSettings): Provide
       }
       for (const value of details) if (fieldPath(value)) fields.add(value);
       const requestId = response.headers.get("request-id");
+      if (requestId && /^req_[a-zA-Z0-9]{1,80}$/.test(requestId)) error.providerRequestId = requestId;
+      if (error.providerCode === "configuration_creation_invalid") {
+        error.message = "Stripe rejected the account configuration. Platform support must review the Stripe request before retrying. No live giving was enabled.";
+      }
       console.error("FF_CONNECT_V2_SANITIZED_ERROR", JSON.stringify({
         endpoint: route.split("?")[0].replace(/acct_[A-Za-z0-9]+/g, "acct_REDACTED"),
         http: response.status,
@@ -47,15 +51,15 @@ export function stripeSandboxProvider(settings: ConnectSandboxSettings): Provide
     return await response.json() as T;
   };
 }
-async function authorize(tx: SqlExecutor, slug: string, actor: string, local: boolean) {
+async function authorize(tx: SqlExecutor, slug: string, actor: string, local: boolean, commercial = false) {
   // Shares the membership-change lock, so revocation cannot race a link mint.
-  if (local) {
+  if (local || commercial) {
     const lock = await tx.query<{ allowed: boolean }>("SELECT ff_organizer_dispatch.lock_campaign_authority_for_operation($1) AS allowed", [slug]);
     if (lock.rows[0]?.allowed !== true) throw new ConnectSandboxError(403, "owner_required", "Organization owner access required.");
   } else {
     await tx.query("SELECT pg_advisory_xact_lock(72401,hashtext($1))", [slug]);
   }
-  const scope = await tx.query<{organization_id: string; display_name: string}>(`SELECT o.id AS organization_id,o.display_name FROM ff_organizer_dispatch.ff_organization_campaigns c JOIN ff_organizer_dispatch.ff_organizations o ON o.id=c.organization_id JOIN ff_organizer_dispatch.ff_campaign_organizer_members m ON m.campaign_slug=c.campaign_slug AND m.actor_subject=$2 JOIN ff_connect_sandbox.organization_owners x ON x.organization_id=o.id AND x.actor_subject=$2 WHERE c.campaign_slug=$1 AND c.status='active' AND o.status='active' AND m.role='owner'`, [slug, actor]);
+  const scope = await tx.query<{organization_id: string; display_name: string}>(`SELECT o.id AS organization_id,o.display_name FROM ff_organizer_dispatch.ff_organization_campaigns c JOIN ff_organizer_dispatch.ff_organizations o ON o.id=c.organization_id JOIN ff_organizer_dispatch.ff_campaign_organizer_members m ON m.campaign_slug=c.campaign_slug AND m.actor_subject=$2 ${commercial ? "" : "JOIN ff_connect_sandbox.organization_owners x ON x.organization_id=o.id AND x.actor_subject=$2"} WHERE c.campaign_slug=$1 AND c.status='active' AND o.status='active' AND m.role='owner' ${commercial ? "AND NOT EXISTS (SELECT 1 FROM ff_organizer_dispatch.ff_organization_campaigns f WHERE f.campaign_slug<>c.campaign_slug AND f.organization_id=o.id)" : ""}`, [slug, actor]);
   if (scope.rows.length !== 1) throw new ConnectSandboxError(403, "owner_required", "Organization owner access required.");
   await tx.query("SELECT pg_advisory_xact_lock(72402,hashtext($1))", [scope.rows[0].organization_id]);
   return scope.rows[0];
@@ -68,24 +72,62 @@ export async function connectSandboxOperation(db: SqlTransactionRunner, settings
   const local = settings.origin === "http://127.0.0.1:3386";
   if (settings.hostedSlug && settings.hostedSlug !== slug) throw new ConnectSandboxError(403,"owner_required","Organization owner access required.");
   const statusAware = local || Boolean(settings.hostedSlug);
+  const schema = settings.commercialV3 ? "ff_commercial_connect" : "ff_connect_sandbox";
   // Persist the creation reservation before provider I/O. An uncertain POST can
   // retry the same immutable account request instead of creating another account.
   if (action === "onboard" && !local) await db.transaction(async tx => {
-    const scope = await authorize(tx, slug, actor, statusAware);
-    await tx.query(`INSERT INTO ff_connect_sandbox.connections(organization_id,reservation_id,platform_account,created_by) VALUES($1,$2,$3,$4) ON CONFLICT(organization_id) DO NOTHING`, [scope.organization_id, randomUUID(), settings.platform, actor]);
-    await tx.query("UPDATE ff_connect_sandbox.connections SET v2_started_at=COALESCE(v2_started_at,now()) WHERE organization_id=$1 AND connected_account IS NULL",[scope.organization_id]);
+    const scope = await authorize(tx, slug, actor, statusAware, settings.commercialV3 === true);
+    await tx.query(`INSERT INTO ${schema}.connections(organization_id,reservation_id,platform_account,created_by) VALUES($1,$2,$3,$4) ON CONFLICT(organization_id) DO NOTHING`, [scope.organization_id, randomUUID(), settings.platform, actor]);
+    await tx.query(`UPDATE ${schema}.connections SET v2_started_at=COALESCE(v2_started_at,now()) WHERE organization_id=$1 AND connected_account IS NULL`,[scope.organization_id]);
   });
-  return db.transaction(async tx => {
-    const scope = await authorize(tx, slug, actor, statusAware);
-    const stored = await tx.query<Connection>(local ? "SELECT * FROM ff_connect_sandbox.connections WHERE organization_id=$1" : "SELECT * FROM ff_connect_sandbox.connections WHERE organization_id=$1 FOR UPDATE", [scope.organization_id]);
+  if (action === "onboard") {
+    const hits = await db.transaction(async tx => {
+      const scope = await authorize(
+        tx, slug, actor, statusAware,
+        settings.commercialV3 === true
+      );
+      const quota = await tx.query<{hits: number}>(
+        `INSERT INTO ${schema}.link_limits
+         (organization_id,window_start,hits)
+         VALUES($1,date_trunc('hour',now()),1)
+         ON CONFLICT(organization_id) DO UPDATE
+         SET window_start=EXCLUDED.window_start,
+         hits=CASE
+           WHEN ${schema}.link_limits.window_start
+             =EXCLUDED.window_start
+           THEN ${schema}.link_limits.hits+1
+           ELSE 1
+         END RETURNING hits`,
+        [scope.organization_id]
+      );
+      return quota.rows[0]?.hits ?? 21;
+    });
+
+    if (hits > 20) {
+      throw new ConnectSandboxError(
+        429,
+        "setup_limited",
+        "Please wait before requesting another Stripe setup link."
+      );
+    }
+  }
+
+  const resolved = await db.transaction(async tx => {
+    const scope = await authorize(tx, slug, actor, statusAware, settings.commercialV3 === true);
+    const stored = await tx.query<Connection>(local ? `SELECT * FROM ${schema}.connections WHERE organization_id=$1` : `SELECT * FROM ${schema}.connections WHERE organization_id=$1 FOR UPDATE`, [scope.organization_id]);
     const connection = stored.rows[0];
     if (local && action === "onboard" && !connection?.connected_account) throw new ConnectSandboxError(409, "creation_recovery_required", "Recover and authorize the existing test recipient before requesting onboarding.");
-    if (!connection || (local && !connection.connected_account)) return { organization: scope.display_name, state: "unconnected", ready: false, mode: "sandbox" as const };
-    if (connection.platform_account !== settings.platform) throw new ConnectSandboxError(409, "platform_mismatch", "This organization’s Stripe setup belongs to another sandbox platform.");
-    if (action === "onboard") {
-      const quota = await tx.query<{hits: number}>(`INSERT INTO ff_connect_sandbox.link_limits(organization_id,window_start,hits) VALUES($1,date_trunc('hour',now()),1) ON CONFLICT(organization_id) DO UPDATE SET window_start=EXCLUDED.window_start,hits=CASE WHEN ff_connect_sandbox.link_limits.window_start=EXCLUDED.window_start THEN ff_connect_sandbox.link_limits.hits+1 ELSE 1 END RETURNING hits`, [scope.organization_id]);
-      if (quota.rows[0]?.hits > 20) throw new ConnectSandboxError(429, "setup_limited", "Please wait before requesting another Stripe setup link.");
+    if (!connection || (local && !connection.connected_account)) {
+      if (settings.commercialV3) {
+        const platform = await provider<{id:string;object:string;country:string}>("/v1/account");
+        if (platform.id!==settings.platform || platform.object!=="account" || platform.country!=="US") throw new ConnectSandboxError(503,"platform_mismatch","The approved US test platform could not be verified.");
+        const inventory = await provider<{data:unknown[]}>("/v2/core/accounts?limit=1&closed=false");
+        if (!Array.isArray(inventory.data)) throw new ConnectSandboxError(503,"inventory_unavailable","Stripe Connect access is unavailable.");
+      }
+      return { organization: scope.display_name, state: "unconnected", ready: false, mode: "sandbox" as const };
     }
+    if (connection.platform_account !== settings.platform) throw new ConnectSandboxError(409, "platform_mismatch", "This organization’s Stripe setup belongs to another sandbox platform.");
+
     const platform = await provider<{id:string;object:string;country:string}>("/v1/account");
     if (platform.id !== settings.platform || platform.object !== "account" || platform.country !== "US") throw new ConnectSandboxError(503, "platform_mismatch", "The approved US test platform could not be verified.");
     let account: StripeConnectedAccount;
@@ -110,22 +152,88 @@ export async function connectSandboxOperation(db: SqlTransactionRunner, settings
         account=await provider<StripeConnectedAccount>(accountRetrievePath(matches[0].id));
       }else{
         const started=connection.v2_started_at?new Date(connection.v2_started_at).getTime():NaN;
-        if(!Number.isFinite(started)||Date.now()-started>23*3600000)throw new ConnectSandboxError(409,"creation_recovery_required","An earlier account request needs platform support before another setup attempt.");
+        if(!Number.isFinite(started)||Date.now()-started>29*24*3600000||started>Date.now())throw new ConnectSandboxError(409,"creation_recovery_required","An earlier account request needs platform support before another setup attempt.");
         account=await provider<StripeConnectedAccount>("/v2/core/accounts",accountCreateBody(scope.organization_id,settings.platform,connection.reservation_id),"ff-connect-sandbox-v2:"+settings.platform+":"+connection.reservation_id);
       }
       verifyConnectedAccount(account,{organization:scope.organization_id,platform:settings.platform,reservation:connection.reservation_id});
-      await tx.query("UPDATE ff_connect_sandbox.connections SET connected_account=$2,linked_at=now() WHERE organization_id=$1 AND connected_account IS NULL", [scope.organization_id, account.id]);
-      await tx.query("INSERT INTO ff_connect_sandbox.audit(organization_id,actor_subject,action) VALUES($1,$2,'account_bound')", [scope.organization_id, actor]);
+      await tx.query(`UPDATE ${schema}.connections SET connected_account=$2,linked_at=now() WHERE organization_id=$1 AND connected_account IS NULL`, [scope.organization_id, account.id]);
+      await tx.query(`INSERT INTO ${schema}.audit(organization_id,actor_subject,action) VALUES($1,$2,'account_bound')`, [scope.organization_id, actor]);
     } else {
       account = await provider<StripeConnectedAccount>(accountRetrievePath(connection.connected_account));
     }
     const status = verifyConnectedAccount(account, { id: connection.connected_account ?? account.id, organization: scope.organization_id, platform: settings.platform, reservation: connection.reservation_id });
     const result = { organization: scope.display_name, state: status.ready ? "ready" : "setup_required", ...status, mode: "sandbox" as const };
     if (action === "status") return result;
+    return result;
+  });
+
+  if (action === "status") return resolved;
+
+  // Account binding has committed. Reauthorize before
+  // minting a new, short-lived onboarding link.
+  return db.transaction(async tx => {
+    const scope = await authorize(
+      tx, slug, actor, statusAware,
+      settings.commercialV3 === true
+    );
+
+    const stored = await tx.query<Connection>(
+      `SELECT * FROM ${schema}.connections
+       WHERE organization_id=$1 FOR UPDATE`,
+      [scope.organization_id]
+    );
+
+    const connection = stored.rows[0];
+
+    if (
+      !connection?.connected_account ||
+      connection.platform_account !== settings.platform
+    ) {
+      throw new ConnectSandboxError(
+        409,
+        "account_mismatch",
+        "Verified account binding is unavailable."
+      );
+    }
+
+    const platform = await provider<{
+      id:string; object:string; country:string
+    }>("/v1/account");
+
+    if (
+      platform.id !== settings.platform ||
+      platform.object !== "account" ||
+      platform.country !== "US"
+    ) {
+      throw new ConnectSandboxError(
+        503,
+        "platform_mismatch",
+        "The approved US test platform could not be verified."
+      );
+    }
+
+    const account = await provider<StripeConnectedAccount>(
+      accountRetrievePath(connection.connected_account)
+    );
+
+    const status = verifyConnectedAccount(account, {
+      id: connection.connected_account,
+      organization: scope.organization_id,
+      platform: settings.platform,
+      reservation: connection.reservation_id
+    });
+
+    const result = {
+      organization: scope.display_name,
+      state: status.ready ? "ready" : "setup_required",
+      ...status,
+      mode: "sandbox" as const
+    };
+
     const link=await provider<{object:string;account:string;url:string;expires_at:string;livemode:boolean}>("/v2/core/account_links",accountLinkBody(account.id,settings.origin,slug),"ff-connect-link-v2:"+connection.reservation_id+":"+randomUUID());
     const expiry=typeof link.expires_at==="string"?Date.parse(link.expires_at):NaN;
     if(link.object!=="v2.core.account_link"||link.account!==account.id||link.livemode!==false||!safeOnboardingURL(link.url)||!Number.isFinite(expiry)||expiry<=Date.now())throw new ConnectSandboxError(503,"link_unavailable","Stripe did not return a valid setup link.");
-    await tx.query("INSERT INTO ff_connect_sandbox.audit(organization_id,actor_subject,action) VALUES($1,$2,'onboarding_link')", [scope.organization_id, actor]);
+    await tx.query(`INSERT INTO ${schema}.audit(organization_id,actor_subject,action) VALUES($1,$2,'onboarding_link')`, [scope.organization_id, actor]);
     return {...result, url: link.url};
   });
 }

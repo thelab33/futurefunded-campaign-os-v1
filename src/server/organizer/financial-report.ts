@@ -1,3 +1,4 @@
+import { readHostedSandboxReport, hostedSandboxReportSettings } from "./hosted-sandbox-report";
 import { readLiveFinancialReport, liveFinancialReportSettings } from "./live-financial-report";
 import "server-only";
 import { createHash } from "node:crypto";
@@ -35,7 +36,7 @@ export function hostedFinancialReportingSettings(slug: string, env: NodeJS.Proce
 export function financialRequestAllowed(h: Pick<Headers,"get"|"has">, slug?: string) {
   if (process.env.NODE_ENV === "production") {
     if (process.env.VERCEL_ENV === "production") {
-      const live = slug ? liveFinancialReportSettings(slug) : null;
+      const live = slug ? (process.env.FF_PAYMENT_MODE === "test" ? hostedSandboxReportSettings(slug) : liveFinancialReportSettings(slug)) : null;
       return !!live && h.get("sec-fetch-site") !== "cross-site" && hostedOrganizerRequestAllowed(h, live.origin);
     }
     const hosted = slug ? hostedFinancialReportingSettings(slug) : null;
@@ -79,7 +80,7 @@ export type FinancialOperation=(scope:{organization_id:string;display_name:strin
 export async function readFinancialReport(slug:string,operation?:FinancialOperation) {
   if (process.env.VERCEL_ENV === "production") {
     if(operation) return deny(); // Live financial writes require separate activation.
-    const result = await readLiveFinancialReport(slug);
+    const result = process.env.FF_PAYMENT_MODE === "test" ? await readHostedSandboxReport(slug) : await readLiveFinancialReport(slug);
     if (!result) return deny();
     return result;
   }

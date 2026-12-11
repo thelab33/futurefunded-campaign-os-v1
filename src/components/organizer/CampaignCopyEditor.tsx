@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { campaignCopyFields, type CampaignCopyDraft } from "@/domain/organizer/campaign-copy";
+import { useBuilderPreview } from "./BuilderPreviewContext";
 import styles from "./OrganizerStudio.module.css";
 
 const subscribeToHydration = () => () => {};
@@ -25,21 +26,24 @@ type Field<K extends string> = {
 type Recovery<K extends string> = { kind: "interrupted"; submitted: Save<K> }
   | { kind: "conflict"; latest?: Draft<K> };
 
-export function CampaignCopyEditor({ initial, slug }: { initial: CampaignCopyDraft; slug: string }) {
-  return <CampaignDraftEditor slug={slug} initial={initial} section="identity" fields={campaignCopyFields.map(field => ({
+export function CampaignCopyEditor({ initial, slug, signature = false }: { initial: CampaignCopyDraft; slug: string; signature?: boolean }) {
+  return <CampaignDraftEditor slug={slug} initial={initial} section="identity" signature={signature} fields={campaignCopyFields.map(field => ({
     ...field, rows: field.key === "headline" ? undefined : field.key === "subhead" ? 2 : 5,
   }))} />;
 }
 
-export function CampaignDraftEditor<K extends string>({ initial, slug, section, fields }: {
+export function CampaignDraftEditor<K extends string>({ initial, slug, section, fields, signature = false }: {
+  signature?: boolean;
   initial: Draft<K>;
   slug: string;
   section: "identity" | "brand";
   fields: ReadonlyArray<Field<K>>;
 }) {
+  const preview = useBuilderPreview();
   const noun = section === "brand" ? "brand identity" : "campaign copy";
   const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const [draft, setDraft] = useState(initial);
+  const [previewWidth, setPreviewWidth] = useState<"desktop" | "mobile">("desktop");
   const [saved, setSaved] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [issue, setIssue] = useState("");
@@ -51,6 +55,8 @@ export function CampaignDraftEditor<K extends string>({ initial, slug, section, 
   const form = useRef<HTMLFormElement>(null);
   const endpoint = `/api/organizer/${encodeURIComponent(slug)}/${section}`;
   const dirty = fields.some(({ key }) => draft[key] !== saved[key]);
+
+  useEffect(() => { preview?.update(section, draft); }, [preview, section, draft]);
 
   useEffect(() => {
     function protectSignOut(event: Event) {
@@ -171,8 +177,33 @@ export function CampaignDraftEditor<K extends string>({ initial, slug, section, 
     setNotice("");
   }
 
-  return <form ref={form} className={styles.form} onSubmit={save} aria-busy={busy}>
-    <fieldset disabled={!hydrated || busy || denied || recovery?.kind === "interrupted"}>
+  return <form data-ff-draft-editor ref={form} className={styles.form} onSubmit={save} aria-busy={busy}>
+    <div data-ff-draft-body><div className={signature ? styles.identityCompose : undefined}><fieldset disabled={!hydrated || busy || denied || recovery?.kind === "interrupted"}>
+      {section === "brand" && <div className={styles.visualBrand}>
+        <h2>Choose your campaign palette</h2>
+        <div data-ff-palette className={styles.paletteGrid}>{[
+          ["Copper", "#a63c1c", "#f0c75e"], ["Athletic", "#202724", "#e7b64e"],
+          ["Community", "#286047", "#b9d6a3"], ["Classic", "#35445c", "#d9bd8b"],
+          ["Crimson", "#982e40", "#e9b8ae"], ["Monochrome", "#242424", "#dedede"]
+        ].map(([name, primary, accent]) => <button key={name} type="button" className={styles.paletteChoice}
+          aria-pressed={draft["primary" as K] === primary && draft["accent" as K] === accent}
+          onClick={() => { setDraft({ ...draft, primary, accent }); setNotice(""); setIssue(""); setField(undefined); }}>
+          <span style={{background: primary, borderBottom: `10px solid ${accent}`}} />{name}</button>)}</div>
+        {!preview && <div className={styles.brandSample} aria-label="Live color sample">
+          <div style={{background: "#171d1c", color: /^#[0-9a-f]{6}$/i.test(draft["accent" as K]) ? draft["accent" as K] : "#f0c75e"}}>Your organization</div>
+          <h3>Make a difference.</h3><span style={{background: /^#[0-9a-f]{6}$/i.test(draft["primary" as K]) ? draft["primary" as K] : "#242424", color: "white"}}>Support the campaign</span>
+          <p>Color sample · Save and review the actual campaign before publishing.</p>
+        </div>}
+      </div>}
+      {section === "identity" && slug !== "connect-atx-elite" && <section className={styles.visualBrand}>
+        <h2>Campaign starting points</h2><p>Apply editable sample copy, then personalize it before saving. This does not publish anything.</p>
+        <div data-ff-palette className={styles.paletteGrid}>{[
+          ["Teams & clubs", "Make a season possible.", "Help our athletes access opportunities to play and grow.", "We are raising funds to support our program. Every gift supports our shared fund."],
+          ["Schools & PTAs", "Make room for every learner.", "Help our school community create more opportunities for students.", "Our school community is working together to support learning and student experiences."],
+          ["Nonprofits", "Make a difference together.", "Help advance our mission and support our community.", "We invite our community to help us carry out our mission through this shared campaign."],
+          ["Faith & community", "Build a stronger community.", "Help support our community and its shared mission.", "Together we can support the work of our community through this shared fund."]
+        ].map(([name, headline, subhead, storySummary]) => <button type="button" key={name} className={styles.paletteChoice} onClick={() => { if (window.confirm("Replace the current story fields with this editable starting point?")) { setDraft({...draft, headline, subhead, storySummary}); setNotice(""); setIssue(""); setField(undefined); } }}>{name}</button>)}</div>
+      </section>}
       {fields.map(({ key, label, limit, rows, options }) => {
         const input = {
           id: key, name: key, required: true, maxLength: limit, value: draft[key],
@@ -184,17 +215,23 @@ export function CampaignDraftEditor<K extends string>({ initial, slug, section, 
             if (field === key) { setField(undefined); setIssue(""); }
           },
         };
-        return <div className={styles.copyField} key={key}>
+        return <div data-ff-field className={styles.copyField} key={key}>
           <label htmlFor={key}>{label}{!options && <span aria-hidden="true">{draft[key].length}/{limit}</span>}</label>
           {options ? <select {...input}>{options.map(option =>
             <option key={option.value} value={option.value}>{option.label}</option>)}</select>
-            : rows ? <textarea {...input} rows={rows} /> : section === "brand" ? <div className={styles.colorField}>
-              <span className={styles.colorSwatch} style={{ backgroundColor: /^#[0-9a-f]{6}$/i.test(draft[key]) ? draft[key] : "transparent" }} aria-hidden="true" />
+            : rows ? <textarea {...input} rows={rows} /> : section === "brand" ? <div data-ff-color className={styles.colorField}>
+              <input type="color" aria-label={`Choose ${label}`} className={styles.colorSwatch} value={/^#[0-9a-f]{6}$/i.test(draft[key]) ? draft[key] : "#242424"} onChange={e => { setDraft({...draft, [key]: e.target.value}); setNotice(""); setIssue(""); setField(undefined); }} />
               <input {...input} />
             </div> : <input {...input} />}
         </div>;
       })}
     </fieldset>
+    {signature && <aside className={styles.identityPreview} aria-label="Private copy preview">
+      <div className={styles.identityPreviewTop}><strong>Supporter preview</strong><div>{(["desktop", "mobile"] as const).map(mode => <button key={mode} type="button" aria-pressed={previewWidth === mode} onClick={() => setPreviewWidth(mode)}>{mode === "desktop" ? "Desktop" : "Mobile"}</button>)}</div></div>
+      <p>Copy preview · Not published. Save to review the full campaign layout.</p>
+      <article className={previewWidth === "mobile" ? styles.identityMobile : undefined}><h2>{draft["headline" as K]}</h2><p>{draft["subhead" as K]}</p><hr/><h3>Our story</h3><p>{draft["storySummary" as K]}</p></article>
+    </aside>}
+    </div>
     {issue && <p className={styles.error} role="alert" id="campaign-copy-error">{issue}</p>}
     {recovery && !denied && <section className={styles.recovery} aria-label="Saved copy comparison">
       {recovery.kind === "interrupted" ? <button type="button" className={styles.outline} disabled={busy}
@@ -216,7 +253,7 @@ export function CampaignDraftEditor<K extends string>({ initial, slug, section, 
       </> : <button type="button" className={styles.outline} disabled={busy}
         onClick={() => void runPending(checkSaved)}>Check saved copy</button>}
     </section>}
-    <p className={styles.panelSubline} role="status">{busy ? `Working on ${noun}…` : notice ||
+    </div><div data-ff-draft-footer><p className={styles.panelSubline} role="status">{busy ? `Working on ${noun}…` : notice ||
       (dirty ? "Unsaved private draft edits" : saved.revision ? `Saved revision ${saved.revision}` : `Starting from the current ${noun}`)}</p>
     <div className={styles.actions}>
       <a href={`/organizer/${encodeURIComponent(slug)}`} onClick={event => {
@@ -231,6 +268,7 @@ export function CampaignDraftEditor<K extends string>({ initial, slug, section, 
         target={dirty ? "_blank" : undefined} rel={dirty ? "noopener noreferrer" : undefined}>
         {dirty ? "Preview saved copy in a new tab" : "Preview saved draft"}
       </a>}
+    </div>
     </div>
   </form>;
 }

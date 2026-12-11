@@ -1,3 +1,4 @@
+import { productionInvitationDirectory } from "@/server/organizer/production-invitation-policy";
 import { hostedPublicOperationsEnabled } from "@/server/organizer/hosted-public-policy";
 import { getOrganizerDispatchDatabase } from "@/server/organizer/dispatch-database";
 import { requireOrganizerPrincipal } from "@/server/organizer/studio-session";
@@ -17,7 +18,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Development-only revocation. Safe even when new issuance is disabled. */
 export async function POST(request: Request, context: Context) {
   const scope=await context.params;
-  if (!hostedPublicOperationsEnabled(scope.slug)&&(process.env.NODE_ENV !== "development" ||
+  if (!productionInvitationDirectory()&&!hostedPublicOperationsEnabled(scope.slug)&&(process.env.NODE_ENV !== "development" ||
       process.env.FF_DEVELOPMENT_STUDIO !== "1")) {
     return studioResponse({ error: "Invitation management unavailable." }, 503);
   }

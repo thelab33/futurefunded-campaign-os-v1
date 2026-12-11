@@ -1,3 +1,4 @@
+import { canonicalSandboxStatus, canonicalSandboxSelected } from "@/server/organizer/canonical-sandbox-status";
 import { connectSandboxSettings, connectOnboardingRequestAllowed } from "@/server/connect-sandbox/config";
 import { connectSandboxOperation } from "@/server/connect-sandbox/service";
 import { ConnectSandboxError, validateOnboardInput } from "@/server/connect-sandbox/policy";
@@ -10,6 +11,14 @@ type Context = {params: Promise<{slug: string}>};
 async function handle(request: Request, context: Context, mutation: boolean) {
   try {
     const {slug} = await context.params;
+    if (canonicalSandboxSelected(slug)) {
+      const principal = await requireOrganizerPrincipal(slug);
+      if (!principal || principal.role !== "owner") return json({ok:false,error:{code:"owner_required",message:"Organization owner access required."}},403);
+      if (request.headers.get("sec-fetch-site") === "cross-site") return json({ok:false,error:{code:"origin_denied",message:"Open payments from Studio."}},403);
+      if (mutation) return json({ok:false,error:{code:"read_only",message:"The existing direct sandbox does not require Connect onboarding."}},405);
+      const result = await canonicalSandboxStatus(slug);
+      return result ? json({ok:true,...result}) : json({ok:false,error:{code:"sandbox_unavailable",message:"Canonical sandbox configuration unavailable."}},503);
+    }
     const settings = connectSandboxSettings(slug);
     if (!settings) return json({ok:false,error:{code:"sandbox_disabled",message:"Stripe sandbox setup is unavailable."}},503);
     if (!connectOnboardingRequestAllowed(settings,request.headers) || (mutation ? request.headers.get("origin") !== settings.origin : Boolean(request.headers.get("origin") && request.headers.get("origin") !== settings.origin))) throw new ConnectSandboxError(403,"origin_denied","Open Stripe setup from your organizer workspace.");
@@ -25,7 +34,7 @@ async function handle(request: Request, context: Context, mutation: boolean) {
     const result = await connectSandboxOperation(getConnectOnboardingDatabase(settings),settings,slug,principal,mutation?"onboard":"status");
     return json({ok:true,...result});
   } catch(error) {
-    if(error instanceof ConnectSandboxError)return json({ok:false,error:{code:error.code,message:error.message,...(error.providerHTTP?{providerHTTP:error.providerHTTP,providerCode:error.providerCode}:{})}},error.status);
+    if(error instanceof ConnectSandboxError)return json({ok:false,error:{code:error.code,message:error.message,...(error.providerHTTP?{providerHTTP:error.providerHTTP,providerCode:error.providerCode,providerRequestId:error.providerRequestId}:{})}},error.status);
     console.error("Connect sandbox setup failed; sensitive details withheld.");
     return json({ok:false,error:{code:"setup_unavailable",message:"Stripe setup is temporarily unavailable. Retry this organization’s setup."}},503);
   }

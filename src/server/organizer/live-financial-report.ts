@@ -13,6 +13,7 @@ import { projectLedger, type LedgerRow } from "./financial-report-model";
 
 /** Read-only live reporting. Never selects sandbox rows or donor PII. */
 export function liveFinancialReportSettings(slug: string) {
+  if(process.env.FF_PAYMENT_MODE === "test")return null;
   if ((slug !== "connect-atx-elite" && process.env.FF_LIVE_CONNECTED_RUNTIME_ENABLED !== "1") || process.env.FF_PRODUCTION_FINANCIAL_REPORTING_ENABLED !== "1" ||
       process.env.FF_PRODUCTION_FINANCIAL_READER_VERIFIED !== "1" || !productionCampaignOperationEnabled(slug, "publication")) return null;
   const runtime = authorizedOrganizerRuntime(), live = liveCheckoutSettings(false);

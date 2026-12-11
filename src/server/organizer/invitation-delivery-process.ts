@@ -1,6 +1,5 @@
 import "server-only";
-import { hostedInvitationsEnabled, acceptanceRecipient } from "./hosted-public-policy";
-import { hostedOrganizerPreviewConfig } from "./hosted-preview-config";
+import { invitationEnabled, invitationRecipientAllowed, invitationOrigin } from "./production-invitation-policy";
 
 import { randomUUID } from "node:crypto";
 import type { SqlTransactionRunner } from "@/server/database/sql-client";
@@ -104,7 +103,7 @@ export async function sendClaimedInvitationDelivery(
   transport: InvitationMailTransport,
   scope?:string,
 ): Promise<InvitationDeliveryOutcome> {
-  if(!scope||!hostedInvitationsEnabled(scope))assertDevelopmentOnly();
+  if(!scope||!invitationEnabled(scope))assertDevelopmentOnly();
   if (!claim || !ID_PATTERN.test(claim.invitationId) ||
       !Number.isSafeInteger(claim.attemptCount) ||
       claim.attemptCount < 1 || claim.attemptCount > 10 ||
@@ -116,7 +115,7 @@ export async function sendClaimedInvitationDelivery(
   // handing plaintext to the injected transport. Do not hold a DB transaction
   // across a network call.
   const row = await loadEligibleClaim(db, claim);
-  if (!row || (scope&&(row.campaign_slug!==scope||row.recipient_email!==acceptanceRecipient))) return { outcome: "quarantined", invitationId: claim.invitationId };
+  if (!row || (scope&&(row.campaign_slug!==scope||!invitationRecipientAllowed(row.recipient_email)))) return { outcome: "quarantined", invitationId: claim.invitationId };
 
   let token: string;
   try {
@@ -140,7 +139,7 @@ export async function sendClaimedInvitationDelivery(
     to: row.recipient_email,
     subject: "Invitation to FutureFunded Organizer Studio",
     text: `You have been invited to help manage ${row.campaign_slug}.\n\n` +
-      `Open this private invitation link:\n${scope ? hostedOrganizerPreviewConfig()!.origin+"/organizer/invitations/accept" : LOCAL_INVITE_PAGE}#token=${token}\n\n` +
+      `Open this private invitation link:\n${scope ? invitationOrigin()!+"/organizer/invitations/accept" : LOCAL_INVITE_PAGE}#token=${token}\n\n` +
       "If you did not expect this invitation, ignore this message.",
     idempotencyKey: `ff-organizer-invite/v1/${row.invitation_id}`,
   };

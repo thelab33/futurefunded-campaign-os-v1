@@ -1,4 +1,4 @@
-import { acceptanceSlug, hostedInvitationsEnabled } from "@/server/organizer/hosted-public-policy";
+import { invitationAcceptanceEnabled, invitationEnabled } from "@/server/organizer/production-invitation-policy";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InvitationAcceptanceClient } from "@/components/organizer/InvitationAcceptanceClient";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function OrganizerInvitationAcceptPage() {
-  if (!hostedInvitationsEnabled(acceptanceSlug)&&(process.env.NODE_ENV !== "development" ||
+  if (!invitationAcceptanceEnabled()&&(process.env.NODE_ENV !== "development" ||
       process.env.FF_DEVELOPMENT_STUDIO !== "1")) {
     notFound();
   }

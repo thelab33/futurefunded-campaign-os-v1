@@ -55,7 +55,7 @@ function isPublicCampaignUrl(url: URL): boolean {
 export function campaignShareUrl(current: string, canonical: string | null): string {
   try {
     const page = new URL(current);
-    if (page.searchParams.has("studio") || !["http:", "https:"].includes(page.protocol) || page.username || page.password) return "";
+    if (page.pathname.startsWith("/organizer/") || page.searchParams.has("studio") || !["http:", "https:"].includes(page.protocol) || page.username || page.password) return "";
     // An explicitly approved public URL is the distribution destination.
     // Private Studio previews remain blocked above; match the campaign path
     // so a canonical for another campaign can never be used here.

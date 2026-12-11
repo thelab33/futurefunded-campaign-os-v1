@@ -22,6 +22,7 @@ export function CampaignPublication({ slug, revision, visibility, copyRevision, 
   const hydrated = useSyncExternalStore(subscribe, clientReady, serverReady);
   async function change(action: "publish" | "withdraw") {
     if (lock.current || refresh || (action === "publish" && !publishEnabled)) return;
+    if (!canPublish || !window.confirm(action === "publish" ? "Publish the reviewed saved campaign changes publicly? This does not activate live payments." : "Withdraw the public campaign and stop new gifts?")) return;
     lock.current = true;
     setBusy(true);
     setMessage("");
@@ -47,7 +48,7 @@ export function CampaignPublication({ slug, revision, visibility, copyRevision, 
       setBusy(false);
     }
   }
-  return <div>
+  return <div className={styles.publicationControls}>
     <p>Public status · {current.visibility === "published" ? "Published" : "Private"}</p>
     {refresh ? <p>Public link status is uncertain. Reload before sharing.</p> : current.visibility === "published" ? <>
       {publicUrl ? <p>Configured public address: <a href={publicUrl}>{publicUrl}</a>. Verify the hosted address before sharing.</p> :
@@ -63,7 +64,7 @@ export function CampaignPublication({ slug, revision, visibility, copyRevision, 
       </label>}
       {publishEnabled ? <button className={styles.outline} type="button" disabled={!hydrated || busy || refresh} style={{ minHeight: 44 }}
         onClick={() => void change("publish")}>{current.visibility === "published" ? "Publish reviewed changes" : "Publish campaign"}</button> : <p>New publication is disabled for this campaign.</p>}
-      {current.visibility === "published" && <button className={styles.outline} type="button" disabled={!hydrated || busy || refresh} style={{ minHeight: 44 }}
+      {current.visibility === "published" && <button className={styles.outline} type="button" disabled={!hydrated || busy || refresh} style={{ minHeight: 44, background: "white", color: "#963819", border: "1px solid #963819" }}
         onClick={() => void change("withdraw")}>Withdraw campaign</button>}
     </>}
     <p role="status">{message}</p>

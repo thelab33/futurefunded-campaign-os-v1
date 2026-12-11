@@ -1,0 +1,5 @@
+ .workspace{max-width:1080px;margin:24px auto;padding:clamp(16px,4vw,36px);background:white;color:#202421;border:1px solid #dedbd3;border-radius:12px}.workspace nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.workspace nav a{min-height:44px;display:inline-flex;align-items:center;color:#513c16}.workspace h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:8px 0}.eyebrow{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#80502e;font-weight:700}.notice{background:#f5f3ed;border-left:3px solid #a63e20;padding:16px;margin:20px 0;border-radius:6px}.workspace :is(a,button):focus-visible{outline:3px solid #a63e20;outline-offset:3px}
+.workspace{max-width:1200px}.workspace nav a{border:1px solid #dedbd3;border-radius:8px;padding:0 14px;text-decoration:none;color:#202421}.notice{padding:10px 14px;font-size:.9rem}
+
+/* V5.9.2 */
+.workspace{max-width:1120px;margin:16px auto 32px;padding:clamp(16px,2.2vw,24px)}.workspace h1{font-size:clamp(1.65rem,2.5vw,1.875rem);margin:4px 0}.workspace nav{gap:8px;font-size:.875rem;margin-bottom:12px}.workspace nav a{padding:0 12px}.eyebrow{margin:8px 0 0}.notice{margin:12px 0;padding:8px 12px;font-size:.8rem}

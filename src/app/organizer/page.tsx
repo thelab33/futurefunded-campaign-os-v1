@@ -1,4 +1,5 @@
 import "server-only";
+import { OrganizerGatewayAccount } from "@/components/organizer/OrganizerGatewayAccount";
 import { authorizedOrganizerRuntime } from "@/server/organizer/authorized-runtime";
 import { hostedOrganizerRequestAllowed } from "@/server/organizer/hosted-preview-config";
 import Link from "next/link";
@@ -25,6 +26,7 @@ export default async function OrganizerGateway() {
   const hosted = authorizedOrganizerRuntime();
   const enabled = organizerAuthConfigured() && (!hosted || hostedOrganizerRequestAllowed(requestHeaders, hosted.origin));
   let authenticated = false;
+  let accountEmail = "";
   let unavailable = false;
   let workspaces: { slug: string; role: string; active: boolean; name: string | null }[] = [];
 
@@ -33,6 +35,7 @@ export default async function OrganizerGateway() {
       const session = await getOrganizerAuth().api.getSession({ headers: await headers() });
       if (session?.user?.emailVerified === true) {
         authenticated = true;
+        accountEmail = session.user.email;
         const subject = organizerSubject(session.user.email);
         const database = getOrganizerDispatchDatabase();
         const result = await database.executor.query<{ campaign_slug: string; role: string; active: boolean; display_name: string | null }>(
@@ -58,14 +61,15 @@ export default async function OrganizerGateway() {
     <div className={styles.wrap}>
       <header className={styles.header}>
         <Link href="/" className={styles.brand}>FutureFunded <span>· Organizer</span></Link>
+        {authenticated && <OrganizerGatewayAccount email={accountEmail}/>}
         <Link href="/" className={styles.back}>Return to platform</Link>
       </header>
       <section className={styles.card} aria-labelledby="gateway-heading">
         <p className={styles.eyebrow}>Private workspace access</p>
-        <h1 id="gateway-heading">Your organization. Your workspace.</h1>
+        <h1 id="gateway-heading">Your workspaces</h1>
         {!enabled ? <>
           <p>Organizer access is not available in this environment.</p>
-          <p className={styles.note}>Public multi-organization sign-in is not enabled. The existing development workspace remains unchanged.</p>
+          <p className={styles.note}>Please contact support if you need organizer access.</p>
         </> : unavailable ? <>
           <p role="alert">We could not load organizer access. Please try again later.</p>
         </> : !authenticated ? <>
@@ -75,7 +79,7 @@ export default async function OrganizerGateway() {
           <p>No organizer workspace has been assigned to this account.</p>
           <p className={styles.note}>Signing in does not grant access. A campaign owner must authorize membership.</p>
         </> : <>
-          <p>Campaign memberships for your verified account.</p>
+          <p>Manage the campaigns you have access to. For platform inquiries and administration, use <Link href="/platform/inquiries">Operator access</Link> (separate authorization).</p>
           <ul className={styles.list}>
             {workspaces.map(workspace => {
               const provisioned = workspace.active;
@@ -97,7 +101,7 @@ export default async function OrganizerGateway() {
           </ul>
         </>}
       </section>
-      <footer className={styles.footer}>Gateway V1 · Existing campaign permissions remain authoritative.</footer>
+      <footer className={styles.footer}>Private access · Organization permissions apply.</footer>
     </div>
   </main>;
 }

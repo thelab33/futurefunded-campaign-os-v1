@@ -4,7 +4,7 @@ import { createAuthClient } from "better-auth/react";
 import styles from "./OrganizerStudio.module.css";
 
 const auth = createAuthClient();
-export function StudioEditorSignOut({ slug }: { slug: string }) {
+export function StudioEditorSignOut(_props: { slug: string }) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const lock = useRef(false);
@@ -21,7 +21,7 @@ export function StudioEditorSignOut({ slug }: { slug: string }) {
     try {
       const result = await auth.signOut();
       if (result.error) throw new Error("Sign-out failed");
-      window.location.replace(`/organizer/${encodeURIComponent(slug)}`);
+      window.location.replace("/organizer");
     } catch {
       setNotice("We couldn't sign you out. Please retry. Your session may still be active.");
     } finally { lock.current = false; setBusy(false); }

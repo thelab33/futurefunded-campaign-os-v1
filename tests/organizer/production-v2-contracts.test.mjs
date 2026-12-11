@@ -7,7 +7,7 @@ test('approved impact descriptions remain consistent in all valid modes and are 
  assert.equal(impact('connect-atx-elite','invalid'),undefined);
 });
 const {sessionForm}=loadSource('src/server/donations/live/stripe.ts');
-const settings={origin:'https://getfuturefunded.com',account:'acct_Flagship',tenants:{'connect-atx-elite':'org-one'}};
+const settings={key:'sk_live_fixture',origin:'https://getfuturefunded.com',account:'acct_Flagship',tenants:{'connect-atx-elite':'org-one'}};
 const campaign={slug:'connect-atx-elite',organization:'Connect ATX Elite'};
 test('direct and connected live checkout explicitly request receipts without using email in routing metadata',()=>{
  for(const extra of [{},{connectedPlatform:'acct_Platform',account:'acct_Independent'}]){
@@ -50,4 +50,27 @@ test('release identity allows hosted preview and production with valid public id
   if(before===undefined)delete process.env.VERCEL_ENV;
   else process.env.VERCEL_ENV=before;
  }
+});
+
+
+test('payment metadata matches explicit Stripe mode',()=>{
+  for(const mode of ['test','live']){
+    const form = new URLSearchParams(sessionForm(
+      {...settings,key:'sk_'+mode+'_fixture'},
+      campaign,
+      {amountCents:15000,donorEmail:'donor@example.invalid'},
+      'attempt',
+      1800000000
+    ));
+
+    assert.equal(form.get('metadata[ff_mode]'),mode);
+    assert.equal(
+      form.get('payment_intent_data[metadata][ff_mode]'),
+      mode
+    );
+    assert.equal(
+      form.get('payment_intent_data[receipt_email]'),
+      'donor@example.invalid'
+    );
+  }
 });

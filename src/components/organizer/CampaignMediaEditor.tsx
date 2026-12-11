@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { mediaEndpoint, mediaSlots, mediaUploadLimit, privateMediaUrl, type MediaSlot, type PrivateMediaSlots } from "@/domain/organizer/campaign-media";
+import { useBuilderPreview } from "./BuilderPreviewContext";
 import styles from "./OrganizerStudio.module.css";
 
 type AcceptedImage = { src: string; alt: string; objectPosition?: string };
@@ -19,6 +20,7 @@ export function CampaignMediaEditor({ slug, initial, accepted = {} }: { slug: st
 }
 
 function MediaSlotEditor({ slug, slot, initial, accepted }: { slug: string; slot: MediaSlot; initial: SlotValue; accepted?: AcceptedImage }) {
+  const preview = useBuilderPreview();
   const [current, setCurrent] = useState(initial);
   const [file, setFile] = useState<File>();
   const [alt, setAlt] = useState(initial.asset?.alt ?? "");
@@ -39,7 +41,15 @@ function MediaSlotEditor({ slug, slot, initial, accepted }: { slug: string; slot
     y !== String(current.asset?.focalY ?? 50);
   const dirty = Boolean(file || changed || pending);
   const [failedImage, setFailedImage] = useState<string>();
-  const previewSrc = current.asset ? privateMediaUrl(slug, slot, current.asset.id) : accepted?.src;
+  const [localPreview, setLocalPreview] = useState<string>();
+  useEffect(() => {
+    return () => { if (localPreview) URL.revokeObjectURL(localPreview); };
+  }, [localPreview]);
+  function selectFile(next: File | undefined) {
+    setFile(next);
+    setLocalPreview(next ? URL.createObjectURL(next) : undefined);
+  }
+  const previewSrc = localPreview ?? (current.asset ? privateMediaUrl(slug, slot, current.asset.id) : accepted?.src);
   const imageUnavailable = Boolean(previewSrc && failedImage === previewSrc);
 
   useEffect(() => {
@@ -68,10 +78,11 @@ function MediaSlotEditor({ slug, slot, initial, accepted }: { slug: string; slot
     if (!response.ok) throw new Error("Could not load the saved image.");
     const next = (await response.json() as PrivateMediaSlots)[slot];
     setCurrent(next);
+    preview?.media(slot, next);
     setAlt(next.asset?.alt ?? "");
     setX(String(next.asset?.focalX ?? 50));
     setY(String(next.asset?.focalY ?? 50));
-    setFile(undefined);
+    selectFile(undefined);
     if (input.current) input.current.value = "";
     setConflict(false);
     return next.revision;
@@ -133,7 +144,7 @@ function MediaSlotEditor({ slug, slot, initial, accepted }: { slug: string; slot
         {previewSrc && !imageUnavailable ? <Image src={previewSrc}
           alt={current.asset?.alt ?? accepted?.alt ?? title} fill unoptimized
           sizes="(min-width: 1101px) 340px, (min-width: 701px) 600px, 90vw"
-          style={{ objectPosition: current.asset
+          style={{ objectPosition: current.asset || localPreview
             ? `${Math.max(0, Math.min(100, Number(x) || 0))}% ${Math.max(0, Math.min(100, Number(y) || 0))}%`
             : accepted?.objectPosition }} onError={() => setFailedImage(previewSrc)} />
           : <p role="status">{imageUnavailable ? "Image preview unavailable. Your saved image has not been changed." : "No campaign image is configured for this slot."}</p>}
@@ -148,7 +159,7 @@ function MediaSlotEditor({ slug, slot, initial, accepted }: { slug: string; slot
         <input ref={input} type="file" id={slot + "-file"} accept="image/png,image/jpeg,image/webp" onChange={event => {
           const selected = event.target.files?.[0];
           const oversized = Boolean(selected && selected.size > mediaUploadLimit);
-          setFile(oversized ? undefined : selected);
+          selectFile(oversized ? undefined : selected);
           if (oversized) event.target.value = "";
           setError(oversized ? "Choose an image no larger than 5 MiB." : "");
           setStatus("");
@@ -160,9 +171,9 @@ function MediaSlotEditor({ slug, slot, initial, accepted }: { slug: string; slot
       </div>
       {slot === "hero" && <div className={styles.mediaFocus}>
         <div className={styles.copyField}><label htmlFor="hero-focal-x">Horizontal focus (%)</label>
-          <input id="hero-focal-x" type="number" required min={0} max={100} value={x} onChange={event => setX(event.target.value)} /></div>
+          <input id="hero-focal-x" type="range" min={0} max={100} value={x} onChange={event => setX(event.target.value)} /></div>
         <div className={styles.copyField}><label htmlFor="hero-focal-y">Vertical focus (%)</label>
-          <input id="hero-focal-y" type="number" required min={0} max={100} value={y} onChange={event => setY(event.target.value)} /></div>
+          <input id="hero-focal-y" type="range" min={0} max={100} value={y} onChange={event => setY(event.target.value)} /></div>
       </div>}
       <div className={styles.actions}>
         <button type="submit" disabled={!file && (!current.asset || !changed)}>{file ? "Upload private image" : "Save image description"}</button>

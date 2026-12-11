@@ -1,3 +1,4 @@
+import { readPrivateMedia } from "@/server/organizer/campaign-media-draft";
 import { readStudioCampaign } from "@/server/campaigns/public-resolution";
 import { campaignBrandDefaults } from "@/domain/organizer/campaign-brand";
 import { OrganizerAccessError } from "@/server/organizer/dispatch-store";
@@ -28,7 +29,9 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ sl
     if (!source) return studioResponse({ error: "Campaign unavailable." }, 404);
     const input = await parseMutation(request);
     if (!input) return studioResponse({ error: "Invalid draft request." }, 400);
-    const draft = validateCampaignBrand(input, Boolean(source.media?.logo));
+    const db = getOrganizerDispatchDatabase();
+    const hasMark = Boolean(source.media?.logo) || (input.mark === "campaign" && slug !== "connect-atx-elite" && Boolean((await readPrivateMedia({ db, slug, actor: principal.actor })).logo.asset));
+    const draft = validateCampaignBrand(input, hasMark);
     if ("error" in draft) return studioResponse(draft, 422);
     return studioResponse(await saveCampaignBrandDraft(getOrganizerDispatchDatabase(), slug, principal.actor, draft));
   } catch (error) {

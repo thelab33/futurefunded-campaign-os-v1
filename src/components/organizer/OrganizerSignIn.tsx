@@ -28,8 +28,8 @@ export function OrganizerSignIn({ slug, initialIssue=null }: { slug: string;init
   return <section className={access.card} aria-labelledby="organizer-access-title">
     <div className={access.introduction}>
       <p className={access.eyebrow}>Private organizer access</p>
-      <h1 id="organizer-access-title">Keep the season moving.</h1>
-      <p className={access.description}>Manage accurate updates for families, donors, and community supporters. Organizer access is granted privately by the program.</p>
+      <h1 id="organizer-access-title">Welcome back.</h1>
+      <p className={access.description}>Sign in to manage your FutureFunded workspace.</p>
     </div>
     <ol className={access.steps} aria-label="How organizer sign-in works">
       <li><span className={access.stepNumber} aria-hidden="true">1</span><div><strong>Enter your email</strong><span>Use your approved organizer address.</span></div></li>
@@ -44,7 +44,7 @@ export function OrganizerSignIn({ slug, initialIssue=null }: { slug: string;init
           aria-describedby="ff-organizer-email-hint" disabled={pending}
           placeholder="you@organization.org" value={email} onChange={event => setEmail(event.target.value)} />
       </div>
-      <button disabled={pending} type="submit">{pending ? "Sending…" : "Email me a secure sign-in link"}</button>
+      <button disabled={pending} type="submit">{pending ? "Sending…" : "Send secure sign-in link"}</button>
       <p className={access.passwordNote}>No password needed. Your sign-in link expires after 5 minutes.</p>
       <div className={access.feedback} data-kind={feedbackKind} role="status" aria-live="polite" aria-atomic="true">
         {message && <><strong>{feedbackTitle}</strong><p>{message}</p></>}

@@ -1,0 +1,133 @@
+ .shell{--ink:#171d1b;--line:#dedbd2;--paper:#f5f3ee;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:Arial,sans-serif}.expanded{position:fixed;inset:0;z-index:1000;border:0;border-radius:0;display:flex;flex-direction:column;overflow:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--ink);color:white;flex-wrap:wrap;min-height:60px}.top small,.toolbar small{display:block;margin-top:4px;font-size:12px}.top>div:last-child,.toolbar>div{display:flex;gap:6px;flex-wrap:wrap}.top button,.top a,.toolbar button,.tabs button{font:inherit;font-size:13px;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);text-decoration:none;cursor:pointer}.top a{background:#a63c1c;color:white;border-color:#a63c1c}.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0;min-height:0;flex:1}.canvasOnly{grid-template-columns:minmax(0,1fr)}.controls,.preview{min-width:0;background:white;padding:16px}.controls{border-right:1px solid var(--line);overflow:auto}.controls[hidden],.controls [hidden]{display:none!important}.tabs{display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.tabs button[aria-pressed=true],.toolbar button[aria-pressed=true]{background:var(--ink);color:white}.preview{display:flex;flex-direction:column;min-height:0;background:#eeece6;padding:0}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:white;border-bottom:1px solid var(--line)}.toolbar small{flex-basis:100%;color:#535b56}.stage{min-width:0;min-height:400px;overflow:hidden;background:#e7e5df;padding:12px 0;flex:1;height:65vh}.expanded .stage{height:auto}.expanded .controls{max-height:100%}.shell button:focus-visible,.shell a:focus-visible{outline:3px solid #b87928;outline-offset:2px}@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.controls{max-height:45vh;border-right:0;border-bottom:1px solid var(--line)}.stage{min-height:360px}.expanded .layout{display:flex;flex-direction:column}.expanded .preview{flex:1}.top{padding:8px 12px}}
+
+.dialog{position:relative;inset:auto;margin:0;padding:0;border:0;width:100%;max-width:none;max-height:none;background:#f5f3ee;color:#171d1b;box-sizing:border-box}.dialog.modal{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}.dialog::backdrop{background:#171d1b}.expanded{position:relative;inset:auto;width:100%;height:100%;z-index:auto;overflow:hidden;box-sizing:border-box}.expanded .layout{flex:1 1 0;min-height:0;overflow:hidden}.expanded .top{flex:none;box-sizing:border-box}.expanded .stage{min-height:0;height:0;flex:1 1 0;box-sizing:border-box}.controls{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:14px;box-sizing:border-box}.tabs{flex:none;margin-bottom:10px}.panel{min-height:0;flex:1;overflow:auto;scrollbar-width:thin}.panel:has(> form[data-ff-draft-editor]){display:flex;flex-direction:column;overflow:hidden}.panel[hidden]{display:none!important}.toolbar{padding:8px 12px}.toolbar small{flex-basis:auto;margin:0}.expanded .controls{max-height:none}.expanded .preview{overflow:hidden}.controls h2{font-size:18px;line-height:1.35;letter-spacing:normal}.controls [data-ff-draft-editor]{display:flex;flex-direction:column;gap:0;min-height:0;flex:1;margin:0}.controls [data-ff-draft-body]{flex:1;min-height:0;overflow:auto;padding:2px 4px 12px 0;scrollbar-width:thin}.controls [data-ff-draft-footer]{flex:none;border-top:1px solid #dedbd2;padding:10px 0 0;background:white}.controls [data-ff-draft-footer] p{font-size:12px;margin:0 0 8px}.controls [data-ff-draft-footer] > div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0;background:none;box-shadow:none}.controls [data-ff-draft-footer] button{border:1px solid #171d1b;border-radius:7px;padding:10px 12px;background:#171d1b;color:white;min-height:44px;font:inherit;font-size:13px}.controls [data-ff-draft-footer] button:disabled{opacity:.45}.controls [data-ff-draft-footer] a{font-size:12px}.controls [data-ff-draft-editor] fieldset{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;border:0;padding:0;margin:0}.controls [data-ff-palette]{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.controls [data-ff-palette] button{appearance:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;background:#fff;border:1px solid #dedbd2;border-radius:8px;color:#171d1b;font:inherit;font-size:13px;text-align:left;cursor:pointer}.controls [data-ff-palette] button[aria-pressed=true]{border-color:#a63c1c;background:#fbf2eb;box-shadow:inset 0 0 0 1px #a63c1c}.controls [data-ff-palette] button span{width:42px;height:24px;flex:none;border-radius:4px;margin:0;box-sizing:border-box}.controls [data-ff-field]{min-width:0;width:100%;grid-column:1/-1}.controls [data-ff-field] label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}.controls [data-ff-color]{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px}.controls [data-ff-field] input,.controls [data-ff-field] select,.controls [data-ff-field] textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #c9c9c2;border-radius:7px;background:white;color:#171d1b;padding:9px;font:inherit;font-size:14px;min-height:44px}.controls [data-ff-color] input[type=color]{padding:4px}.controls [data-ff-draft-editor] h2{font-size:18px;margin:8px 0 12px}.shell input:focus-visible,.shell select:focus-visible,.shell textarea:focus-visible{outline:2px solid #a63c1c;outline-offset:2px}@media(max-width:800px){.expanded .controls{max-height:48dvh;flex:0 1 48dvh}.expanded .preview{flex:1 1 0}.toolbar small{flex-basis:100%}.expanded .top{padding:8px}.expanded .top button,.expanded .top a{padding:6px 8px}}
+
+/* V5.3.1 — Final workspace geometry */
+
+.dialog.modal {
+    position: fixed;
+    inset: 0 !important;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.dialog.modal .expanded {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.expanded .layout {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.expanded .preview {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.expanded .stage {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 0;
+}
+
+.controls [data-ff-palette] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.controls [data-ff-palette] button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 8px;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.controls [data-ff-palette] button span {
+    width: 30px;
+    height: 22px;
+    flex: none;
+}
+
+.controls [data-ff-color] {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 6px;
+}
+
+.controls [data-ff-color] input:not([type=color]) {
+    font-size: 13px;
+    padding: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 800px) {
+    .expanded .controls {
+        flex: 0 1 44dvh;
+        max-height: 44dvh;
+    }
+
+    .expanded .preview {
+        flex: 1 1 0;
+    }
+}
+
+/* V5.3.3 native modal and embedded workspace */
+.dialog.modal:modal{position:fixed!important;inset:0!important;margin:0!important;padding:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;overflow:hidden!important;box-sizing:border-box!important}
+.dialog.modal:modal>.expanded{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;max-height:none!important;overflow:hidden!important;display:flex;flex-direction:column}
+.dialog.modal:modal::backdrop{background:#171d1b;opacity:1}
+.expanded .layout{flex:1 1 0;min-height:0}.expanded .preview{min-height:0;overflow:hidden}.expanded .stage{flex:1 1 0;min-height:0;height:0}
+.toolbar{flex-wrap:wrap}.toolbar small{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.dialog:not(.modal) .layout{grid-template-columns:minmax(0,1fr)}
+.dialog:not(.modal) .controls{border-right:0;border-bottom:1px solid var(--line);max-height:560px}
+.dialog:not(.modal) .stage{height:clamp(420px,65vh,800px)}
+.controls [data-ff-palette]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.controls [data-ff-palette] button{min-width:0;overflow-wrap:anywhere}
+
+/* V5.3.4 brand workspace */
+.dialog:not(.modal) .shell{border-radius:10px}
+.dialog:not(.modal) .layout{grid-template-columns: minmax(240px,300px) minmax(0,1fr)}
+.dialog:not(.modal) .layout.canvasOnly{grid-template-columns:minmax(0,1fr)}
+.dialog:not(.modal) .controls{max-height:none;border-right:1px solid var(--line);border-bottom:0;min-height:0}
+.dialog:not(.modal) .stage{height:clamp(480px,70vh,850px);min-height:0}
+.dialog:not(.modal) .layout{height:clamp(560px,78vh,950px)}
+.dialog .top{padding:8px 12px;min-height:52px;box-sizing:border-box}
+.dialog .top strong{font-size:15px}.dialog .top small{font-size:11px}
+.dialog .controls{padding:12px}.dialog .tabs{margin-bottom:8px;padding-bottom:8px}
+.dialog .controls [data-ff-draft-editor]{margin:0!important}
+.dialog .controls [data-ff-draft-editor] fieldset{gap:10px!important}
+.dialog .controls [data-ff-draft-editor] h2{font-size:16px;margin:4px 0 10px}
+.dialog .controls [data-ff-palette]{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dialog .controls [data-ff-palette] button{display:flex;flex-direction:row;align-items:center;gap:6px;padding:6px;min-height:44px;font-size:12px;line-height:1.2}
+.dialog .controls [data-ff-palette] button span{width:28px;height:20px}
+.dialog.modal:modal{position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;overflow:hidden!important;background:#f5f3ee!important}
+.dialog.modal:modal::backdrop{background:#171d1b!important;opacity:1!important}
+.dialog.modal:modal>.expanded{height:100%!important;width:100%!important;min-height:0!important;overflow:hidden!important}
+.dialog.modal .expanded .layout{min-height:0;flex:1 1 0;overflow:hidden}
+.dialog.modal .expanded .stage{min-height:0;height:0;flex:1 1 0}
+@container (max-width:850px){.dialog:not(.modal) .layout{grid-template-columns:minmax(0,1fr);height:auto}.dialog:not(.modal) .controls{max-height:500px;border-right:0;border-bottom:1px solid var(--line)}}

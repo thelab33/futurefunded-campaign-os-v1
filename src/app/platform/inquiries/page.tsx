@@ -4,7 +4,7 @@ import { currentOperator } from "@/server/platform/operator-auth";
 import { operatorSettings, notificationSettings } from "@/server/platform/operator-config";
 import { inboxPage, inquiryStates } from "@/server/platform/inbox-store";
 import { OperatorSignIn, OperatorSignOut } from "@/components/platform/OperatorSignIn";
-import { InboxSubmit, ProvisionCampaignPanel } from "@/components/platform/InboxControls";
+import { InboxSubmit } from "@/components/platform/InboxControls";
 import { updateInquiry, retryNotifications } from "./actions";
 import s from "@/components/platform/PlatformInbox.module.css";
 export const dynamic="force-dynamic";
@@ -25,7 +25,7 @@ export default async function PlatformInbox({searchParams}:{searchParams:Promise
   return <main className={s.page}><div className={s.wrap}><header className={s.header}><Link href="/" className={s.brand}>FutureFunded <span>Operations</span></Link><nav aria-label="Operator navigation"><Link href="/">Public website</Link>{operator&&<OperatorSignOut/>}</nav></header>
     <div className={s.heading}><p className={s.eyebrow}>Private platform workspace</p><h1>Community starts with a conversation.</h1><p>Review inquiries, keep track of follow-up, and see notification status.</p></div>
     {notices[notice]&&<p className={s.notice} role="status">{notices[notice]}</p>}
-    {operator&&<ProvisionCampaignPanel/>}
+    {operator&&<section className={s.provision}><h2>Flagship operations</h2><p>Manage Connect ATX Elite through its authorized organizer workspace. Operator access does not grant campaign membership.</p><p><Link href="/organizer/connect-atx-elite">Campaign workspace →</Link></p><p><Link href="/organizer/connect-atx-elite/finances">Campaign finances →</Link></p><p><Link href="/c/connect-atx-elite">Public campaign →</Link></p><details><summary>Commercial expansion</summary><p><Link href="/platform/organizations">Customer administration →</Link></p></details></section>}
     {!settings?<section className={s.empty}><h2>Operator access is not configured yet.</h2><p>The public inquiry form continues to save requests. This private inbox opens after its operator access and email sender are configured.</p></section>:error?<section className={s.empty} role="alert"><h2>The inbox is temporarily unavailable.</h2><p>No request details have been exposed. Please try again later.</p><Link href="/platform/inquiries">Try again</Link></section>:!operator?<section className={s.login}><p className={s.eyebrow}>Approved operators only</p><h2>Sign in to your inbox.</h2><p>This access is separate from campaign organizer membership.</p><OperatorSignIn/></section>:data&&<>
       <div className={s.toolbar}><nav className={s.filters} aria-label="Filter requests">{['all',...inquiryStates].map(key=><Link key={key} href={`/platform/inquiries?status=${key}`} aria-current={!request&&status===key?'page':undefined}>{key==='all'?'All requests':labels[key]}<span>{key==='all'?data.counts.reduce((sum,x)=>sum+x.total,0):data.counts.find(x=>x.status===key)?.total??0}</span></Link>)}</nav><Link href="/platform/inquiries">Refresh inbox</Link></div>
       <div className={s.queue}><div><strong>{notificationSettings()?"Email alerts enabled":"Email alerts not enabled"}</strong><p>Alerts contain a private inbox link. Existing requests are kept without sending historical alerts. Accepted means the email provider accepted the message.</p></div>{notificationSettings()&&<form action={retryNotifications}><InboxSubmit>Check queued alerts</InboxSubmit></form>}</div>

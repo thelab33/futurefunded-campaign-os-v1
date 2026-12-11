@@ -86,7 +86,7 @@ export async function confirm(settings: NewsletterSettings, token: string, subsc
     await db.query("UPDATE ff_newsletter.requests SET confirmed_at=now(), outcome=$2 WHERE token_hash=$1", [tokenHash(token), outcome]);
     // Older pending links must not independently reactivate this recipient later.
     await db.query("UPDATE ff_newsletter.requests SET expires_at=now() WHERE campaign_slug=$1 AND email=$2 AND confirmed_at IS NULL AND expires_at > now()", [row.campaign_slug, row.email]);
-    return { kind: outcome, slug: row.campaign_slug };
+    return { kind: outcome, slug: row.campaign_slug, unsubscribeCapability: outcome === "subscribed" ? unsubscribeToken(settings, row.campaign_slug, anchor) : undefined };
   });
 }
 

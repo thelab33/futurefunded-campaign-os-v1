@@ -49,7 +49,7 @@ function aad(invitationId: string): Buffer {
  */
 export function readInvitationSealingKey(): Buffer {
   const value =
-    process.env.NODE_ENV === "production" ? process.env.FF_HOSTED_INVITATION_SEAL_KEY_HEX : process.env.FF_DEV_INVITATION_SEAL_KEY_HEX;
+    process.env.VERCEL_ENV === "production" ? process.env.FF_PRODUCTION_INVITATION_SEAL_KEY_HEX : process.env.NODE_ENV === "production" ? process.env.FF_HOSTED_INVITATION_SEAL_KEY_HEX : process.env.FF_DEV_INVITATION_SEAL_KEY_HEX;
 
   if (
     !value ||

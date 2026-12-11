@@ -10,6 +10,7 @@ import { publicContactEmail } from "@/domain/campaigns/public-trust-links";
 import { formatCampaignMoney as money } from "./campaign-format";
 import { displayedGiftAmount, giftAvailabilityLabel, giftEntryLabel, giftReviewLabel, validGivingPresets } from "./campaign-gift-label";
 import styles from "./CampaignLaunch.module.css";
+import "./CampaignLaunchResponsive.css";
 import { campaignImpactPreview } from "./campaign-gift-review-copy";
 
 type Props = {

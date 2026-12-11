@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     if (result.kind === "invalid") return confirmationPage("This link has expired.", "Request a fresh confirmation from the campaign.", undefined, undefined, 400);
     if (result.kind === "already-confirmed") return confirmationPage("Already confirmed.", "This link was used earlier. Your current email preferences have not been changed.", undefined, result.slug);
     if (result.kind === "suppressed") return confirmationPage("Your preferences are preserved.", "This email address has opted out of updates. We have kept that choice and have not reactivated it.", undefined, result.slug);
-    return confirmationPage("You’re subscribed.", "Your email is confirmed for this campaign’s season updates. You can unsubscribe from future updates anytime.", undefined, result.slug);
+    return confirmationPage("You’re subscribed.", "Your email is confirmed for this campaign’s season updates. You can unsubscribe from future updates anytime.", undefined, result.slug, 200, "confirm", "unsubscribeCapability" in result ? result.unsubscribeCapability : undefined);
   } catch (error) {
     if (error instanceof NewsletterInputError) return confirmationPage("Unable to confirm.", error.message, undefined, undefined, error.status);
     // Only fixed operation labels and bounded codes: never raw errors, addresses, paths, tokens or credentials.

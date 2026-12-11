@@ -23,3 +23,19 @@
 .recovery label { font-size:.875rem;font-weight:650; }
 .recovery textarea { box-sizing:border-box;width:100%;min-block-size:80px;resize:vertical;padding:.75rem;border:1px solid #506076;border-radius:8px;background:transparent;color:inherit;font:inherit;overflow-wrap:anywhere; }
 .recovery textarea:focus-visible { outline:3px solid #1769c2;outline-offset:3px; }
+
+/* FutureFunded compact giving V1 — confirmation appearance only. */
+@media (forced-colors:none) {
+  .page { background:#f4f1e9; color:#20221f; padding:clamp(16px,4vw,48px); }
+  .brand { max-inline-size:42rem; margin-block-end:20px; }
+  .brand span,.message,.summary dt,.note { color:#545c51; }
+  .card { max-inline-size:42rem; padding:clamp(20px,4vw,36px); border-color:#d9d1c0; border-block-start-color:#ad8a48; border-radius:12px; background:#fffdf8; box-shadow:0 14px 38px -28px #20221f55; }
+  .card h1 { font-size:clamp(28px,5vw,40px); }
+  .summary { background:#f5efdf; border-color:#ded2ba; padding:14px; margin-block-end:18px; }
+  .summary dd { font-size:1.2rem; }
+  .actions { gap:8px; }
+  .actions :is(a,button) { color:#20221f; border-color:#c8bdab; }
+  .actions .primary { background:#20221f; color:#fffdf8; border-color:#20221f; }
+  .page :is(a,button):focus-visible,.recovery textarea:focus-visible { outline-color:#8c6b31; }
+  @media(hover:hover) { .actions .primary:hover { background:#363b31; } }
+}

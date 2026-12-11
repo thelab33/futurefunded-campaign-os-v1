@@ -22,18 +22,22 @@ async function limit(db:PoolClient,key:string,max:number){
   const r=await db.query<{hits:number}>(`INSERT INTO ff_donations_test.rate_limits(key,starts_at,hits) VALUES($1,date_trunc('hour',now()),1)
   ON CONFLICT(key) DO UPDATE SET starts_at=EXCLUDED.starts_at,hits=CASE WHEN ff_donations_test.rate_limits.starts_at=EXCLUDED.starts_at THEN LEAST(ff_donations_test.rate_limits.hits+1,10000) ELSE 1 END RETURNING hits`,[key]);return r.rows[0].hits<=max;
 }
-export async function testCheckoutContext(slug:string):Promise<{ready:boolean;funding:{raised:number;gifts:number}|null}>{
-  const s=testCheckoutSettings();if(!s?.tenants[slug])return {ready:false,funding:null};
+export type TestCheckoutBlocker = "test_configuration" | "tenant_not_registered" | "account_verification" | "account_mismatch" | "ledger_mapping" | "ledger_projection" | "service_unavailable";
+export async function testCheckoutContext(slug:string):Promise<{ready:boolean;funding:{raised:number;gifts:number}|null;blocker?:TestCheckoutBlocker}>{
+  const s=testCheckoutSettings();
+  if(!s)return {ready:false,funding:null,blocker:"test_configuration"};
+  if(!s.tenants[slug])return {ready:false,funding:null,blocker:"tenant_not_registered"};
+  try{await verifyAccount(s);}catch{return {ready:false,funding:null,blocker:"account_verification"};}
   try{
-    await verifyAccount(s);
-    const r=await giftPool(s).query<{net_cents:string;gifts:string}>(`SELECT COALESCE(t.net_cents,0)::text AS net_cents,COALESCE(t.gifts,0)::text AS gifts FROM ff_donations_test.campaigns c
+    const r=await giftPool(s).query<{stripe_account:string;net_cents:string;gifts:string}>(`SELECT c.stripe_account,COALESCE(t.net_cents,0)::text AS net_cents,COALESCE(t.gifts,0)::text AS gifts FROM ff_donations_test.campaigns c
     JOIN ff_donations_test.schema_version v ON v.version=1 LEFT JOIN ff_donations_test.campaign_totals t USING(tenant_id,campaign_slug)
-    WHERE c.tenant_id=$1 AND c.campaign_slug=$2 AND c.stripe_account=$3`,[s.tenants[slug],slug,s.account]);
-    if(r.rowCount!==1)return {ready:false,funding:null};
+    WHERE c.tenant_id=$1 AND c.campaign_slug=$2`,[s.tenants[slug],slug]);
+    if(r.rowCount!==1)return {ready:false,funding:null,blocker:"ledger_mapping"};
+    if(r.rows[0].stripe_account!==s.account)return {ready:false,funding:null,blocker:"account_mismatch"};
     const cents=Number(r.rows[0].net_cents),gifts=Number(r.rows[0].gifts);
-    if(!Number.isSafeInteger(cents)||!Number.isSafeInteger(gifts)||cents<0||gifts<0)throw new Error('Invalid funding projection');
+    if(!Number.isSafeInteger(cents)||!Number.isSafeInteger(gifts)||cents<0||gifts<0)return {ready:false,funding:null,blocker:"ledger_projection"};
     return {ready:true,funding:{raised:cents/100,gifts}};
-  }catch{return {ready:false,funding:null};}
+  }catch{return {ready:false,funding:null,blocker:"service_unavailable"};}
 }
 export async function reserveGift(s:TestCheckoutSettings,campaign:Campaign,gift:GiftInput){
   const tenant=s.tenants[campaign.slug],candidate=randomUUID(),expires=Math.floor(Date.now()/1000)+3600;

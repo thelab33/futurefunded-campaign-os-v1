@@ -3,6 +3,7 @@
 import archiveImages from "./CampaignArchiveImages.module.css";
 import { CampaignShare } from "./CampaignShare";
 import { ProgramSpotlight } from "./ProgramSpotlight";
+import { CampaignPartnersDetail } from "./CampaignPartnersDetail";
 import { CampaignUpdates } from "./CampaignUpdates";
 import { publicFundingPriorities } from "@/domain/campaigns/funding-overview";
 import completion from "./CampaignPublicCompletion.module.css";
@@ -55,8 +56,10 @@ import commercial from "./SignatureCommercial.module.css";
 import upgrade from "./CampaignWaveOne.module.css";
 import heroLayout from "./CampaignHeroComposition.module.css";
 import launch from "./CampaignLaunch.module.css";
+import "./CampaignLaunchResponsive.css";
 import courtside from "./CampaignCourtside.module.css";
 import launchPolish from "./CampaignLaunchPolish.module.css";
+import "./SignaturePlatinum.css";
 import { CampaignContributionRibbon } from "./CampaignContributionRibbon";
 import { resolveCampaignView, type CampaignView } from "@/domain/campaigns/public-view";
 import { publicCampaignUpdates } from "@/domain/campaigns/public-updates";
@@ -449,6 +452,7 @@ function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaig
                   src={image.src}
                   alt=""
                   fill
+                  loading={compact ? "lazy" : "eager"}
                   sizes="(max-width: 620px) 29vw, 16vw"
                   style={{ objectPosition: image.objectPosition ?? "center" }}
                 />
@@ -730,6 +734,7 @@ function FlagshipHeadline({ campaign, showNameplate = false }: { campaign: Campa
       {showNameplate && <div className={heroLayout.identity} data-hero-organization
         data-nameplate-length={campaign.organization.length > 75 ? "extended" : campaign.organization.length > 42 ? "long" : "standard"}
         style={{ "--nameplate-accent": campaign.branding?.actionColor ? campaignPublicIdentity(campaign).action : campaign.slug === "connect-atx-elite" ? "#775b30" : "#8c4b2e" } as CSSProperties}>
+        {campaign.slug !== "connect-atx-elite" && campaign.media?.logo && <Image src={campaign.media.logo.src} alt={campaign.media.logo.alt} width={52} height={52} unoptimized style={{objectFit:"contain", verticalAlign:"middle", marginRight:12}} />}
         {highlightIndex >= 0 ? <>{campaign.organization.slice(0, highlightIndex)}<span>{campaign.organization.slice(highlightIndex)}</span></> : campaign.organization}
       </div>}
       {showNameplate && <p className={heroLayout.metadata} data-hero-metadata>{campaign.season} · {campaign.location}</p>}
@@ -875,10 +880,12 @@ export function CampaignFlagship(props: Props) {
   const media = campaignMedia(campaign);
   const copy = campaign.publicPage;
   const view = resolveCampaignView(props.view);
+
   const courtsideOverview = campaign.slug === "connect-atx-elite" && view === "overview";
   const publishedUpdates = publicCampaignUpdates(campaign);
   const latestUpdate = publishedUpdates[0];
   const viewHref = (target: CampaignView) => {
+    if (props.studio === "private-brand") return `/organizer/${encodeURIComponent(campaign.slug)}/brand?view=preview&studio=private-brand&section=${encodeURIComponent(target)}#campaign-main`;
     const query = new URLSearchParams();
     if (target !== "overview") query.set("view", target);
     if (props.studio !== undefined) query.set("studio", props.studio);
@@ -1092,7 +1099,7 @@ export function CampaignFlagship(props: Props) {
               <PlatformWordmark/>
             </Link>
           )}
-          <nav className={styles.desktopNav} aria-label="Campaign navigation">
+          <nav className={styles.desktopNav} data-r7-desktop-nav aria-label="Campaign navigation">
             {nav}
           </nav>
           <div className={styles.headerActions}>
@@ -1128,7 +1135,7 @@ export function CampaignFlagship(props: Props) {
               }
             }}
           >
-            <summary>Menu</summary>
+            <summary aria-label={`Campaign menu · ${navItems.find(item => item.id === view)?.label ?? "Overview"}`}>Menu</summary>
             <nav aria-label="Mobile campaign navigation">{nav}{shareAction}</nav>
           </details>
         </div>
@@ -1143,18 +1150,30 @@ export function CampaignFlagship(props: Props) {
             <p>{view === "impact" ? "Explore the published priorities behind the shared fund." : view === "program" ? (seasonal ? "Meet the community helping athletes develop, compete and belong." : "Meet the people bringing this campaign to life.") : view === "partners" ? "Explore ways your business can support the shared fund." : "Published news and progress, directly from the organizer."}</p>
           </section>
         )}
+        {view === "overview" && <nav aria-label="Explore campaign" className={`${launch.r7Nav} ${launch.r8OverviewNav}`}>{navItems.map(item => <Link key={item.id} href={viewHref(item.id)} aria-current={view === item.id ? "page" : undefined}>{item.label}</Link>)}</nav>}
+        {view !== "overview" && <section className={launch.r7Workspace} aria-label="Campaign workspace" data-r7-workspace={view}>
+          <nav aria-label="Explore campaign" className={launch.r7Nav}>{navItems.map(item => <Link key={item.id} href={viewHref(item.id)} aria-current={view === item.id ? "page" : undefined}>{item.label}</Link>)}</nav>
+          <div className={launch.r7Actions}>
+            <div><strong>{view === "impact" ? "Understand the shared fund" : view === "program" ? "Discover the community" : view === "partners" ? "Find the right partnership" : "Follow campaign progress"}</strong><p>{view === "updates" ? `${publishedUpdates.length} published ${publishedUpdates.length === 1 ? "update" : "updates"}` : view === "partners" ? `${tiers.length} partnership levels` : view === "program" ? `${gallery.length} archive photos` : "Organizer-published funding priorities"}</p></div>
+            {view === "impact" && showPlan && <button type="button" disabled={!hydrated} onClick={() => open("plan")}>Funding plan</button>}
+            {view === "program" && gallery.length > 0 && <button type="button" disabled={!hydrated} onClick={() => openGallery()}>Browse photos</button>}
+            {view === "partners" && <button type="button" disabled={!hydrated} onClick={() => open("partners")}>Discuss a partnership</button>}
+            {view === "updates" && updatesEnabled && <button type="button" disabled={!hydrated} onClick={onNewsletter}>Follow updates</button>}
+            <button type="button" disabled={!hydrated} onClick={() => open("share")}>Share campaign</button>
+          </div>
+        </section>}
         {props.notice}
         <div className={`${styles.opening} ${donation.opening}`} data-campaign-opening>
-          <div className={heroLayout.productOpening} data-campaign-product="signature-launch-v1">
-            {view === "overview" && media.heroFrames.length > 0 && <div className={heroLayout.panorama} data-hero-panorama>
+          {view === "overview" && <div className={heroLayout.productOpening} data-campaign-product="signature-launch-v1">
+            {media.heroFrames.length > 0 && <div className={heroLayout.panorama} data-hero-panorama>
               <HeroMedia campaign={campaign} editorial headlineOverlay={courtsideOverview} onViewPhotos={gallery.length ? () => openGallery() : undefined} />
             </div>}
             {courtsideOverview && <CampaignContributionRibbon campaign={campaign} presentation={presentation} amount={props.amount} custom={props.custom} onPreset={props.onPreset}
               onGive={onGive} onReviewGift={props.onReviewGift} onShare={() => open("share")} onSupport={() => open("support")} hydrated={hydrated} />}
             {!courtsideOverview && <CampaignSupportPanel campaign={campaign} presentation={presentation} amount={props.amount} custom={props.custom} onPreset={props.onPreset}
               onGive={onGive} onReviewGift={props.onReviewGift} onShare={() => open("share")} onSupport={() => open("support")} hydrated={hydrated} />}
-          </div>
-          {!courtsideOverview && <nav className={launch.viewNav} aria-label="Campaign views">{nav}</nav>}
+          </div>}
+          {!courtsideOverview && view === "overview" && <nav className={launch.viewNav} aria-label="Campaign views">{nav}</nav>}
           {view === "overview" && showPlan && <div className={launch.signatureImpact} data-signature-impact>
             <div className={launch.sectionIntro} data-courtside-mission-heading={courtsideOverview || undefined}><div><p className={launch.eyebrow}>The mission</p><h2>{seasonal ? "Make a season possible." : campaign.seasonMission?.rallyingCry ?? "Make the mission possible."}</h2></div><Link href={viewHref("impact")}>Explore impact <Icon name="arrow-right" /></Link></div>
             {campaign.seasonMission?.priorities.length ? <Needs campaign={campaign} onPlan={() => open("plan")} ready={hydrated} showPlan={showPlan} compact={courtsideOverview} /> : <div className={launch.priorityGrid}>{publicPriorities.slice(0,3).map(priority => <article key={priority.title}><h3>{priority.title}</h3><p>{priority.summary}</p></article>)}</div>}
@@ -1171,7 +1190,7 @@ export function CampaignFlagship(props: Props) {
             <div><p className={launch.eyebrow}>Latest from the program</p><time dateTime={latestUpdate.publishedAt}>{new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }).format(new Date(latestUpdate.publishedAt!))}</time></div>
             <h2 id="latest-update-title">{latestUpdate.title}</h2><p>{latestUpdate.summary}</p><Link href={viewHref("updates")}>Read campaign updates</Link>
           </section>}
-            {!courtsideOverview && <details className={heroLayout.information} data-campaign-information>
+            {!courtsideOverview && view === "overview" && <details className={heroLayout.information} data-campaign-information>
               <summary>Campaign information &amp; contact <span aria-hidden="true">+</span></summary>
             <div className={`${openingDesign.publicIdentity} ${commercial.trust}`} data-public-identity aria-label="Campaign information">
               <strong className={commercial.statusHeading}>Campaign information</strong>
@@ -1184,10 +1203,11 @@ export function CampaignFlagship(props: Props) {
             </div>
             </details>}
 
+          {view === "partners" && campaign.capabilities.sponsorships && tiers.length > 0 && <section className={launch.r7Content} aria-labelledby="r7-partners-title"><h2 id="r7-partners-title">Compare partnership levels</h2><CampaignPartnersDetail campaign={campaign} onOpenTier={props.onSponsorTierSelect} tierActionsReady={hydrated} publicInformation={presentation.publicInformation} sponsorshipInquiryConfigured={presentation.sponsorship.inquiryConfigured} /><div className={launch.r7Actions}><button type="button" disabled={!hydrated} onClick={() => open("partners")}>{nativeInquiry ? "Start a partnership inquiry" : "View partnership contact options"}</button></div></section>}
           {(view === "overview" || view === "program" || view === "partners") && <div className={pair.row} data-story-sponsors-row
             data-has-sponsors={view !== "program" && campaign.capabilities.sponsorships && tiers.length > 0}>
             {(view === "program" || view === "overview") && <FlagshipStory campaign={campaign} onOpen={() => open("story")} cinematic={courtsideOverview} />}
-          {(view === "partners" || view === "overview") && campaign.capabilities.sponsorships && tiers.length > 0 && (
+          {view === "overview" && campaign.capabilities.sponsorships && tiers.length > 0 && (
             <section
               className={`${styles.partners} ${commercial.partners}`} data-signature="partners"
               id="partnerships" tabIndex={-1}
@@ -1209,7 +1229,7 @@ export function CampaignFlagship(props: Props) {
                 {tiers.map((tier) => (
                   <div key={tier.slug} role="listitem" className={pair.level}
                     data-featured={tier.featured || undefined}>
-                    <button type="button" onClick={() => props.onSponsorTierSelect(tier.slug)} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog" aria-label={`${nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire about" : "View"} ${tier.name} at ${money(tier.price)}`}>
+                    <button type="button" onClick={() => props.onSponsorTierSelect(tier.slug)} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog">
                       <strong>{money(tier.price)}</strong><span>{tier.name}</span><small data-tier-action>{courtsideOverview ? <>{nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire" : "View details"}<Icon name="arrow-right" /></> : nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire →" : "View details →"}</small>
                     </button>
                   </div>
@@ -1269,7 +1289,7 @@ export function CampaignFlagship(props: Props) {
             </section>
           )}
           </div>}
-          {view === "partners" && campaign.capabilities.sponsorships && Boolean(campaign.sponsorship?.recognizedSponsors.length) &&
+          {view === "partners" && tiers.length === 0 && campaign.capabilities.sponsorships && Boolean(campaign.sponsorship?.recognizedSponsors.length) &&
             <section className={recognitionStyles.root} aria-labelledby="recognized-partners-title">
               <h2 id="recognized-partners-title">{seasonal ? "Community behind the season" : "Community behind the mission"}</h2>
               <p>Recognizing confirmed relationships. Recognition is not a statement of payment received.</p>
@@ -1281,11 +1301,11 @@ export function CampaignFlagship(props: Props) {
             </section>}
           {view === "overview" && gallery.length > 0 && <section className={launch.archivePreview} data-signature-archive aria-labelledby="signature-archive-title">
             <div className={launch.sectionIntro}><div><p className={launch.eyebrow}>{seasonal ? "Behind the season" : "Behind the mission"}</p><h2 id="signature-archive-title">{seasonal ? "Team photos" : "Community photos"}</h2><p>{copy?.galleryCaption ?? "Photographs from the program archive."}</p></div><button type="button" className={styles.textLink} onClick={() => openGallery()} disabled={!hydrated} aria-haspopup="dialog">View all {gallery.length} photos <Icon name="arrow-right" /></button></div>
-            <div className={launch.archiveGrid}>{gallery.slice(0,4).map((photo,index) => <button type="button" key={`${photo.src}-${index}`} onClick={() => openGallery(index)} disabled={!hydrated} aria-haspopup="dialog" aria-label={`Open photo: ${photo.alt}`}><ArchiveCardPhoto key={photo.src} image={photo}/><span data-photo-caption>{campaign.slug === "connect-atx-elite" ? ["Medals & trophy", "Tournament team", "Courtside huddle", "Players & coaches"][index] ?? photo.alt : photo.alt}</span></button>)}</div>
+            <div className={launch.archiveGrid}>{gallery.slice(0,4).map((photo,index) => <button type="button" key={`${photo.src}-${index}`} onClick={() => openGallery(index)} disabled={!hydrated} aria-haspopup="dialog" aria-label={`${campaign.slug === "connect-atx-elite" ? ["Medals & trophy", "Tournament team", "Courtside huddle", "Players & coaches"][index] ?? photo.alt : photo.alt}: ${photo.alt}`}><ArchiveCardPhoto key={photo.src} image={photo}/><span data-photo-caption>{campaign.slug === "connect-atx-elite" ? ["Medals & trophy", "Tournament team", "Courtside huddle", "Players & coaches"][index] ?? photo.alt : photo.alt}</span></button>)}</div>
           </section>}
-          {view === "overview" && <div className={launch.distribution} data-signature-distribution><CampaignShare campaign={campaign} canonicalUrl={presentation.publicUrl} newsletterConfigured={newsletterConfigured} onShare={() => open("share")} onNewsletter={onNewsletter} premium={courtsideOverview}/>{shareState.kind === "published" && <div className={launch.distributionActions}><a href={`sms:?&body=${encodeURIComponent(resolvedShareUrl)}`}>Text campaign</a><a href={`mailto:?subject=${encodeURIComponent(campaign.organization)}&body=${encodeURIComponent(resolvedShareUrl)}`}>Email campaign</a></div>}</div>}
+          {view === "overview" && <div className={launch.distribution} data-signature-distribution><CampaignShare campaign={campaign} canonicalUrl={presentation.publicUrl} newsletterConfigured={newsletterConfigured} onShare={() => open("share")} onNewsletter={onNewsletter} premium={courtsideOverview} carbon={courtsideOverview} onFaq={() => open("support")} journalHref={viewHref("updates")}/>{!courtsideOverview && shareState.kind === "published" && <div className={launch.distributionActions}><a href={`sms:?&body=${encodeURIComponent(resolvedShareUrl)}`}>Text campaign</a><a href={`mailto:?subject=${encodeURIComponent(campaign.organization)}&body=${encodeURIComponent(resolvedShareUrl)}`}>Email campaign</a></div>}</div>}
           {view === "updates" && (publishedUpdates.length ? <CampaignUpdates campaign={campaign} className={completion.journal} onShare={() => open("share")} /> : (
-            <section className={launch.emptyUpdates} data-updates-empty aria-labelledby="updates-empty-title"><h2 id="updates-empty-title">The next chapter starts here.</h2><p>No campaign updates have been published yet. This is where the program will share its news and progress.</p><Link href={viewHref("overview")}>Return to the campaign</Link></section>
+            <section className={launch.emptyUpdates} data-updates-empty aria-labelledby="updates-empty-title"><p className={launch.eyebrow}>Campaign journal</p><h2 id="updates-empty-title">The next chapter starts here.</h2><p>No campaign updates have been published yet. This is where the program will share its news and progress.</p><div className={launch.journalActions}>{updatesEnabled && <button type="button" disabled={!hydrated} onClick={onNewsletter} aria-haspopup="dialog">Get campaign updates</button>}<button type="button" disabled={!hydrated} onClick={() => open("share")} aria-haspopup="dialog">Share campaign</button><Link href={viewHref("overview")}>Return to the campaign</Link></div></section>
           ))}
         {view === "program" && showProgram && <section className={styles.program} data-program-spread={showProgramSpread || undefined} aria-labelledby="program-title">
           <header className={styles.programHeading} data-signature="programHeading" id="program-squads" tabIndex={-1}>
@@ -1387,10 +1407,26 @@ export function CampaignFlagship(props: Props) {
             View program photos <Icon name="arrow-right" />
           </button>}
         </section>}
+            {view !== "overview" && <details className={`${heroLayout.information} ${launch.r8Information}`} data-campaign-information>
+              <summary>Campaign information &amp; contact <span aria-hidden="true">+</span></summary>
+            <div className={`${openingDesign.publicIdentity} ${commercial.trust}`} data-public-identity aria-label="Campaign information">
+              <strong className={commercial.statusHeading}>Campaign information</strong>
+              <span data-campaign-sharing-status><b>Sharing</b>{shareState.kind === "published" ? "Public link available" : shareState.kind === "local" ? "Local review only" : "Public link unavailable"}</span>
+              <span><b>Partnerships</b>{nativeInquiry || sponsorInquiryUrl ? "Inquiries available" : sponsorMailto ? "Contact by email" : "Inquiries unavailable"}</span>
+              <span><b>Organization</b>{campaign.organization}</span>
+              <span><b>Giving</b>{givingMode === "live" ? "Live giving open" : givingMode === "test" ? "Test only · no real payment" : "Online giving unavailable"}</span>
+              {givingMode === "live" && presentation.giving.details?.recipientName && <span><b>Payment recipient</b>{presentation.giving.details.recipientName}</span>}
+              {supportEmail ? <a href={`mailto:${supportEmail}`}>Contact campaign support</a> : <a href="#support-topic-contact" onClick={() => setSupportTopic("contact")}>Organizer contact</a>}
+            </div>
+            </details>}
+          {view !== "overview" && <section className={launch.r7Giving} data-r7-giving aria-label="Support the campaign">
+            <div><p className={launch.eyebrow}>{seasonal ? "Shared season fund" : "Shared campaign fund"}</p><h2>{money(publicFundingSnapshot(presentation.funding)?.goal ?? Math.max(0, campaign.goal))} campaign goal</h2><p>{publicFundingSnapshot(presentation.funding) ? `${money(publicFundingSnapshot(presentation.funding)!.raised)} raised · before fees` : "Verified fundraising totals are not available yet."}</p><p id="hero-giving-availability">{giftAvailabilityLabel(givingMode)}</p></div>
+            <button type="button" disabled={!hydrated} onClick={onGive} aria-haspopup="dialog" aria-controls="campaign-detail-dialog">{donateLabel} <Icon name="arrow-right" /></button>
+          </section>}
         </div>
         <div className={styles.campaignChapters} data-campaign-chapters>
 
-        <section
+        {!courtsideOverview && <section
           className={`${styles.support} ${closing.support}`}
           id="supporter-desk" tabIndex={-1}
           aria-labelledby="support-title"
@@ -1450,19 +1486,36 @@ export function CampaignFlagship(props: Props) {
             <button type="button" className={styles.textLink} onClick={onNewsletter}
               disabled={!hydrated} aria-haspopup="dialog">Follow updates <Icon name="arrow-right" /></button>
           </div>}
-        </section>
+        </section>}
         </div>
       </main>
-      <footer className={styles.footer} data-courtside-footer={courtsideOverview || undefined} aria-label="Campaign footer">
+      {courtsideOverview ? (
+        <footer data-apex-atelier aria-label="Campaign footer">
+          <div className="aa-upper">
+            <div className="aa-identity">
+              <span className="aa-eyebrow">The 2026 Season Fund</span>
+              <strong><Link href={viewHref("overview")}>{campaign.organization}</Link></strong>
+              <span>Austin, Texas</span>
+            </div>
+            <div className="aa-sport"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M4 24h40M24 4v40M10 10c19 6 19 22 0 28M38 10c-19 6-19 22 0 28"/></svg><span>Youth<br/> Basketball</span></div>
+          </div>
+          <div className="aa-signature">
+            <Link href="/" className="aa-brand"><span className="aa-mark" aria-hidden="true">F</span><span><small>Fundraising powered by</small><b>FutureFunded</b></span></Link>
+            <nav aria-label="Policies" className="aa-legal"><a href={presentation.publicInformation?.privacyUrl || "/privacy"}>Privacy</a><a href={presentation.publicInformation?.termsUrl || "/terms"}>Terms</a><a href="/refund-policy">Refund policy</a>{supportEmail && <a href={`mailto:${supportEmail}`}>Email support</a>}</nav>
+            <p className="aa-status">{givingMode === "live" ? "Giving is open · One-time gifts" : givingMode === "test" ? "Test mode · No real money collected" : "Online giving unavailable"}</p>
+          </div>
+        </footer>
+      ) : (
+      <footer className={`${styles.footer} ${launch.r8Footer}`} data-courtside-footer={courtsideOverview || undefined} aria-label="Campaign footer">
         <div className={styles.footerSlimIdentity}>
           <strong><Link href={viewHref("overview")}>{campaign.organization}</Link></strong>
           <span>{campaign.location} · {campaign.season}</span>
         </div>
         <nav className={styles.footerSlimLinks} aria-label="Campaign information and policies">
-          <a href="#supporter-desk">Questions &amp; contact</a>
+          {courtsideOverview ? <button type="button" onClick={() => open("support")} aria-haspopup="dialog">Questions &amp; contact</button> : <a href="#supporter-desk">Questions &amp; contact</a>}
           {supportEmail && <a href={`mailto:${supportEmail}`}>Email campaign support</a>}
           {showPlan && <button type="button" disabled={!hydrated} onClick={() => open("plan")} aria-haspopup="dialog">Funding plan</button>}
-          <button type="button" disabled={!hydrated} onClick={() => open("support")} aria-haspopup="dialog">Campaign information</button>
+          {!courtsideOverview && <button type="button" disabled={!hydrated} onClick={() => open("support")} aria-haspopup="dialog">Campaign information</button>}
           <span className={styles.footerPolicies}>
             {presentation.publicInformation?.privacyUrl && (
               <a href={presentation.publicInformation.privacyUrl}>Privacy</a>
@@ -1485,6 +1538,8 @@ export function CampaignFlagship(props: Props) {
           </p>
         </div>
       </footer>
+      )}
+
       {showMobileGiving && (
         <aside className={styles.mobileDock} data-mobile-gift-dock aria-label={/\bseason\b/i.test(campaign.season) ? "Your season gift" : "Your campaign gift"}>
           <small>{campaign.organization}<br />{displayedGiftAmount(props.amount, props.custom) !== null ? `${money(displayedGiftAmount(props.amount, props.custom)!)} selected` : "Choose your gift"}</small>
@@ -1535,6 +1590,11 @@ export function CampaignFlagship(props: Props) {
               }
               return;
             }
+            if (event.key === "Home" || event.key === "End") {
+              event.preventDefault();
+              setGalleryIndex(event.key === "Home" ? 0 : gallery.length - 1);
+              return;
+            }
             if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
               event.preventDefault();
               moveGallery(event.key === "ArrowRight" ? 1 : -1);
@@ -1570,7 +1630,7 @@ export function CampaignFlagship(props: Props) {
               <button type="button" onClick={() => moveGallery(-1)} disabled={gallery.length < 2}>
                 Previous photo
               </button>
-              <span>Use the arrows or select a thumbnail</span>
+              <span>Use arrows, Home / End, or select a thumbnail</span>
               <button type="button" onClick={() => moveGallery(1)} disabled={gallery.length < 2}>
                 Next photo
               </button>

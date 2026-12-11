@@ -1,6 +1,7 @@
 export class ConnectSandboxError extends Error {
   providerHTTP?: number;
   providerCode?: string;
+  providerRequestId?: string;
   constructor(public status: number, public code: string, message: string) { super(message); }
 }
 export const validSlug = (v: string) => /^[a-z0-9][a-z0-9-]{1,79}$/.test(v);

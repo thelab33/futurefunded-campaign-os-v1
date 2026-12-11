@@ -53,3 +53,44 @@
  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] [data-contribution-preset][aria-pressed="true"] :is(strong,span) { color:HighlightText !important; }
  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] [data-contribution-preset]:not([aria-pressed="true"]), .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"] [data-inline-gift-review] { background:ButtonFace; color:ButtonText; border-color:ButtonText; }
 }
+
+/* FutureFunded compact giving V1 — presentation only. */
+@media (forced-colors: none) {
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] { width:min(520px,100vw); inline-size:min(520px,100vw); overflow-y:auto; overflow-x:hidden; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] > div:first-child { min-block-size:60px; padding:8px 18px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] > div:nth-child(2) { padding:18px 20px max(24px,env(safe-area-inset-bottom)); overflow:visible; max-block-size:none; max-height:none; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] { gap:10px; overflow:visible; max-height:none; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-dialog-title] { font-size:clamp(25px,5vw,30px); line-height:1.12; margin-block-end:12px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] > div:first-of-type { padding-block-end:8px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [id="checkout-availability"] { padding:8px 10px; font-size:12px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [id="flagship-fund-note"] { margin:4px 0 8px; font-size:13px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] fieldset > div { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] [data-contribution-preset] { position:relative; min-block-size:76px; padding:10px; gap:4px 7px; align-content:center; box-shadow:none; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] [data-contribution-preset] > strong { font-size:23px; padding-inline-end:12px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] [data-contribution-preset] strong span { font-size:12px; margin-block-start:4px; }
+  /* Keep the full descriptions in the accessible name/description contract. */
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] [data-contribution-preset] > span { position:absolute !important; inline-size:1px !important; block-size:1px !important; width:1px !important; height:1px !important; overflow:hidden !important; clip-path:inset(50%) !important; white-space:nowrap !important; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-v21-selection-note] { display:block; min-block-size:0; margin:0; padding:9px 12px; background:#f5f0e5; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-inline-gift-review] { min-block-size:50px; font-size:15px; border-radius:8px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] > form { gap:12px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] > form > aside { padding:14px; gap:9px; background:#f6f0e1; border-radius:9px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] aside > div:first-child > strong { font-size:clamp(32px,8vw,40px); }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] aside dl { gap:3px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] aside dl > div { padding-block:3px; font-size:13px; gap:4px 12px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] aside dl dd { text-align:end; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] aside details { border-block-start:1px solid #d9cdb7; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] aside > button { min-block-size:44px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] button[type="submit"] { min-block-size:52px; border-radius:8px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] form > div > header { margin-block-end:10px; }
+  .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] form fieldset { margin-block-end:10px; }
+  @media(max-width:639px) {
+    .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] { width:100vw; inline-size:100vw; }
+    .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] > div:nth-child(2) { padding-inline:14px; }
+  }
+  @media(max-width:359px) {
+    .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] fieldset > div { grid-template-columns:minmax(0,1fr); }
+    .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] [data-contribution-preset] > strong { grid-column:1/-1; }
+    .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-detailed-giving] [data-contribution-preset] > img:first-child { display:none; }
+    .drawer:global(#campaign-detail-dialog)[data-premium-giving="v1"][data-chapter="give"] [data-campaign-gift-review] aside dl dd { text-align:start; }
+  }
+}

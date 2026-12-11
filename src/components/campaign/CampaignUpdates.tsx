@@ -23,7 +23,7 @@ export function CampaignUpdates({ campaign, onShare, className = "" }: Props) {
           title={latest.title} summary={latest.summary} publishedAt={latest.publishedAt} />
         {older.length > 0 && (
           <details className={`${styles.older} ${polish.older}`}>
-            <summary>View all {updates.length} updates</summary>
+            <summary>View {older.length} earlier {older.length === 1 ? "update" : "updates"}</summary>
             <ol className={polish.olderList}>{older.map(update => (
               <li key={update.id} className={polish.olderItem} data-dispatch-id={update.id}>
                 <time dateTime={update.publishedAt}>Published {date.format(new Date(update.publishedAt!))}</time>
