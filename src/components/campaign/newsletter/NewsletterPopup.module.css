@@ -116,3 +116,7 @@
 @media (prefers-reduced-motion:no-preference) {
   .close,.form button,.success button,.back { transition:box-shadow 160ms ease,border-color 160ms ease; }
 }
+
+/* R4: scoped Platinum palette; preserve layout and focus behavior. */
+.dialog { --campaign-navy:#25282b; --campaign-ink:#25282b; --campaign-gold:#e7b95f; --campaign-accent:#a65313; --campaign-on-dark:#ffffff; --campaign-muted-on-dark:#e1e5e7; }
+.form button, .success button { background:#a65313; color:#fff; }

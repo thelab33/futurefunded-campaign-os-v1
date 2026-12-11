@@ -157,14 +157,14 @@ export function NewsletterPopup({
         className={styles.close}
         type="button"
         onClick={closeDialog}
-        aria-label="Close campaign updates signup"
+        aria-label="Close Season Journal signup"
       >
         ×
       </button>
 
       <div className={styles.content}>
         <p className="ff-kicker ff-kicker--ember">
-          {newsletter.eyebrow}
+          The Season Journal
         </p>
 
         <h2 id="newsletter-title" ref={headingRef} tabIndex={-1}>
@@ -196,7 +196,7 @@ export function NewsletterPopup({
           <form
             onSubmit={subscribe}
             className={styles.form}
-            aria-label="Campaign updates signup"
+            aria-label="Season Journal signup"
             aria-describedby={status === "error" ? "newsletter-signup-error" : undefined}
           >
             <label>

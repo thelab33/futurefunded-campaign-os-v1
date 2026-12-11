@@ -17,7 +17,7 @@ export function CampaignUpdates({ campaign, onShare, className = "" }: Props) {
       <div className={`${styles.inner} ${polish.inner}`}>
         <header className={`${styles.heading} ${polish.heading}`}>
           <p>From {campaign.organization}</p>
-          <h2 id="season-journal-title">Campaign updates</h2>
+          <h2 id="season-journal-title">Season Journal</h2>
         </header>
         <CampaignUpdateCard organization={campaign.organization} id={latest.id}
           title={latest.title} summary={latest.summary} publishedAt={latest.publishedAt} />
