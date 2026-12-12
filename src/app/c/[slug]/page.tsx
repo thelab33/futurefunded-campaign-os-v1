@@ -1,3 +1,4 @@
+import { readHostedPublicJournal } from "@/server/campaigns/hosted-public-journal";
 import { canonicalInquiryRequestAllowed } from "@/server/organizer/publication-policy";
 
 import type { Metadata } from "next";
@@ -458,10 +459,22 @@ export default async function CampaignPage({
      4. Approved campaign updates
      ------------------------------------------------------ */
 
+  const mirrorPublicJournal =
+    publicContentAllowed &&
+    slug === "connect-atx-elite" &&
+    process.env.NODE_ENV === "development" &&
+    !process.env.VERCEL &&
+    !process.env.VERCEL_ENV &&
+    requestHeaders.get("host") === "127.0.0.1:3400";
+
   let updatesUnavailable = false;
 
-  const approvedUpdates =
-    publicContentAllowed &&
+  const approvedUpdates = mirrorPublicJournal
+    ? await readHostedPublicJournal().catch(() => {
+        updatesUnavailable = true;
+        return [];
+      })
+    : publicContentAllowed &&
     updatesConfigured &&
     updatesAuthorized
 
@@ -491,6 +504,7 @@ export default async function CampaignPage({
   const journalCampaign =
     publicContentAllowed &&
     (
+      mirrorPublicJournal ||
       updatesConfigured ||
       process.env.VERCEL_ENV === "production"
     )
