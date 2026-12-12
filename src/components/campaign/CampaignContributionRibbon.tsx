@@ -26,7 +26,7 @@ export function CampaignContributionRibbon({ campaign, presentation, amount, cus
     <p id="hero-giving-availability" className={styles.srOnly}>{giftAvailabilityLabel(mode)}</p>
     <fieldset className={styles.choices}>
       <legend className={styles.srOnly}>Choose a contribution</legend>
-      <div className={styles.ribbonHeading}><span aria-hidden="true">Choose a contribution</span><p className={styles.example} id="ribbon-impact-note">Example impact</p></div>
+      <div className={styles.ribbonHeading}><span aria-hidden="true">Choose a contribution</span><p className={styles.example} id="ribbon-impact-note">{campaign.slug === "connect-atx-elite" ? "Shared season fund · Example impact" : "Example impact"}</p></div>
       <div className={styles.presets} role="group" aria-label="Suggested contributions" aria-describedby="ribbon-impact-note courtside-shared-fund">
         {presets.map(preset => {
           const active = !custom.trim() && amount === preset.amount;

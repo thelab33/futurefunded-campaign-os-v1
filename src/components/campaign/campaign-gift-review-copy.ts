@@ -74,7 +74,7 @@ const connectAtxImpactPreview: Partial<Record<number, {
 };
 
 export const sharedSeasonFundDisclosure =
-  "Every gift goes to the same season fund.";
+  "Every gift supports the shared season fund. Suggested amounts illustrate impact, not a reserved purchase.";
 
 export function campaignImpactPreview(slug: string, mode: string) {
   return slug === "connect-atx-elite" && ["preview", "test", "live"].includes(mode)

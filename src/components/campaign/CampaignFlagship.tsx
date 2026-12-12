@@ -1,6 +1,7 @@
 "use client";
 
 import archiveImages from "./CampaignArchiveImages.module.css";
+import { approvedBenefits } from "./campaign-approved-benefits";
 import { CampaignShare } from "./CampaignShare";
 import { ProgramSpotlight } from "./ProgramSpotlight";
 import { CampaignPartnersDetail } from "./CampaignPartnersDetail";
@@ -274,7 +275,7 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay 
           />
         ))}
         </div>
-        {headlineOverlay && <div data-restored-hero-copy><h1 id="campaign-title" data-view-heading tabIndex={-1}>{campaign.headline}</h1><p>{campaign.subhead}</p></div>}
+        {headlineOverlay && <div data-restored-hero-copy><h1 id="campaign-title" data-view-heading tabIndex={-1}>{campaign.headline}</h1><p>{campaign.slug === "connect-atx-elite" && campaign.subhead === "Help Austin families afford a full AAU season so more athletes can stay with their teams." ? "Help Austin families cover the cost of AAU basketball, from practice to tournaments, so more athletes can stay with their teams." : campaign.subhead}</p></div>}
         {rotation.failedPhotos.has(active) && <p className={styles.heroPhotoUnavailable} role="status">
           Program photo unavailable
         </p>}
@@ -475,7 +476,7 @@ function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaig
         tabIndex={0}
       >
         <h3>{active.title}</h3>
-        <p>{active.summary}</p>
+        <p>{campaign.slug === "connect-atx-elite" && active.title === "A season within reach" ? "The season fund helps families cover player fees so more athletes can stay with their teams." : active.summary}</p>
         <p className={styles.fundNote} data-shared-fund-disclosure>Every gift supports the shared fund, rather than a single need.</p>
         <details>
           <summary>More about {campaign.publicPage?.needLabels?.[active.id] ?? active.title}</summary>
@@ -739,7 +740,7 @@ function FlagshipHeadline({ campaign, showNameplate = false }: { campaign: Campa
       </div>}
       {showNameplate && <p className={heroLayout.metadata} data-hero-metadata>{campaign.season} · {campaign.location}</p>}
       <h1 id="campaign-title" data-view-heading tabIndex={-1}>{campaign.headline}</h1>
-      <p>{campaign.subhead}</p>
+      <p>{campaign.slug === "connect-atx-elite" && campaign.subhead === "Help Austin families afford a full AAU season so more athletes can stay with their teams." ? "Help Austin families cover the cost of AAU basketball, from practice to tournaments, so more athletes can stay with their teams." : campaign.subhead}</p>
     </section>
   );
 }
@@ -794,12 +795,12 @@ function FlagshipStory({ campaign, onOpen, cinematic = false }: { campaign: Camp
           ) : (
             <button type="button" className={donation.storyPoster} data-story-poster
               onClick={() => { setVideoState("loading"); setVideoRequested(true); }}
-              aria-label="Watch the feature: KVUE video">
+              aria-label="Watch the KVUE story: KVUE video">
               <Image unoptimized fill loading="lazy"
                 src="/media/connect-atx-elite/kvue-feature-preview.webp"
                 alt="" sizes="(min-width: 980px) 35vw, 100vw" />
               <span className={donation.storyPlay}>
-                <Icon name="play" /> Watch the feature
+                <Icon name="play" /> Watch the KVUE story
               </span>
             </button>
           )}
@@ -824,14 +825,14 @@ function FlagshipStory({ campaign, onOpen, cinematic = false }: { campaign: Camp
         </h2>
         <p>
           {campaign.slug === "connect-atx-elite"
-            ? cinematic ? "A place to develop, compete and belong." : "A place to develop, compete and belong. Meet the community helping Austin athletes stay in the game."
+            ? cinematic ? "Every athlete deserves the opportunity to grow, compete and belong. Together, we can help make the cost of a season less of a barrier for Austin families." : "A place to develop, compete and belong. Meet the community helping Austin athletes stay in the game."
             : campaignStorySummary(campaign)}
         </p>
         <div data-courtside-story-actions={cinematic || undefined}>
         {cinematic && <button type="button" data-courtside-watch
           onClick={() => { setVideoState("loading"); setVideoRequested(true); }}
           aria-controls="courtside-kvue-feature">
-          <Icon name="play" /> Watch the feature
+          <Icon name="play" /> Watch the KVUE story
         </button>}
         {onOpen && <button
           type="button"
@@ -1238,7 +1239,7 @@ export function CampaignFlagship(props: Props) {
                   <div key={tier.slug} role="listitem" className={pair.level}
                     data-featured={tier.featured || undefined}>
                     <button type="button" onClick={() => props.onSponsorTierSelect(tier.slug)} disabled={!hydrated} aria-haspopup="dialog" aria-controls="campaign-detail-dialog">
-                      <strong>{money(tier.price)}</strong><span>{tier.name}</span><small data-tier-action>{courtsideOverview ? <>{nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire" : "View details"}<Icon name="arrow-right" /></> : nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire →" : "View details →"}</small>
+                      <strong>{money(tier.price)}</strong><span>{tier.name}</span>{campaign.slug === "connect-atx-elite" && approvedBenefits[tier.name]?.[0] && <span data-r9-benefit>{approvedBenefits[tier.name][0]}</span>}<small data-tier-action>{courtsideOverview ? <>{nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire" : "View details"}<Icon name="arrow-right" /></> : nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Inquire →" : "View details →"}</small>
                     </button>
                   </div>
                 ))}

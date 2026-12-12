@@ -10,11 +10,7 @@ import { formatCampaignMoney as money } from "@/components/campaign/campaign-for
 import layout from "./CampaignPartnersDetail.module.css";
 import { PublicPartnershipInquiry } from "./PublicPartnershipInquiry";
 
-const approvedBenefits: Record<string, readonly string[]> = {
-  "Season Partner": ["Featured sponsor placement", "Business logo and website link", "Social media acknowledgment", "Season-end appreciation"],
-  "Community Partner": ["Business logo and website link", "Social media acknowledgment", "Community Partner listing"],
-  "Supporting Sponsor": ["Campaign website acknowledgment", "Supporting Sponsor listing"],
-};
+import { approvedBenefits } from "./campaign-approved-benefits";
 
 export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSponsorTierSelect, publicInformation, sponsorshipInquiryConfigured, onOpenTier, tierActionsReady = true }: { campaign: Campaign; sponsorTier?: string; onSponsorTierSelect?: (tier: string) => void; publicInformation?: PublicCampaignInformation; sponsorshipInquiryConfigured?: boolean; onOpenTier?: (tier: string) => void; tierActionsReady?: boolean }) {
   const seasonal = /\bseason\b/i.test(campaign.season);

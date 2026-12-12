@@ -27,7 +27,7 @@ function smsHref(number: string, keyword: string) {
   return `sms:${normalized}?&body=${encodeURIComponent(keyword)}`;
 }
 
-export function CommunityRelay({ campaign, canonicalUrl, variant }: { campaign: Campaign; canonicalUrl: string | null; variant?: "dialog" }) {
+export function CommunityRelay({ campaign, canonicalUrl, variant, liveGiving = false }: { campaign: Campaign; canonicalUrl: string | null; variant?: "dialog"; liveGiving?: boolean }) {
   const runtimeUrl = useSyncExternalStore(
     subscribeToLocation,
     () => currentCampaignUrl(canonicalUrl),
@@ -44,7 +44,7 @@ export function CommunityRelay({ campaign, canonicalUrl, variant }: { campaign: 
         qrKicker: "Local QR", qrTitle: "For this computer only", qrCopy: "A phone or another computer cannot open this localhost address." }
     : presentation;
   const distributable = link.kind === "published";
-  const shareText = campaignShareMessage(campaign.organization, campaign.headline);
+  const shareText = campaign.slug === "connect-atx-elite" ? (liveGiving ? "I’m sharing Connect ATX Elite’s season fund. It helps Austin families cover the cost of AAU basketball so players can keep practicing and competing together. Here’s the team’s story." : "Preview Connect ATX Elite’s season fund and team story. This campaign is not collecting real money in this preview.") : campaignShareMessage(campaign.organization, campaign.headline);
   const available = Boolean(runtimeUrl) && (distributable || link.kind === "local");
   const status = feedback.url === runtimeUrl && feedback.message ? feedback.message : link.status;
   const setStatus = (message: string) => setFeedback({ url: runtimeUrl, message });
