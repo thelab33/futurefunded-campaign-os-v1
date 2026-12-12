@@ -44,3 +44,7 @@
 @media (max-width: 420px) { .section.section { padding:.8rem; border-radius:10px; } .meta.meta { display:grid; } }
 @media (prefers-reduced-motion: reduce) { .section.section * { scroll-behavior:auto; transition-duration:0.01ms; animation-duration:0.01ms; } }
 @media (forced-colors: active) { .card.card::before { background:CanvasText; } .section.section,.card.card,.olderItem.olderItem,.share.share { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; } .heading.heading p,.meta.meta,.card.card > p,.olderItem time,.olderItem p { color:CanvasText; } .share.share:focus-visible,.older.older > summary:focus-visible { outline-color:Highlight; } }
+
+.articleNav {display:flex;flex-wrap:wrap;gap:12px;border-bottom:1px solid #CDD2D7;padding-bottom:8px;}
+.articleNav a {display:inline-flex;align-items:center;min-height:44px;color:#963F00;text-decoration:underline;font-weight:650;}
+#journal-latest,#journal-earlier {scroll-margin-top:100px;}

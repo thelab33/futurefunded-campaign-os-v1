@@ -74,7 +74,7 @@ export function NewsletterPopup({
   if (!newsletter?.enabled) return null;
 
   function rememberDismissal() {
-    window.sessionStorage.setItem(STORAGE_KEY, "1");
+    try { window.sessionStorage.setItem(STORAGE_KEY, "1"); } catch { /* Storage may be disabled. */ }
   }
 
   function closeDialog() {
@@ -111,7 +111,7 @@ export function NewsletterPopup({
           "content-type": "application/json",
         },
         body: JSON.stringify({
-          email: String(data.get("email") ?? ""),
+          email: String(data.get("email") ?? "").trim(),
           campaignSlug: campaign.slug,
           consent: data.get("consent") === "yes",
           company: String(data.get("company") ?? ""),

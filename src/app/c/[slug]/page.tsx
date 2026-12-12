@@ -953,42 +953,17 @@ export default async function CampaignPage({
         </aside>
       )}
 
-      {publicNotices.length > 0 && (
-        <div
-          className={journalStyles.banner}
-          aria-label="Campaign information status"
-          role="status"
-        >
-          <strong>
-            Campaign information
-          </strong>
-
-          {publicNotices.map(notice => (
-            <span key={notice}>
-              {notice}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {publicContentAllowed &&
-        payment.isTest &&
-        payment.canCheckout && (
-          <div
-            className={journalStyles.banner}
-            aria-label="Stripe test payment disclosure"
-            role="status"
-          >
-            <strong>
-              Payment testing · No real money
-            </strong>
-
-            <span>
-              Use Stripe test card details only.
-              Test gifts do not count toward public
-              fundraising totals.
-            </span>
+      {(publicNotices.length > 0 || (publicContentAllowed && payment.isTest && payment.canCheckout)) && (
+        <details className={`${journalStyles.banner} ${journalStyles.r11Status}`}>
+          <summary>
+            <strong>{publicContentAllowed && payment.isTest && payment.canCheckout ? "Payment testing · No real money" : "Campaign information"}</strong>
+            <span>Details</span>
+          </summary>
+          <div role="status">
+            {publicContentAllowed && payment.isTest && payment.canCheckout && <p>Use Stripe test card details only. Test gifts do not count toward public fundraising totals.</p>}
+            {publicNotices.map(notice => <p key={notice}>{notice}</p>)}
           </div>
+        </details>
       )}
 
       <CampaignExperience

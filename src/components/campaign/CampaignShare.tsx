@@ -91,7 +91,7 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
         mark.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", embedded);
       }
       await downloadCampaignQr(clone, `${campaign.slug}-qr.png`);
-      setFeedback({url, message: "QR download prepared."});
+      setFeedback({url, message: "QR download requested. Check your downloads."});
     } catch {
       setFeedback({url, message: "QR download failed. Please try again."});
     } finally { setSaving(false); }
@@ -101,7 +101,7 @@ export function CampaignShare({ campaign, canonicalUrl, newsletterConfigured, on
       <header className="cr-heading"><span>Community relay</span><h2 id="campaign-share-title">Great seasons are built together.</h2><p>One campaign. One community. More opportunities.</p></header>
       <div className="cr-grid">
         <div className="cr-side">
-          <button type="button" className="cr-action" onClick={onShare} aria-haspopup="dialog"><i aria-hidden="true">↗</i><span><strong>Share campaign</strong><small>{link.kind === "published" ? "Invite your community" : link.kind === "local" ? "Local link · sharing disabled" : "Review sharing availability"}</small></span><b aria-hidden="true">→</b></button>
+          <button type="button" className="cr-action cr-primary-share" onClick={onShare} aria-haspopup="dialog"><i aria-hidden="true">↗</i><span><strong>Share campaign</strong><small>{link.kind === "published" ? "Invite your community" : link.kind === "local" ? "Local link · sharing disabled" : "Review sharing availability"}</small></span><b aria-hidden="true">→</b></button>
           <button type="button" className="cr-action" onClick={saveQr} disabled={!available || saving}><i aria-hidden="true">↓</i><span><strong>{saving ? "Preparing QR…" : "Save QR code"}</strong><small>{link.kind === "published" ? "Take the campaign anywhere" : "Preview QR only"}</small></span><b aria-hidden="true">→</b></button>
         </div>
         <div className="cr-center"><div className="cr-orbit"><div className="cr-qr" ref={qrFrame}>{available ? <QRCodeSVG value={url} size={176} level="H" marginSize={4} imageSettings={logo ? {src:logo.src,width:34,height:34,excavate:true} : undefined} bgColor="#ffffff" fgColor="#25282C" role="img" aria-label={`QR code: ${link.qrTitle} for ${campaign.organization}`} /> : <span>QR unavailable</span>}</div></div><small className="cr-prestige-caption">{link.kind === "published" ? "Scan to support" : qrCaption}<button type="button" className="cr-prestige-pause" aria-label="Pause decorative motion" aria-pressed={prestigePaused} onClick={() => setPrestigePaused(value => !value)}>{prestigePaused ? "▶" : "Ⅱ"}</button></small><span className="cr-inline-status" role="status">{message}</span></div>

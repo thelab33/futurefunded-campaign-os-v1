@@ -26,6 +26,8 @@ import {
   CheckoutRecovery,
 } from "./CheckoutRecovery";
 
+import { CampaignGivingAction } from "../CampaignGivingAction";
+
 import styles from "@/components/campaign/checkout/DonationForm.module.css";
 
 /**
@@ -66,6 +68,7 @@ type DonationFormProps = {
 
   givingDetails?: PublicGivingDetails | null;
 
+  organizationName?: string;
   recipientName?: string;
 
   initialCustomAmount?: string;
@@ -361,6 +364,7 @@ export function DonationForm({
 
   givingDetails,
 
+  organizationName,
   recipientName,
 
   initialCustomAmount,
@@ -393,6 +397,8 @@ export function DonationForm({
      ------------------------------------------------------ */
 
   const instanceId = useId();
+
+  const formId = `${instanceId}-gift-form`;
 
   const titleId =
     `${instanceId}-checkout-title`;
@@ -973,8 +979,18 @@ export function DonationForm({
      13. Render the existing approved donation design
      ------------------------------------------------------ */
 
+  const compactReview = campaignSlug === "connect-atx-elite";
+  const organization = organizationName ?? recipientName;
+  const sameRecipient = Boolean(
+    enabled && organization && organization === givingDetails?.recipientName
+  );
+  const showImpact = !compactReview || (
+    !hasCustomAmount && impactLabel !== giftCopy.fundLabel
+  );
+
   return (
     <form
+      id={formId}
       className={styles.form}
 
       onSubmit={submit}
@@ -1027,6 +1043,7 @@ export function DonationForm({
       <aside
         className={styles.summary}
 
+        data-r10-review-card={compactReview || undefined}
         aria-label="Selected campaign gift"
       >
         <div
@@ -1045,51 +1062,55 @@ export function DonationForm({
           </small>
         </div>
 
-        <div
-          className={styles.selectionImpact}
-        >
-          <span
-            className={styles.impactEyebrow}
+        {showImpact && (
+          <div
+            className={styles.selectionImpact}
           >
-            {impactDisclosure
+            <span
+              className={styles.impactEyebrow}
+            >
+              {impactDisclosure
 
-              ? "What the shared fund can support"
+                ? "What the shared fund can support"
 
-              : "What your contribution supports"}
-          </span>
+                : "What your contribution supports"}
+            </span>
 
-          <strong>
-            {hasCustomAmount
+            <strong>
+              {hasCustomAmount
 
-              ? giftCopy.fundLabel
+                ? giftCopy.fundLabel
 
-              : impactLabel}
-          </strong>
+                : impactLabel}
+            </strong>
 
-          {!hasCustomAmount &&
-            impactDescription && (
-              <p>
-                {impactDescription}
-              </p>
-            )}
-        </div>
+            {!hasCustomAmount &&
+              impactDescription && (
+                <p>
+                  {impactDescription}
+                </p>
+              )}
+          </div>
+        )}
 
         <dl
           className={styles.giftDestination}
         >
-          {recipientName && (
+          {organization && (
             <div>
               <dt>
-                Campaign organization
+                {compactReview && sameRecipient
+                  ? "Organizer and payment recipient"
+                  : "Campaign organization"}
               </dt>
 
               <dd>
-                {recipientName}
+                {organization}
               </dd>
             </div>
           )}
 
-          {enabled &&
+          {enabled && !(compactReview && sameRecipient) &&
             givingDetails?.recipientName && (
               <div>
                 <dt>
@@ -1136,19 +1157,21 @@ export function DonationForm({
             </dd>
           </div>
 
-          <div>
-            <dt>
-              Fees
-            </dt>
+          {!compactReview && (
+            <div>
+              <dt>
+                Fees
+              </dt>
 
-            <dd>
-              Review any applicable
-              charges before payment.
-            </dd>
-          </div>
+              <dd>
+                Review any applicable
+                charges before payment.
+              </dd>
+            </div>
+          )}
         </dl>
 
-        {impactDisclosure && (
+        {!compactReview && impactDisclosure && (
           <p className={styles.sharedFund}>
             {impactDisclosure}
           </p>
@@ -1167,8 +1190,15 @@ export function DonationForm({
             />
           </summary>
 
+        {compactReview && (
+          <p className={styles.sharedFund} data-r10-fee-guidance>
+            Review any applicable fees on Stripe before confirming payment.
+          </p>
+        )}
+
           <p className={styles.sharedFund}>
-            {impactLabel === giftCopy.fundLabel ||
+            {compactReview ? impactDisclosure || giftCopy.pooledDescription
+              : impactLabel === giftCopy.fundLabel ||
               hasCustomAmount
 
               ? giftCopy.pooledDescription
@@ -1214,7 +1244,7 @@ export function DonationForm({
             </p>
 
             <h3 id={titleId}>
-              Review your contribution.
+              {compactReview ? "Checkout details" : "Review your contribution."}
             </h3>
 
             <p>
@@ -1245,94 +1275,96 @@ export function DonationForm({
 
         {enabled && (
           <>
-            <fieldset
-              disabled={
-                transactionBusy ||
+            {!compactReview && (
+              <fieldset
+                disabled={
+                  transactionBusy ||
 
-                retryLockedForRender
-              }
-            >
-              <legend>
-                Gift amount
-              </legend>
-
-              <label
-                className={styles.override}
+                  retryLockedForRender
+                }
               >
-                <span>
-                  Other amount
+                <legend>
+                  Gift amount
+                </legend>
 
-                  {" "}
+                <label
+                  className={styles.override}
+                >
+                  <span>
+                    Other amount
 
-                  <small>
-                    optional
-                  </small>
-                </span>
+                    {" "}
 
-                <input
-                  ref={customAmountInput}
+                    <small>
+                      optional
+                    </small>
+                  </span>
 
-                  name="customAmount"
+                  <input
+                    ref={customAmountInput}
 
-                  type="text"
+                    name="customAmount"
 
-                  inputMode="decimal"
+                    type="text"
 
-                  autoComplete="off"
+                    inputMode="decimal"
 
-                  value={customAmount}
+                    autoComplete="off"
 
-                  onChange={event => {
-                    setCustomAmount(
-                      event.target.value
-                    );
+                    value={customAmount}
 
-                    if (
+                    onChange={event => {
+                      setCustomAmount(
+                        event.target.value
+                      );
+
+                      if (
+                        errorOwner ===
+                          "customAmount"
+                      ) {
+                        clearError();
+                      }
+                    }}
+
+                    placeholder={
+                      validCents(amountCents)
+
+                        ? `${currency(amountCents)} selected`
+
+                        : "Enter an amount"
+                    }
+
+                    maxLength={9}
+
+                    aria-invalid={
                       errorOwner ===
                         "customAmount"
-                    ) {
-                      clearError();
                     }
-                  }}
 
-                  placeholder={
-                    validCents(amountCents)
+                    aria-errormessage={
+                      errorOwner ===
+                        "customAmount"
 
-                      ? `${currency(amountCents)} selected`
+                        ? amountErrorId
 
-                      : "Enter an amount"
-                  }
+                        : undefined
+                    }
 
-                  maxLength={9}
+                    aria-describedby={
+                      amountHelpId
+                    }
+                  />
 
-                  aria-invalid={
-                    errorOwner ===
-                      "customAmount"
-                  }
-
-                  aria-errormessage={
-                    errorOwner ===
-                      "customAmount"
-
-                      ? amountErrorId
-
-                      : undefined
-                  }
-
-                  aria-describedby={
-                    amountHelpId
-                  }
-                />
-
-                <small id={amountHelpId}>
-                  Leave blank to keep
-                  your selection.
-                  $1–$10,000 USD.
-                  Custom amounts support the{" "}
-                  {giftCopy.fundLabel.toLowerCase()}.
-                </small>
-              </label>
-            </fieldset>
+                  <small id={amountHelpId}>
+                    Leave blank to keep
+                    your selection.
+                    $1–$10,000 USD.
+                    Custom amounts support the{" "}
+                    {giftCopy.fundLabel.toLowerCase()}.
+                  </small>
+                </label>
+              </fieldset>
+            )}
 
             {/* -----------------------------------------
                 Authorized donor information
@@ -1465,6 +1497,11 @@ export function DonationForm({
             Pending transaction protection
             --------------------------------------------- */}
 
+        <CampaignGivingAction
+          enabled={compactReview}
+          amount={displayAmount}
+          note={test ? "Test mode · No real money collected" : modeLabel}
+        >
         {retryLockedForRender &&
           !transactionBusy && (
             <p
@@ -1512,6 +1549,7 @@ export function DonationForm({
               className={styles.submit}
 
               type="submit"
+              form={formId}
 
               disabled={
                 transactionBusy ||
@@ -1549,6 +1587,7 @@ export function DonationForm({
             </button>
           )}
         </div>
+        </CampaignGivingAction>
 
         {/* ---------------------------------------------
             Secure payment disclosure

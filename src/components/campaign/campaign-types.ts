@@ -18,6 +18,7 @@ export type RecordProps = {
     checkoutReady: boolean;
     canonicalUrl: string | null;
     onBack: () => void;
+    onPlanGive?: () => void;
     onChangeAmount?: (custom?: string) => void;
     publicInformation?: PublicCampaignInformation;
     sponsorshipInquiryConfigured?: boolean;

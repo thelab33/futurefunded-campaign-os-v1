@@ -19,10 +19,11 @@ export function CampaignUpdates({ campaign, onShare, className = "" }: Props) {
           <p>From {campaign.organization}</p>
           <h2 id="season-journal-title">Latest stories</h2>
         </header>
-        <CampaignUpdateCard organization={campaign.organization} id={latest.id}
-          title={latest.title} summary={latest.summary} publishedAt={latest.publishedAt} />
+        <nav aria-label="Journal articles" className={polish.articleNav}><a href="#journal-latest">Latest story</a>{older.length > 0 && <a href="#journal-earlier">Earlier updates</a>}</nav>
+        <div id="journal-latest"><CampaignUpdateCard organization={campaign.organization} id={latest.id}
+          title={latest.title} summary={latest.summary} publishedAt={latest.publishedAt} /></div>
         {older.length > 0 && (
-          <details className={`${styles.older} ${polish.older}`}>
+          <details id="journal-earlier" open className={`${styles.older} ${polish.older}`}>
             <summary>View {older.length} earlier {older.length === 1 ? "update" : "updates"}</summary>
             <ol className={polish.olderList}>{older.map(update => (
               <li key={update.id} className={polish.olderItem} data-dispatch-id={update.id}>

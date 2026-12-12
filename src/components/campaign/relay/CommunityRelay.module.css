@@ -127,3 +127,89 @@
  .dialog .qrPanel strong {font-size:14px;}
  .dialog .qrPanel p {font-size:13px;line-height:1.5;}
 }
+
+/* R10 supporter share message */
+.messageEditor {
+  display: grid;
+  min-inline-size: 0;
+  gap: .4rem;
+  color: #25282c;
+}
+.messageEditor label {
+  display: grid;
+  gap: .4rem;
+}
+.messageEditor span {
+  font-size: .9rem;
+  font-weight: 650;
+}
+.messageEditor textarea {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: .7rem .8rem;
+  border: 1px solid #858c91;
+  border-radius: .5rem;
+  background: #fff;
+  color: #25282c;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+.messageEditor textarea:focus-visible,
+.messageEditor button:focus-visible {
+  outline: 2px solid #963f00;
+  outline-offset: 2px;
+}
+.messageEditor p {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: #515960;
+}
+.messageEditor button {
+  justify-self: start;
+  min-block-size: 44px;
+  border: 0;
+  padding: 0 .25rem;
+  background: transparent;
+  color: #963f00;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* R10 local share preview */
+.dialog[data-local-share-preview] .inner {
+  grid-template-columns: minmax(0, 1fr);
+}
+.dialog[data-local-share-preview] .shareKit {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+  gap: .9rem;
+}
+.dialog[data-local-share-preview] .shareKit > * {
+  grid-column: 1;
+  min-inline-size: 0;
+}
+.dialog[data-local-share-preview] .localNotice {
+  margin: 0 0 .45rem;
+  color: #515960;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.dialog[data-local-share-preview] .localFeedback {
+  margin: 0;
+  color: #333f48;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.dialog[data-local-share-preview] .localFeedback:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

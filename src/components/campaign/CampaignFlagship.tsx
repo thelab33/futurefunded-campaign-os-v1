@@ -1,5 +1,6 @@
 "use client";
 
+import { CampaignGivingAction } from "./CampaignGivingAction";
 import archiveImages from "./CampaignArchiveImages.module.css";
 import { approvedBenefits } from "./campaign-approved-benefits";
 import { CampaignShare } from "./CampaignShare";
@@ -118,12 +119,14 @@ function Photo({
   image,
   className,
   priority = false,
+  eager = false,
   onError,
   onLoad,
 }: {
   image?: CampaignMediaAsset;
   className?: string;
   priority?: boolean;
+  eager?: boolean;
   onError?: () => void;
   onLoad?: () => void;
 }) {
@@ -138,7 +141,7 @@ function Photo({
       preload={priority}
       onError={onError}
       onLoad={onLoad}
-      loading={priority ? undefined : "lazy"}
+      loading={priority ? undefined : eager ? "eager" : "lazy"}
       className={`${signature.photo} ${className ?? ""}`}
       style={{
         "--photo-position": image.objectPosition ?? "var(--photo-default-position, center)",
@@ -151,21 +154,18 @@ function Photo({
 function ArchiveCardPhoto({ image }: { image: CampaignMediaAsset }) {
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   return <div className={archiveImages.frame} data-archive-image-state={state}>
-    {state !== "error" && <Photo image={image} onLoad={() => setState("ready")} onError={() => setState("error")} />}
+    {state !== "error" && <Photo image={image} eager onLoad={() => setState("ready")} onError={() => setState("error")} />}
     {state === "loading" && <span className={archiveImages.notice} aria-hidden="true">Loading photo…</span>}
     {state === "error" && <span className={archiveImages.notice} role="status">Photo unavailable. Open gallery to browse other photos.</span>}
   </div>;
 }
 function ArchiveStage({ image }: { image: CampaignMediaAsset }) {
-  const [unavailable, setUnavailable] = useState(false);
-  return unavailable ? <p className={styles.photoUnavailable} role="status">
-    This photo couldn’t load. Choose another photo to continue browsing.
-  </p> : <Image
-    unoptimized src={image.src} alt={image.alt} width={1400} height={900}
-    loading="lazy" className={styles.galleryStageImage}
-    style={{ objectPosition: image.objectPosition }}
-    onError={() => setUnavailable(true)}
-  />;
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  return <div data-r112-stage aria-busy={state === "loading"}>
+    {state !== "error" && <Image unoptimized src={image.src} alt={image.alt} width={1400} height={900} loading="eager" className={styles.galleryStageImage} style={{objectPosition:image.objectPosition}} onLoad={() => setState("ready")} onError={() => setState("error")} />}
+    {state === "loading" && <p role="status">Loading photograph…</p>}
+    {state === "error" && <p role="status">Photo unavailable. Choose another photo to continue browsing.</p>}
+  </div>;
 }
 function Nameplate({ campaign, showMark }: { campaign: Campaign; showMark?: boolean }) {
   const mark = showMark ? campaign.media?.logo : undefined;
@@ -197,7 +197,7 @@ function Nameplate({ campaign, showMark }: { campaign: Campaign; showMark?: bool
     </div>
   );
 }
-function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay = false }: { campaign: Campaign; editorial?: boolean; onViewPhotos?: () => void; headlineOverlay?: boolean }) {
+function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay = false }: { campaign: Campaign; editorial?: boolean; onViewPhotos?: (index?: number) => void; headlineOverlay?: boolean }) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [leadPhotoReady, setLeadPhotoReady] = useState(false);
   const media = campaignMedia(campaign);
@@ -215,6 +215,7 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay 
   const allPhotosFailed = rotation.failedPhotos.size >= media.heroFrames.length;
   return (
     <section
+      data-titanium-hero={editorial && campaign.slug === "connect-atx-elite" ? "true" : undefined}
       data-media-state={allPhotosFailed ? "unavailable" : "available"}
       className={styles.hero}
       ref={ref}
@@ -225,6 +226,12 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay 
       onMouseEnter={rotation.onMouseEnter}
       onMouseLeave={rotation.onMouseLeave}
       onFocusCapture={rotation.onFocusCapture}
+      onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || rotation.readyCount < 2) return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault(); rotation.step(event.key === "ArrowLeft" ? -1 : 1);
+        }
+      }}
     >
       <div className={editorial ? heroLayout.frame : styles.heroImage} id="flagship-hero-media"
         onTouchStart={(event) => {
@@ -280,6 +287,8 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay 
           Program photo unavailable
         </p>}
       </div>
+      <div data-titanium-rail={editorial && campaign.slug === "connect-atx-elite" ? "true" : undefined} style={editorial && campaign.slug === "connect-atx-elite" ? undefined : {display: "contents"}}>
+      {editorial && campaign.slug === "connect-atx-elite" && <div data-titanium-progress aria-hidden="true">{media.heroFrames.map((frame, index) => <span key={frame.src} data-active={index === active} />)}</div>}
       {media.heroFrames.length > 1 && !allPhotosFailed && (
         <div
           className={editorial ? heroLayout.mediaControls : styles.mediaControls} data-v2-media-controls
@@ -297,7 +306,7 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay 
             <Icon name="arrow-left" />
           </button>
           {editorial && <span className={heroLayout.photoCaption} aria-live={rotation.running ? "off" : "polite"} aria-atomic="true">
-            {active + 1} / {media.heroFrames.length} · {campaign.publicPage?.heroFrameLabels?.[active] ?? media.heroFrames[active]?.label}
+            <span data-titanium-caption>{campaign.publicPage?.heroFrameLabels?.[active] ?? media.heroFrames[active]?.label}</span><span data-titanium-counter>{String(active + 1).padStart(2, "0")} / {String(media.heroFrames.length).padStart(2, "0")}</span>
           </span>}
           {!editorial && <div
             className={styles.mediaChapterLabels}
@@ -341,7 +350,7 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay 
             onClick={(e) => rotation.toggleRotation(e.detail > 0)}
           >
             <Icon name={rotation.requested ? "pause" : "play"} />
-            <span>{rotation.requested ? "Pause" : "Play"}</span>
+            <span data-titanium-play-label>{rotation.requested ? "Pause" : "Play"}</span>
           </button>
           <button
             type="button"
@@ -355,7 +364,7 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay 
           </button>
         </div>
       )}
-      {editorial && <div className={heroLayout.photoTray}>
+      {editorial && <div className={heroLayout.photoTray} data-r11-photo-tray>
         <div className={heroLayout.thumbnails} data-hero-thumbnails role="group" aria-label={campaign.slug === "connect-atx-elite" ? "Choose a team photograph" : "Choose a campaign photograph"}>
           {media.heroFrames.map((frame, index) => <button type="button" key={frame.src}
             aria-label={`Show ${campaign.publicPage?.heroFrameLabels?.[index] ?? frame.label}`}
@@ -366,11 +375,12 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay 
               style={{ objectPosition: frame.objectPosition }} />
           </button>)}
         </div>
-        {onViewPhotos && <button className={heroLayout.viewPhotos} data-gallery-opener type="button" onClick={onViewPhotos}
+        {onViewPhotos && <button className={heroLayout.viewPhotos} data-gallery-opener type="button" onClick={() => onViewPhotos(active)}
           disabled={!rotation.hydrated} aria-haspopup="dialog" aria-controls="flagship-gallery-dialog">
           <Icon name="image" /> All photos
         </button>}
       </div>}
+      </div>
       {media.hero?.credit && (
         <p className={styles.caption}>{media.hero.credit}</p>
       )}
@@ -378,6 +388,15 @@ function HeroMedia({ campaign, editorial = false, onViewPhotos, headlineOverlay 
   );
 }
 // This entry exposes public narrative priorities, never the private allocation plan.
+const discoveryCopy: Record<string, { title: string; summary: string; detail: string }> = {
+  "player access": { title: "A season within reach.", summary: "Help families manage player fees so more athletes can stay with their teams.", detail: "Connect ATX Elite plans to help families with season fees through player scholarships. Awards depend on the program’s approved process and available funds." },
+  "practice": { title: "Progress starts here.", summary: "Consistent court time gives athletes room to develop their skills and confidence together.", detail: "The shared fund can help cover gym rentals and practice-related expenses, subject to the program’s priorities and available funds." },
+  "competition": { title: "Ready for the next challenge.", summary: "Tournament experiences give athletes opportunities to put their training into practice.", detail: "Support can help with tournament entry and team registration expenses throughout the season." },
+  "travel & game days": { title: "Every mile matters.", summary: "Help reduce the practical costs of getting teams to games and keeping athletes fueled.", detail: "The shared fund can support transportation, game-day meals and other approved travel-related needs." },
+  "uniforms": { title: "Wear it with pride.", summary: "Team apparel helps athletes arrive prepared and feel part of something bigger.", detail: "Contributions can help with approved uniform and team apparel expenses as needs arise." },
+  "equipment": { title: "Built for better.", summary: "Reliable basketball and training essentials help teams make the most of every practice.", detail: "Support can help cover basketballs, training aids and other approved equipment needs." },
+};
+
 function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaign: Campaign; onPlan: () => void; ready: boolean; showPlan: boolean; compact?: boolean }) {
   const seasonPriorities = campaign.seasonMission?.priorities ?? [];
   const playerAccess = campaign.slug === "connect-atx-elite"
@@ -387,10 +406,25 @@ function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaig
     ? [playerAccess, ...seasonPriorities.filter((item) => item !== playerAccess)]
     : seasonPriorities;
   const [selected, setSelected] = useState(0);
+  const discovery = compact && campaign.slug === "connect-atx-elite" && priorities.length === 6;
+  const discoveryRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active =
     priorities[Math.min(selected, Math.max(0, priorities.length - 1))];
   if (!active) return null;
+  const category = (campaign.publicPage?.needLabels?.[active.id] ?? active.title).toLowerCase();
+  const discoveryContent = discoveryCopy[category] ?? { title: active.title, summary: active.summary, detail: active.detail };
+
+  const discoveryImage = active.image ?? campaign.athleteGallery?.[selected % (campaign.athleteGallery.length || 1)] ?? campaign.media?.hero;
+  const examples: Record<string, string[]> = {
+    "player access": ["Player scholarships", "Season participation fees", "Continued access to basketball"],
+    "practice": ["Gym rentals", "Team practices", "Player development"],
+    "competition": ["Tournament entry", "Team registration", "Competitive opportunities"],
+    "travel & game days": ["Transportation", "Game-day meals", "Travel essentials"],
+    "uniforms": ["Team uniforms", "Approved apparel", "Season essentials"],
+    "equipment": ["Basketballs", "Training aids", "Practice equipment"],
+  };
   function keyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const next =
       event.key === "ArrowRight"
@@ -419,11 +453,11 @@ function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaig
       </div>
       <div
         className={styles.needTabs} data-v2-need-tabs
-        role="tablist"
+        role={discovery ? "group" : "tablist"}
         data-courtside-needs
         data-need-count={priorities.length}
         aria-label={`Explore ${campaign.publicPage?.needsHeading ?? (/\bseason\b/i.test(campaign.season) ? "season needs" : "campaign priorities")}`}
-        aria-orientation="horizontal"
+        aria-orientation={discovery ? undefined : "horizontal"}
       >
         {priorities.map((item, i) => {
           const image =
@@ -440,13 +474,21 @@ function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaig
               ref={(node) => {
                 tabRefs.current[i] = node;
               }}
-              role="tab"
+              role={discovery ? undefined : "tab"}
               data-has-image={Boolean(image)}
-              aria-selected={i === selected}
-              aria-controls={`need-detail-${item.id}`}
-              tabIndex={i === selected ? 0 : -1}
-              onClick={() => setSelected(i)}
-              onKeyDown={(e) => keyDown(e, i)}
+              aria-selected={discovery ? undefined : i === selected}
+              data-discovery-card={discovery ? "true" : undefined}
+              aria-haspopup={discovery ? "dialog" : undefined}
+              aria-controls={discovery ? "ff-discovery-dialog" : `need-detail-${item.id}`}
+              tabIndex={discovery || i === selected ? 0 : -1}
+              onClick={(event) => {
+                setSelected(i);
+                if (discovery) {
+                  triggerRef.current = event.currentTarget;
+                  discoveryRef.current?.showModal();
+                }
+              }}
+              onKeyDown={discovery ? undefined : (e) => keyDown(e, i)}
             >
               {image && <div className={openingDesign.needPhoto} aria-hidden="true">
                 <Image
@@ -467,6 +509,37 @@ function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaig
           );
         })}
       </div>
+      {discovery ? (
+        <dialog id="ff-discovery-dialog" ref={discoveryRef} className="ff-discovery-dialog"
+          aria-labelledby="ff-discovery-title"
+          onClose={() => triggerRef.current?.focus()}
+          onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+          <div className="ff-discovery-inner">
+            <div className="ff-editorial-top"><span>SEASON NEEDS · {String(selected + 1).padStart(2, "0")} / 06</span>
+              <button type="button" aria-label="Close season needs" autoFocus onClick={() => discoveryRef.current?.close()}>×</button>
+            </div>
+            <div className="ff-editorial-scroll" aria-live="polite" aria-atomic="true">
+              {discoveryImage && <div className="ff-editorial-photo"><Image unoptimized src={discoveryImage.src} alt="" fill sizes="(max-width: 620px) 100vw, 680px" style={{objectFit:"cover", objectPosition: discoveryImage.objectPosition ?? "center"}} /></div>}
+              <div className="ff-editorial-copy">
+                <p className="ff-discovery-category">{campaign.publicPage?.needLabels?.[active.id] ?? active.title}</p>
+                <h2 id="ff-discovery-title">{discoveryContent.title}</h2>
+                <p id="ff-discovery-summary">{discoveryContent.summary}</p>
+                <h3>What the season fund can support</h3>
+                <ul>{(examples[category] ?? []).map(item => <li key={item}>{item}</li>)}</ul>
+                {category === "player access" && <p>Scholarship awards depend on the program’s approved process and available funds.</p>}
+                <div className="ff-editorial-note">Every gift supports one shared season fund, allocated according to program priorities and available funds.
+                  {priorities.some(item => item.image?.illustrative) && <small>Needs imagery is illustrative.</small>}
+                </div>
+              </div>
+            </div>
+            <div className="ff-editorial-nav">
+              <button type="button" disabled={selected === 0} onClick={() => {setSelected(i => Math.max(0, i - 1)); discoveryRef.current?.querySelector(".ff-editorial-scroll")?.scrollTo(0,0);}}>← Previous</button>
+              <div className="ff-editorial-progress" role="group" aria-label="Choose season need">{priorities.map((item,i) => <button key={item.id} type="button" aria-label={`View ${campaign.publicPage?.needLabels?.[item.id] ?? item.title}, ${i+1} of 6`} aria-current={i===selected ? "step" : undefined} onClick={() => {setSelected(i); discoveryRef.current?.querySelector(".ff-editorial-scroll")?.scrollTo(0,0);}}><span /></button>)}</div>
+              <button type="button" onClick={() => {if (selected === 5) { discoveryRef.current?.close(); return; } setSelected(i => Math.min(5, i + 1)); discoveryRef.current?.querySelector(".ff-editorial-scroll")?.scrollTo(0,0);}}>{selected === 5 ? "Done" : "Next →"}</button>
+            </div>
+          </div>
+        </dialog>
+      ) : <>
       <div
         key={active.id}
         className={styles.needDetail} data-v2-need-detail data-courtside-need-detail
@@ -478,7 +551,7 @@ function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaig
         <h3>{active.title}</h3>
         <p>{campaign.slug === "connect-atx-elite" && active.title === "A season within reach" ? "The season fund helps families cover player fees so more athletes can stay with their teams." : active.summary}</p>
         <p className={styles.fundNote} data-shared-fund-disclosure>Every gift supports the shared fund, rather than a single need.</p>
-        <details>
+        <details data-r112-need-more>
           <summary>More about {campaign.publicPage?.needLabels?.[active.id] ?? active.title}</summary>
           <p>{active.detail}</p>
       <p className={styles.fundNote}>
@@ -504,6 +577,7 @@ function Needs({ campaign, onPlan, ready, showPlan, compact = false }: { campaig
           aria-labelledby={`need-tab-${item.id}`} />
       ))}
 
+      </>}
     </section>
   );
 }
@@ -548,23 +622,8 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
   const showFunding = funding !== null;
   const goal = funding?.goal ?? Math.max(0, campaign.goal);
   const raised = funding?.raised ?? 0;
-  return (
-    <section
-      className={`${styles.giving} ${donation.giving}` }
-      id="giving"
-      data-detailed-giving
-      aria-labelledby="giving-title"
-      data-checkout-ready={presentation.giving.checkoutReady}
-      data-giving-state={state}
-      data-impact-preview={showImpactPreview ? "true" : undefined}
-    >
-      <div className={styles.givingHeading}>
-        <h2 id="giving-title" data-dialog-title tabIndex={-1}>Choose your contribution.</h2>
-        <span>One-time gifts</span>
-      </div>
-      <p className={styles.availability} id="checkout-availability" data-mode={state}>
-        {state === "preview" ? "Giving unavailable · Review options only; no payment will be taken." : giftAvailabilityLabel(state)}
-      </p>
+  const flagshipDrawer = campaign.slug === "connect-atx-elite";
+  const fundingDisclosure = (
       <details data-drawer-funding data-funding-state={funding ? funding.gifts === 0 ? "verified-zero" : "verified-progress" : "unavailable"}>
         <summary>{showFunding ? `${money(raised)} raised of ${money(goal)} goal` : `${money(goal)} campaign goal · totals unavailable`}</summary>
         <p>{showFunding
@@ -573,14 +632,36 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
         {showFunding && <progress max={goal} value={funding?.progressValue ?? 0}
           aria-label={`${funding?.percentLabel}% funded`} />}
       </details>
+  );
+  return (
+    <section
+      className={`${styles.giving} ${donation.giving}` }
+      id="giving"
+      data-detailed-giving
+      data-r10-amount-step={flagshipDrawer || undefined}
+      aria-labelledby="giving-title"
+      data-checkout-ready={presentation.giving.checkoutReady}
+      data-giving-state={state}
+      data-impact-preview={showImpactPreview ? "true" : undefined}
+    >
+      <div className={styles.givingHeading}>
+        <h2 id="giving-title" data-dialog-title tabIndex={-1}>{flagshipDrawer ? "Choose your gift" : "Choose your contribution."}</h2>
+        <span>{flagshipDrawer ? "One-time contribution" : "One-time gifts"}</span>
+      </div>
+      <p className={styles.availability} id="checkout-availability" data-mode={state}>
+        {state === "preview" ? "Giving unavailable · Review options only; no payment will be taken." : giftAvailabilityLabel(state)}
+      </p>
+      {!flagshipDrawer && fundingDisclosure}
       <fieldset
         className={styles.impactChoices}
         aria-describedby="flagship-fund-note checkout-availability"
       >
-        <legend>Choose an amount</legend>
+        <legend>{flagshipDrawer ? "Suggested amounts" : "Choose an amount"}</legend>
         <p className={styles.givingFundGuidance} id="flagship-fund-note">
-          {showImpactPreview ? sharedSeasonFundDisclosure : giftCopy.illustrativeDescription}
-          {showImpactPreview && ` ${campaign.organization} decides how to allocate it across season needs.`}
+          {flagshipDrawer
+            ? "Every gift supports the shared season fund. The amounts below are examples of what it can support."
+            : <>{showImpactPreview ? sharedSeasonFundDisclosure : giftCopy.illustrativeDescription}
+                {showImpactPreview && ` ${campaign.organization} decides how to allocate it across season needs.`}</>}
         </p>
         <div>
           {validGivingPresets(presentation.giving.impact).map((item) => (
@@ -670,6 +751,12 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
             <dd>{giftCopy.fundLabel}</dd>
           </div>
         </dl>
+        <CampaignGivingAction
+          enabled={flagshipDrawer}
+          amount={displayedGiftAmount(amount, custom) === null
+            ? "Enter an amount" : money(displayedGiftAmount(amount, custom)!)}
+          note={giftAvailabilityLabel(state)}
+        >
         <button
           className={styles.primary}
           type="button"
@@ -681,7 +768,9 @@ export function FlagshipGiving(props: CampaignImpactChooserProps & {
           {giftReviewLabel(props.amount, props.custom, state === "test", state === "preview")}
           <Icon name="arrow-right" />
         </button>
+        </CampaignGivingAction>
       </div>
+      {flagshipDrawer && fundingDisclosure}
       <details className={styles.givingDetails}>
         <summary>How your gift works</summary>
         <p>{giftCopy.illustrativeDescription}</p>
@@ -796,7 +885,7 @@ function FlagshipStory({ campaign, onOpen, cinematic = false }: { campaign: Camp
             <button type="button" className={donation.storyPoster} data-story-poster
               onClick={() => { setVideoState("loading"); setVideoRequested(true); }}
               aria-label="Watch the KVUE story: KVUE video">
-              <Image unoptimized fill loading="lazy"
+              <Image unoptimized fill loading="eager"
                 src="/media/connect-atx-elite/kvue-feature-preview.webp"
                 alt="" sizes="(min-width: 980px) 35vw, 100vw" />
               <span className={donation.storyPlay}>
@@ -830,9 +919,9 @@ function FlagshipStory({ campaign, onOpen, cinematic = false }: { campaign: Camp
         </p>
         <div data-courtside-story-actions={cinematic || undefined}>
         {cinematic && <button type="button" data-courtside-watch
-          onClick={() => { setVideoState("loading"); setVideoRequested(true); }}
+          onClick={() => { if(videoRequested) {setVideoRequested(false); setVideoState("loading");} else {setVideoState("loading"); setVideoRequested(true);} }}
           aria-controls="courtside-kvue-feature">
-          <Icon name="play" /> Watch the KVUE story
+          <Icon name="play" /> {videoRequested ? "Return to video preview" : "Watch the KVUE story"}
         </button>}
         {onOpen && <button
           type="button"
@@ -956,6 +1045,7 @@ export function CampaignFlagship(props: Props) {
   // Only approved campaign archive assets are shown. Never infer a current roster.
   const gallery = (campaign.athleteGallery ?? []).filter((photo) => Boolean(photo.src));
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const galleryTouch = useRef<{x:number;y:number} | null>(null);
   const galleryDialog = useRef<HTMLDialogElement>(null);
   const [galleryOpen, setGalleryOpen] = useState(false);
   useEffect(() => {
@@ -1010,6 +1100,7 @@ export function CampaignFlagship(props: Props) {
   );
 
   const donateLabel = giftEntryLabel(givingMode);
+  const headerGiftLabel = displayedGiftAmount(props.amount, props.custom) === null || givingMode === "preview" ? donateLabel : giftReviewLabel(props.amount, props.custom, givingMode === "test");
   const resolvedShareUrl = useSyncExternalStore(
     subscribeLocation,
     () => campaignShareUrl(window.location.href, presentation.publicUrl),
@@ -1079,6 +1170,8 @@ export function CampaignFlagship(props: Props) {
       data-signature-launch="v2"
       data-integrated-journal={integratedJournal || undefined}
       data-signature-flagship={campaign.slug === "connect-atx-elite" ? "true" : undefined}
+      data-r11-foundation={campaign.slug === "connect-atx-elite" ? "true" : undefined}
+      data-r10-experience={campaign.slug === "connect-atx-elite" ? "signature" : undefined}
       className={`${walkthrough.page} ${styles.root} ${courtside.page} ${launchPolish.page} ${approvedOpening.approved} ${launch.page} ${heroLayout.page} ${commercial.page} ${signature.root} ${donation.campaign} ${openingDesign.scope} ${completion.polish} ${upgrade.page} ${sans.variable} ${display.variable}`}
       style={style}
       data-hero-composition="compact-campaign-v1"
@@ -1111,13 +1204,13 @@ export function CampaignFlagship(props: Props) {
               className={styles.primary}
               data-header-donate
               type="button"
-              onClick={onGive}
+              onClick={courtsideOverview && displayedGiftAmount(props.amount, props.custom) !== null && givingMode !== "preview" ? props.onReviewGift : onGive}
               disabled={!hydrated}
               aria-haspopup="dialog"
               aria-describedby="hero-giving-availability"
               aria-controls="campaign-detail-dialog"
             >
-              {donateLabel} <Icon name="arrow-right" />
+              {courtsideOverview ? headerGiftLabel : donateLabel} <Icon name="arrow-right" />
             </button>
           </div>
           <details
@@ -1157,8 +1250,11 @@ export function CampaignFlagship(props: Props) {
         {view !== "overview" && <section className={launch.r7Workspace} aria-label="Campaign workspace" data-r7-workspace={view}>
           <nav aria-label="Explore campaign" className={launch.r7Nav}>{navItems.map(item => <Link key={item.id} href={viewHref(item.id)} aria-current={view === item.id ? "page" : undefined}>{item.label}</Link>)}</nav>
           {integratedJournal ? (
-            updatesEnabled && <div className={launch.r7Actions} data-journal-subscribe>
-              <button type="button" aria-haspopup="dialog" aria-controls="newsletter-updates-dialog" disabled={!hydrated} onClick={onNewsletter}>Get email updates</button>
+            <div className={launch.r7Actions} data-journal-subscribe>
+              <Link href={viewHref("overview")}>Return to campaign</Link>
+              {!updatesEnabled && <p>Email registration is not currently available.</p>}
+              {updatesEnabled &&
+              <button type="button" aria-haspopup="dialog" aria-controls="newsletter-updates-dialog" disabled={!hydrated} onClick={onNewsletter}>Get email updates</button>}
             </div>
           ) : (
           <div className={launch.r7Actions}>
@@ -1175,7 +1271,7 @@ export function CampaignFlagship(props: Props) {
         <div className={`${styles.opening} ${donation.opening}`} data-campaign-opening>
           {view === "overview" && <div className={heroLayout.productOpening} data-campaign-product="signature-launch-v1">
             {media.heroFrames.length > 0 && <div className={heroLayout.panorama} data-hero-panorama>
-              <HeroMedia campaign={campaign} editorial headlineOverlay={courtsideOverview} onViewPhotos={gallery.length ? () => openGallery() : undefined} />
+              <HeroMedia campaign={campaign} editorial headlineOverlay={courtsideOverview} onViewPhotos={gallery.length ? (index) => { const src = media.heroFrames[index ?? 0]?.src; const match = gallery.findIndex(photo => photo.src === src); openGallery(Math.max(0, match)); } : undefined} />
             </div>}
             {courtsideOverview && <CampaignContributionRibbon campaign={campaign} presentation={presentation} amount={props.amount} custom={props.custom} onPreset={props.onPreset}
               onGive={onGive} onReviewGift={props.onReviewGift} onShare={() => open("share")} onSupport={() => open("support")} hydrated={hydrated} />}
@@ -1248,7 +1344,7 @@ export function CampaignFlagship(props: Props) {
                 Sponsorship is confirmed directly with the program. No payment is collected here.
               </p>}
               <div className={styles.partnerActions} data-v2-partner-actions>
-                {nativeInquiry ? (
+                {courtsideOverview ? <button className={styles.sponsorAction} type="button" disabled={!hydrated} onClick={() => props.onSponsorTierSelect("custom")} aria-haspopup="dialog">Explore season partnerships <Icon name="arrow-right" /></button> : nativeInquiry ? (
                   <button className={styles.sponsorAction} type="button" onClick={() => open("partners")} aria-haspopup="dialog">
                     Inquire about a partnership <Icon name="arrow-right" />
                   </button>
@@ -1278,7 +1374,7 @@ export function CampaignFlagship(props: Props) {
                 <button
                   className={styles.darkLink}
                   type="button"
-                  onClick={() => open("partners")}
+                  onClick={() => props.onSponsorTierSelect("custom")}
                   aria-haspopup="dialog"
                 >
                   {nativeInquiry || sponsorInquiryUrl || sponsorMailto ? "Custom or in-kind support" : "Other ways to support"}
@@ -1310,7 +1406,7 @@ export function CampaignFlagship(props: Props) {
             </section>}
           {view === "overview" && gallery.length > 0 && <section className={launch.archivePreview} data-signature-archive aria-labelledby="signature-archive-title">
             <div className={launch.sectionIntro}><div><p className={launch.eyebrow}>{seasonal ? "Behind the season" : "Behind the mission"}</p><h2 id="signature-archive-title">{seasonal ? "Team photos" : "Community photos"}</h2><p>{copy?.galleryCaption ?? "Photographs from the program archive."}</p></div><button type="button" className={styles.textLink} onClick={() => openGallery()} disabled={!hydrated} aria-haspopup="dialog">View all {gallery.length} photos <Icon name="arrow-right" /></button></div>
-            <div className={launch.archiveGrid}>{gallery.slice(0,4).map((photo,index) => <button type="button" key={`${photo.src}-${index}`} onClick={() => openGallery(index)} disabled={!hydrated} aria-haspopup="dialog" aria-label={`${campaign.slug === "connect-atx-elite" ? ["Medals & trophy", "Tournament team", "Courtside huddle", "Players & coaches"][index] ?? photo.alt : photo.alt}: ${photo.alt}`}><ArchiveCardPhoto key={photo.src} image={photo}/><span data-photo-caption>{campaign.slug === "connect-atx-elite" ? ["Medals & trophy", "Tournament team", "Courtside huddle", "Players & coaches"][index] ?? photo.alt : photo.alt}</span></button>)}</div>
+            <div className={launch.archiveGrid}>{gallery.slice(0,4).map((photo,index) => <button type="button" key={`${photo.src}-${index}`} onClick={() => openGallery(index)} disabled={!hydrated} aria-haspopup="dialog" aria-label={`${campaign.slug === "connect-atx-elite" ? ["Medals & trophy", "Tournament team", "Courtside huddle", "Players & coaches"][index] ?? photo.alt : photo.alt}: ${photo.alt}`}><ArchiveCardPhoto key={photo.src} image={photo}/><span data-photo-caption><span aria-hidden="true" data-r10-photo-number>{String(index + 1).padStart(2, "0")}</span>{campaign.slug === "connect-atx-elite" ? ["Medals & trophy", "Tournament team", "Courtside huddle", "Players & coaches"][index] ?? photo.alt : photo.alt}</span></button>)}</div>
           </section>}
           {view === "overview" && <div className={launch.distribution} data-signature-distribution><CampaignShare campaign={campaign} canonicalUrl={presentation.publicUrl} newsletterConfigured={newsletterConfigured} onShare={() => open("share")} onNewsletter={onNewsletter} premium={courtsideOverview} carbon={courtsideOverview} onFaq={() => open("support")} journalHref={viewHref("updates")}/>{!courtsideOverview && shareState.kind === "published" && <div className={launch.distributionActions}><a href={`sms:?&body=${encodeURIComponent(resolvedShareUrl)}`}>Text campaign</a><a href={`mailto:?subject=${encodeURIComponent(campaign.organization)}&body=${encodeURIComponent(resolvedShareUrl)}`}>Email campaign</a></div>}</div>}
           {view === "updates" && (publishedUpdates.length ? <CampaignUpdates campaign={campaign} className={completion.journal} onShare={() => open("share")} /> : (
@@ -1502,15 +1598,15 @@ export function CampaignFlagship(props: Props) {
         <footer data-apex-atelier aria-label="Campaign footer">
           <div className="aa-upper">
             <div className="aa-identity">
-              <span className="aa-eyebrow">The 2026 Season Fund</span>
+              <span className="aa-eyebrow">{campaign.season} fund</span>
               <strong><Link href={viewHref("overview")}>{campaign.organization}</Link></strong>
-              <span>Austin, Texas</span>
+              <span>{campaign.location}</span>
             </div>
-            <div className="aa-sport"><svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M4 24h40M24 4v40M10 10c19 6 19 22 0 28M38 10c-19 6-19 22 0 28"/></svg><span>Youth<br/> Basketball</span></div>
+
           </div>
           <div className="aa-signature">
             <Link href="/" className="aa-brand"><span className="aa-mark" aria-hidden="true">F</span><span><small>Fundraising powered by</small><b>FutureFunded</b></span></Link>
-            <nav aria-label="Policies" className="aa-legal"><a href={presentation.publicInformation?.privacyUrl || "/privacy"}>Privacy</a><a href={presentation.publicInformation?.termsUrl || "/terms"}>Terms</a><a href="/refund-policy">Refund policy</a>{supportEmail && <a href={`mailto:${supportEmail}`}>Email support</a>}</nav>
+            <nav aria-label="Policies and updates" className="aa-legal">{updatesEnabled && <Link href={viewHref("updates")}>Season Journal</Link>}<a href={presentation.publicInformation?.privacyUrl || "/privacy"}>Privacy</a><a href={presentation.publicInformation?.termsUrl || "/terms"}>Terms</a><a href="/refund-policy">Refund policy</a>{supportEmail && <a href={`mailto:${supportEmail}`}>Email support</a>}</nav>
             <p className="aa-status">{givingMode === "live" ? "Giving is open · One-time gifts" : givingMode === "test" ? "Test mode · No real money collected" : "Online giving unavailable"}</p>
           </div>
         </footer>
@@ -1628,18 +1724,18 @@ export function CampaignFlagship(props: Props) {
             <p id="flagship-gallery-description" className={styles.galleryDialogDescription}>
               Archive images from the program. They do not represent a current roster.
             </p>
-            <figure className={styles.galleryStage}>
+            <figure className={styles.galleryStage} data-r112-gallery onTouchStart={e => { const t=e.touches[0]; galleryTouch.current=e.touches.length===1 && t ? {x:t.clientX,y:t.clientY}:null; }} onTouchCancel={() => {galleryTouch.current=null;}} onTouchEnd={e => {const start=galleryTouch.current; galleryTouch.current=null; const t=e.changedTouches[0]; if(start && t && Math.abs(t.clientX-start.x)>55 && Math.abs(t.clientX-start.x)>1.5*Math.abs(t.clientY-start.y)) moveGallery(t.clientX<start.x?1:-1);}}>
               <ArchiveStage key={activeGalleryPhoto.src} image={activeGalleryPhoto} />
               <figcaption aria-live="polite" aria-atomic="true">
                 Photo {galleryIndex + 1} of {gallery.length}
-                {activeGalleryPhoto.credit ? ` · ${activeGalleryPhoto.credit}` : " · Program archive"}
+                {activeGalleryPhoto.credit ? ` · ${activeGalleryPhoto.credit}` : " · Program archive"}<span data-r112-caption>{activeGalleryPhoto.alt}</span>
               </figcaption>
             </figure>
             <div className={styles.galleryDialogActions}>
               <button type="button" onClick={() => moveGallery(-1)} disabled={gallery.length < 2}>
                 Previous photo
               </button>
-              <span>Choose a thumbnail or use the arrow keys</span>
+              <span>Swipe, choose a thumbnail or use arrow keys</span>
               <button type="button" onClick={() => moveGallery(1)} disabled={gallery.length < 2}>
                 Next photo
               </button>

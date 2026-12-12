@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from "react";
+import { useEffect, type ReactNode, type RefObject } from "react";
 import Image from "next/image";
 import type { PublicCampaignInformation } from "@/domain/campaigns/public-information";
 import type { RecordProps } from "@/components/campaign/campaign-types";
@@ -32,6 +32,7 @@ export function CampaignDialog({
   returnFocus: returnFocusRef,
   onBack,
   onChangeAmount,
+  onPlanGive,
   sponsorshipInquiryConfigured,
   sponsorTier,
   onSponsorTierSelect,
@@ -43,6 +44,29 @@ export function CampaignDialog({
   checkoutMode, fundingSource, givingDetails,
   canonicalUrl,
 }: Props) {
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const viewport = window.visualViewport;
+    if (!givingDrawer || campaign.slug !== "connect-atx-elite" || !dialog || !viewport) return;
+
+    function fitViewport() {
+      if (!dialog || !viewport || viewport.scale !== 1) return;
+      dialog.style.setProperty("--r10-viewport-height", `${viewport.height}px`);
+      dialog.style.setProperty("--r10-viewport-top", `${viewport.offsetTop}px`);
+    }
+
+    fitViewport();
+    viewport.addEventListener("resize", fitViewport);
+    viewport.addEventListener("scroll", fitViewport);
+
+    return () => {
+      viewport.removeEventListener("resize", fitViewport);
+      viewport.removeEventListener("scroll", fitViewport);
+      dialog.style.removeProperty("--r10-viewport-height");
+      dialog.style.removeProperty("--r10-viewport-top");
+    };
+  }, [givingDrawer, campaign.slug, dialogRef]);
+
   function restoreFocus() {
     onDismiss?.();
     const target = returnFocusRef.current;
@@ -65,6 +89,7 @@ export function CampaignDialog({
     <dialog
       id="campaign-detail-dialog"
       data-premium-giving={givingDrawer && campaign.slug === "connect-atx-elite" ? "v1" : undefined}
+      data-r10-signature-drawer={givingDrawer && campaign.slug === "connect-atx-elite" || undefined}
       data-chapter={chapter}
       data-giving-stage={givingDrawer ? content ? "choose" : "review" : undefined}
       ref={dialogRef}
@@ -131,7 +156,7 @@ export function CampaignDialog({
           <span aria-hidden="true">×</span>
         </button>
       </div>
-      <div className={`${styles.campaignDialogBody} ${finish.body}${chapter === "give" ? ` ${giftStyles.body}` : ""}`}>
+      <div data-r10-drawer-body={givingDrawer && campaign.slug === "connect-atx-elite" || undefined} className={`${styles.campaignDialogBody} ${finish.body}${chapter === "give" ? ` ${giftStyles.body}` : ""}`}>
         {eyebrow.toLowerCase() !== title.trim().toLowerCase() && <p className={`${styles.campaignDialogEyebrow} ${finish.eyebrow}`}>
           {eyebrow}
         </p>}
@@ -149,6 +174,7 @@ export function CampaignDialog({
           givingDetails={givingDetails}
           canonicalUrl={canonicalUrl}
           onBack={onBack}
+          onPlanGive={onPlanGive}
           onChangeAmount={onChangeAmount}
           publicInformation={publicInformation}
           sponsorshipInquiryConfigured={sponsorshipInquiryConfigured}
@@ -161,6 +187,9 @@ export function CampaignDialog({
           {publicInformation.termsUrl && <a href={publicInformation.termsUrl}>Campaign terms</a>}
         </nav>}
       </div>
+      {givingDrawer && campaign.slug === "connect-atx-elite" && (
+        <div data-r10-giving-footer />
+      )}
     </dialog>
   );
 }

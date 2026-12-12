@@ -1445,7 +1445,7 @@
 .root .needTabs button > span {
   background: linear-gradient(180deg, rgb(13 23 31 / 89%), rgb(13 23 31 / 98%));
 }
-.root .needTabs button[aria-selected="true"] {
+.root .needTabs button:is([aria-selected="true"],[data-discovery-selected="true"]) {
   box-shadow: 0 0 0 2px var(--page-canvas), 0 0 0 3px var(--page-action), 0 3px 9px rgb(21 26 30 / 16%);
 }
 

@@ -3,3 +3,13 @@
 .banner a { display:inline-flex; align-items:center; min-block-size:44px; color:#faf9f6; text-underline-offset:4px; }
 .banner a:focus-visible { outline:3px solid #e8bb67; outline-offset:3px; }
 @media (forced-colors:active) { .banner { border-color:CanvasText; background:Canvas; color:CanvasText; } .banner strong,.banner a { color:CanvasText; } .banner a:focus-visible { outline-color:Highlight; } }
+
+/* R11 compact disclosure */
+.r11Status { display:block; padding:0; background:#E7EBED; color:#25282C; border-color:#CDD2D7; }
+.r11Status summary { display:flex; justify-content:center; align-items:center; gap:12px; cursor:pointer; min-height:44px; padding:4px 12px; }
+.r11Status summary strong { color:#963F00; }
+.r11Status summary span { text-decoration:underline; text-underline-offset:3px; }
+.r11Status > div { text-align:center; padding:0 16px 10px; }
+.r11Status p { margin:4px 0; }
+.r11Status summary:focus-visible { outline:2px solid #963F00; outline-offset:-3px; }
+@media(forced-colors:active){.r11Status,.r11Status summary strong{background:Canvas;color:CanvasText;}}

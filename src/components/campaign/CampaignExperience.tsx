@@ -412,6 +412,8 @@ export function CampaignExperience({
         }
 
         element.scrollTop = 0;
+        const body = element.querySelector<HTMLElement>("[data-r10-drawer-body]");
+        if (body) body.scrollTop = 0;
 
         const title =
           element.querySelector<HTMLElement>(
@@ -514,6 +516,8 @@ export function CampaignExperience({
         setDialogOpen(true);
 
         element.scrollTop = 0;
+        const body = element.querySelector<HTMLElement>("[data-r10-drawer-body]");
+        if (body) body.scrollTop = 0;
 
         element
           .querySelector<HTMLElement>(
@@ -912,6 +916,7 @@ export function CampaignExperience({
         }
 
         onBack={close}
+        onPlanGive={() => open("give")}
 
         onChangeAmount={
           changeGiftAmount

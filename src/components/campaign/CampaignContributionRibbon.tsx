@@ -20,13 +20,18 @@ export function CampaignContributionRibbon({ campaign, presentation, amount, cus
   const presets = validGivingPresets(presentation.giving.impact).slice(0, 3);
   const impact = campaignImpactPreview(campaign.slug, mode);
   const selected = displayedGiftAmount(amount, custom);
+  const flagship = campaign.slug === "connect-atx-elite";
+  const selectedExample =
+    flagship && !custom.trim() && presets.some(preset => preset.amount === amount)
+      ? impact?.[amount]?.example
+      : undefined;
   const label = selected === null ? giftEntryLabel(mode) : giftReviewLabel(amount, custom, mode === "test", mode === "preview");
   return <aside className={styles.ribbon} data-campaign-summary data-contribution-ribbon aria-label="Campaign giving">
     <p id="courtside-shared-fund" className={styles.srOnly}>Every gift supports the shared season fund.</p>
     <p id="hero-giving-availability" className={styles.srOnly}>{giftAvailabilityLabel(mode)}</p>
     <fieldset className={styles.choices}>
       <legend className={styles.srOnly}>Choose a contribution</legend>
-      <div className={styles.ribbonHeading}><span aria-hidden="true">Choose a contribution</span><p className={styles.example} id="ribbon-impact-note">{campaign.slug === "connect-atx-elite" ? "Shared season fund · Example impact" : "Example impact"}</p></div>
+      <div className={styles.ribbonHeading}><span aria-hidden="true">Choose a contribution</span><p className={styles.example} id="ribbon-impact-note">{flagship ? "Suggested amounts" : (campaign.slug === "connect-atx-elite" ? "One shared season fund · Example impact" : "Example impact")}</p></div>
       <div className={styles.presets} role="group" aria-label="Suggested contributions" aria-describedby="ribbon-impact-note courtside-shared-fund">
         {presets.map(preset => {
           const active = !custom.trim() && amount === preset.amount;
@@ -43,6 +48,16 @@ export function CampaignContributionRibbon({ campaign, presentation, amount, cus
       <span id="ribbon-other-amounts-note" className={styles.srOnly}>Choose another suggested amount or enter a custom gift.</span>
       <span className={styles.srOnly} role="status" aria-live="polite">{selected === null ? "Choose a valid contribution in giving options." : `${money(selected)} selected · One-time gift`}</span>
     </div>
+    {flagship && (
+      <p className={styles.giftExample} data-r10-gift-example>
+        {selectedExample ? (
+          <><strong>Impact</strong>{" "}{selectedExample}</>
+        ) : (
+          <>Your contribution supports the shared season fund.</>
+        )}
+      </p>
+    )}
+    {campaign.slug === "connect-atx-elite" && <div data-r10-trust><span>Organized by {campaign.organization}</span><span>One shared season fund</span><span style={mode === "test" ? { visibility: "hidden" } : undefined} aria-hidden={mode === "test" ? true : undefined}>{giftAvailabilityLabel(mode)}</span></div>}
   </aside>;
 }
 

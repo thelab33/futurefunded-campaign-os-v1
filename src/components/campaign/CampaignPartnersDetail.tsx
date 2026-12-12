@@ -36,6 +36,7 @@ export function CampaignPartnersDetail({ campaign, sponsorTier = "custom", onSpo
 
   return <div className={styles.recordPartners} data-partner-record="true">
     <p className={styles.recordLede}>{seasonal ? "Help keep the season within reach." : "Help bring the mission within reach."} Compare partnership levels and recognition benefits. Inquiries do not reserve a sponsorship or collect payment; availability is confirmed with the organizer.</p>
+    {!onOpenTier && selectedTier && !nativeInquiry && <div data-r112-partner-next><strong>{selectedTier.name} · {money(selectedTier.price)}</strong><p>Discuss availability and recognition directly with the organizer.</p>{inquiryUrl ? <a href={inquiryUrl}>Open inquiry form</a> : inquiryEmail ? <a href={`${inquiryEmail}&body=${encodeURIComponent(`I am interested in ${selectedTier.name} (${money(selectedTier.price)}).`)}`}>Email about this partnership</a> : <p>Contact options are currently unavailable.</p>}</div>}
     {inquiry && <div className={styles.recordPartnerNext}>
       <strong>{selectedTier ? `${selectedTier.name} · ${money(selectedTier.price)}` : "Partnership inquiry"}</strong>
       {inquiry}

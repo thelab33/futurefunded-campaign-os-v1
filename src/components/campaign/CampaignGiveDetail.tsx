@@ -269,6 +269,10 @@ export function CampaignGiveDetail({
           givingDetails
         }
 
+        organizationName={campaign.slug === "connect-atx-elite"
+          ? campaign.organization
+          : undefined}
+
         recipientName={
           recipientName
         }

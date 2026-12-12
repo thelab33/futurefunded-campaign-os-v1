@@ -60,6 +60,7 @@ export function campaignShareUrl(current: string, canonical: string | null): str
     // Private Studio previews remain blocked above; match the campaign path
     // so a canonical for another campaign can never be used here.
     page.search = ""; page.hash = "";
+    if (["localhost", "127.0.0.1", "[::1]"].includes(page.hostname)) return page.href;
     if (canonical) {
       try {
         const approved = new URL(canonical);

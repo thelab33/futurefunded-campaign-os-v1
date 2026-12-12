@@ -184,9 +184,9 @@
 
 /* V2.1: content-driven geometry, replacing fixed image/label competition. */
 .page.page.page.page.page.page [data-v2-need-tabs] { grid-auto-rows:auto; }
-.page.page.page.page.page.page [data-v2-need-tabs] [role="tab"] { display:grid; grid-template-rows:clamp(64px,6vw,100px) minmax(44px,auto); height:auto; block-size:auto; max-block-size:none; align-self:stretch; }
-.page.page.page.page.page.page [data-v2-need-tabs] [role="tab"] > div { min-block-size:0; height:100%; }
-.page.page.page.page.page.page [data-v2-need-tabs] [role="tab"] > span { position:static; white-space:normal; overflow-wrap:break-word; word-break:normal; hyphens:none; padding:8px 5px; min-block-size:44px; }
+.page.page.page.page.page.page [data-v2-need-tabs] :is([role="tab"],[data-discovery-card="true"]) { display:grid; grid-template-rows:clamp(64px,6vw,100px) minmax(44px,auto); height:auto; block-size:auto; max-block-size:none; align-self:stretch; }
+.page.page.page.page.page.page [data-v2-need-tabs] :is([role="tab"],[data-discovery-card="true"]) > div { min-block-size:0; height:100%; }
+.page.page.page.page.page.page [data-v2-need-tabs] :is([role="tab"],[data-discovery-card="true"]) > span { position:static; white-space:normal; overflow-wrap:break-word; word-break:normal; hyphens:none; padding:8px 5px; min-block-size:44px; }
 .page.page.page.page.page.page [data-v2-need-tabs] [data-has-image="false"] { grid-template-rows:minmax(44px,auto); }
 .page.page.page.page.page.page [data-signature="headline"] h1 { font-size:clamp(29px,3.6vw,48px); max-inline-size:30ch; }
 .page.page.page.page.page.page [data-signature="headline"] { padding-block:22px; }
@@ -215,7 +215,7 @@
  .page.page.page.page.page.page [data-public-identity] { grid-row:3; }
 }
 @media(max-width:639px) {
- .page.page.page.page.page.page [data-v2-need-tabs] [role="tab"] { grid-template-rows:60px minmax(44px,auto); }
+ .page.page.page.page.page.page [data-v2-need-tabs] :is([role="tab"],[data-discovery-card="true"]) { grid-template-rows:60px minmax(44px,auto); }
  .page.page.page.page.page.page [data-v2-need-tabs] [data-has-image="false"] { grid-template-rows:minmax(44px,auto); }
  .page.page.page.page.page.page [data-v2-tiers] { grid-template-columns:minmax(0,1fr); }
  .page.page.page.page.page.page [data-v2-tiers] button { grid-template-columns:86px minmax(0,1fr); grid-template-rows:auto auto; min-block-size:68px; gap:4px 10px; }
@@ -257,7 +257,7 @@
 .page.page.page.page.page.page [id="community-relay"] [data-signature="qr"] > span { font-size:13px; }
 .page.page.page.page.page.page [id="community-relay"] [data-signature="qr"] > p { font-size:13px; }
 .page.page.page.page.page.page [data-signature="galleryImages"] button { isolation:isolate; }
-.page.page.page.page.page.page [data-v2-need-tabs] [role="tab"]:focus-visible { outline:3px solid var(--page-black); outline-offset:3px; }
+.page.page.page.page.page.page [data-v2-need-tabs] :is([role="tab"],[data-discovery-card="true"]):focus-visible { outline:3px solid var(--page-black); outline-offset:3px; }
 @media(max-width:979px) {
  .page.page.page.page.page.page [data-funding-entry] > [data-funding-action] { grid-column:1/-1; grid-row:2; }
  .page.page.page.page.page.page [data-funding-entry] > [data-public-identity] { grid-row:3; }
@@ -273,11 +273,11 @@
  .page.page.page.page.page.page [data-story-sponsors-row] > [data-signature="partners"] { padding:16px; }
  .page.page.page.page.page.page [data-story-sponsors-row] [data-v2-tiers] button { min-block-size:72px; padding:12px; }
  .page.page.page.page.page.page [data-story-sponsors-row] [data-v2-tiers] button span { min-block-size:0; }
- .page.page.page.page.page.page [data-v2-need-tabs] [role="tab"] > span { font-size:12px; padding-inline:3px; }
+ .page.page.page.page.page.page [data-v2-need-tabs] :is([role="tab"],[data-discovery-card="true"]) > span { font-size:12px; padding-inline:3px; }
 }
 @media(forced-colors:active) {
- .page.page.page.page.page.page [data-v2-need-tabs] [role="tab"][aria-selected="true"] { border-color:Highlight; outline:2px solid Highlight; box-shadow:none; }
- .page.page.page.page.page.page [data-v2-need-tabs] [role="tab"]:focus-visible { outline-color:Highlight; }
+ .page.page.page.page.page.page [data-v2-need-tabs] :is([role="tab"],[data-discovery-card="true"]):is([aria-selected="true"],[data-discovery-selected="true"]) { border-color:Highlight; outline:2px solid Highlight; box-shadow:none; }
+ .page.page.page.page.page.page [data-v2-need-tabs] :is([role="tab"],[data-discovery-card="true"]):focus-visible { outline-color:Highlight; }
 }
 
 /* V2.3: needs follow the photograph; funding is a compact two-column console. */
