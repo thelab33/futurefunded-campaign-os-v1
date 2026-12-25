@@ -1,0 +1,6 @@
+node_modules/
+.next/
+.ff-backups/
+evidence-*/
+*.bak
+.env*

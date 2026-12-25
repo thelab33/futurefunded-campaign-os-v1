@@ -1,0 +1,98 @@
+/* Infrastructure 01: styles apply only to this infrastructure section. */
+.section.section.section.section.section {position:relative;isolation:isolate;box-sizing:border-box;margin-block:clamp(32px,4vw,64px);padding:clamp(24px,3vw,44px);border:0;border-radius:18px;background:linear-gradient(130deg,#faf9f7 0%,#f4f3f1 64%,#eceeef 100%);color:#25282c;box-shadow:inset 0 0 0 1px #ddd9d4;overflow:clip;}
+.heading {position:relative;min-width:0;padding-right:28%;margin-bottom:30px;}
+.art {position:absolute;z-index:-1;pointer-events:none;width:42%;max-width:580px;height:auto;right:-5%;top:-35px;opacity:.95;}
+.section.section.section .heading>p:first-of-type {margin:0 0 18px;font-size:12px;font-weight:750;letter-spacing:.105em;line-height:1.5;text-transform:uppercase;color:#704126;}
+.section.section.section .heading h2 {position:relative;margin:0;font-size:clamp(30px,3.5vw,54px);line-height:1.08;font-weight:750;letter-spacing:-.035em;max-width:none;}
+.section.section.section .heading>p:last-child {margin:18px 0 0;max-width:760px;font-size:clamp(16px,1.4vw,20px);line-height:1.55;color:#454b4e;}
+.section.section.section .heading+div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border:0;padding:0;margin:0 0 24px;}
+.section.section.section .heading+div article {min-width:0;margin:0;padding:22px 20px 24px;border:1px solid #d3cbc3;border-radius:13px;background:linear-gradient(145deg,#fff,#fcfaf8);box-shadow:0 12px 20px -18px #56433455;}
+.cardTop {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;}
+.icon {display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#f1e7df;color:#804526;flex-shrink:0;}
+.section.section.section .icon svg {width:26px;height:26px;margin:0;color:inherit;}
+.number {color:#75675c;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;}
+.section.section.section article h3 {margin:0 0 10px;color:#25282c;font-size:clamp(18px,1.55vw,23px);line-height:1.2;font-weight:750;letter-spacing:-.025em;}
+.section.section.section article p {margin:0;color:#454b4e;font-size:16px;line-height:1.55;overflow-wrap:break-word;}
+.section.section.section .heading+div+div {display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 24px;margin:0;padding:12px 0 0;border-top:1px solid #b88b6c;}
+.section.section.section details {min-width:0;}
+.section.section.section .heading+div+div>details {flex:1 1 300px;margin:0;padding:0;border:0;}
+.section.section.section .heading+div+div>details[open] {flex-basis:100%;}
+.section.section.section summary {min-height:44px;box-sizing:border-box;align-items:center;line-height:1.5;}
+.section.section.section .heading+div+div>details>summary {justify-content:flex-start;gap:12px;padding:0;font-size:17px;font-weight:700;color:#25282c;}
+.section.section.section summary>span {color:#804526;}
+.section.section.section .heading+div+div>div {display:flex;flex-wrap:wrap;gap:0 24px;margin:0;padding:0;}
+.section.section.section a {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#343a3d;font-size:15px;text-underline-offset:4px;}
+.section.section.section>p:last-child {margin:2px 0 0;font-size:14px;line-height:1.6;color:#454b4e;}
+.section :is(a,summary):focus-visible {outline:3px solid #704126;outline-offset:4px;border-radius:3px;}
+@media(max-width:1000px){.section.section.section .heading+div {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}.heading {padding-right:21%;}.art {width:39%;right:-6%;top:0;opacity:.7;}.section.section.section article h3 {font-size:21px;}}
+@media(max-width:600px){.section.section.section.section.section {padding:24px 18px;border-radius:13px;margin-block:30px;}.heading {padding-right:0;margin-bottom:24px;}.section.section.section .art {display:none;}.section.section.section .heading>p:first-of-type {font-size:10px;letter-spacing:.08em;margin-bottom:14px;}.section.section.section .heading h2 {font-size:clamp(29px,6.5vw,38px);line-height:1.12;}.section.section.section .heading+div {grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px;}.section.section.section .heading+div article {padding:18px;}.cardTop {margin-bottom:12px;}.icon {width:42px;height:42px;}.section.section.section article h3 {font-size:21px;}.section.section.section .heading+div+div {gap:0;}.section.section.section .heading+div+div>div {gap:0 20px;}.section.section.section>p:last-child {margin-top:8px;}}
+@media(prefers-reduced-motion:no-preference){.section a {transition:color .15s ease;}.section a:hover {color:#804526;}}
+@media(forced-colors:active){.section.section.section.section.section,.section.section.section .heading+div article {background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none;}.section.section.section .art {display:none;}.icon {background:Canvas;color:CanvasText;border:1px solid CanvasText;}.section :is(a,summary):focus-visible {outline-color:Highlight;}}
+
+/* Infrastructure 02: composition, introduction, disclosure and mobile density only. */
+.section.section .heading {padding-right:0;margin-bottom:24px;}
+.section.section .heading h2 {max-width:72%;}
+.section.section .art {width:32%;max-width:480px;right:0;top:0;}
+.section.section.section .heading>p:last-child {max-width:1050px;text-wrap:pretty;margin-top:16px;}
+.section.section.section .heading+div+div>details>summary {justify-content:space-between;max-width:460px;gap:16px;}
+.section.section.section .heading+div+div>details>summary>span {font-size:0;flex-shrink:0;transform:none;}
+.section.section.section .heading+div+div>details>summary>span::after {content:"+";font-size:22px;line-height:1;}
+.section.section.section .heading+div+div>details[open]>summary>span::after {content:"−";}
+.section.section.section .heading+div+div>details>div {margin-top:8px;}
+@media(max-width:1000px){.section.section .art {width:30%;max-width:340px;opacity:.8;}.section.section .heading h2 {max-width:75%;}.section.section.section .heading>p:last-child {max-width:none;}}
+@media(max-width:600px){
+ .section.section .heading {margin-bottom:20px;}
+ .section.section .heading h2 {max-width:none;}
+ .section.section.section .art {display:none;}
+ .section.section.section .heading+div article {display:grid;grid-template-columns:38px minmax(0,1fr) auto;column-gap:12px;row-gap:8px;padding:16px;align-items:center;}
+ .section .cardTop {display:contents;}
+ .section .icon {grid-column:1;grid-row:1;width:38px;height:38px;}
+ .section .number {grid-column:3;grid-row:1;}
+ .section.section.section article h3 {grid-column:2;grid-row:1;margin:0;font-size:19px;line-height:1.25;}
+ .section.section.section article p {grid-column:2 / -1;grid-row:2;}
+ .section.section.section .heading+div+div>details>summary {font-size:16px;max-width:none;}
+}
+
+.section.section.section article h3 {overflow-wrap:anywhere;}
+
+/* Infrastructure 03: dimensional artwork, aligned card hierarchy and quieter depth. */
+.section.section.section.section.section {background:linear-gradient(125deg,#faf9f7 0%,#f5f5f3 65%,#eef0f0 100%);box-shadow:inset 0 0 0 1px #e0dcd6;}
+.section.section.section .heading+div {align-items:stretch;}
+.section.section.section .heading+div article {padding:22px;border-color:#dcd7d1;background:linear-gradient(155deg,#fff 15%,#fdfbf9 100%);box-shadow:0 2px 3px rgb(42 33 25 / 2%),0 12px 22px -19px rgb(42 33 25 / 24%);}
+.section .cardTop {margin-bottom:16px;justify-content:flex-start;}
+.section.section.section .icon {display:block;width:80px;height:80px;border:0;border-radius:0;background-color:transparent;background-image:url('/brand/futurefunded/infrastructure-capabilities-03.png');background-size:200% 200%;background-repeat:no-repeat;}
+.section.section.section article h3 {font-size:clamp(19px,1.42vw,22px);line-height:1.25;font-weight:750;margin:0 0 10px;}
+.section.section.section article p {line-height:1.6;}
+@media(min-width:601px) and (max-width:1279px){.section.section.section article h3 {min-height:2.5em;}}
+@media(max-width:600px){
+ .section.section.section .heading+div article {grid-template-columns:48px minmax(0,1fr);column-gap:12px;row-gap:8px;padding:16px;}
+ .section .cardTop {display:contents;}
+ .section.section.section .icon {width:48px;height:48px;grid-column:1;grid-row:1;}
+ .section.section.section article h3 {grid-column:2;grid-row:1;font-size:19px;margin:0;}
+ .section.section.section article p {grid-column:2;grid-row:2;}
+}
+@media(forced-colors:active){.section.section.section .heading+div article {border-color:CanvasText;background:Canvas;box-shadow:none;}.section.section.section .icon {forced-color-adjust:none;}}
+
+/* Homepage Density 01 — a compact capability/trust band. */
+.section.section.section.section.section {margin-block:30px;padding:28px;}
+.section.section .heading {margin-bottom:22px;}
+.section.section.section .heading h2 {font-size:clamp(29px,2.7vw,39px);line-height:1.12;}
+.section.section.section .heading>p:first-of-type {font-size:11px;margin-bottom:14px;}
+.section.section.section .heading>p:last-child {font-size:16px;line-height:1.55;margin-top:14px;}
+.section.section .art {width:28%;max-width:370px;right:0;top:0;}
+.section.section.section .heading+div {gap:14px;margin-bottom:20px;}
+.section.section.section .heading+div article {padding:18px;}
+.section.section.section .icon {width:56px;height:56px;}
+.section .cardTop {margin-bottom:12px;}
+.section.section.section article h3 {font-size:19px;margin-bottom:9px;}
+.section.section.section article p {font-size:15px;line-height:1.55;}
+@media(max-width:600px){.section.section.section.section.section {padding:22px 18px;margin-block:26px;}.section.section.section .heading+div article {padding:14px;}.section.section.section .icon {width:44px;height:44px;}.section.section.section article h3 {font-size:19px;}.section.section.section .art {display:none;}}
+/* Keep decorative artwork above the section surface during offscreen capture. */
+.section.section .heading {isolation:isolate;}
+
+/* Homepage Rhythm 01: compact capability rows on small screens. */
+@media(max-width:600px){.section.section.section.section.section{padding:24px 16px;margin-block:32px;}.section.section.section.section .heading{padding-right:0;margin-bottom:20px;}.section.section.section.section .heading+div{gap:0;margin-bottom:16px;}.section.section.section.section .heading+div article{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px 12px;padding:16px 0;border:0;border-bottom:1px solid #ddd9d4;border-radius:0;background:transparent;box-shadow:none;}.section.section.section.section .cardTop{display:contents;margin:0;}.section.section.section.section .icon{width:40px;height:40px;grid-column:1;grid-row:1 / span 2;}.section.section.section.section article h3{grid-column:2;grid-row:1;font-size:18px;line-height:1.3;margin:0;min-height:0;}.section.section.section.section article p{grid-column:2;grid-row:2;font-size:15px;line-height:1.5;}}
+
+.section.section[data-home-infrastructure] {background:#f5f6fc;border-color:#dde2f2;color:#20243b;}
+.section.section[data-home-infrastructure] .art {display:none;}
+.section.section[data-home-infrastructure] .icon {background-image:none;background:#dde2f2;border-radius:50%;width:16px;height:16px;border:4px solid #354db0;}

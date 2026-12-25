@@ -1,0 +1,22 @@
+
+/* C1R1 — only Organizer Studio, never other sections or archived editions */
+[data-c1r1=compact] {max-width:1240px!important;min-height:0!important;height:auto!important;}
+[data-c1r1=compact] > div {display:grid!important;grid-template-columns:minmax(0, .72fr) minmax(0,1.45fr)!important;align-items:center!important;gap:clamp(20px,3vw,48px)!important;}
+[data-c1r1=compact] > div > header {display:flex!important;flex-direction:column;align-items:flex-start!important;gap:12px!important;}
+[data-c1r1=compact] > div > header h2 {font-size:clamp(30px,3vw,48px)!important;line-height:1.08!important;}
+[data-c1r1=compact] > div > header a {text-decoration:none;}
+[data-c1r1=compact] #organizer-demo {max-width:760px!important;min-width:0;justify-self:center;border-radius:12px!important;}
+[data-c1r1=compact] #organizer-demo > header {padding:10px 14px!important;gap:8px;}
+[data-c1r1=compact] #organizer-demo nav {display:flex!important;flex-wrap:wrap;gap:3px;padding:5px!important;}
+[data-c1r1=compact] #organizer-demo nav button {flex:1 1 auto;font-size:12px!important;gap:4px;padding:6px!important;min-height:44px!important;}
+[data-c1r1=compact] #organizer-demo [data-view] {padding:14px!important;gap:9px!important;min-height:0!important;}
+[data-c1r1=compact] #organizer-demo [data-view] h3 {font-size:23px!important;}
+[data-c1r1=compact] #organizer-demo [data-view=Overview] button {padding:8px!important;min-height:54px!important;gap:6px!important;}
+[data-c1r1=compact] #organizer-demo > footer {padding:4px 12px!important;}
+[data-c1r1=workspace] {max-width:1200px!important;margin:32px auto!important;font-family:system-ui,sans-serif!important;}
+[data-c1r1=workspace] > div {grid-template-columns:1fr!important;}
+[data-c1r1=workspace] #organizer-demo {width:100%;}
+[data-c1r1] :is(a,button,input,select):focus-visible {outline:3px solid #92723c!important;outline-offset:2px;}
+@media(max-width:1050px){[data-c1r1=compact] > div {grid-template-columns:minmax(0,1fr)!important;}[data-c1r1=compact] #organizer-demo {justify-self:start;}}
+@media(max-width:600px){[data-c1r1=compact] #organizer-demo nav button {flex:1 1 42%;}[data-c1r1=compact] #organizer-demo [data-view] {padding:12px!important;}}
+@media(prefers-reduced-motion:reduce){[data-c1r1] * {animation:none!important;transition:none!important;}}

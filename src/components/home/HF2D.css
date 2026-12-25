@@ -1,0 +1,15 @@
+/* Isolated integration boundary; no changes to original stylesheets. */
+#flagship [data-hf2d-studio]{position:relative;width:100%;min-width:0;isolation:isolate;color:#20243b;text-align:left;}
+#top #flagship [data-hf2d-studio] [data-ff11-stage]{width:100%!important;max-width:none!important;margin:0!important;min-height:0!important;transform:none!important;}
+#flagship [data-hf2d-studio] [data-ff11-stage] button{font-family:inherit;}
+#flagship [data-hf2d-studio] .hf2d-upload{max-width:100%;font-size:12px;}
+#flagship [data-hf2d-studio] .hf2d-upload::file-selector-button{border:1px solid #c8cfdd;background:#eef1f8;color:#26366b;padding:8px 12px;border-radius:5px;cursor:pointer;}
+#flagship [data-hf2d-studio] [data-ff22-exhibition],#flagship [data-hf2d-studio] [data-ff21-caption]{display:none!important;}
+#top [data-hf2c-lower]{min-width:0;background:#fff;}
+@media(max-width:700px){#top #flagship [data-hf2d-studio] [data-ff11-stage]{max-width:100%!important;grid-template-columns:minmax(0,1fr)!important;}}
+
+/* Restore original FlagshipEleven primary controls inside the integrated editor only. */
+#main #flagship [data-hf2d-studio] [data-ff11-form]>button,
+#main #flagship [data-hf2d-studio] [data-ff11-phone]>button{background:#293b85!important;color:white!important;border:0!important;border-radius:5px!important;min-height:44px;font-size:12px;font-weight:650;cursor:pointer;}
+#main #flagship [data-hf2d-studio] [data-ff11-form]>button:focus-visible,
+#main #flagship [data-hf2d-studio] [data-ff11-phone]>button:focus-visible{outline:2px solid #354db0;outline-offset:3px;}

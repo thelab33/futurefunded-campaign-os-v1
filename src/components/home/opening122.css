@@ -1,0 +1,177 @@
+
+/* R12.2 — Flagship masthead foundation */
+
+#flagship.cv115 {
+  --tone:#18304a;
+}
+
+#flagship.cv115.v11 {
+  --tone:#79532f;
+}
+
+#flagship.cv115.v12 {
+  --tone:#344cad;
+}
+
+#flagship.cv115 .stage header {
+  z-index:35;
+  position:relative;
+}
+
+#flagship.cv115 header .word {
+  font-size:clamp(18px,1.6vw,25px);
+  letter-spacing:-.045em;
+}
+
+#flagship.cv115 header nav {
+  gap:clamp(12px,1.7vw,32px);
+}
+
+#flagship.cv115 header nav button {
+  font-size:14px;
+  font-weight:600;
+  min-height:44px;
+}
+
+#flagship.cv115 header button:focus-visible,
+#flagship.cv115 .paths122 button:focus-visible {
+  outline:3px solid currentColor;
+  outline-offset:2px;
+}
+
+/* Commercial navigation */
+
+#flagship.cv115 .panel122 {
+  position:absolute;
+  top:100%;
+  right:0;
+  background:#fff;
+  color:var(--tone);
+  box-shadow:
+    0 22px 55px #14223833;
+  padding:18px;
+  width:min(370px,100%);
+  max-height:68svh;
+  overflow:auto;
+  border-radius:12px;
+  text-align:left;
+}
+
+#flagship.cv115 .panel122 strong {
+  display:block;
+  padding:8px 10px;
+  border-bottom:1px solid #aaa6;
+}
+
+#flagship.cv115 .panel122 button {
+  display:block;
+  text-align:left;
+  width:100%;
+  padding:8px 10px;
+  min-height:44px;
+  font-size:15px;
+  color:var(--tone);
+  background:transparent;
+}
+
+#flagship.cv115 .panel122 button:hover {
+  background:#8998ad20;
+}
+
+/* Audience pathways */
+
+#flagship.cv115 .copy .paths122 {
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:4px;
+}
+
+#flagship.cv115 .copy .paths122 button {
+  font-size:13px;
+  font-weight:600;
+  min-height:44px;
+  padding:0;
+  color:inherit;
+  background:transparent;
+}
+
+#flagship.cv115 .paths122 button:hover {
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+/* 10 — Human Authority */
+
+#flagship.cv115.v10 header nav button,
+#flagship.cv115.v10 .copy .paths122 button {
+  text-shadow:0 1px 6px #000b;
+}
+
+/* 11 — Editorial Prestige */
+
+#flagship.cv115.v11 .panel122 {
+  background:#fffcf5;
+  border-radius:3px;
+}
+
+#flagship.cv115.v11 .copy h1 em {
+  line-height:1.12;
+  letter-spacing:-.04em;
+}
+
+/* 12 — Uplift Enterprise */
+
+#flagship.cv115.v12.opening .paths122 {
+  justify-content:center;
+}
+
+#flagship.cv115.v12 .donor {
+  font-variant-numeric:tabular-nums;
+}
+
+/* Software material refinement */
+
+#flagship.cv115 .editor,
+#flagship.cv115 .donor {
+  box-shadow:0 18px 44px -18px #14243d50;
+}
+
+#flagship.cv115 .donor .money {
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.025em;
+}
+
+/* Introduction choreography */
+
+@media(prefers-reduced-motion:no-preference) {
+
+  #flagship.cv115.opening .copy .paths122 {
+    animation:entry122 .6s .55s both;
+  }
+
+  @keyframes entry122 {
+    from {
+      opacity:0;
+      transform:translateY(8px);
+    }
+
+    to {
+      opacity:1;
+      transform:none;
+    }
+  }
+}
+
+/* Mobile refinements */
+
+@media(max-width:600px) {
+
+  #flagship.cv115 .copy .paths122 {
+    gap:10px;
+  }
+
+  #flagship.cv115 .copy .paths122 button {
+    font-size:12px;
+  }
+}
