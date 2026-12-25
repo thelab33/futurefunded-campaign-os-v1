@@ -1,0 +1,324 @@
+
+/* =====================================================
+   FUTUREFUNDED R11.24-HF5
+   SIGNATURE COMPONENT MASTERY
+
+   Editions 10 and 11 only.
+   No changes to campaign data or animation engines.
+   ===================================================== */
+
+
+/* 01 — Settled Studio material system */
+
+#main #flagship.cv115:is(.v10,.v11).settled {
+    --hf5-border:var(--ff4-line);
+    --hf5-radius:var(--ff4-radius);
+}
+
+
+/* 02 — Cinematic background restraint */
+
+#main #flagship.cv115.v10.settled > .stage {
+    background:
+        linear-gradient(
+            180deg,
+            #09172bdc 0%,
+            #102338cc 35%,
+            #f3f1e8e8 100%
+        ),
+        var(--photo) var(--focus)/cover!important;
+}
+
+#main #flagship.cv115.v11.settled > .stage {
+    background:
+        linear-gradient(
+            110deg,
+            #f8f5ee 15%,
+            #f8f5eee8 72%,
+            #f8f5eecd
+        ),
+        var(--photo) var(--focus)/cover!important;
+}
+
+
+/* 03 — Condensed desktop workspace */
+
+@media(min-width:961px) {
+
+    #main #flagship.cv115:is(.v10,.v11).settled .scene {
+        padding-block:6px 2px!important;
+    }
+
+    #main #flagship.cv115:is(.v10,.v11).settled .tools {
+        margin-block:2px 8px!important;
+    }
+
+    #main #flagship.cv115:is(.v10,.v11).settled
+    .workspace .desk {
+        min-height:0!important;
+    }
+
+    #main #flagship.cv115:is(.v10,.v11).settled
+    .workspace .canvas {
+        padding:clamp(12px,1.2vw,18px)!important;
+        align-items:center;
+    }
+
+    #main #flagship.cv115:is(.v10,.v11).settled
+    .workspace .canvas .cover {
+        min-height:clamp(185px,14vw,234px)!important;
+    }
+
+    #main #flagship.cv115:is(.v10,.v11).settled
+    .workspace .donor {
+        gap:5px!important;
+        padding:10px 14px 12px!important;
+    }
+
+    #main #flagship.cv115:is(.v10,.v11).settled
+    .workspace .donor h2 {
+        font-size:clamp(25px,2vw,34px)!important;
+        line-height:1.08!important;
+        letter-spacing:-.035em;
+        text-wrap:balance;
+        margin-block:3px 5px!important;
+    }
+
+    #main #flagship.cv115:is(.v10,.v11).settled
+    .workspace .donor > img {
+        height:clamp(80px,6vw,104px)!important;
+    }
+
+}
+
+
+/* 04 — Precision brand inspector */
+
+#main #flagship.cv115:is(.v10,.v11).settled
+.editor > .bar {
+    min-height:44px!important;
+}
+
+#main #flagship.cv115:is(.v10,.v11).settled .panel {
+    padding:12px!important;
+    gap:8px!important;
+    background:var(--ff4-surface);
+}
+
+#main #flagship.cv115:is(.v10,.v11).settled
+:is(.panelBody,.panelBody > div) {
+    gap:6px!important;
+}
+
+#main #flagship.cv115:is(.v10,.v11).settled
+.panel .full {
+    margin-top:0!important;
+    min-height:44px;
+}
+
+#main #flagship.cv115:is(.v10,.v11).settled
+.panel input:not([type=range]),
+
+#main #flagship.cv115:is(.v10,.v11).settled
+.panel textarea {
+    border:1px solid var(--hf5-border);
+    border-radius:var(--hf5-radius);
+}
+
+
+/* 05 — Campaign canvas craftsmanship */
+
+#main #flagship.cv115:is(.v10,.v11).settled
+.canvas > div {
+    box-shadow:0 8px 24px -16px #16273d55;
+}
+
+
+/* 06 — Supporter financial hierarchy */
+
+#main #flagship.cv115:is(.v10,.v11).settled
+.donor .money {
+    padding:8px 10px!important;
+}
+
+#main #flagship.cv115:is(.v10,.v11).settled
+.donor :is(.choices button,.solid) {
+    border-radius:var(--hf5-radius)!important;
+}
+
+#main #flagship.cv115:is(.v10,.v11).settled
+:is(.panel,.tabs,.donor)
+:is(button,input,textarea):focus-visible {
+    outline:2px solid #3869be!important;
+    outline-offset:2px!important;
+}
+
+
+/* 07 — Architectural section transition */
+
+#main #flagship.cv115:is(.v10,.v11) {
+    margin-block-end:0!important;
+}
+
+#main #flagship.cv115:is(.v10,.v11) .rail {
+    padding-block:6px!important;
+}
+
+#main #community-experience.pan:is(.e10,.e11) {
+    margin-block-start:0!important;
+    padding-block:
+        clamp(16px,1.6vw,26px)
+        clamp(20px,2vw,32px)!important;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+> .intro {
+    margin-bottom:0!important;
+}
+
+
+/* 08 — Panoramic portfolio craftsmanship */
+
+/* Preserve card dimensions. Reserve viewport clearance
+   for the campaign masthead and financial footer. */
+
+#main #community-experience.pan:is(.e10,.e11)
+> .track {
+    min-height:calc(var(--h) + 142px)!important;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+.site {
+    box-shadow:0 8px 22px -16px #172b403f!important;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+.site[data-center=true] {
+    border-color:var(--ff4-line)!important;
+    box-shadow:0 14px 32px -18px #172b405f!important;
+}
+
+
+/* 09 — Integrated community selector */
+
+#main #community-experience.pan:is(.e10,.e11)
+> .bar {
+    gap:8px 14px!important;
+    border-top:1px solid var(--ff4-line);
+    padding-block:10px!important;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+> .bar > div:first-child {
+    font-size:13px;
+    line-height:1.4;
+}
+
+/* Remove redundant visual metadata while retaining
+   accessible information. */
+
+#main #community-experience.pan:is(.e10,.e11)
+.hfCategory {
+    position:absolute!important;
+    width:1px!important;
+    height:1px!important;
+    padding:0!important;
+    overflow:hidden!important;
+    clip-path:inset(50%);
+    white-space:nowrap!important;
+    margin:0!important;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+> .bar > .marks {
+    background:
+        color-mix(
+            in srgb,
+            var(--ff4-surface) 78%,
+            white
+        );
+
+    border:1px solid var(--ff4-line);
+    border-radius:var(--ff4-radius);
+    padding:3px;
+    gap:2px!important;
+    justify-self:center;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+> .bar > .marks button {
+    border:1px solid transparent!important;
+    background:transparent!important;
+    padding:7px 10px!important;
+    font-size:12px!important;
+    min-height:44px!important;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+> .bar > .marks button[aria-pressed=true] {
+    background:var(--ff4-ink)!important;
+    color:white!important;
+    border-color:var(--ff4-ink)!important;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+> .bar > .marks
+button:not([aria-pressed=true]):hover {
+    background:white!important;
+    border-color:var(--ff4-line)!important;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+> .bar > button {
+    border:1px solid var(--ff4-line)!important;
+    color:var(--ff4-ink)!important;
+    border-radius:var(--ff4-radius)!important;
+    min-height:44px!important;
+}
+
+
+/* 10 — Responsive geometry and interaction states */
+
+#main #community-experience.pan:is(.e10,.e11)
+:is(.keys,.marks) button:focus-visible,
+
+#main #community-experience.pan:is(.e10,.e11)
+> .bar > button:focus-visible {
+    outline:2px solid #3869be!important;
+    outline-offset:2px!important;
+}
+
+@media(min-width:1120px) {
+
+    #main #community-experience.pan:is(.e10,.e11)
+    > .bar {
+        grid-template-columns:minmax(0,1fr) auto auto;
+    }
+
+    #main #community-experience.pan:is(.e10,.e11)
+    > .bar > .marks {
+        grid-column:2;
+        grid-row:1;
+    }
+
+}
+
+@media(max-width:680px) {
+
+    #main #community-experience.pan:is(.e10,.e11)
+    > .bar > .marks {
+        width:100%;
+        justify-self:stretch;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    #main #community-experience.pan:is(.e10,.e11)
+    :is(.keys,.marks) button {
+        transition:none!important;
+    }
+
+}
+

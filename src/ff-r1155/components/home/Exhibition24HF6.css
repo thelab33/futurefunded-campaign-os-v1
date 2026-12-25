@@ -1,0 +1,492 @@
+
+/* ======================================================
+   FUTUREFUNDED R11.24-HF6
+   SIGNATURE EXHIBITION & COMMERCIAL READINESS
+
+   Exclusive to editions 10 and 11.
+   Upper-page architecture and footer remain untouched.
+   ====================================================== */
+
+#main .hf3-product:is(.edition10,.edition11) {
+    --hf6-line:#18304424;
+    --hf6-paper:#eef2f4;
+    --hf6-radius:10px;
+    --hf6-ink:#172d42;
+}
+
+#main .hf3-product.edition11 {
+    --hf6-line:#70543630;
+    --hf6-paper:#f4eee3;
+    --hf6-radius:5px;
+    --hf6-ink:#684929;
+}
+
+
+/* 01 — Subordinate exhibition hierarchy */
+
+#main .hf3-product:is(.edition10,.edition11)
+#r12-platform > .bar {
+    padding-block:12px 16px!important;
+    gap:16px;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#r12-platform > .bar h2 {
+    font-size:clamp(28px,2.4vw,40px)!important;
+    line-height:1.1!important;
+    margin-block:5px 0!important;
+}
+
+
+/* 02 — Secondary Organizer Studio action */
+
+#main .hf3-product:is(.edition10,.edition11)
+#open119 {
+    background:transparent!important;
+    color:var(--hf6-ink)!important;
+    border:1px solid var(--hf6-line)!important;
+    border-radius:var(--hf6-radius)!important;
+    box-shadow:none!important;
+    min-height:48px!important;
+    padding:9px 14px!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#open119:hover {
+    background:var(--hf6-paper)!important;
+}
+
+
+/* 03 — Integrated product navigation */
+
+#main .hf3-product:is(.edition10,.edition11)
+#r12-platform .r12-tabs {
+    gap:4px!important;
+    margin-block:0 12px!important;
+    padding:4px!important;
+    border:1px solid var(--hf6-line)!important;
+    border-radius:var(--hf6-radius);
+    background:#ffffff70;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#r12-platform .r12-tabs button {
+    min-height:44px!important;
+    padding:9px 12px!important;
+    font-size:13px!important;
+    text-align:center;
+    border:1px solid transparent!important;
+    border-radius:calc(var(--hf6-radius)*.65)!important;
+    box-shadow:none!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#r12-platform .r12-tabs button span {
+    display:none;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#r12-platform .r12-tabs button[aria-pressed=true] {
+    background:var(--hf6-ink)!important;
+    color:#fff!important;
+}
+
+
+/* 04 — Compact exhibition geometry */
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel {
+
+    display:grid!important;
+
+    grid-template-columns:
+        minmax(0,40fr)
+        minmax(0,60fr)!important;
+
+    gap:clamp(14px,2vw,28px)!important;
+    box-sizing:border-box!important;
+
+    padding:clamp(12px,1.7vw,24px)!important;
+
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+
+    align-items:center!important;
+
+    background:var(--hf6-paper)!important;
+
+    border:1px solid var(--hf6-line)!important;
+    border-radius:var(--hf6-radius)!important;
+}
+
+#main .hf3-product.edition11
+#hf3-feature-panel {
+    grid-template-columns:
+        minmax(0,60fr)
+        minmax(0,40fr)!important;
+}
+
+
+/* 05 — Authentic photography without forced portrait crop */
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel figure {
+
+    display:flex!important;
+    flex-direction:column!important;
+
+    grid-column:auto!important;
+    grid-row:auto!important;
+    order:0!important;
+
+    width:100%!important;
+    height:auto!important;
+
+    min-height:0!important;
+    max-height:none!important;
+
+    aspect-ratio:auto!important;
+    align-self:center!important;
+
+    margin:0!important;
+
+    background:var(--hf6-ink)!important;
+
+    border-radius:var(--hf6-radius)!important;
+    overflow:hidden!important;
+}
+
+#main .hf3-product.edition11
+#hf3-feature-panel figure {
+    order:2!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel figure > img {
+
+    position:static!important;
+    inset:auto!important;
+    display:block!important;
+
+    width:100%!important;
+    height:auto!important;
+
+    min-height:0!important;
+    max-height:none!important;
+
+    aspect-ratio:1280/689!important;
+
+    object-fit:contain!important;
+    object-position:center!important;
+
+    transform:none!important;
+}
+
+
+/* 06 — Compact campaign masthead */
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel figcaption {
+
+    position:static!important;
+    inset:auto!important;
+
+    display:block!important;
+
+    background:var(--hf6-ink)!important;
+    color:white!important;
+
+    padding:12px 14px!important;
+
+    font-size:clamp(17px,1.55vw,24px)!important;
+    line-height:1.12!important;
+    letter-spacing:-.025em!important;
+
+    text-shadow:none!important;
+    overflow-wrap:anywhere;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel figcaption small {
+
+    font-size:10px!important;
+    line-height:1.4!important;
+
+    margin-top:4px!important;
+    color:#fffe!important;
+
+    letter-spacing:.08em!important;
+}
+
+
+/* 07 — Campaign narrative and feature content */
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel .text119 {
+
+    width:100%!important;
+
+    grid-column:auto!important;
+    grid-row:auto!important;
+
+    min-height:0!important;
+    max-height:none!important;
+    height:auto!important;
+
+    padding:clamp(2px,.5vw,8px)!important;
+    background:transparent!important;
+
+    align-self:center!important;
+
+    min-width:0;
+    box-sizing:border-box;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel .text119 h3 {
+
+    font-size:clamp(23px,1.95vw,31px)!important;
+    line-height:1.12!important;
+    margin:5px 0 6px!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel .text119 p {
+
+    font-size:14px!important;
+    line-height:1.45!important;
+    margin:7px 0 10px!important;
+    max-width:65ch;
+}
+
+
+/* 08 — Precision impact and feature controls */
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel .pick21 {
+    gap:6px!important;
+    margin:9px 0!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel .pick21 button {
+
+    min-height:44px!important;
+    padding:6px!important;
+
+    line-height:1.2!important;
+    font-size:13px!important;
+
+    border-radius:calc(var(--hf6-radius)*.65)!important;
+
+    box-shadow:none!important;
+    overflow:hidden;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel .pick21 button:has(img) {
+    padding:0 0 7px!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel .pick21 button img {
+
+    height:clamp(40px,3.5vw,52px)!important;
+    margin:0 0 6px!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel .link119 {
+    min-height:44px!important;
+    font-size:13px!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+#hf3-feature-panel .text119 textarea {
+    max-width:100%;
+    box-sizing:border-box;
+}
+
+
+/* 09 — White-label commercial readiness */
+
+#main .hf3-product:is(.edition10,.edition11)
+> .rail119 {
+
+    display:grid!important;
+
+    grid-template-columns:
+        repeat(3,minmax(0,1fr))!important;
+
+    gap:12px!important;
+
+    align-items:start!important;
+
+    padding-block:16px 26px!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+> .rail119 details {
+
+    border:1px solid var(--hf6-line)!important;
+    border-radius:var(--hf6-radius)!important;
+
+    background:#ffffff66!important;
+
+    padding:0 14px!important;
+    min-width:0;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+> .rail119 summary {
+
+    min-height:76px!important;
+    gap:10px!important;
+
+    border:0!important;
+    padding:12px 0!important;
+
+    cursor:pointer;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+> .rail119 summary:hover {
+    color:var(--hf6-ink)!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+.hf6-disc-label {
+
+    display:block;
+    font-size:15px;
+    font-weight:650;
+    line-height:1.3;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+.hf6-disc-label small {
+
+    display:block;
+
+    letter-spacing:0!important;
+    text-transform:none!important;
+
+    font-size:12px!important;
+    line-height:1.35!important;
+    font-weight:450!important;
+
+    margin-top:5px;
+    color:inherit;
+    opacity:.85;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+> .rail119 details[open] {
+    background:var(--hf6-paper)!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+> .rail119 details[open] summary {
+    border-bottom:1px solid var(--hf6-line)!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+> .rail119 details p {
+
+    font-size:14px!important;
+    line-height:1.5!important;
+    margin:12px 0 0!important;
+}
+
+#main .hf3-product:is(.edition10,.edition11)
+> .rail119 details button {
+    min-height:44px!important;
+    font-size:13px!important;
+}
+
+
+/* 10 — Responsive and accessible interaction states */
+
+#main .hf3-product:is(.edition10,.edition11)
+:is(#r12-platform,.rail119)
+:is(button,a,summary,input,textarea):focus-visible {
+
+    outline:2px solid #3869be!important;
+    outline-offset:2px!important;
+}
+
+
+@media(max-width:900px) {
+
+    #main .hf3-product:is(.edition10,.edition11)
+    #hf3-feature-panel {
+
+        grid-template-columns:minmax(0,1fr)!important;
+        gap:14px!important;
+    }
+
+    #main .hf3-product:is(.edition10,.edition11)
+    #hf3-feature-panel figure {
+
+        order:-1!important;
+        max-width:560px;
+        justify-self:center;
+    }
+
+    #main .hf3-product:is(.edition10,.edition11)
+    #r12-platform .r12-tabs {
+
+        display:flex!important;
+        flex-wrap:nowrap!important;
+        overflow-x:auto!important;
+    }
+
+    #main .hf3-product:is(.edition10,.edition11)
+    #r12-platform .r12-tabs button {
+
+        flex:1 0 auto!important;
+        white-space:nowrap;
+    }
+
+}
+
+
+@media(max-width:600px) {
+
+    #main .hf3-product:is(.edition10,.edition11)
+    > .rail119 {
+
+        grid-template-columns:minmax(0,1fr)!important;
+        gap:8px!important;
+    }
+
+    #main .hf3-product:is(.edition10,.edition11)
+    #hf3-feature-panel.mode0 .pick21,
+
+    #main .hf3-product:is(.edition10,.edition11)
+    #hf3-feature-panel.mode2 .pick21 {
+
+        grid-template-columns:
+            repeat(2,minmax(0,1fr))!important;
+    }
+
+    #main .hf3-product:is(.edition10,.edition11)
+    > .rail119 summary {
+        min-height:68px!important;
+    }
+
+}
+
+
+@media(prefers-reduced-motion:reduce) {
+
+    #main .hf3-product:is(.edition10,.edition11)
+    :is(#r12-platform,.rail119) * {
+
+        animation:none!important;
+        transition:none!important;
+    }
+
+}
+

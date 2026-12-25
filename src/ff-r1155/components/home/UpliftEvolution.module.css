@@ -1,0 +1,21 @@
+ .root {--uplift-ink:#20243b;--uplift-action:#354db0;--uplift-iris:#7056b5;--uplift-mist:#dde2f2;--uplift-paper:#f5f6fc;}
+.root.root[data-platform-tour] {background:white;color:var(--uplift-ink);}
+.root :is(a,button,input,select,textarea):focus-visible {outline:3px solid var(--uplift-action);outline-offset:3px;}
+.heroStudio {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:white;border-top:1px solid var(--uplift-mist);border-radius:0 0 10px 10px;}
+.heroStudio div {display:grid;gap:5px;min-width:0;overflow-wrap:anywhere;}
+.heroStudio span {font-size:12px;color:#525a70;}
+.heroStudio strong {font-size:16px;color:var(--uplift-ink);}
+.heroStudio button,.closing a,.closing button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid var(--uplift-action);border-radius:6px;background:var(--uplift-action);color:white;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;}
+.studioMark {display:inline-flex;align-items:center;}
+.closing {max-width:1280px;margin:48px auto;padding:clamp(24px,4vw,56px);background:var(--uplift-paper);display:flex;justify-content:space-between;align-items:center;gap:24px;border:1px solid var(--uplift-mist);border-radius:12px;}
+.closing h2 {font-size:clamp(26px,3vw,42px);line-height:1.1;margin:8px 0 12px;letter-spacing:-.04em;}
+.closing p {font-size:12px;color:var(--uplift-action);font-weight:700;}
+.closing > div:last-child {display:flex;flex-wrap:wrap;gap:10px;}
+.closing button {background:white;color:var(--uplift-action);}
+@media(max-width:760px){.closing{margin:24px 16px;flex-direction:column;align-items:flex-start;}.heroStudio{flex-wrap:wrap;}.heroStudio button{width:100%;}}
+@media(prefers-reduced-motion:no-preference){.heroStudio button,.closing :is(a,button){transition:background-color .18s ease,box-shadow .18s ease;}.heroStudio button:hover,.closing a:hover{background:#293e94;box-shadow:0 4px 12px #20243b22;}}
+@media(prefers-reduced-motion:reduce){.root *,.root *::before,.root *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+
+/* R03 executive composition */
+.ecosystem{max-width:1280px;margin:24px auto 40px;padding:24px 32px;display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:center;background:#eef0fa;border:1px solid #dde2f2;border-radius:12px;color:#20243b}.ecosystem p{font-size:11px;letter-spacing:.12em;color:#354db0;font-weight:700}.ecosystem h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;margin:8px 0}.ecosystem nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ecosystem a{display:grid;gap:8px;padding:14px;border-left:1px solid #b9c3e4;text-decoration:none;color:#20243b;min-height:64px}.ecosystem small{color:#354db0;font-weight:700;font-size:11px}.ecosystem strong{font-size:16px}.heroStudio{background:#eef0fa;border-color:#c4cce8}.closing{background:#354db0;color:white}.closing h2,.closing p{color:white}.closing a{background:white;color:#354db0;border-color:white}.closing button{background:transparent;color:white;border-color:white}.closing a:hover{background:#e9ecf8;color:#20243b}.closing :is(a,button):focus-visible{outline-color:white}.root.root [data-ff-hero]{background:linear-gradient(125deg,#fff 0%,#f5f6fc 58%,#e9ecf8 100%);border:1px solid #dde2f2}.root.root [data-ff-hero] [id="gift-example"]{box-shadow:none}.root.root [data-ff-hero] h1{letter-spacing:-.055em}.root.root [data-home-infrastructure]{background:#f5f6fc;border-color:#dde2f2}.root.root [data-home-footer]{background:#20243b}.root.root [data-home-infrastructure] article{box-shadow:none;border:1px solid #dde2f2}.root.root [data-home-infrastructure] article svg{display:block}.root.root [data-home-infrastructure] article h3{color:#20243b}
+@media(max-width:760px){.ecosystem{margin:20px 16px;padding:20px;grid-template-columns:1fr;gap:12px}.ecosystem nav{grid-template-columns:1fr;gap:0}.ecosystem a{min-height:44px;padding:10px 12px}.ecosystem h2{margin:4px 0}.closing{padding:24px}.closing>div:last-child{width:100%}.closing :is(a,button){width:100%}}

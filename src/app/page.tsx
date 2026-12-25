@@ -1,32 +1,7 @@
-import { inquiryAvailability } from "@/server/platform/inquiry-store";
-export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { HomeSignature as HomeExperience } from "@/components/home/HomeSignature.jsx";
-import { getCampaignCanonicalUrl, getPublicOrigin } from "@/config/site";
-
-const homeSans = localFont({
-  src: "../components/home/fonts/dm-sans.woff2",
-  variable: "--font-ff-home-sans",
-  weight: "100 900",
-  display: "swap",
-});
-const homeDisplay = localFont({
-  src: [
-    {
-      path: "../components/home/fonts/dm-serif-display.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../components/home/fonts/dm-serif-display-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-  ],
-  variable: "--font-ff-home-display",
-  display: "swap",
-});
+import { getPublicOrigin } from "@/config/site";
+import ApprovedHome from "@/ff-r1155/app/page";
+export const dynamic = "force-dynamic";
 export function generateMetadata(): Metadata {
   const origin = getPublicOrigin();
   const title = "FutureFunded | Fundraising Campaigns for Teams, Schools & Nonprofits";
@@ -44,18 +19,5 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default async function Home({ searchParams }: {
-  searchParams: Promise<{ example?: string | string[] }>;
-}) {
-  const [inquiries, { example }] = await Promise.all([inquiryAvailability(), searchParams]);
-  return (
-    <div className={`${homeSans.variable} ${homeDisplay.variable}`} data-platform-route="signature-v6.0.2">
-      <HomeExperience
-        initialExample={typeof example === "string" ? example : undefined}
-        canonicalCampaignUrl={getCampaignCanonicalUrl("connect-atx-elite")}
-        inquiryAvailability={inquiries}
-        year={2026}
-      />
-    </div>
-  );
-}
+
+export default function Home() { return <div data-ff-release="r1155-integration"><ApprovedHome /></div>; }

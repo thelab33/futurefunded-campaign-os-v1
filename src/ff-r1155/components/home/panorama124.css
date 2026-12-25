@@ -1,0 +1,503 @@
+
+#main #community-experience.pan {
+  margin:auto;
+  padding:24px 0 16px;
+  max-width:1920px;
+  background:#fafaf7;
+  color:#172638;
+  font:500 14px/1.4 "Manrope Variable",sans-serif;
+  --w:min(70vw,990px);
+  --h:clamp(288px,23vw,370px);
+}
+
+#main #community-experience.e11 {
+  background:#faf7ef;
+  color:#402d21;
+  --w:min(63vw,890px);
+}
+
+#main #community-experience.e12 {
+  background:
+    radial-gradient(
+      ellipse,#dce3fd,#f8f9fd 76%
+    );
+  --w:min(67vw,930px);
+}
+
+.pan * {
+  box-sizing:border-box;
+}
+
+.pan :is(
+  .intro,.bar,.mast,.foot,.keys,.marks
+) {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.pan :is(.intro,.bar) {
+  width:min(88%,1280px);
+  margin:auto;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+
+#main .pan h2 {
+  margin:6px 0 0;
+  max-width:24ch;
+  font:650 clamp(30px,3.5vw,54px)/1.04
+    "Manrope Variable",sans-serif;
+  letter-spacing:-.05em;
+  text-wrap:balance;
+}
+
+#main .pan.e11 h2 {
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+
+.pan small {
+  font:650 11px/1.3 system-ui;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+#main .pan button {
+  font:600 14px system-ui;
+  min-height:44px;
+  min-width:44px;
+  border:1px solid #8993a866;
+  padding:8px 12px;
+  color:inherit;
+  background:white;
+  border-radius:24px;
+  cursor:pointer;
+}
+
+#main .pan button:hover {
+  border-color:currentColor;
+}
+
+#main .pan button:focus-visible {
+  outline:3px solid #3568c6;
+  outline-offset:2px;
+}
+
+/* Panoramic stage */
+
+.pan .track {
+  position:relative;
+  height:calc(var(--h) + 162px);
+  overflow:hidden;
+  perspective:1800px;
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  cursor:grab;
+}
+
+.pan .track:active {
+  cursor:grabbing;
+}
+
+.pan .site {
+  position:absolute;
+  width:var(--w);
+  left:calc(50% - var(--w)/2);
+  top:22px;
+  background:white;
+  box-shadow:0 8px 22px #18243814;
+  border-radius:10px;
+  overflow:hidden;
+  color:var(--c);
+  will-change:transform;
+}
+
+.pan .site:not(:first-child) {
+  visibility:hidden;
+}
+
+/* Campaign mastheads */
+
+.pan .mast {
+  height:50px;
+  padding:0 18px;
+}
+
+.pan .mast b,
+.pan .foot>b,
+.pan .phone124 i {
+  color:white;
+  background:var(--c);
+  padding:7px 10px;
+  border-radius:5px;
+  font-style:normal;
+}
+
+.pan .mast span,
+.pan .mast button {
+  margin-left:auto;
+  font-size:12px;
+}
+
+.pan .picture {
+  height:var(--h);
+  position:relative;
+  background:var(--paper);
+  display:grid;
+  grid-template:100% / 54% 46%;
+}
+
+.pan .picture img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.pan .story {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px;
+  padding:3vw;
+}
+
+.pan .story strong {
+  font-size:clamp(24px,2.6vw,42px);
+  line-height:1.05;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+
+/* Organization identities */
+
+.pan :is(
+  .arts,.community,.school
+) .story strong {
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+
+.pan .teams .story strong {
+  text-transform:uppercase;
+  font-weight:850;
+}
+
+.pan .civic .mast b {
+  border-radius:50%;
+}
+
+.pan .nonprofit .mast {
+  background:var(--c);
+  color:white;
+}
+
+/* Financial presentation */
+
+.pan .foot {
+  height:68px;
+  padding:0 18px;
+  justify-content:space-between;
+  font-size:13px;
+}
+
+.pan .meter {
+  width:48%;
+  font-size:12px;
+  color:#324153;
+}
+
+.pan .meter b {
+  font-size:16px;
+}
+
+.pan progress {
+  display:block;
+  width:100%;
+  height:6px;
+  accent-color:var(--c);
+  margin-top:5px;
+}
+
+/* 10 — Human Authority */
+
+.pan.e10 .picture {
+  display:block;
+}
+
+.pan.e10 .story {
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      90deg,#070f1be8,transparent 95%
+    );
+  color:white;
+  justify-content:end;
+  padding-right:40%;
+}
+
+.pan.e10 :is(
+  .arts,.civic,.community
+) .story {
+  background:
+    linear-gradient(
+      0deg,#0c111eee,transparent 94%
+    );
+  padding-right:20%;
+}
+
+/* 11 — Editorial Prestige */
+
+.pan.e11 .site {
+  border-radius:1px;
+}
+
+.pan.e11 :is(
+  .school,.community,.teams
+) .picture {
+  grid-template-columns:46% 54%;
+}
+
+.pan.e11 :is(
+  .school,.community,.teams
+) img {
+  order:2;
+}
+
+.pan.e11 .arts img {
+  padding:14px;
+}
+
+.pan.e11 .nonprofit img {
+  padding:16px;
+  border-radius:50% 50% 0 0;
+}
+
+/* 12 — Uplift Enterprise */
+
+.pan.e12 .picture {
+  grid-template-columns:44% 56%;
+}
+
+.pan.e12 .story {
+  order:-1;
+  padding-right:10px;
+}
+
+.pan .phone124 {
+  position:absolute;
+  right:4%;
+  bottom:6%;
+  width:145px;
+  display:grid;
+  gap:10px;
+  padding:18px 12px;
+  background:white;
+  border-radius:18px;
+  box-shadow:0 14px 30px #11224433;
+  font-size:12px;
+}
+
+.pan .phone124 strong {
+  font-size:26px;
+}
+
+/* Navigation and selection */
+
+.pan .marks {
+  gap:2px;
+}
+
+#main .pan .marks button {
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:var(--c);
+  padding:0;
+}
+
+#main .pan .marks [data-center=true] {
+  background:var(--c);
+  color:white;
+}
+
+#main .pan .marks [aria-pressed=true] {
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+/* Expanded campaign experience */
+
+#main .pan dialog {
+  width:min(94vw,620px);
+  max-height:90svh;
+  margin:auto;
+  border:0;
+  padding:0;
+  border-radius:14px;
+  overflow:auto;
+  background:white;
+  color:#192639;
+}
+
+.pan dialog::backdrop {
+  background:#101827b8;
+}
+
+.pan dialog .mast {
+  position:sticky;
+  top:0;
+  background:white;
+  height:auto;
+  padding:10px 14px;
+  z-index:1;
+}
+
+.pan .hero124 {
+  height:clamp(125px,24vh,230px);
+  width:100%;
+  object-fit:cover;
+}
+
+.pan .body124 {
+  padding:20px;
+}
+
+#main .pan h3 {
+  font-size:30px;
+  line-height:1.1;
+  margin:10px 0 16px;
+}
+
+.pan .body124 .meter {
+  width:100%;
+  margin:18px 0;
+}
+
+.pan .keys {
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+#main .pan button:is(
+  [aria-current=true],.apply
+) {
+  background:var(--c);
+  color:white;
+}
+
+/* Tablet */
+
+@media(max-width:960px){
+
+  #main #community-experience.pan {
+    --w:82vw;
+    --h:280px;
+  }
+
+  .pan .bar {
+    justify-content:center;
+  }
+
+  .pan .mast span,
+  .pan .foot span {
+    display:none;
+  }
+}
+
+/* Dedicated mobile presentation */
+
+@media(max-width:680px){
+
+  #main #community-experience.pan {
+    --w:86vw;
+    --h:304px;
+  }
+
+  .pan .intro,
+  .pan .bar {
+    width:92%;
+  }
+
+  .pan .mast,
+  .pan .foot {
+    padding:0 10px;
+    gap:6px;
+    font-size:12px;
+  }
+
+  .pan .mast b,
+  .pan .foot>b {
+    padding:6px;
+  }
+
+  .pan .foot .meter {
+    width:62%;
+    font-size:11px;
+  }
+
+  .pan .meter b {
+    font-size:14px;
+  }
+
+  .pan .site .picture {
+    display:flex;
+    flex-direction:column;
+  }
+
+  .pan .site .picture img {
+    height:54%;
+    order:0;
+    border-radius:0;
+    padding:0;
+  }
+
+  .pan .site .picture .story {
+    order:1;
+    gap:6px;
+    padding:14px;
+    flex:1;
+  }
+
+  .pan .story strong {
+    font-size:23px;
+  }
+
+  .pan .story span {
+    display:none;
+  }
+
+  .pan.e10 .site .picture img {
+    height:100%;
+  }
+
+  .pan.e12 .phone124 {
+    right:8px;
+    top:8px;
+    bottom:auto;
+    width:96px;
+    padding:10px;
+    gap:4px;
+    border-radius:10px;
+  }
+
+  .pan.e12 .phone124 strong {
+    font-size:20px;
+  }
+
+  .pan .marks {
+    order:3;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .pan .bar {
+    font-size:13px;
+  }
+
+  #main .pan .keys button {
+    padding:8px 10px;
+  }
+}
