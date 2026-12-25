@@ -1,0 +1,699 @@
+
+/* R11.37-HF3 — Signature Brand Manifesto */
+/* All visual rules are isolated to Section 03. */
+
+#r12-platform.ffm3 {
+  --ffm-ivory: #f4f0e7;
+  --ffm-ink: #18382d;
+  --ffm-muted: #5a6c61;
+  --ffm-gold: #bca77e;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ffm-ivory);
+  color: var(--ffm-ink);
+  box-sizing: border-box;
+}
+
+.ffm3 *,
+.ffm3 *::before,
+.ffm3 *::after {
+  box-sizing: border-box;
+}
+
+.ffm3 .ffm3-anchor {
+  position: absolute;
+  top: 0;
+}
+
+.ffm3 .ffm3-review {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px clamp(24px,5vw,90px);
+  background: #f4f0e7;
+  color: #344b3f;
+  border-bottom: 1px solid #d7d6c8;
+}
+
+.ffm3 .ffm3-review > span {
+  font-size: 9px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+
+.ffm3 .ffm3-review > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ffm3 .ffm3-review button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: #344b3f;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.ffm3 .ffm3-review button[aria-pressed="true"] {
+  background: #24483a;
+  border-color: #24483a;
+  color: #fffdf5;
+}
+
+.ffm3 .ffm3-review button small {
+  color: inherit;
+  font-size: 9px;
+  opacity: .7;
+}
+
+.ffm3 button:focus-visible {
+  outline: 3px solid #ac8647;
+  outline-offset: 4px;
+}
+
+.ffm3 .ffm3-composition {
+  animation: ffm3-arrival .7s ease both;
+}
+
+.ffm3 .ffm3-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.ffm3 .ffm3-kicker {
+  display: block;
+  margin: 0 0 28px;
+  color: inherit;
+  font-size: 10px;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+.ffm3 .ffm3-copy h2 {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: clamp(40px,5.2vw,86px);
+  line-height: 1.025;
+  font-weight: 500;
+  letter-spacing: -.065em;
+  text-transform: none;
+  max-width: none;
+}
+
+.ffm3 .ffm3-copy h2 span,
+.ffm3 .ffm3-copy h2 em {
+  display: block;
+  color: inherit;
+}
+
+.ffm3 .ffm3-copy h2 em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.055em;
+  margin-top: 10px;
+}
+
+.ffm3 .ffm3-copy p {
+  max-width: 440px;
+  margin: 30px 0 0;
+  font-size: clamp(15px,1.3vw,19px);
+  line-height: 1.7;
+  color: inherit;
+  opacity: .8;
+}
+
+/* A — Architectural Authority */
+
+.ffm3 .ffm3-architecture {
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at 80% 35%,
+      #3c6250 0%,
+      #18392d 38%,
+      #10271f 76%
+    );
+  color: #f5f0e3;
+  padding: clamp(45px,6vw,100px)
+           clamp(24px,6vw,110px)
+           42px;
+}
+
+.ffm3 .ffm3-architecture-main {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  min-height: 490px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.ffm3 .ffm3-architecture .ffm3-copy h2 em {
+  color: #dfcba5;
+}
+
+.ffm3 .ffm3-art {
+  position: relative;
+  min-width: 0;
+}
+
+.ffm3 .ffm3-sculpture {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ffm3 .ffm3-object {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ffm3-float 12s ease-in-out infinite;
+}
+
+.ffm3 .ffm3-art-index,
+.ffm3 .ffm3-art-caption {
+  position: absolute;
+  color: #d8d7bd;
+  font-size: 9px;
+  letter-spacing: .2em;
+}
+
+.ffm3 .ffm3-art-index {
+  top: 6%;
+  right: 3%;
+}
+
+.ffm3 .ffm3-art-caption {
+  bottom: 2%;
+  left: 15%;
+}
+
+.ffm3 .ffm3-inscription {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  margin-top: 30px;
+  border-top: 1px solid #d8e6d233;
+  border-bottom: 1px solid #d8e6d233;
+  color: #e4e9db;
+}
+
+.ffm3 .ffm3-inscription span:first-child,
+.ffm3 .ffm3-inscription span:last-child {
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+
+.ffm3 .ffm3-inscription span:nth-child(2) {
+  font-size: 15px;
+}
+
+.ffm3 .ffm3-principles {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-top: 30px;
+}
+
+.ffm3 .ffm3-principles article {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 15px 28px;
+  border-left: 1px solid #e4e9db33;
+  color: #f4f0e7;
+}
+
+.ffm3 .ffm3-principles article:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.ffm3 .ffm3-principles small {
+  color: #d4c19a;
+  font-size: 10px;
+}
+
+.ffm3 .ffm3-principles h3 {
+  color: inherit;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -.04em;
+  margin: 12px 0;
+}
+
+.ffm3 .ffm3-principles p {
+  color: #c7d4c9;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* B — Editorial Maison */
+
+.ffm3 .ffm3-editorial {
+  padding: clamp(28px,5vw,85px)
+           clamp(24px,6vw,110px);
+  background: #f2ede3;
+  color: #392f26;
+}
+
+.ffm3 .ffm3-publication {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #998d7c;
+  border-bottom: 1px solid #998d7c;
+  padding: 15px 0;
+  color: #685847;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+.ffm3 .ffm3-editorial-heading {
+  display: grid;
+  grid-template-columns: 1fr .32fr;
+  align-items: end;
+  gap: 8%;
+  padding: 52px 0;
+}
+
+.ffm3 .ffm3-editorial .ffm3-copy h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px,6vw,96px);
+  font-weight: 400;
+}
+
+.ffm3 .ffm3-editorial .ffm3-copy h2 em {
+  color: #826347;
+}
+
+.ffm3 .ffm3-editorial-note {
+  border-left: 1px solid #b3a38c;
+  padding: 0 0 0 24px;
+  color: #5d4e40;
+}
+
+.ffm3 .ffm3-editorial-note span {
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+
+.ffm3 .ffm3-editorial-note p {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  line-height: 1.5;
+  margin: 14px 0 0;
+  color: inherit;
+}
+
+.ffm3 .ffm3-spread {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr .5fr;
+  gap: clamp(18px,3vw,48px);
+  align-items: center;
+  border-top: 1px solid #c7bcaa;
+  padding-top: 35px;
+}
+
+.ffm3 figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.ffm3 .ffm3-editorial-photo img,
+.ffm3 .ffm3-editorial-detail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.78);
+}
+
+.ffm3 .ffm3-editorial-photo img {
+  aspect-ratio: 4/5;
+}
+
+.ffm3 .ffm3-editorial-detail {
+  align-self: end;
+  background: #d6cbb8;
+}
+
+.ffm3 .ffm3-editorial-detail img {
+  aspect-ratio: 3/5;
+}
+
+.ffm3 .ffm3-editorial-photo figcaption {
+  font-size: 9px;
+  color: #6c5d4b;
+  letter-spacing: .12em;
+  margin-top: 14px;
+}
+
+.ffm3 .ffm3-editorial-story {
+  min-width: 0;
+  color: #392f26;
+}
+
+.ffm3 .ffm3-dropmark {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 70px;
+  line-height: 1;
+  color: #9b7954;
+  margin-bottom: 20px;
+}
+
+.ffm3 .ffm3-editorial-story h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px,3vw,48px);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  color: inherit;
+  margin: 0;
+}
+
+.ffm3 .ffm3-editorial-story h3 em {
+  color: #826347;
+}
+
+.ffm3 .ffm3-editorial-story p {
+  color: #65594c;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 22px 0;
+}
+
+.ffm3 .ffm3-editorial-lines > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid #c7bcaa;
+  color: #4d4033;
+}
+
+.ffm3 .ffm3-editorial-lines small {
+  font-size: 10px;
+  color: #826347;
+}
+
+.ffm3 .ffm3-editorial-end {
+  margin-top: 38px;
+  padding-top: 22px;
+  border-top: 1px solid #998d7c;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #66503c;
+}
+
+/* C — Human Impact */
+
+.ffm3 .ffm3-human {
+  padding: clamp(40px,6vw,95px)
+           clamp(24px,5vw,85px);
+  background: #181c1a;
+  color: #f2f1e9;
+}
+
+.ffm3 .ffm3-human-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 42px;
+}
+
+.ffm3 .ffm3-human .ffm3-copy h2 em {
+  color: #c5cdbd;
+}
+
+.ffm3 .ffm3-human-index {
+  color: #b5bfb4;
+  font-size: 9px;
+  letter-spacing: .17em;
+  writing-mode: vertical-rl;
+}
+
+.ffm3 .ffm3-film {
+  display: grid;
+  grid-template-columns: 1.2fr .85fr 1fr;
+  gap: 5px;
+  align-items: stretch;
+}
+
+.ffm3 .ffm3-frame {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  background: #33443b;
+}
+
+.ffm3 .ffm3-frame img,
+.ffm3 .ffm3-film-fallback {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+  filter: saturate(.7);
+}
+
+.ffm3 .ffm3-film-fallback {
+  display: grid;
+  place-items: center;
+}
+
+.ffm3 .ffm3-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #10171300 10%,
+    #10171330 40%,
+    #101713f5 100%
+  );
+}
+
+.ffm3 .ffm3-frame:hover img {
+  transform: scale(1.045);
+}
+
+.ffm3 .ffm3-film-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: clamp(20px,3vw,42px);
+  color: #fffdf4;
+}
+
+.ffm3 .ffm3-film-caption span {
+  font-size: 9px;
+  letter-spacing: .18em;
+  color: #d5dfce;
+}
+
+.ffm3 .ffm3-film-caption h3 {
+  font-size: clamp(25px,3vw,45px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  color: inherit;
+  margin: 14px 0;
+}
+
+.ffm3 .ffm3-film-caption p {
+  color: #e0e5db;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ffm3 .ffm3-human-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  border-top: 1px solid #b8c5b63d;
+  padding-top: 28px;
+  margin-top: 35px;
+}
+
+.ffm3 .ffm3-human-end > span {
+  color: #bdc7bb;
+  font-size: 9px;
+  letter-spacing: .17em;
+}
+
+.ffm3 .ffm3-human-end p {
+  color: #f2f1e9;
+  font-size: clamp(22px,3vw,40px);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+
+.ffm3 .ffm3-human-end em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #c5cdbd;
+}
+
+@keyframes ffm3-arrival {
+  from {opacity: 0; transform: translateY(8px)}
+  to {opacity: 1; transform: translateY(0)}
+}
+
+@keyframes ffm3-float {
+  0%,100% {transform: translateY(0)}
+  50% {transform: translateY(-9px)}
+}
+
+/* Responsive architectural recomposition */
+
+@media(max-width: 1000px) {
+  .ffm3 .ffm3-review {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ffm3 .ffm3-architecture-main {
+    min-height: 0;
+  }
+
+  .ffm3 .ffm3-spread {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ffm3 .ffm3-editorial-detail {
+    display: none;
+  }
+
+  .ffm3 .ffm3-editorial-heading {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .ffm3 .ffm3-frame {
+    min-height: 390px;
+  }
+}
+
+@media(max-width: 680px) {
+  .ffm3 .ffm3-review > div {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .ffm3 .ffm3-review button {
+    justify-content: flex-start;
+    min-height: 44px;
+  }
+
+  .ffm3 .ffm3-copy h2 {
+    font-size: clamp(36px,9vw,55px);
+    letter-spacing: -.055em;
+  }
+
+  .ffm3 .ffm3-kicker {
+    margin-bottom: 20px;
+    font-size: 9px;
+  }
+
+  .ffm3 .ffm3-copy p {
+    margin-top: 20px;
+  }
+
+  .ffm3 .ffm3-architecture-main,
+  .ffm3 .ffm3-spread,
+  .ffm3 .ffm3-principles,
+  .ffm3 .ffm3-film {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .ffm3 .ffm3-art {
+    margin-top: 20px;
+  }
+
+  .ffm3 .ffm3-inscription {
+    flex-wrap: wrap;
+  }
+
+  .ffm3 .ffm3-principles article {
+    padding: 20px 0;
+    border-left: 0;
+    border-top: 1px solid #e4e9db33;
+  }
+
+  .ffm3 .ffm3-publication {
+    font-size: 8px;
+    letter-spacing: .07em;
+  }
+
+  .ffm3 .ffm3-editorial-heading {
+    padding: 35px 0;
+  }
+
+  .ffm3 .ffm3-editorial-photo img {
+    aspect-ratio: 5/4;
+  }
+
+  .ffm3 .ffm3-editorial-story {
+    padding: 18px 0;
+  }
+
+  .ffm3 .ffm3-human-intro,
+  .ffm3 .ffm3-human-end {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ffm3 .ffm3-human-index {
+    writing-mode: horizontal-tb;
+  }
+
+  .ffm3 .ffm3-frame {
+    min-height: 340px;
+  }
+
+  .ffm3 .ffm3-film {
+    gap: 12px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .ffm3 *,
+  .ffm3 *::before,
+  .ffm3 *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

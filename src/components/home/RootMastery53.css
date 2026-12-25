@@ -1,0 +1,161 @@
+/* R11.53-M01: Architectural Mastery + M02 masthead/focus polish. */
+[data-root-mastery53][data-architecture45] {
+  --ff53-content-max: 1440px;
+  --ff53-section-gap: clamp(32px, 3.6vw, 64px);
+  --ff53-closing-gap: clamp(32px, 4vw, 64px);
+
+  --ff45-gutter: clamp(16px, 3.2vw, 64px);
+  --ff45-width: min(
+    var(--ff53-content-max),
+    calc(100% - 2 * var(--ff45-gutter))
+  );
+
+  --ff45-heading: clamp(
+    2rem,
+    calc(1.45rem + 1.55vw),
+    3.75rem
+  );
+
+  --ff45-space: var(--ff53-section-gap);
+}
+
+[data-root-mastery53] #top {
+  --opt-gap: var(--ff53-section-gap);
+  --opt-close: var(--ff53-closing-gap);
+}
+
+/* Opening / Masthead */
+[data-root-mastery53] #flagship.cv115 .copy h1 {
+  text-wrap: balance;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+[data-root-mastery53] #flagship.cv115 .stage > header {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(to bottom, rgba(12, 16, 24, 0.62), rgba(12, 16, 24, 0));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+[data-root-mastery53] #flagship.cv115 .stage > header nav button {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  font-weight: 650;
+}
+
+[data-root-mastery53] #flagship.cv115 :is(header button, .panel122 button, .actions button, .rail button):focus-visible {
+  outline: 2px solid var(--on, #fff);
+  outline-offset: 2px;
+}
+
+[data-root-mastery53] #flagship.cv115 .donor {
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 14px 34px -20px #10192b80;
+}
+
+[data-root-mastery53] #flagship.cv115 .workspace .donor h2 {
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+[data-root-mastery53] #flagship.cv115 .editor {
+  box-shadow: 0 14px 34px -20px #10192b80;
+}
+
+/* Section 02: Community Experience */
+[data-root-mastery53] #top #main #community-experience[data-b2] > .intro h2 {
+  font-size: var(--ff45-heading) !important;
+  line-height: 1.08;
+}
+
+[data-root-mastery53] #top #main #community-experience[data-b2] .site[data-center="true"] {
+  box-shadow: 0 18px 36px -20px #17263866 !important;
+}
+
+[data-root-mastery53] #top #main #community-experience[data-b2] .bar .marks button {
+  min-height: 44px;
+}
+
+/* Section 03: Capabilities */
+[data-root-mastery53] #top #main #product-tour[data-spatial-grow] article[data-capability] {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px #1018270d, 0 20px 38px -25px #10182766;
+}
+
+[data-root-mastery53] #top #main #product-tour[data-spatial-grow] article[data-capability] h3 {
+  text-wrap: balance;
+}
+
+/* Section 04: Organizer Studio */
+[data-root-mastery53] #top #main #workflow[data-c1r1="compact"] #organizer-demo {
+  border: 1px solid #cdd1d5;
+  box-shadow: 0 4px 12px #1018270b, 0 20px 38px -25px #10182755;
+}
+
+[data-root-mastery53] #top #main #workflow[data-c1r1="compact"] #organizer-demo [data-view] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lower Commercial Band */
+[data-root-mastery53] #top #r12-partners[data-ff-lower-redesign="r1151r5"] {
+  width: var(--ff45-width);
+  max-width: var(--ff53-content-max);
+  padding-inline: 0;
+}
+
+[data-root-mastery53] #r12-partners[data-ff-lower-redesign="r1151r5"] h2 {
+  font-size: var(--ff45-heading);
+  line-height: 1.12;
+}
+
+[data-root-mastery53] #r12-partners[data-ff-lower-redesign="r1151r5"] article {
+  box-shadow: 0 2px 6px #17283d08;
+}
+
+[data-root-mastery53] #r12-partners[data-ff-lower-redesign="r1151r5"] article li {
+  line-height: 1.5;
+}
+
+/* Footer */
+[data-root-mastery53] #top footer[data-r1151-footer="true"][data-commercial44="connect"] {
+  padding-inline: max(var(--ff45-gutter), calc((100% - var(--ff53-content-max)) / 2)) !important;
+}
+
+[data-root-mastery53] #top footer[data-r1151-footer="true"] [class*="signatureWordmark"] {
+  font-size: clamp(2rem, 11cqi, 10rem);
+  margin-block: clamp(24px, 3vw, 48px);
+  letter-spacing: -0.055em;
+}
+
+@media (max-width: 767px) {
+  [data-root-mastery53][data-architecture45] {
+    --ff45-gutter: clamp(16px, 3.2vw, 28px);
+    --ff53-section-gap: 32px;
+    --ff53-closing-gap: 32px;
+
+    --ff45-heading: clamp(
+      1.875rem,
+      calc(1.25rem + 2.5vw),
+      3.75rem
+    );
+  }
+
+  [data-root-mastery53] #flagship.cv115 .copy h1 {
+    font-size: clamp(
+      2rem,
+      calc(1.4rem + 3vw),
+      4rem
+    );
+  }
+
+  [data-root-mastery53] #r12-partners[data-ff-lower-redesign="r1151r5"] article li {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-root-mastery53] #top :is(button, a) {
+    transition-duration: 0s !important;
+  }
+}

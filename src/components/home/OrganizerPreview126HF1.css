@@ -1,0 +1,52 @@
+/* Only the homepage management sample. The full Tour and both editions stay untouched. */
+#main #ff7r2.architecture126 .r2-desk:has([data-distinction-preview]) {
+ padding:0;overflow:visible;background:transparent;border:1px solid var(--case-line);border-radius:var(--case-radius);
+}
+#main #ff7r2.architecture126 .ff-distinction {
+ --dist-ink:var(--case-ink,#142b40);
+ --dist-line:var(--case-line,#142b4026);
+ display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;padding:0;color:var(--dist-ink);background:#fffdf9;border-radius:var(--case-radius);font:inherit;
+}
+#main #ff7r2 .ff-distinction * {box-sizing:border-box;min-width:0}
+#main #ff7r2 .ff-distinction-identity {display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding:16px clamp(16px,2.4vw,32px);border-bottom:1px solid var(--dist-line)}
+#main #ff7r2 .ff-distinction-identity strong {font-size:clamp(17px,1.6vw,23px);font-weight:650;letter-spacing:-.025em}
+#main #ff7r2 .ff-distinction small,#main #ff7r2 .ff-distinction-note {font-size:13px;line-height:1.5;color:#55534f;letter-spacing:0;text-transform:none}
+#main #ff7r2 .ff-distinction-body {display:grid;grid-template-columns:minmax(155px,21%) minmax(0,1fr);align-items:stretch}
+#main #ff7r2 .ff-distinction-nav {display:flex;flex-direction:column;gap:2px;padding:12px;border-right:1px solid var(--dist-line);background:color-mix(in srgb,var(--dist-ink) 4%,#fffdf9)}
+#main #ff7r2 .ff-distinction button,#main #ff7r2 .ff-distinction input,#main #ff7r2 .ff-distinction select,#main #ff7r2 .ff-distinction textarea {font:inherit;font-size:14px;line-height:1.35;color:var(--dist-ink);min-height:44px;border:1px solid var(--dist-line);border-radius:4px;background:#fffdf9;padding:9px 12px;max-width:100%;white-space:normal}
+#main #ff7r2 .ff-distinction button {cursor:pointer;font-weight:600}
+#main #ff7r2 .ff-distinction button:disabled {opacity:.55;cursor:not-allowed}
+#main #ff7r2 .ff-distinction-nav button {width:100%;text-align:left;border:1px solid transparent;background:none}
+#main #ff7r2 .ff-distinction-nav button[aria-pressed=true] {background:var(--dist-ink);color:white;border-color:var(--dist-ink)}
+#main #ff7r2 .ff-distinction button:not(:disabled):hover {text-decoration:underline;text-underline-offset:3px}
+#main #ff7r2 .ff-distinction :is(button,input,select,textarea,[tabindex]):focus-visible {outline:2px solid var(--dist-ink);outline-offset:3px}
+#main #ff7r2 .ff-distinction-work {padding:clamp(16px,2.5vw,34px);min-width:0}
+#main #ff7r2 .ff-distinction-head {display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:0 0 16px}
+#main #ff7r2 .ff-distinction-head h3 {font-size:clamp(18px,1.8vw,25px);line-height:1.2;letter-spacing:-.035em;margin:0;font-weight:650}
+#main #ff7r2 .ff-distinction-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0 0 22px;border-bottom:1px solid var(--dist-line)}
+#main #ff7r2 .ff-distinction-metrics>div {padding:0 clamp(8px,1.5vw,24px);border-left:1px solid var(--dist-line)}
+#main #ff7r2 .ff-distinction-metrics>div:first-child {padding-left:0;border-left:0}
+#main #ff7r2 .ff-distinction-metrics dt {font-size:13px;color:#55534f}
+#main #ff7r2 .ff-distinction-metrics dd {margin:6px 0 0;font-size:clamp(21px,3vw,40px);line-height:1.1;font-weight:600;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#main #ff7r2 .ff-distinction-overview {display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:16px;font-size:14px}
+#main #ff7r2 .ff-distinction-row,#main #ff7r2 .ff-distinction-controls {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:10px 0;font-size:14px}
+#main #ff7r2 .ff-distinction-row {border-top:1px solid var(--dist-line)}
+#main #ff7r2 .ff-distinction-controls input {flex:1 1 190px}
+#main #ff7r2 .ff-distinction-ledger {max-width:100%;overflow-x:auto}
+#main #ff7r2 .ff-distinction-ledger table {width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums}
+#main #ff7r2 .ff-distinction-ledger :is(th,td) {padding:12px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--dist-line)}
+#main #ff7r2 .ff-distinction-ledger :is(th,td):first-child {text-align:left}
+#main #ff7r2 .ff-distinction-message {display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--dist-line);font-size:14px}
+#main #ff7r2 .ff-distinction-message textarea {width:100%;resize:vertical}
+#main #ff7r2 .ff-distinction-note {margin:10px 0 0}
+@media(max-width:760px){
+ #main #ff7r2 .ff-distinction-body {grid-template-columns:minmax(0,1fr)}
+ #main #ff7r2 .ff-distinction-nav {border-right:0;border-bottom:1px solid var(--dist-line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px}
+ #main #ff7r2 .ff-distinction-nav button {text-align:center;font-size:12px;padding:8px 3px;overflow-wrap:anywhere}
+ #main #ff7r2 .ff-distinction-metrics dd {font-size:clamp(19px,4.5vw,32px)}
+}
+@media(max-width:360px){
+ #main #ff7r2 .ff-distinction-nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main #ff7r2 .ff-distinction-metrics {grid-template-columns:1fr;gap:12px;padding-bottom:14px}
+ #main #ff7r2 .ff-distinction-metrics>div {display:flex;justify-content:space-between;align-items:baseline;border-left:0;padding:0}
+}

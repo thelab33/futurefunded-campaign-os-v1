@@ -1,0 +1,301 @@
+/* Editorial Hero 01. All selectors are scoped to this hero's module class and release marker. */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"]{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:clamp(32px,4vw,56px);row-gap:0;align-items:center;padding:clamp(24px,2.4vw,34px) 0 26px;margin-block:0;border:0;border-radius:0;background:transparent;font-family:"Manrope Variable",Manrope,Arial,sans-serif}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .copy{grid-column:1;grid-row:1;min-width:0;max-width:none;padding:12px 0 0;display:block;align-self:start}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker{display:block;color:#704126;font:700 11px/1.7 "Manrope Variable",Manrope,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;max-width:none;margin:0 0 24px;border-left:4px solid #a56b43;padding:2px 0 2px 12px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker:before{content:none}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font:720 clamp(43px,5.05vw,74px)/1.075 "Manrope Variable",Manrope,Arial,sans-serif;letter-spacing:-.045em;max-width:none;margin:0 0 26px;color:#292b2d;text-wrap:balance}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title span{color:#704126}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description{color:#494440;font-size:clamp(17px,1.4vw,20px);line-height:1.65;letter-spacing:-.015em;max-width:44ch;margin:0}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:28px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;color:#292b2d;font-size:16px;font-weight:700;line-height:1.4;border-radius:8px;background:transparent;text-decoration:underline;text-underline-offset:5px;padding:0;border:0}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child{background:#292b2d;color:#fff;border:1px solid #292b2d;padding:0 20px;text-decoration:none;box-shadow:0 4px 12px #292b2d12;transition:background-color 160ms ease}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child svg{color:#e0ac7f}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child:hover{background:#414345}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:focus-visible{outline:3px solid #674329;outline-offset:4px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .note{color:#494440;font:400 13px/1.6 "Manrope Variable",Manrope,Arial,sans-serif;margin:12px 0 0}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero]{grid-column:1;grid-row:auto;width:100%;min-width:0;margin:0;border:1px solid #d8d0c7;border-radius:14px;background:#fffdfa;box-shadow:0 4px 10px #292b2d06,0 18px 32px -28px #292b2d55;overflow:hidden;font-family:"Manrope Variable",Manrope,Arial,sans-serif}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child{height:clamp(260px,25vw,365px);isolation:isolate;position:relative;overflow:hidden}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-home-image="hero"]{width:100%;height:100%;object-fit:cover;display:block}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;top:14px;left:14px;padding:8px 12px;border-radius:7px;border:1px solid #ffffff66;background:#292b2d;color:#fff;font-size:11px;font-weight:650;text-decoration:none;max-width:calc(100% - 28px)}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div{inset-inline:22px;bottom:22px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child strong{font-size:clamp(25px,2.2vw,32px);font-weight:750;line-height:1.16;letter-spacing:-.04em;color:#fff}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child p{font-size:15px;line-height:1.5;margin-top:6px;color:#fff}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child{background:#fffdfa;border-top:1px solid #e6e0d8;padding:18px 20px 20px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child > div:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 12px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] b{color:#292b2d;font-weight:750}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] small{font-size:12px;color:#494440;line-height:1.5}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 12px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button{min-width:0;min-height:52px;position:relative;border:1px solid #8d8176;border-radius:8px;background:#fffdfa;color:#292b2d;font:750 20px/1.2 "Manrope Variable",Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;padding:12px 18px;box-shadow:none;transition:background-color 160ms ease}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button:hover{background:#eee8df}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button[aria-pressed=true]{background:#292b2d;color:#fff;border-color:#292b2d;box-shadow:inset 0 -3px #e0ac7f}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button span{display:block;color:#e0ac7f;position:absolute;top:5px;right:6px;font-size:11px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button:focus-visible{outline:3px solid #674329;outline-offset:3px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary]{background:#f3eee7;color:#494440;border-radius:7px;padding:10px 12px;margin:0;font-size:13px;line-height:1.6;min-height:42px;box-sizing:border-box}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] > span{color:#704126}
+@media(max-width:1100px) and (min-width:901px){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font-size:clamp(43px,4.4vw,50px)}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions{gap:8px 16px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a{font-size:13px}}
+@media(max-width:900px){.hero.hero.hero.hero[data-ff-hero="canvas-02"]{grid-template-columns:minmax(0,1fr);row-gap:28px;padding-top:28px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .copy{grid-column:1;grid-row:1;padding-top:0}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero]{grid-column:1;grid-row:2}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font-size:clamp(42px,7.5vw,60px)}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description{max-width:55ch}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child{height:clamp(250px,46vw,370px)}}
+@media(max-width:540px){.hero.hero.hero.hero[data-ff-hero="canvas-02"]{padding-top:24px;padding-bottom:20px;row-gap:26px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker{font-size:10px;letter-spacing:.075em;margin-bottom:20px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font-size:clamp(37px,10.3vw,52px);line-height:1.08;letter-spacing:-.055em;margin-bottom:22px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description{font-size:17px;line-height:1.6}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions{gap:6px 18px;margin-top:24px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a{font-size:13px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child{height:clamp(235px,64vw,320px)}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div{inset-inline:16px;bottom:18px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child strong{font-size:24px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child{padding:16px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button{font-size:18px;padding-inline:10px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary]{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.hero.hero.hero.hero[data-ff-hero="canvas-02"] :is(a,button){transition:none}}
+@media(forced-colors:active){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero]{border-color:CanvasText;box-shadow:none}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child,.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button{background:ButtonFace;color:ButtonText;border-color:ButtonText;box-shadow:none}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button[aria-pressed=true]{background:Highlight;color:HighlightText;border:3px solid Highlight}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button span{color:HighlightText}.hero.hero.hero.hero[data-ff-hero="canvas-02"] :is(a,button):focus-visible{outline-color:Highlight}}
+
+/* A real example control reuses existing audience state; the former photo anchor is replaced in this hero only. */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .previewStage{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:44px;color:#292b2d}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label{font:650 13px/1.5 "Manrope Variable",Manrope,Arial,sans-serif;letter-spacing:0;margin:0;min-width:0}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select{box-sizing:border-box;min-width:0;width:190px;max-width:58%;min-height:44px;border:1px solid #8d8176;border-radius:8px;background:#fffdfa;color:#292b2d;padding:8px 10px;font:600 13px/1.5 "Manrope Variable",Manrope,Arial,sans-serif}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select:focus-visible{outline:3px solid #674329;outline-offset:3px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > a{display:none}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:nth-child(2){padding:0 18px;border:1px solid #8d8176;background:transparent;color:#292b2d;text-decoration:none}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:nth-child(2):hover{background:#eee8df}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary]{font-size:15px;line-height:1.6;padding:12px 14px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] b{font-size:16px}
+@media(max-width:900px){.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .previewStage{grid-column:1;grid-row:2}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero]{grid-row:2}}
+@media(max-width:540px){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar{gap:10px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label{font-size:12px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select{font-size:12px;width:170px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary]{font-size:14px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] b{font-size:15px}}
+@media(forced-colors:active){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select,.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:nth-child(2){background:ButtonFace;color:ButtonText;border-color:ButtonText}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select:focus-visible{outline-color:Highlight}}
+
+/* Campaign Canvas 01. 35/45/20 track proportions exclude the messaging-to-preview gutter. */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"]{width:var(--width);max-width:none;margin-inline:auto;grid-template-columns:minmax(0,35fr) minmax(0,65fr);column-gap:clamp(28px,3vw,44px);align-items:start;padding-top:32px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .copy{padding-top:8px;align-self:start}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font-size:clamp(48px,4.2vw,64px);line-height:1.075;letter-spacing:-.04em;font-weight:740;margin-bottom:24px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker{font-size:10px;letter-spacing:.085em;line-height:1.7;margin-bottom:22px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description{font-size:18px;line-height:1.65;letter-spacing:-.01em;max-width:42ch}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions{gap:8px 16px;margin-top:26px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a{font-size:14px;min-height:50px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child{padding-inline:18px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:nth-child(2){padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:5px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .note{font-size:12px;line-height:1.6}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .previewStage{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,4fr);column-gap:0;row-gap:12px;min-width:0;grid-column:2;grid-row:1}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar{grid-column:1;grid-row:1;padding-right:14px;min-height:44px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label{font-size:13px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select{font-size:13px;width:180px;max-width:58%}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero]{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,9fr) minmax(0,4fr);align-items:stretch;border-radius:12px;overflow:hidden}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child{grid-column:1;grid-row:1;height:auto;min-height:clamp(410px,30vw,460px)}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-home-image="hero"]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div{inset-inline:22px;bottom:24px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child strong{font-size:clamp(24px,2vw,30px);line-height:1.18;letter-spacing:-.035em}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child p{font-size:14px;line-height:1.5}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:16px;min-width:0;padding:22px 18px;border-top:0;border-left:1px solid #e0d8ce;box-sizing:border-box}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child > div:first-child{display:contents}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child > div:first-child > b{order:0;font-size:16px;line-height:1.45}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] small{order:3;font-size:12px;line-height:1.55;margin-top:auto}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"]{order:1;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button{min-height:64px;font-size:23px;border-radius:8px;padding:12px 18px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button span{font-size:13px;top:7px;right:9px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary]{order:2;font-size:13px;line-height:1.6;padding:11px 10px;margin:0}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] b{font-size:14px}
+@media(max-width:900px){.hero.hero.hero.hero[data-ff-hero="canvas-02"]{grid-template-columns:minmax(0,1fr);row-gap:26px;padding-top:28px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .copy{grid-column:1;grid-row:1;padding-top:0}.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .previewStage{grid-column:1;grid-row:2}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font-size:clamp(44px,6vw,64px)}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description{max-width:58ch}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child{min-height:420px}}
+@media(max-width:760px){.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .previewStage{grid-template-columns:minmax(0,1fr)}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar{grid-column:1;padding-right:0}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero]{grid-template-columns:minmax(0,1fr)}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child{grid-column:1;grid-row:1;height:clamp(240px,62vw,360px);min-height:0}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child{grid-column:1;grid-row:2;display:block;padding:18px;border-left:0;border-top:1px solid #e0d8ce}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child > div:first-child{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] small{order:0;margin:0;font-size:11px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button{min-height:52px;font-size:19px;padding:12px 8px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button span{font-size:11px;right:6px;top:5px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div{inset-inline:16px;bottom:18px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child strong{font-size:24px}}
+@media(max-width:540px){.hero.hero.hero.hero[data-ff-hero="canvas-02"]{padding-top:24px;padding-bottom:20px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font-size:clamp(37px,10.3vw,50px);line-height:1.08;letter-spacing:-.045em}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description{font-size:17px;line-height:1.6}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a{font-size:13px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label,.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select{font-size:12px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select{width:170px}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child{padding:16px}}
+@media(forced-colors:active){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child{border-color:CanvasText}}
+
+/* Canvas 02 precision pass */
+
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] {padding-top:28px;padding-bottom:12px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {margin-bottom:20px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description {line-height:1.55;font-weight:450;max-width:38ch;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions {margin-top:22px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar {grid-column:1/-1;padding-right:0;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select {min-height:44px;width:200px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child:after {background:linear-gradient(to top,rgba(12,18,24,.94) 0%,rgba(12,18,24,.64) 19%,transparent 49%);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child {gap:12px;padding:20px 16px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] {gap:10px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button {min-height:54px;font-size:22px;padding:8px 12px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] {padding:10px;line-height:1.45;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] + :global(#flagship) {margin-top:clamp(24px,3vw,42px);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"][data-ff-audience="school"] [data-home-image="hero"] {object-position:50% 45% !important;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"][data-ff-audience="nonprofit"] [data-home-image="hero"] {object-position:50% 50% !important;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"][data-ff-audience="community"] [data-home-image="hero"] {object-position:52% 45% !important;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"][data-ff-audience="teams"] [data-home-image="hero"] {object-position:50% 43% !important;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"][data-ff-audience="civic"] [data-home-image="hero"] {object-position:50% 48% !important;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"][data-ff-audience="arts"] [data-home-image="hero"] {object-position:48% 44% !important;}
+@media(max-width:760px) {
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] {row-gap:18px;padding-top:20px;padding-bottom:8px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child {height:clamp(215px,57vw,330px);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child {padding:12px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] {margin:9px 0;gap:7px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button {min-height:48px;font-size:18px;padding:8px 5px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage {row-gap:8px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {margin-bottom:14px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker {margin-bottom:14px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description {font-size:16px;line-height:1.5;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions {margin-top:14px;gap:4px 14px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a {min-height:44px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .note {margin-top:6px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select {width:170px;}
+}
+
+/* Signature Fluid 01: preserve Canvas 02, compact before reflow. */
+@media(min-width:901px) {
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] {grid-template-columns:minmax(0,36fr) minmax(0,64fr);column-gap:clamp(24px,2.5vw,48px);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {font-size:clamp(36px,4vw,70px);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description {font-size:clamp(16px,1.35vw,20px);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] {grid-template-columns:minmax(0,1fr) minmax(150px,30%);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child {min-height:clamp(340px,30vw,520px);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child {padding:clamp(12px,1.2vw,22px);gap:10px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button {min-height:clamp(44px,4vw,58px);font-size:clamp(18px,1.6vw,23px);}
+}
+@media(min-width:901px) and (max-width:1100px) {
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions {gap:6px 12px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a {font-size:13px;min-height:44px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select {width:170px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div {inset-inline:14px;bottom:16px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child strong {font-size:22px;}
+}
+
+/* Signature Fold 01 — scoped finishing */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"]{padding-top:clamp(20px,2vw,32px);padding-bottom:8px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .previewStage{row-gap:0;border:1px solid #d8d0c7;border-radius:14px;background:#fffdfa;box-shadow:0 12px 28px -22px #25282c55;overflow:hidden}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar{padding:8px 14px;background:#f0ece6;border-bottom:1px solid #d8d0c7;gap:10px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select{width:clamp(145px,17vw,220px);min-height:44px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero]{border:0;border-radius:0;box-shadow:none}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child:after{background:linear-gradient(to top,#10161aee 0%,#10161a99 20%,transparent 53%)}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child strong{font-size:clamp(23px,2vw,34px);font-weight:740}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button{min-height:48px;padding:8px 10px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button[aria-pressed=true]{box-shadow:inset 0 -2px #e0ac7f}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary]{padding:10px 12px;line-height:1.5}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] + :global(#flagship){margin-top:clamp(20px,2.5vw,36px)}
+@media(min-width:901px){
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .copy{align-self:center;padding:0}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font-size:clamp(36px,3.85vw,70px);margin-bottom:18px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker{margin-bottom:18px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description{font-size:clamp(16px,1.25vw,20px);line-height:1.5;max-width:42ch}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions{gap:4px clamp(10px,1.2vw,20px);margin-top:20px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a{font-size:clamp(12px,1vw,15px);min-height:48px;gap:8px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child{padding-inline:clamp(10px,1.2vw,18px)}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child{min-height:clamp(330px,25vw,450px)}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child{gap:10px;padding:clamp(12px,1.1vw,18px)}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] small{margin-top:4px}
+}
+@media(max-width:760px){
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar{padding:6px 10px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select{width:150px}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a{min-height:44px}
+}
+@media(forced-colors:active){
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .previewStage{border-color:CanvasText;background:Canvas}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar{background:Canvas;border-color:CanvasText}
+}
+
+/* Signature Fold 02 — editorial composition, desktop only. */
+@media (min-width: 901px) {
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] {padding-block:clamp(16px,2.2vh,26px) 0;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {font-size:clamp(36px,3.65vw,68px);margin-bottom:16px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker {margin-bottom:14px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions {display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:16px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child {width:100%;max-width:420px;justify-content:center;min-height:48px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:nth-child(2) {min-height:44px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .note {margin-top:4px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar {padding:4px 12px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child {min-height:clamp(270px,39vh,390px);display:flex;flex-direction:column;justify-content:flex-end;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child:after {display:none;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-home-image="hero"] {position:relative;inset:auto;flex:1 1 0;min-height:0;height:0;width:100%;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div {position:relative;inset:auto;z-index:1;background:#25282c;padding:12px 16px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child strong {font-size:clamp(22px,1.65vw,30px);color:white;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child p {color:#e7ebed;margin:4px 0 0;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child {padding:12px;gap:8px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] {gap:7px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button {min-height:44px;padding:6px 10px;font-size:20px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] {padding:8px 10px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] + :global(#flagship) {margin-top:22px;padding-top:18px;border-top:1px solid #cdd2d7;}
+}
+
+/* Signature Integration 07R1 */
+
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font-size:clamp(34px,calc(28px + 1.85vw),64px);line-height:1.06;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description{font-size:clamp(15px,1.15vw,18px);line-height:1.55;}
+
+
+/* Hero Polish 01 — current Canvas composition, scoped visual finishing only. */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] {column-gap:clamp(24px,3vw,48px);padding-top:clamp(20px,2vw,30px);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {font-weight:750;letter-spacing:-.035em;line-height:1.08;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description {color:#45494b;max-width:40ch;line-height:1.6;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions {flex-direction:row;align-items:center;gap:4px 20px;margin-top:22px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child {width:auto;max-width:100%;min-height:50px;padding:12px 18px;box-sizing:border-box;background:linear-gradient(140deg,#303234,#25282c);border:1px solid #25282c;border-radius:9px;box-shadow:0 3px 0 #1b1d20,0 10px 18px -15px #25282c80;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:nth-child(2) {justify-content:flex-start;min-height:44px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .note {margin-top:12px;color:#52504b;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .previewStage {border-color:#d7d1c9;border-radius:15px;background:#fffdfa;box-shadow:0 2px 4px rgb(45 34 24 / 3%),0 18px 32px -26px rgb(45 34 24 / 36%);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar {padding:9px 12px 9px 16px;background:linear-gradient(110deg,#f6f3ee,#fcfaf7);border-bottom:1px solid #ded7ce;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label {font-size:13px;font-weight:700;color:#34383b;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select {min-height:44px;border:1px solid #8d8176;border-radius:8px;background:#fffdfa;color:#292b2d;padding:8px 30px 8px 12px;font-size:13px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child {background:linear-gradient(160deg,#fffefd,#fcf9f5);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button {border-color:#8d8176;border-radius:8px;background:#fffefa;font-weight:750;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button[aria-pressed=true] {background:#25282c;border-color:#25282c;color:white;box-shadow:inset 0 -3px #d7a277;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] {border:1px solid #e4dad0;border-radius:8px;background:#f3eee7;color:#494440;line-height:1.55;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] :is(a,button,select):focus-visible {outline:3px solid #704126;outline-offset:3px;}
+@media(min-width:901px){
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] {grid-template-columns:minmax(0,37fr) minmax(0,63fr);}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {font-size:clamp(39px,3.8vw,68px);margin-bottom:20px;}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .description {font-size:clamp(16px,1.2vw,19px);}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a {font-size:clamp(13px,1vw,15px);}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] {grid-template-columns:minmax(0,1fr) minmax(164px,28%);}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child {min-height:clamp(320px,26vw,430px);}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div {padding:14px 16px;}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child strong {font-size:clamp(22px,1.7vw,30px);}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child {padding:16px 14px;gap:12px;}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button {min-height:50px;font-size:21px;}
+}
+@media(max-width:900px){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child {width:auto;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar {padding:8px 10px;}}
+@media(max-width:540px){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child {width:100%;min-height:48px;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {font-size:clamp(37px,10vw,50px);}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label {font-size:12px;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select {font-size:12px;max-width:58%;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] {font-size:13px;}}
+@media(prefers-reduced-motion:reduce){.hero.hero.hero.hero[data-ff-hero="canvas-02"] * {transition:none!important;animation:none!important;}}
+@media(forced-colors:active){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child,.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar,.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:last-child,.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] {background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] :is(a,button,select):focus-visible {outline-color:Highlight;}}
+
+/* Hero Polish 02: five signature details; no markup/content changes. */
+/* 1. Quiet, compact eyebrow treatment. */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker {width:fit-content;max-width:100%;box-sizing:border-box;padding:5px 10px;border-left:2px solid #9a6745;border-radius:0 5px 5px 0;background:linear-gradient(90deg,#eee5dc66,#eee5dc00);letter-spacing:.09em;line-height:1.6;}
+/* 2. A restrained editorial accent beneath the copper headline. */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {margin-bottom:26px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title span {position:relative;display:inline-block;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title span::after {content:"";position:absolute;left:1px;bottom:-10px;width:48px;height:2px;background:linear-gradient(90deg,#9a6745,#d9b290);border-radius:2px;}
+/* 3. Precise toolbar and native selector surface. */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar {background:linear-gradient(115deg,#f4f0eb,#fffdf9);border-bottom:1px solid #d9d1c7;padding-block:8px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label {display:flex;align-items:center;gap:8px;line-height:1.5;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label::before {content:"";display:block;flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:#9a6745;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select {border-color:#8d8176;box-shadow:0 1px 2px rgb(53 40 27 / 5%);background-color:#fffefb;font-weight:600;}
+/* 4. Carbon campaign identity rail with a fine copper signature. */
+@media(min-width:901px){
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div {position:relative;background:linear-gradient(105deg,#292c30,#23262a);border-top:1px solid #56504a;padding:14px 18px 14px 29px;}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div::before {content:"";position:absolute;left:16px;top:18px;bottom:18px;width:2px;border-radius:2px;background:#bd8b63;}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child p {font-size:14px;color:#e0e3e6;line-height:1.5;}
+}
+/* 5. Clearer impact callout and polished gift interaction states. */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] {border:1px solid #e0d5ca;border-left:3px solid #a06e49;background:linear-gradient(110deg,#f3ece4,#f7f3ed);padding:10px 11px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button[aria-pressed=true] {border-color:#9c7555;box-shadow:inset 0 -3px #d8a97e,0 2px 3px rgb(37 40 44 / 8%);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button:not([aria-pressed=true]):hover {background:#f2ece4;border-color:#704126;}
+@media(max-width:540px){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker {font-size:10px;letter-spacing:.075em;padding:5px 8px;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {margin-bottom:24px;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title span::after {bottom:-8px;width:40px;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label {gap:6px;font-size:12px;}}
+@media(prefers-reduced-motion:no-preference){.hero.hero.hero.hero[data-ff-hero="canvas-02"] [role="group"][aria-label="Sample gift amount"] button {transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease;}}
+@media(forced-colors:active){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker,.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar,.hero.hero.hero.hero[data-ff-hero="canvas-02"] [data-gift-summary] {background:Canvas;color:CanvasText;border-color:CanvasText;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title span::after,.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label::before {background:CanvasText;}}
+
+/* Homepage Density 01 — concise opening, unchanged content and giving behavior. */
+@media(min-width:901px){
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] {padding-top:20px;column-gap:32px;}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {font-size:clamp(38px,3.3vw,54px);}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .description {font-size:17px;}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child {min-height:clamp(300px,23vw,360px);}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar {padding-block:6px;}
+ .hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div {padding-block:11px;}
+}
+
+/* Homepage Rhythm 01: restrained opening height at tablet widths. */
+@media(min-width:601px) and (max-width:900px){.hero.hero.hero.hero[data-ff-hero="canvas-02"]{row-gap:24px;padding-top:20px;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child{min-height:220px;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title{font-size:40px;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description{font-size:17px;}}
+
+/* Uplift R01: scoped flagship preview */
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] {--ff-ink:#20243b;--ff-action:#354db0;--ff-iris:#7056b5;--ff-mist:#dde2f2;--ff-paper:#f5f6fc;background:var(--ff-paper);color:var(--ff-ink);padding:clamp(28px,5vw,72px) clamp(18px,3vw,44px);border-radius:0;align-items:center;gap:32px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title {color:var(--ff-ink);font-size:clamp(38px,4.2vw,66px);letter-spacing:-.055em;line-height:1.08;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title span {color:var(--ff-ink);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .title span::after {display:none;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .kicker {background:none;border:0;padding:0;color:var(--ff-action);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .description,.hero.hero.hero.hero[data-ff-hero="canvas-02"] .note {color:#525a70;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child {background:var(--ff-action);border-color:var(--ff-action);box-shadow:none;border-radius:6px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:nth-child(2) {color:var(--ff-ink);border:1px solid #8d98b6;border-radius:6px;padding:10px 14px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] > .previewStage {background:white;border-color:var(--ff-mist);box-shadow:0 20px 48px -24px #20243b55;border-radius:10px;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar {background:white;border-color:var(--ff-mist);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar label::before {background:var(--ff-iris);}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] .exampleToolbar select {background:white;border-color:#8d98b6;}
+.hero.hero.hero.hero[data-ff-hero="canvas-02"] :is(a,button,select):focus-visible {outline-color:var(--ff-action);}
+@media(min-width:901px){.hero.hero.hero.hero[data-ff-hero="canvas-02"] {grid-template-columns:minmax(0,42fr) minmax(0,58fr);}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div {background:#20243b;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .previewStage > [data-ff-workspace-hero] > div:first-child > div::before {background:#a99ae2;}}
+.pathways {max-width:1280px;margin:0 auto 24px;padding:24px clamp(18px,3vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:24px;color:#20243b;border-bottom:1px solid #dde2f2;}
+.pathways article+article {border-left:1px solid #dde2f2;padding-left:24px;}
+.pathways h2 {font-size:20px;margin:0 0 8px;}.pathways p {font-size:15px;color:#525a70;margin:0 0 8px;}.pathways :is(a,button) {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#354db0;font:inherit;font-weight:700;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}.pathways :focus-visible {outline:3px solid #354db0;outline-offset:3px;}
+@media(max-width:600px){.pathways {grid-template-columns:1fr;}.pathways article+article {border-left:0;border-top:1px solid #dde2f2;padding:18px 0 0;}.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:nth-child(2){width:100%;justify-content:center;}}
+@media(forced-colors:active){.hero.hero.hero.hero[data-ff-hero="canvas-02"] .actions a:first-child {background:ButtonFace;color:ButtonText;border-color:ButtonText;}.pathways :is(a,button){color:LinkText;}}

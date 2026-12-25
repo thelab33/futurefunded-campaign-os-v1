@@ -1,0 +1,493 @@
+/*
+ * FUTUREFUNDED R11.24-HF3
+ * Unified Page Proportions
+ *
+ * Editions 10 and 11 only.
+ * No motion or React state replacements.
+ */
+
+/* ====================================================
+   01 — Shared page geometry
+   ==================================================== */
+
+#main:has(#flagship.cv115:is(.v10,.v11)) {
+  --ff-hf3-gutter: clamp(28px, 3vw, 64px);
+  --ff-hf3-width: min(
+    calc(100% - var(--ff-hf3-gutter) * 2),
+    1760px
+  );
+
+  --ff-hf3-inset: clamp(16px, 1.5vw, 28px);
+  --ff-hf3-space: clamp(24px, 2.5vw, 44px);
+
+  --ff-hf3-ink: #162b40;
+  --ff-hf3-active: #19334d;
+  --ff-hf3-matte: #17232d;
+}
+
+#main:has(#flagship.cv115.v11) {
+  --ff-hf3-ink: #30271f;
+  --ff-hf3-active: #765430;
+  --ff-hf3-matte: #30271f;
+}
+
+/* ====================================================
+   02 — Desktop masthead and cinematic composition
+   ==================================================== */
+
+@media (min-width: 1101px) {
+
+  #main #flagship.cv115:is(.v10,.v11) {
+    width: var(--ff-hf3-width) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+    --pad: var(--ff-hf3-inset) !important;
+    box-sizing: border-box;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) > .stage {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding-inline: var(--ff-hf3-inset) !important;
+    box-sizing: border-box;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) .stage > header {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    display: flex;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(12px, 1.4vw, 28px) !important;
+    min-height: 76px;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) header .word {
+    flex: 0 0 auto;
+    white-space: nowrap !important;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) header nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.25vw, 26px) !important;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) header nav button {
+    flex: 0 0 auto;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    padding-inline: 3px !important;
+    font-size: clamp(13px, .92vw, 15px);
+    min-height: 44px;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) header .talk {
+    flex: 0 0 auto;
+    width: auto !important;
+    min-width: max-content;
+    max-width: none !important;
+    white-space: nowrap !important;
+    padding-inline: clamp(14px, 1.4vw, 25px) !important;
+    min-height: 46px;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) .scene {
+    width: 100%;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+
+  #main #flagship.cv115.v10.opening .copy {
+    width: min(46%, 680px);
+  }
+
+  #main #flagship.cv115.v11.opening .copy {
+    width: 46%;
+  }
+
+  #main #flagship.cv115.v11.opening .photoWrap {
+    width: 51%;
+  }
+
+  /* Preserve the original cinematic positioning and
+     all keyframes, transforms and introduction timing. */
+
+  /* ==================================================
+     03 — Campaign Studio and supporter proportions
+     ================================================== */
+
+  #main #flagship.cv115:is(.v10,.v11) .workspace {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    display: grid !important;
+    grid-template-columns:
+      minmax(0, 2.05fr)
+      minmax(320px, 1fr) !important;
+    gap: clamp(16px, 1.45vw, 26px) !important;
+    align-items: stretch;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) .workspace > :is(
+    .editor,
+    .donor
+  ) {
+    min-width: 0;
+    width: 100%;
+    max-width: none !important;
+    box-sizing: border-box;
+  }
+
+  #main #flagship.cv115.v10 .workspace .desk {
+    grid-template-columns:
+      clamp(220px, 17vw, 300px)
+      minmax(0, 1fr);
+  }
+
+  #main #flagship.cv115.v11 .workspace .desk {
+    grid-template-columns:
+      minmax(0, 1fr)
+      clamp(220px, 17vw, 300px);
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) .workspace .canvas {
+    min-width: 0;
+    padding-inline: clamp(14px, 1.3vw, 24px);
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) .workspace .canvas > div {
+    width: 100%;
+    max-width: none !important;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) .workspace .donor {
+    padding-inline: clamp(15px, 1.45vw, 25px);
+    align-content: start;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) .tools {
+    width: 100%;
+    max-width: none !important;
+  }
+
+  /* ==================================================
+     04 — Hero-to-gallery transition
+     ================================================== */
+
+  #main #flagship.cv115:is(.v10,.v11) > .rail {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding:
+      10px
+      var(--ff-hf3-inset)
+      8px !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) > .rail > div {
+    flex-wrap: nowrap;
+    gap: clamp(2px, .35vw, 8px);
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) > .rail button {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  #main #community-experience.pan:is(.e10,.e11) {
+    margin-top: 0 !important;
+    padding-top: clamp(20px, 2vw, 30px) !important;
+    padding-bottom: 16px !important;
+  }
+
+  #main #community-experience.pan:is(.e10,.e11)
+    > :is(.intro,.track,.bar) {
+    width: var(--ff-hf3-width) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    box-sizing: border-box;
+  }
+
+  #main #community-experience.pan:is(.e10,.e11) > .intro {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+  }
+
+  #main #community-experience.pan:is(.e10,.e11) > .bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+    padding-block: 8px !important;
+  }
+
+  /*
+   * Explicitly preserve the HF2 panoramic
+   * --w and --h variables, transforms, track
+   * dimensions and continuous motion engine.
+   */
+
+  /* ==================================================
+     05 — Product exhibition and commercial grid
+     ================================================== */
+
+  #main .compact119.hf3-product:is(.edition10,.edition11) {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+  }
+
+  #main .compact119.hf3-product:is(.edition10,.edition11)
+    > :is(#r12-platform,.rail119) {
+    width: var(--ff-hf3-width) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #main .hf3-product #r12-platform > .bar {
+    padding-top: var(--ff-hf3-space) !important;
+    padding-bottom: 20px !important;
+  }
+
+  #main .hf3-product #r12-platform .r12-tabs {
+    margin-top: 0 !important;
+  }
+
+  #main .hf3-product #r12-platform .r12-tabs button {
+    min-height: 54px;
+    padding-inline: 12px;
+  }
+
+  #main .compact119.edition10 #hf3-feature-panel {
+    grid-template-columns:
+      minmax(0, 52fr)
+      minmax(0, 48fr) !important;
+  }
+
+  #main .compact119.edition11 #hf3-feature-panel {
+    grid-template-columns:
+      minmax(0, 48fr)
+      minmax(0, 52fr) !important;
+  }
+
+  #main .hf3-product #hf3-feature-panel .text119 {
+    min-width: 0;
+    padding: clamp(24px, 2.5vw, 42px) !important;
+  }
+
+  #main .hf3-product .rail119 {
+    gap: clamp(16px, 2.5vw, 40px) !important;
+    margin-block: 0 !important;
+    padding-block: 14px 22px !important;
+  }
+
+  #main .hf3-product .rail119 summary {
+    min-height: 48px !important;
+  }
+
+  /* ==================================================
+     06 — Full-width commercial footer
+     ================================================== */
+
+  #main .compact119.hf3-product:is(.edition10,.edition11)
+    > footer {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    padding-block: 0 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #main .compact119.hf3-product:is(.edition10,.edition11)
+    > footer > :is(.bar,.links21,.end119) {
+    width: var(--ff-hf3-width) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #main .hf3-product footer > .bar {
+    padding-block: 26px 22px !important;
+    gap: 18px !important;
+  }
+
+  #main .hf3-product footer > .links21 {
+    padding-block: 18px 12px !important;
+    gap: clamp(22px, 3vw, 48px) !important;
+  }
+
+  #main .hf3-product footer > .end119 {
+    padding-block: 8px !important;
+  }
+
+  #main .hf3-product footer > .bar h2 {
+    margin-block: 0 8px;
+  }
+}
+
+/* ====================================================
+   07 — Gallery selection and accessible controls
+   ==================================================== */
+
+#main #community-experience.pan:is(.e10,.e11)
+  > .bar .marks {
+  display: flex !important;
+  flex-wrap: nowrap;
+  visibility: visible !important;
+  gap: 7px;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+  > .bar .marks button {
+  display: inline-flex !important;
+  visibility: visible !important;
+  align-items: center;
+  justify-content: center;
+  opacity: 1 !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  background: #fff !important;
+  color: var(--ff-hf3-ink) !important;
+  border: 1px solid #26374626 !important;
+  box-shadow: none;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+  > .bar .marks button:is(
+    [aria-pressed="true"],
+    [data-center="true"]
+  ) {
+  background: var(--ff-hf3-active) !important;
+  color: #fff !important;
+  border-color: var(--ff-hf3-active) !important;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+  > .bar .marks button:focus-visible {
+  outline: 3px solid #527bb7 !important;
+  outline-offset: 3px;
+}
+
+#main #community-experience.pan:is(.e10,.e11)
+  > .bar .hfCategory {
+  display: inline-block;
+  margin-inline-start: 8px;
+  color: inherit;
+  opacity: .78;
+}
+
+/* ====================================================
+   08 — Featured team photographic framing
+
+   Impact mode only. Other photography and all
+   interactive feature presentations stay unchanged.
+   ==================================================== */
+
+#main .hf3-product #hf3-feature-panel.mode0 > figure {
+  background: var(--ff-hf3-matte);
+}
+
+#main .hf3-product #hf3-feature-panel.mode0 > figure > img {
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+/* ====================================================
+   09 — Tablet and mobile safeguards
+   ==================================================== */
+
+@media (max-width: 1100px) {
+
+  #main:has(#flagship.cv115:is(.v10,.v11)) {
+    --ff-hf3-gutter: clamp(16px, 3vw, 28px);
+  }
+
+  #main #community-experience.pan:is(.e10,.e11) {
+    padding-top: 24px !important;
+    padding-bottom: 18px !important;
+  }
+
+  #main #community-experience.pan:is(.e10,.e11) > .bar {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px !important;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1100px) {
+
+  #main #flagship.cv115:is(.v10,.v11) header nav {
+    gap: 8px !important;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) header nav button {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    padding-inline: 2px !important;
+  }
+
+  #main #flagship.cv115:is(.v10,.v11) header .talk {
+    white-space: nowrap !important;
+    padding-inline: 10px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 650px) {
+
+  #main #community-experience.pan:is(.e10,.e11)
+    > .bar .marks {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0,1fr));
+    gap: 5px;
+  }
+
+  #main #community-experience.pan:is(.e10,.e11)
+    > .bar .marks button {
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  #main #community-experience.pan:is(.e10,.e11)
+    > .bar .hfCategory {
+    margin-inline-start: 5px;
+  }
+
+  #main .hf3-product #hf3-feature-panel.mode0 > figure {
+    aspect-ratio: 16 / 10;
+    min-height: 0 !important;
+  }
+
+  #main .hf3-product footer > .bar {
+    padding-block: 24px !important;
+  }
+
+  #main .hf3-product footer > .links21 {
+    gap: 16px !important;
+  }
+}
+
+/* Existing reduced-motion implementation is retained. */
+

@@ -1,0 +1,1 @@
+export default function Page(){return <main style={{padding:'6vw',fontFamily:'system-ui'}}><h1>Signature Design Breakthrough</h1>{['The Grand Exhibition','Purpose in Motion','The Living Monument'].map((n,i)=><p key={n}><a href={'/signature/'+'pqr'[i]}>{'PQR'[i]} — {n} ↗</a></p>)}<a href="/craft">R10.8 studies</a> · <a href="/workspace">Library</a></main>}

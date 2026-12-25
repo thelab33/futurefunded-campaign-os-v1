@@ -1,0 +1,1 @@
+import {HomeSignature} from "../../components/home/HomeSignature"; export default function Page(){return <HomeSignature inquiryAvailability={{available:false,mode:"unavailable"}}/>}

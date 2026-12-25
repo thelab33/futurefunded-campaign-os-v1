@@ -1,0 +1,24 @@
+
+.board117{
+ background:#e9edf4;
+}
+.board117 .fs115-top{
+ min-height:65px;
+}
+.board117 .fs115-studies button{
+ padding:16px 13px;
+}
+.board117 .fs115-window{
+ border-radius:10px;
+ background:#e7eaf0;
+}
+.board117 .fs115-panel{
+ box-shadow:0 12px 35px -25px #19244540;
+}
+.board117 .fs115-studies [aria-pressed=true]{
+ background:#eef1fc;
+ border-bottom-color:#344aa8;
+}
+.board117 .fs115-toolbar{
+ padding:10px 15px;
+}

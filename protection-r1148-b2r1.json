@@ -1,0 +1,14 @@
+{
+  "version": "R11.48-B2R1",
+  "baseline": "/home/cuco/.local/share/futurefunded/R11.48-B2-Panorama-nv5zg6_i",
+  "candidate": "/home/cuco/.local/share/futurefunded/R11.48-B2R1-Reconciled-3gl_wvc1",
+  "port": 35146,
+  "protected_files": 1068,
+  "modified_source": [
+    "src/components/home/PanoramaB2.css"
+  ],
+  "source_protection": "PASS",
+  "browser_acceptance": "PENDING",
+  "production_changes": false,
+  "payment_changes": false
+}

@@ -1,0 +1,1 @@
+export default function Page(){return <main style={{padding:'6vw'}}><h1>Signature Mastercraft</h1>{[['y','Architectural Pavilion'],['z','Editorial House'],['aa','Living Signature']].map(([id,n])=><p key={id}><a href={'/mastercraft/'+id}>{id.toUpperCase()} — {n}</a></p>)}<a href="/editorial">Previous studies</a> · <a href="/workspace">Creative tools</a></main>}

@@ -1,0 +1,1 @@
+export default function Page(){return <main style={{padding:'6vw',fontFamily:'system-ui'}}><h1>Advanced Creative Architecture</h1>{['Architectural Exhibition','Human Momentum','Living Architecture'].map((n,i)=><p key={n}><a href={'/architecture/'+'mno'[i]}>{'MNO'[i]} — {n} ↗</a></p>)}<a href="/craft">R10.8 studies</a> · <a href="/workspace">Library</a></main>}

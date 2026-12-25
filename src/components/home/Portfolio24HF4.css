@@ -1,0 +1,213 @@
+/* HF4: only editions 10 and 11. No animation geometry or component state edits. */
+#main #flagship.cv115:is(.v10,.v11),
+#main #community-experience.pan:is(.e10,.e11){
+  --ff4-ink:#152b40;
+  --ff4-surface:#f7f8fa;
+  --ff4-line:#172b401c;
+  --ff4-radius:12px;
+}
+#main #flagship.cv115.v11,
+#main #community-experience.pan.e11{
+  --ff4-ink:#694b2e;
+  --ff4-surface:#faf7f0;
+  --ff4-line:#694b2e29;
+  --ff4-radius:5px;
+}
+/* 1 — compact, calm settled hero; leave cinematic story unchanged */
+@media(min-width:961px){
+  #main #flagship.cv115:is(.v10,.v11).settled .scene{
+    padding-block:8px 4px!important; min-height:0!important;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .copy h1{
+    font-size:clamp(29px,2.25vw,42px)!important;line-height:1.04!important;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .tools{
+    margin-block:4px 10px!important;gap:12px;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .workspace{
+    max-width:1440px!important; margin-inline:auto!important;
+    gap:clamp(12px,1.3vw,22px)!important;align-items:stretch;
+  }
+}
+/* 2 — one product material system */
+#main #flagship.cv115:is(.v10,.v11).settled .workspace :is(.editor,.donor){
+  border-radius:var(--ff4-radius)!important;
+  box-shadow:0 2px 4px #14243d0a,0 16px 40px -24px #14243d5c!important;
+  min-width:0;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .editor>.bar{
+  min-height:48px!important;padding-inline:14px!important;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .editor>.tabs{
+  padding:0 8px!important;gap:2px;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .editor>.tabs button{
+  font-size:13px!important;font-weight:650;min-height:44px;
+}
+/* 3 — compact inspector, without shrinking text or hiding controls */
+#main #flagship.cv115:is(.v10,.v11).settled .panel{
+  gap:8px!important;min-width:0;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .panelBody>div{
+  gap:8px!important;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .panel input:not([type=range]){
+  border-color:var(--ff4-line);font-size:14px;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .swatches button{
+  min-height:44px;min-width:0;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .swatches button[aria-pressed=true]:before{
+  outline-offset:3px;outline-width:2px;
+}
+/* 4 — purposeful campaign canvas. Natural height, no clip or viewport scaling. */
+@media(min-width:961px){
+  #main #flagship.cv115:is(.v10,.v11).settled .workspace .desk{
+    min-height:0!important;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .workspace .canvas{
+    padding:clamp(12px,1.3vw,20px)!important;min-width:0;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .workspace .canvas>div{
+    max-width:720px;margin-inline:auto;width:100%;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .workspace .canvas .cover{
+    min-height:clamp(170px,13vw,218px)!important;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .canvas .details{
+    font-size:14px;line-height:1.45;
+  }
+}
+#main #flagship.cv115:is(.v10,.v11).settled .canvas>div{
+  border:1px solid var(--ff4-line);
+  box-shadow:0 12px 32px -21px #172b4055;
+}
+/* 5 — donation hierarchy: retain organization-selected colors and disclosure */
+#main #flagship.cv115:is(.v10,.v11).settled .donor .money{
+  border:1px solid var(--ff4-line);border-radius:var(--ff4-radius);
+  background:var(--ff4-surface);padding:9px 10px!important;gap:4px!important;
+  font-variant-numeric:tabular-nums;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .donor .money strong{
+  font-size:clamp(22px,1.6vw,29px)!important;letter-spacing:-.04em;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .donor .choices button{
+  min-height:44px!important;font-weight:650;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .donor>.solid{
+  min-height:46px!important;
+}
+#main #flagship.cv115:is(.v10,.v11).settled .donor>small{
+  font-size:12px!important;line-height:1.35;
+}
+@media(min-width:961px){
+  #main #flagship.cv115:is(.v10,.v11).settled .workspace .donor{
+    gap:6px!important;padding:8px 14px 12px!important;align-content:start!important;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .donor>img{
+    height:clamp(78px,6vw,102px)!important;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .donor h2{
+    font-size:clamp(23px,1.8vw,30px)!important;line-height:1.08!important;
+  }
+}
+/* 6 — a tighter transition into the portfolio. No changes to card dimensions or track physics. */
+#main #community-experience.pan:is(.e10,.e11){
+  padding-block:clamp(20px,2.2vw,38px) clamp(18px,2vw,34px)!important;
+}
+#main #community-experience.pan:is(.e10,.e11)>.intro{
+  margin-bottom:0!important;gap:12px;align-items:center;
+}
+#main #community-experience.pan:is(.e10,.e11) .intro h2{
+  font-size:clamp(27px,2.6vw,42px)!important;line-height:1.08;
+  letter-spacing:-.045em;
+}
+#main #community-experience.pan:is(.e10,.e11) .keys{
+  gap:6px;
+}
+#main #community-experience.pan:is(.e10,.e11) .keys button{
+  border:1px solid var(--ff4-line)!important;color:var(--ff4-ink)!important;
+  min-width:44px;min-height:44px;
+}
+/* 7 — campaign portfolio finish, independent campaign identities remain */
+#main #community-experience.pan:is(.e10,.e11) .site{
+  border:1px solid var(--ff4-line)!important;
+  border-radius:var(--ff4-radius)!important;
+  box-shadow:0 10px 24px -14px #172b403a!important;
+}
+#main #community-experience.pan:is(.e10,.e11) .site[data-center=true]{
+  box-shadow:0 14px 30px -14px #172b4050!important;
+}
+#main #community-experience.pan:is(.e10,.e11) .site .mast strong{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;
+}
+#main #community-experience.pan:is(.e10,.e11) .site .meter{
+  font-variant-numeric:tabular-nums;
+}
+#main #community-experience.pan:is(.e10,.e11) .site .foot>b{
+  border-radius:var(--ff4-radius)!important;
+}
+/* 8 — readable campaign shortcuts, selected state and clear focus */
+#main #community-experience.pan:is(.e10,.e11)>.bar{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:10px 18px!important;
+  padding-block:6px!important;
+}
+#main #community-experience.pan:is(.e10,.e11)>.bar>div:first-child{
+  min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.45;
+}
+#main #community-experience.pan:is(.e10,.e11) .hfCategory{
+  display:inline!important;margin-left:8px!important;opacity:.8!important;
+}
+#main #community-experience.pan:is(.e10,.e11)>.bar>.marks{
+  display:flex!important;flex-wrap:wrap;justify-content:center;
+  grid-column:1/-1;grid-row:1;gap:6px!important;
+}
+#main #community-experience.pan:is(.e10,.e11)>.bar>.marks button{
+  font-size:13px!important;font-weight:650!important;min-height:44px!important;
+  min-width:0!important;width:auto!important;padding:8px 14px!important;
+  border:1px solid var(--ff4-line)!important;border-radius:var(--ff4-radius)!important;
+  color:var(--ff4-ink)!important;background:#fff!important;opacity:1!important;
+  box-shadow:none!important;transform:none!important;text-decoration:none!important;
+  white-space:nowrap;
+}
+#main #community-experience.pan:is(.e10,.e11)>.bar>.marks button[aria-pressed=true]{
+  background:var(--ff4-ink)!important;color:white!important;border-color:var(--ff4-ink)!important;
+}
+#main #community-experience.pan:is(.e10,.e11)>.bar>.marks button:focus-visible{
+  outline:2px solid #3b68c6!important;outline-offset:3px!important;
+}
+#main #community-experience.pan:is(.e10,.e11)>.bar>button{
+  justify-self:end;white-space:normal;min-height:44px;
+}
+@media(min-width:1500px){
+  #main #community-experience.pan:is(.e10,.e11)>.bar{
+    grid-template-columns:minmax(0,1fr) auto auto;
+  }
+  #main #community-experience.pan:is(.e10,.e11)>.bar>.marks{
+    grid-column:2;grid-row:auto;
+  }
+}
+@media(max-width:680px){
+  #main #community-experience.pan:is(.e10,.e11)>.intro{flex-wrap:wrap}
+  #main #community-experience.pan:is(.e10,.e11)>.bar{
+    grid-template-columns:minmax(0,1fr);gap:10px!important;
+  }
+  #main #community-experience.pan:is(.e10,.e11)>.bar>.marks{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  #main #community-experience.pan:is(.e10,.e11)>.bar>.marks button{
+    width:100%!important;padding:8px 6px!important;
+  }
+  #main #community-experience.pan:is(.e10,.e11)>.bar>button{
+    justify-self:start;
+  }
+  #main #flagship.cv115:is(.v10,.v11).settled .panel input:not([type=range]){
+    font-size:16px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #main #community-experience.pan:is(.e10,.e11) :is(.keys,.marks) button{
+    transition:none!important;
+  }
+}

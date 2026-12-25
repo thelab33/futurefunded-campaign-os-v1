@@ -1,0 +1,363 @@
+
+/*
+ FutureFunded R11.23-B1
+ Flagship Continuity
+*/
+
+#main{
+ --ff23-ink:#15283b;
+ --ff23-paper:#faf9f6;
+ --ff23-line:rgba(28,42,57,.13);
+ --ff23-soft:#edf2f5;
+ --ff23-radius:12px;
+ --ff23-ease:cubic-bezier(.22,.75,.24,1);
+}
+
+#main:has(.edition11){
+ --ff23-ink:#392d23;
+ --ff23-soft:#f4eee3;
+ --ff23-radius:5px;
+}
+
+/* Interaction consistency */
+
+#main :where(
+ button,
+ a,
+ input,
+ select,
+ textarea,
+ summary
+):focus-visible{
+ outline:3px solid #526fbd;
+ outline-offset:4px;
+}
+
+#main :where(button,a,summary){
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+}
+
+#main :where(button,a){
+ text-underline-offset:4px;
+}
+
+/* Navigation */
+
+#main #flagship header nav button{
+ min-height:44px;
+ font-weight:550;
+}
+
+#main #flagship .panel122{
+ box-shadow:0 20px 65px #13243b1c;
+}
+
+#main #flagship .panel122 button{
+ transition:
+  color .18s var(--ff23-ease),
+  background-color .18s var(--ff23-ease);
+}
+
+#main #flagship .panel122 button:hover{
+ background:var(--ff23-soft);
+ color:var(--ff23-ink);
+}
+
+/* Identity inspector */
+
+#main #flagship .upload23{
+ border-radius:7px;
+ min-height:44px;
+}
+
+#main #flagship .upload23 img{
+ border-radius:4px;
+ object-fit:contain;
+}
+
+#main #flagship .swatches button{
+ transition:
+  box-shadow .18s var(--ff23-ease),
+  scale .18s var(--ff23-ease);
+}
+
+#main #flagship .swatches button[aria-pressed=true]{
+ box-shadow:
+  0 0 0 2px white,
+  0 0 0 3px currentColor;
+}
+
+#main #flagship .typepick button{
+ min-height:40px;
+}
+
+#main #flagship [data-field]{
+ font-variant-numeric:tabular-nums;
+}
+
+#main #flagship .undo button{
+ min-width:32px;
+ min-height:32px;
+}
+
+/* Campaign identities */
+
+#main .mark23{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ background:white;
+ border-radius:inherit;
+}
+
+#main #community-experience .intro h2{
+ font-size:clamp(24px,3vw,44px);
+ text-wrap:balance;
+ letter-spacing:-.045em;
+}
+
+#main #community-experience .site .foot{
+ padding-inline:12px;
+}
+
+#main #community-experience .site .foot>b{
+ font-size:13px;
+ padding:7px 12px;
+}
+
+#main #community-experience .site .meter{
+ font-variant-numeric:tabular-nums;
+}
+
+#main #community-experience .site .mast strong{
+ min-width:0;
+}
+
+#main #community-experience dialog .body124 h3{
+ text-wrap:balance;
+ letter-spacing:-.035em;
+}
+
+#main #community-experience dialog .body124 p{
+ line-height:1.55;
+}
+
+#main #community-experience dialog .hero124{
+ object-fit:cover;
+}
+
+#main #community-experience dialog::backdrop{
+ background:rgba(12,23,37,.55);
+ backdrop-filter:blur(6px);
+}
+
+/* Campaign product exhibition */
+
+#main #hf3-feature-panel .why23{
+ font-size:16px;
+ line-height:1.5;
+}
+
+#main #r12-platform .r12-tabs button{
+ padding-inline:12px;
+}
+
+#main #r12-platform .r12-tabs button[aria-pressed=true]{
+ background:transparent;
+ box-shadow:inset 0 -2px var(--ink23);
+}
+
+#main #r12-platform .r12-tabs button{
+ min-height:52px;
+}
+
+#main #r12-platform .text119{
+ overflow-wrap:anywhere;
+}
+
+#main #r12-platform .text119 h3{
+ text-wrap:balance;
+}
+
+#main #r12-platform .text119 .link119{
+ font-weight:650;
+ text-underline-offset:5px;
+}
+
+#main #r12-platform .text119 input{
+ font-variant-numeric:tabular-nums;
+}
+
+#main #r12-platform .pick21 button{
+ font-weight:550;
+}
+
+#main #r12-platform .pick21 button[aria-pressed=true]{
+ font-weight:650;
+}
+
+#main #r12-platform .status21{
+ overflow-wrap:anywhere;
+}
+
+#main #r12-platform .status21 textarea{
+ display:block;
+ padding:10px;
+ box-sizing:border-box;
+ margin-top:8px;
+ border:1px solid var(--ff23-line);
+ border-radius:6px;
+ font:inherit;
+ background:white;
+}
+
+/* Commercial details */
+
+#main .hf3-product .rail119 summary{
+ min-height:56px;
+}
+
+#main .hf3-product .rail119 details{
+ border-color:var(--ff23-line);
+}
+
+#main .hf3-product .rail119 details p{
+ line-height:1.55;
+}
+
+/* Signature closing */
+
+#main .hf3-product footer .bar{
+ padding-block:28px;
+}
+
+#main .hf3-product footer .bar p{
+ margin:10px 0 0;
+ max-width:58ch;
+ font-size:15px;
+ line-height:1.5;
+ color:inherit;
+ opacity:.86;
+}
+
+#main .hf3-product footer .links21 button{
+ white-space:normal;
+ text-align:left;
+ overflow-wrap:anywhere;
+}
+
+#main .hf3-product footer .links21 a{
+ text-underline-offset:4px;
+}
+
+#main .hf3-product footer .end119{
+ font-variant-numeric:tabular-nums;
+}
+
+/* Large-screen art direction */
+
+@media(min-width:980px){
+
+ #main #community-experience.pan{
+  --w:clamp(435px,39vw,635px)!important;
+  --h:clamp(174px,15vw,245px)!important;
+ }
+
+ #main #community-experience .intro,
+ #main #r12-platform{
+  width:84%!important;
+  max-width:1280px!important;
+  margin-inline:auto!important;
+ }
+
+ #main #community-experience .site .mast strong{
+  font-size:15px;
+ }
+
+}
+
+/* Pointer interaction */
+
+@media(hover:hover) and (pointer:fine){
+
+ #main #flagship .swatches button:hover{
+  scale:1.08;
+ }
+
+ #main #r12-platform .pick21 button:hover{
+  border-color:var(--ff23-ink);
+ }
+
+ #main .hf3-product footer a:hover,
+ #main .hf3-product footer button:hover{
+  text-decoration:underline;
+  text-underline-offset:4px;
+ }
+
+}
+
+/* Mobile */
+
+@media(max-width:760px){
+
+ #main #community-experience .intro{
+  gap:12px;
+  flex-wrap:wrap;
+ }
+
+ #main #community-experience .intro h2{
+  font-size:clamp(24px,6.8vw,34px);
+  line-height:1.1;
+ }
+
+ #main #community-experience .site .foot{
+  padding-inline:8px;
+ }
+
+ #main #community-experience .site .foot>b{
+  font-size:12px;
+  padding:6px 9px;
+ }
+
+ #main #r12-platform .r12-tabs{
+  scroll-padding-inline:12px;
+ }
+
+ #main #r12-platform .r12-tabs button{
+  min-height:48px;
+ }
+
+ #main #r12-platform .why23{
+  font-size:15px;
+ }
+
+ #main #r12-platform .text119 p{
+  line-height:1.5;
+ }
+
+ #main .hf3-product footer .bar{
+  padding-block:24px;
+ }
+
+ #main .hf3-product footer .bar p{
+  font-size:14px;
+ }
+
+ #main .hf3-product footer .links21{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ #main #flagship .swatches button,
+ #main #flagship .panel122 button,
+ #main #r12-platform .pick21 button{
+  transition:none!important;
+  scale:1!important;
+ }
+
+}
+
