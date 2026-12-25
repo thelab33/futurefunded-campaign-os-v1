@@ -1,0 +1,80 @@
+/* Standalone platform utility composition. Only the lower homepage is scoped.
+   No legacy campaign exhibition, hero-sized heading or default ledger. */
+#main #ff7r2.platform128 {
+ --p128-ink:var(--case-ink,#142b40);
+ --p128-dark:var(--case-foot,#14283b);
+ --p128-paper:#fffdf9;
+ --p128-line:var(--case-line,#142b4026);
+ --p128-muted:var(--case-muted,#465968);
+}
+#main #ff7r2.platform128 .r128-platform,
+#main #ff7r2.platform128 .r128-commercial {
+ width:calc(100% - 2 * var(--case-gutter));max-width:1800px;margin-inline:auto;box-sizing:border-box;min-width:0;
+}
+#main #ff7r2.platform128 .r128-platform {
+ margin-top:clamp(20px,3vw,46px);border:1px solid var(--p128-line);border-radius:var(--case-radius);background:var(--p128-paper);overflow:hidden;box-shadow:0 8px 24px #142b4009;
+}
+#main #ff7r2.platform128 .r128-platform-bar {
+ display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:12px clamp(16px,2vw,28px);background:var(--p128-dark);color:white
+}
+#main #ff7r2.platform128 .r128-platform-bar h2 {font-size:clamp(17px,1.6vw,23px)!important;font-weight:650;letter-spacing:-.025em;line-height:1.2;margin:0;color:#fff}
+#main #ff7r2.platform128 .r128-context {display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:12px;color:#f0ede8}
+#main #ff7r2.platform128 .r128-context a {color:#fff;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:34px}
+#main #ff7r2.platform128 .r128-workspace {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+#main #ff7r2.platform128 :is(#r12-platform,#ff125-operations) {
+ width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:clamp(12px,1.9vw,25px)!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column;gap:0;background:transparent!important;border:0!important;box-shadow:none!important;box-sizing:border-box;
+}
+#main #ff7r2.platform128 #ff125-operations {border-left:1px solid var(--p128-line)!important}
+#main #ff7r2.platform128 .r128-panehead {display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;min-height:38px;padding:0 0 8px!important;margin:0!important;background:none!important;border:none!important}
+#main #ff7r2.platform128 .r128-panehead h3 {font-size:clamp(17px,1.5vw,21px)!important;font-weight:650;letter-spacing:-.025em;margin:0;color:var(--p128-ink)}
+#main #ff7r2.platform128 .r128-list {display:flex;flex-direction:column;min-width:0}
+#main #ff7r2.platform128 .r128-item {
+ width:100%;min-height:55px;padding:8px 7px;display:flex;gap:10px;align-items:center;justify-content:space-between;border:0;border-radius:0;border-top:1px solid var(--p128-line);box-shadow:none;background:none;text-align:left;text-decoration:none;color:var(--p128-ink);font:inherit;box-sizing:border-box;min-width:0;
+}
+#main #ff7r2.platform128 .r128-item>span:first-child {display:grid;gap:3px;min-width:0}
+#main #ff7r2.platform128 .r128-item strong {font-size:14px;font-weight:650;line-height:1.2;overflow-wrap:anywhere}
+#main #ff7r2.platform128 .r128-item small {font-size:12px;font-weight:400;line-height:1.3;color:var(--p128-muted);overflow-wrap:anywhere}
+#main #ff7r2.platform128 :is(button,a).r128-item:hover {background:color-mix(in srgb,var(--p128-ink) 4%,var(--p128-paper))}
+#main #ff7r2.platform128 button.r128-item[aria-expanded=true] {background:color-mix(in srgb,var(--p128-ink) 7%,var(--p128-paper))}
+#main #ff7r2.platform128 .r128-item .r128-linkcue {font-size:17px;line-height:1;flex-shrink:0;color:var(--p128-muted)}
+#main #ff7r2.platform128 .r128-amount {font-size:clamp(18px,2vw,25px);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#main #ff7r2.platform128 .r128-media-row>div {display:flex;align-items:center;justify-content:flex-end;gap:0 11px;flex-wrap:wrap}
+#main #ff7r2.platform128 :is(.r128-panehead,.r128-media-row,.r128-deskfoot,.r128-share,.r128-disclosures) :is(a,button) {display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--p128-ink);font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+#main #ff7r2.platform128 .r128-deskfoot {display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;min-height:55px;border-top:1px solid var(--p128-line);padding:3px 7px;margin-top:auto;font-size:12px;color:var(--p128-muted)}
+#main #ff7r2.platform128 .r128-share {display:flex;align-items:center;gap:14px;padding:10px 7px;background:color-mix(in srgb,var(--p128-ink) 4%,var(--p128-paper));border-top:1px solid var(--p128-line)}
+#main #ff7r2.platform128 .r128-share>div {display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+#main #ff7r2.platform128 .r128-share svg {background:#fff;padding:5px;box-sizing:content-box;flex-shrink:0}
+#main #ff7r2.platform128 :is(.r128-share,.r128-sample)[hidden] {display:none!important}
+#main #ff7r2.platform128 .r128-sample {padding:clamp(10px,2vw,24px);border-top:1px solid var(--p128-line)}
+#main #ff7r2.platform128 .r128-sample .ff-distinction {width:100%!important;margin:0!important;max-width:none!important}
+#main #ff7r2.platform128 .r128-sample .ff-distinction-body {grid-template-columns:minmax(0,1fr)}
+#main #ff7r2.platform128 .r128-sample .ff-distinction-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border:0;border-bottom:1px solid var(--p128-line)}
+#main #ff7r2.platform128 .r128-sample .ff-distinction-nav button {text-align:center;overflow-wrap:anywhere}
+#main #ff7r2.platform128 .r128-commercial {display:flex;align-items:flex-start;justify-content:space-between;gap:12px 30px;padding:clamp(18px,2.5vw,36px) 0;flex-wrap:wrap}
+#main #ff7r2.platform128 #ff125-commercial {flex:1 1 560px;min-width:0;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:transparent!important;border:0!important}
+#main #ff7r2.platform128 #r12-organizations {margin:0!important;padding:0!important}
+#main #ff7r2.platform128 #r128-commercial-title {font-size:16px!important;font-weight:650;line-height:1.2;margin:0;letter-spacing:-.015em}
+#main #ff7r2.platform128 .r128-disclosures {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 20px}
+#main #ff7r2.platform128 .r128-disclosures details {border-top:1px solid var(--p128-line);min-width:0;padding:0!important;margin:0!important}
+#main #ff7r2.platform128 .r128-disclosures summary {display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px;font-size:13px;font-weight:600;list-style:none;cursor:pointer}
+#main #ff7r2.platform128 .r128-disclosures summary::-webkit-details-marker {display:none}
+#main #ff7r2.platform128 .r128-disclosures summary:after {content:"+";font-size:17px;font-weight:400}
+#main #ff7r2.platform128 .r128-disclosures details[open] summary:after {content:"−"}
+#main #ff7r2.platform128 .r128-disclosures p {font-size:13px;line-height:1.45;color:var(--p128-muted);margin:0 0 6px}
+#main #ff7r2.platform128 .r128-conversion {flex:0 1 auto;margin:0!important;padding:21px 0 0!important;width:auto!important;border:0!important;align-self:flex-start}
+#main #ff7r2.platform128 .r128-conversion>button {display:inline-flex!important;min-height:46px;align-items:center;justify-content:center;background:var(--p128-dark)!important;color:white!important;border:1px solid var(--p128-dark)!important;border-radius:var(--case-radius);padding:10px 17px!important;font-weight:650;font-size:13px;white-space:normal;text-align:center;text-decoration:none!important}
+#main #ff7r2.platform128 :is(.r128-platform,.r128-commercial) :is(a,button,summary):focus-visible {outline:2px solid var(--p128-ink);outline-offset:2px}
+#main #ff7r2.platform128 .r128-platform-bar a:focus-visible {outline-color:#fff}
+@media(max-width:760px){
+ #main #ff7r2.platform128 .r128-workspace {grid-template-columns:minmax(0,1fr)}
+ #main #ff7r2.platform128 #ff125-operations {border-left:0!important;border-top:1px solid var(--p128-line)!important}
+ #main #ff7r2.platform128 .r128-commercial {gap:12px}
+ #main #ff7r2.platform128 .r128-disclosures {grid-template-columns:1fr;gap:0}
+ #main #ff7r2.platform128 .r128-conversion {padding:0!important;width:100%!important}
+ #main #ff7r2.platform128 .r128-conversion>button {width:100%}
+}
+@media(max-width:420px){
+ #main #ff7r2.platform128 .r128-media-row {align-items:flex-start;flex-wrap:wrap}
+ #main #ff7r2.platform128 .r128-media-row>div {justify-content:flex-start}
+ #main #ff7r2.platform128 .r128-platform-bar h2 {font-size:17px!important}
+}

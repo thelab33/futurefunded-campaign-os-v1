@@ -1,0 +1,203 @@
+
+/* R11.24-HF1 — Accessible panorama controls */
+
+#main #community-experience.pan:is(.e10,.e11) > .bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    min-height: 44px;
+    margin-top: 8px;
+    padding-block: 4px;
+}
+
+#main #community-experience.pan:is(.e10,.e11) > .bar > .marks {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+#main #community-experience.pan:is(.e10,.e11) > .bar > .marks button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    transform: none !important;
+    transition: background-color .18s, color .18s !important;
+}
+
+#main #community-experience.pan:is(.e10,.e11) > .bar > button {
+    min-height: 44px !important;
+}
+
+#main #community-experience.pan:is(.e10,.e11) > .bar button:focus-visible {
+    outline: 2px solid #4969d4 !important;
+    outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+    #main #community-experience.pan:is(.e10,.e11) > .bar > .marks {
+        flex-basis: 100%;
+        order: 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #main #community-experience.pan:is(.e10,.e11) > .bar button {
+        transition: none !important;
+    }
+}
+
+/* R11.54-S02 editorial hierarchy & control polish */
+#main #community-experience.pan:is(.e10,.e11) {
+    border-top: 1px solid rgba(37, 43, 41, 0.12);
+    padding-block: clamp(56px, 7vw, 108px) clamp(48px, 6vw, 88px);
+    scroll-margin-top: 84px;
+}
+
+#main #community-experience.pan:is(.e10,.e11) > .intro {
+    align-items: flex-end;
+    gap: 16px 32px;
+    margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+#main #community-experience.pan:is(.e10,.e11) > .intro small {
+    display: inline-block;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: #5b5548;
+    margin-bottom: 10px;
+}
+
+#main #community-experience.pan:is(.e10,.e11) > .intro h2 {
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    color: #16202e;
+    margin: 0;
+}
+
+#main #community-experience.pan:is(.e10,.e11) > .intro .b2-note {
+    margin: 12px 0 0;
+    max-width: 52ch;
+    color: #464e5a;
+    font-size: clamp(15px, 1.15vw, 17px);
+    line-height: 1.5;
+}
+
+#main #community-experience.pan:is(.e10,.e11) .keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#main #community-experience.pan:is(.e10,.e11) .keys button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(37, 43, 41, 0.22);
+    background: rgba(255, 255, 255, 0.82);
+    color: #16202e;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+#main #community-experience.pan:is(.e10,.e11) .keys button:hover {
+    background: #ffffff;
+    border-color: #795c38;
+    color: #101827;
+    transform: translateY(-1px);
+}
+
+#main #community-experience.pan:is(.e10,.e11) .keys button[aria-pressed="true"] {
+    background: #16202e;
+    border-color: #16202e;
+    color: #f8f6f0;
+}
+
+#main #community-experience.pan:is(.e10,.e11) .keys button:focus-visible {
+    outline: 2px solid #252b29;
+    outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+    #main #community-experience.pan:is(.e10,.e11) > .intro {
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #main #community-experience.pan:is(.e10,.e11) .keys button {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* R11.54-HERO full & transitioned hero pro polish */
+[data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .stage {
+    position: relative;
+}
+
+[data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+        linear-gradient(90deg, rgba(10, 16, 24, 0.72) 0%, rgba(10, 16, 24, 0.34) 46%, rgba(10, 16, 24, 0.12) 100%),
+        linear-gradient(0deg, rgba(10, 16, 24, 0.76) 0%, rgba(10, 16, 24, 0.18) 38%, rgba(10, 16, 24, 0) 65%);
+}
+
+[data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .stage > :not(header) {
+    position: relative;
+    z-index: 3;
+}
+
+[data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .stage h1 {
+    letter-spacing: -0.035em;
+    line-height: 1.03;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .stage [data-ff11-workspace-hero] {
+    border-radius: 20px;
+    box-shadow: 0 28px 70px rgba(6, 11, 19, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+[data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .stage [data-ff11-hero-switch] {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(14, 22, 32, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .stage h1 {
+        text-shadow: none;
+    }
+}
+
+/* R11.54-HERO-V2 controls spacing & studio top-bar clarity */
+[data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene="story"] .actions {
+    gap: 14px;
+}
+
+[data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene="studio"] [data-ff11-workspace-hero] {
+    margin-top: clamp(12px, 1.8vw, 24px);
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .talk,
+    [data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .talk::before,
+    [data-root-mastery53][data-signature48="b1r1"] #flagship:is(#flagship).cv115.v10[data-scene] .talk::after {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,164 @@
+
+
+#main #flagship.settled .copy p{
+ display:none
+}
+
+#main #flagship .panel122{
+ max-height:65vh;
+ overflow:auto
+}
+
+#main #flagship .panel input[type=file]{
+ max-width:100%;
+ font-size:12px
+}
+
+#main #flagship .money,
+.meter{
+ font-variant-numeric:tabular-nums
+}
+
+#main #flagship .money small{
+ font-size:12px
+}
+
+#main #flagship .cover{
+ overflow:hidden
+}
+
+#main #flagship[data-type=Serif]
+:is(.donor h2,.cover strong){
+ font-family:Georgia,serif;
+ font-style:italic
+}
+
+#main #flagship[data-type=Sans]
+:is(.donor h2,.cover strong){
+ font-family:var(--sans);
+ font-style:normal
+}
+
+#main #community-experience.pan.pan{
+ margin-top:-42px
+}
+
+#main #community-experience .track{
+ mask-image:linear-gradient(
+ 90deg,
+ transparent,
+ #000 2%,
+ #000 98%,
+ transparent
+ )
+}
+
+#main .pan .intro .keys button:last-child{
+ display:block;
+ width:auto;
+ padding-inline:14px
+}
+
+#top :is(button,a,input,summary):focus-visible{
+ outline:3px solid #2957be;
+ outline-offset:2px
+}
+
+#main .compact119 dialog[open]{
+ max-height:92vh;
+ overflow:auto
+}
+
+#main .compact119
+[aria-label="Organizer views"]{
+ display:flex;
+ flex-direction:column
+}
+
+.context22{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px;
+ font-size:14px;
+ padding:8px 0;
+ border-top:1px solid #8883
+}
+
+.brief22 label,
+.brief22 input{
+ display:block;
+ width:100%;
+ margin:6px 0
+}
+
+.brief22 input,
+.brief22 button{
+ min-height:44px;
+ padding:10px;
+ border:1px solid #8894a4;
+ border-radius:6px
+}
+
+.brief22 pre{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere
+}
+
+#top .brief22 button{
+ color:white;
+ background:#172b43
+}
+
+#main #flagship .workspace
+:is(.editor,.donor){
+ box-shadow:0 16px 42px -24px #10243945
+}
+
+#main .compact119 .pick21 button{
+ min-height:44px;
+ border-radius:6px
+}
+
+#main .compact119 .pick21 button:hover{
+ box-shadow:inset 0 0 0 1px var(--ink)
+}
+
+#main #flagship .donor .choices button{
+ min-height:44px
+}
+
+@media(max-width:950px){
+
+ #main #community-experience.pan.pan{
+ margin-top:0
+ }
+
+ #main #flagship .rail{
+ display:flex;
+ flex-wrap:wrap
+ }
+
+ #main #flagship .rail>div{
+ width:100%;
+ order:-1
+ }
+
+ #main .compact119
+ [aria-label="Organizer views"]{
+ display:grid;
+ grid-template-columns:1fr 1fr
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ .brief22 *,
+ .context22 *{
+ transition:none
+ }
+
+}
+

@@ -1,0 +1,37 @@
+/* R11.24: edition-scoped architectural contract */
+.edition-shell-10.ff24,.edition-shell-11.ff24{--ff24-paper:#f5f2e9;--ff24-ink:#172b43;--ff24-deep:#101f30;--ff24-soft:#e9edf2;--ff24-accent:#172b43;--ff24-radius:12px;--ff24-gutter:clamp(20px,7vw,112px);--ff24-width:min(calc(100% - 2 * var(--ff24-gutter)),1440px);--ff24-space:clamp(40px,5vw,80px);--ff24-heading:clamp(30px,3.1vw,44px);--ff24-rule:color-mix(in srgb,var(--ff24-ink) 16%,transparent);--ff24-ease:cubic-bezier(.22,.75,.24,1);--ff24-shadow:0 12px 32px #172b4312;}
+.edition-shell-11.ff24{--ff24-paper:#f7f4ed;--ff24-ink:#302820;--ff24-deep:#302820;--ff24-soft:#ede3d3;--ff24-accent:#785737;--ff24-radius:5px;--ff24-shadow:0 12px 32px #30282012;}
+.ff24 #main{background:var(--ff24-paper);color:var(--ff24-ink);}
+.ff24 #main #flagship.cv115{--pad:max(var(--ff24-gutter),calc((100% - 1440px)/2));--paper:var(--ff24-paper);}
+.ff24 #main #flagship.cv115 .stage{padding-inline:var(--pad);}
+.ff24 #main #flagship.cv115 .scene h1{letter-spacing:-.045em;}
+.ff24 #main #flagship.cv115 .workspace{gap:clamp(12px,1.6vw,24px);}
+.ff24 #main #flagship.cv115 :is(.editor,.donor){border-radius:var(--ff24-radius);box-shadow:var(--ff24-shadow);}
+.ff24 #main #flagship .money{font-variant-numeric:tabular-nums;}
+.ff24 #main #flagship .money .balance strong{font-size:clamp(22px,2vw,30px);}
+.ff24 #main #community-experience.pan{background:var(--ff24-paper);color:var(--ff24-ink);padding-block:var(--ff24-space) 24px!important;--h:clamp(220px,22vw,330px)!important;--w:clamp(440px,48vw,740px)!important;}
+.ff24 #main #community-experience.pan :is(.intro,.bar),.ff24 #main #r12-platform,.ff24 #main .hf3-product .rail119{width:var(--ff24-width)!important;max-width:1440px!important;margin-inline:auto!important;padding-inline:0!important;}
+.ff24 #main #community-experience.pan .track{height:var(--ff24-track-height,calc(var(--h) + 210px))!important;min-height:calc(var(--h) + 178px);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent);}
+.ff24 #main #community-experience.pan .site{top:20px;border-radius:var(--ff24-radius);box-shadow:var(--ff24-shadow);}
+.ff24 #main #community-experience.pan .site .foot{height:auto;min-height:80px;padding:12px 16px;flex-wrap:wrap;}
+.ff24 #main #community-experience.pan .site .meter{flex:1 1 140px;min-width:0;}
+.ff24 #main #community-experience.pan .site .picture{height:var(--h);}
+.ff24 #main #community-experience.pan .site .story strong{overflow-wrap:anywhere;}
+.ff24 #main #community-experience.pan .site .foot>b{margin-left:auto;}
+.ff24 #main :is(#community-experience,#r12-platform,.hf3-product footer) h2{font-size:var(--ff24-heading)!important;line-height:1.1;letter-spacing:-.045em;}
+.ff24 #main .hf3-product{--ink:var(--ff24-ink);--tone:var(--ff24-soft);--accent:var(--ff24-accent);--rule:var(--ff24-rule);--pad:var(--ff24-gutter);}
+.ff24 #main #r12-platform{padding-block:24px 0;}
+.ff24 #main #r12-platform .stage119{border-radius:var(--ff24-radius);overflow:hidden;}
+.ff24 #main #r12-platform .text119{padding:clamp(20px,3vw,44px);}
+.ff24 #main #r12-platform .r12-tabs button{min-height:48px;}
+.ff24 #main .hf3-product .rail119{padding-block:24px 32px;}
+.ff24 #main .hf3-product .rail119 summary{min-height:48px;}
+.ff24 #main .hf3-product footer{background:var(--ff24-deep);padding-inline:0!important;}
+.ff24 #main .hf3-product footer :is(.bar,.links21,.end119){width:var(--ff24-width);max-width:1440px;margin-inline:auto;}
+.ff24 #main .hf3-product footer .bar{padding-block:clamp(32px,4vw,64px);}
+.ff24 #main .hf3-product .desk{border-radius:var(--ff24-radius);min-height:44px;}
+.ff24 #main :is(.pan,.hf3-product) button{transition:background-color 180ms var(--ff24-ease),border-color 180ms var(--ff24-ease);}
+.ff24 dialog{border-radius:var(--ff24-radius);border:1px solid var(--ff24-rule);max-width:94vw;}
+.ff24 :is(button,a,summary,input):focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+@media(max-width:700px){.ff24{--ff24-gutter:20px!important;--ff24-space:36px!important;}.ff24 #main #community-experience.pan{--w:88vw!important;--h:240px!important;}.ff24 #main #community-experience.pan .track{mask-image:none;}.ff24 #main #community-experience.pan .site .foot{padding:10px;}.ff24 #main #community-experience.pan .site .story strong{font-size:18px;}.ff24 #main .hf3-product .rail119{grid-template-columns:1fr;}.ff24 #main .hf3-product footer .links21{grid-template-columns:repeat(2,minmax(0,1fr));}.ff24 #main #r12-platform .text119{padding:20px;}}
+@media(prefers-reduced-motion:reduce){.ff24 #main :is(.pan,.hf3-product) button{transition:none;}}

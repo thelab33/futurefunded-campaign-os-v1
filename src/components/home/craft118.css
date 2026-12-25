@@ -1,0 +1,1094 @@
+
+/* FUTUREFUNDED R11.8 */
+
+.craft118{
+ --ease118:cubic-bezier(.22,.78,.18,1);
+ --ink118:#192137;
+ --silver118:#dfe4ed;
+ --shadow118:
+ 0 45px 90px -45px #192d5544,
+ 0 16px 32px -22px #26365430,
+ 0 0 0 1px #1b2b460b;
+ padding-bottom:22px;
+}
+
+.craft118 .nav116{
+ min-height:74px;
+ max-width:1510px;
+}
+
+.craft118 .logo116{
+ font-size:25px!important;
+ letter-spacing:-.068em;
+ font-weight:700!important;
+}
+
+.craft118 .logo116 svg{
+ width:33px;
+ height:31px;
+}
+
+.craft118 .links116{
+ gap:clamp(25px,3vw,52px);
+ font-size:14px;
+ font-weight:500;
+}
+
+.craft118 .links116 button{
+ padding:14px 0;
+}
+
+.craft118 .navcta116{
+ min-height:44px;
+ padding:13px 21px;
+ font-size:13px;
+ white-space:nowrap;
+}
+
+.craft118 .navcta116 span{
+ display:inline-block;
+ vertical-align:middle;
+ margin-left:9px;
+}
+
+.craft118 .intro116 h1{
+ font-optical-sizing:auto;
+ text-wrap:balance;
+ text-rendering:optimizeLegibility;
+}
+
+.craft118 .eyebrow116{
+ margin-bottom:21px;
+ font-size:10px;
+ font-weight:600;
+ letter-spacing:.16em;
+}
+
+.craft118 .introfoot116 p{
+ font-size:clamp(16px,1.2vw,20px);
+ line-height:1.48;
+ max-width:515px;
+}
+
+.craft118 .primary116{
+ min-height:49px;
+ padding:15px 24px;
+ font-size:14px;
+}
+
+.craft118 .secondary116{
+ min-height:46px;
+}
+
+.craft118 .actions116{
+ gap:24px;
+}
+
+.craft118 .primary116,
+.craft118 .secondary116,
+.craft118 .navcta116{
+ transition:
+ transform .4s var(--ease118),
+ box-shadow .4s var(--ease118),
+ background .4s var(--ease118);
+}
+
+.craft118 .primary116:hover,
+.craft118 .navcta116:hover{
+ transform:translateY(-3px);
+ opacity:1;
+}
+
+/* Connected Story / Studio experience */
+
+.craft118 .modes118{
+ grid-column:1/-1;
+ position:relative;
+ width:100%;
+ max-width:1400px;
+ margin:15px auto;
+ display:grid;
+ grid-template-columns:1fr auto 1fr;
+ align-items:center;
+ gap:16px;
+ z-index:8;
+ padding:12px 0;
+ border-top:1px solid #26395518;
+ border-bottom:1px solid #26395518;
+}
+
+.craft118 .modeidentity118{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:13px;
+ font-weight:550;
+ letter-spacing:-.025em;
+}
+
+.craft118 .modeidentity118 i{
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ flex-shrink:0;
+}
+
+.craft118 .switch118{
+ display:flex;
+ align-items:center;
+ padding:4px;
+ gap:3px;
+ border-radius:40px;
+ background:color-mix(
+ in srgb,var(--ink116) 6%,transparent);
+}
+
+.craft118 .switch118 button{
+ min-height:38px;
+ padding:9px 20px;
+ font-size:13px;
+ border-radius:40px;
+ font-weight:550;
+}
+
+.craft118 .switch118 button[aria-pressed=true]{
+ background:var(--ink116);
+ color:var(--paper116);
+ box-shadow:0 5px 12px -7px #141d4940;
+}
+
+.craft118 .preview118{
+ justify-self:end;
+ padding:12px 0;
+ color:var(--accent116);
+ font-size:13px;
+ font-weight:550;
+}
+
+.craft118[data-mode118=story] .stage116{
+ display:none!important;
+}
+
+.craft118[data-mode118=studio] .stage116{
+ animation:studio118 .85s var(--ease118) both;
+}
+
+@keyframes studio118{
+ from{
+  opacity:0;
+  filter:blur(3px);
+  transform:translateY(26px) scale(.98);
+ }
+ to{
+  opacity:1;
+  filter:blur(0);
+  transform:translate3d(
+   var(--shift116),var(--lift116),0)
+   scale(var(--product116));
+ }
+}
+
+.craft118 .workspace116{
+ box-shadow:var(--shadow118);
+ border-radius:15px;
+ border-color:#f1f3f7;
+}
+
+.craft118 .supporter116{
+ box-shadow:
+ 0 32px 68px -30px #14295141,
+ 0 8px 20px -10px #14305a1b,
+ 0 0 0 1px #14254b0e;
+}
+
+.craft118 .toolbar116{
+ height:50px;
+}
+
+.craft118 .toolbar116 strong{
+ letter-spacing:-.03em;
+ font-size:14px;
+}
+
+.craft118 .canvas116{
+ box-shadow:0 12px 32px -20px #19305b3d;
+}
+
+.craft118 .surface116{
+ background:linear-gradient(
+ 140deg,#f3f5f9,#e8ecf3);
+}
+
+.craft118 .imagecopy116 strong{
+ font-size:clamp(20px,1.8vw,32px);
+}
+
+.craft118 .identity116 strong{
+ font-size:13px;
+}
+
+.craft118 .tools116 input{
+ font-size:12px;
+}
+
+.craft118 .swatches116 button{
+ width:21px;
+ height:21px;
+ min-width:21px;
+}
+
+.craft118 .phonebody116{
+ padding:15px;
+}
+
+.craft118 .phonebody116 h3{
+ line-height:1.13;
+ letter-spacing:-.04em;
+}
+
+.craft118 .sectors116{
+ max-width:1400px;
+ margin:12px auto 0;
+ border-top:0;
+ gap:12px;
+ padding:12px 0;
+}
+
+.craft118 .sectorlist116{
+ gap:5px;
+}
+
+.craft118 .sectorlist116 button{
+ min-height:40px;
+ font-size:12px;
+ font-weight:500;
+}
+
+.craft118 .sectorheading117{
+ min-width:100px;
+}
+
+.craft118 .rotation116 button{
+ min-height:40px;
+}
+
+/* 02 — MAISON COLLECTIVE */
+
+.craft118.edition2{
+ background:linear-gradient(
+ 135deg,#FBFAF6 0%,#F2F4EA 100%);
+}
+
+.craft118.edition2 .maison116{
+ max-width:1510px;
+ grid-template-columns:41% 59%;
+ min-height:0;
+ padding:36px 0 0;
+}
+
+.craft118.edition2 .intro116{
+ padding:20px 7% 25px 0;
+}
+
+.craft118.edition2 .intro116 h1{
+ font-size:calc(clamp(55px,5.65vw,95px)*var(--scale116));
+ line-height:1.01;
+ letter-spacing:-.052em;
+}
+
+.craft118.edition2 .intro116 h1 em{
+ font-family:var(--italic116);
+ letter-spacing:-.045em;
+}
+
+.craft118.edition2 .introfoot116 p{
+ max-width:400px;
+}
+
+.craft118.edition2 .gallery116{
+ display:grid;
+ grid-template-columns:1.65fr .82fr .82fr;
+ grid-template-rows:repeat(3,minmax(0,1fr));
+ height:clamp(410px,35vw,585px);
+ gap:9px;
+ padding:0;
+}
+
+.craft118.edition2 .gallery116 button{
+ display:block!important;
+ grid-column:auto;
+ grid-row:auto;
+ top:0!important;
+ border-radius:3px;
+ min-height:0;
+ min-width:0;
+ overflow:hidden;
+ position:relative;
+ background:#dfe5d8;
+}
+
+.craft118.edition2 .gallery116 button[aria-pressed=true]{
+ grid-row:1/4;
+ grid-column:1;
+ outline:0;
+}
+
+.craft118.edition2 .gallery116 button:not([aria-pressed=true]):last-child{
+ grid-column:auto;
+}
+
+.craft118.edition2 .gallery116 button span{
+ padding:30px 10px 12px;
+ font-size:11px;
+ letter-spacing:-.01em;
+}
+
+.craft118.edition2 .gallery116 button[aria-pressed=true] span{
+ padding:64px 20px 21px;
+ font-size:18px;
+ font-weight:550;
+}
+
+.craft118.edition2 .gallery116 button img{
+ transition:
+ transform 1.15s var(--ease118),
+ filter .5s ease;
+}
+
+.craft118.edition2 .gallery116 button:not([aria-pressed=true]) img{
+ filter:saturate(.85) contrast(1.02);
+}
+
+.craft118.edition2 .gallery116 button:hover img{
+ transform:scale(1.08);
+ filter:saturate(1.08);
+}
+
+.craft118.edition2 .gallery116 button[aria-pressed=true] img{
+ animation:mainPhoto118 1s var(--ease118) both;
+}
+
+@keyframes mainPhoto118{
+ from{
+  transform:scale(1.13);
+  opacity:.65;
+ }
+ to{
+  transform:scale(1);
+  opacity:1;
+ }
+}
+
+.craft118.edition2[data-mode118=studio] .maison116{
+ display:block;
+}
+
+.craft118.edition2[data-mode118=studio] .gallery116{
+ display:none;
+}
+
+.craft118.edition2[data-mode118=studio] .intro116{
+ display:grid;
+ grid-template-columns:1fr .85fr;
+ gap:22px;
+ align-items:center;
+ padding:15px 0;
+}
+
+.craft118.edition2[data-mode118=studio] .eyebrow116{
+ display:none;
+}
+
+.craft118.edition2[data-mode118=studio] .intro116 h1{
+ font-size:calc(clamp(42px,4.2vw,70px)*var(--scale116));
+}
+
+.craft118.edition2[data-mode118=studio] .stage116{
+ width:100%;
+ margin:8px auto;
+}
+
+/* 03 — THE PURSUIT */
+
+.craft118.edition3 .pursuit116{
+ min-height:clamp(540px,77svh,880px);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+
+.craft118.edition3 .nav116{
+ width:100%;
+ max-width:none;
+ padding:0 5%;
+ background:linear-gradient(
+ 180deg,#07132366,transparent);
+ border-bottom:1px solid #ffffff26;
+}
+
+.craft118.edition3 .intro116{
+ padding:45px 6% 90px;
+}
+
+.craft118.edition3 .intro116 h1{
+ font-family:
+ "Archivo Black","Arial Black",Impact,
+ var(--display116);
+ font-size:calc(clamp(65px,7.7vw,139px)*var(--scale116));
+ line-height:.92;
+ letter-spacing:-.06em;
+ font-weight:800;
+ max-width:1100px;
+}
+
+.craft118.edition3 .intro116 h1 .line116{
+ padding-bottom:.14em;
+}
+
+.craft118.edition3 .introfoot116 p{
+ color:#fff;
+ font-size:clamp(18px,1.38vw,24px);
+ margin:23px 0 25px;
+}
+
+.craft118.edition3 .panorama116>div{
+ background:
+ linear-gradient(90deg,
+ #071122c4 0%,
+ #07112270 37%,
+ #0711220d 76%),
+ linear-gradient(0deg,
+ #0813288a 0%,
+ transparent 48%),
+ linear-gradient(180deg,
+ #08132866 0%,
+ transparent 26%);
+}
+
+.craft118.edition3 .panorama116>img{
+ animation:panorama118 1.65s var(--ease118) both;
+ object-position:center 39%;
+}
+
+@keyframes panorama118{
+ from{transform:scale(1.12)}
+ to{transform:scale(1)}
+}
+
+.craft118.edition3 .credit117{
+ bottom:40px;
+ right:5%;
+ padding:0;
+ background:transparent;
+ backdrop-filter:none;
+ border:0;
+ color:white;
+ letter-spacing:.025em;
+ text-shadow:0 1px 5px #0006;
+}
+
+.craft118.edition3 .credit117 i{
+ width:24px;
+ height:1px;
+ border-radius:0;
+}
+
+.craft118.edition3 .modes118{
+ width:90%;
+ margin:15px auto 0;
+ border-top:0;
+}
+
+.craft118.edition3 .sectors116{
+ width:90%;
+}
+
+.craft118.edition3[data-mode118=studio] .pursuit116{
+ min-height:0;
+}
+
+.craft118.edition3[data-mode118=studio] .intro116{
+ padding:25px 6% 45px;
+}
+
+.craft118.edition3[data-mode118=studio] .intro116 h1{
+ font-size:calc(clamp(43px,4.8vw,82px)*var(--scale116));
+}
+
+.craft118.edition3[data-mode118=studio] .introfoot116 p{
+ margin:14px 0;
+ font-size:17px;
+}
+
+.craft118.edition3[data-mode118=studio] .credit117{
+ bottom:25px;
+}
+
+.craft118.edition3[data-mode118=studio]>.stage116{
+ margin:13px auto 0;
+ width:90%;
+ padding:0;
+}
+
+/* 04 — THE ART OF GIVING */
+
+.craft118.edition4{
+ background:
+ linear-gradient(120deg,#FFFEFB,#F8F5EF 52%,#EFE8DC);
+}
+
+.craft118.edition4 .nav116{
+ border-color:#92663d30;
+}
+
+.craft118.edition4 .atelier116{
+ max-width:1510px;
+ display:grid;
+ grid-template-columns:45% 55%;
+ padding-top:34px;
+ align-items:center;
+ gap:0;
+}
+
+.craft118.edition4 .intro116{
+ padding:20px 7% 25px 0;
+ align-self:center;
+}
+
+.craft118.edition4 .intro116 h1{
+ font-family:
+ "Bodoni Moda","Times New Roman",Georgia,serif;
+ font-size:calc(clamp(52px,5.35vw,93px)*var(--scale116));
+ font-weight:500;
+ line-height:1.04;
+ letter-spacing:-.051em;
+ color:#30251f;
+}
+
+.craft118.edition4 .intro116 h1 em{
+ font-family:
+ "Instrument Serif","Bodoni Moda",Georgia,serif;
+ font-weight:400;
+ font-size:1.08em;
+ color:#92663d;
+}
+
+.craft118.edition4 .portrait116{
+ height:clamp(420px,39vw,650px);
+ border-radius:1px;
+ padding:0;
+ margin:0;
+ background:#d5c2a8;
+ box-shadow:0 28px 64px -45px #452c183d;
+}
+
+.craft118.edition4 .portrait116 img{
+ object-position:center 41%;
+ transition:transform 1.2s var(--ease118);
+}
+
+.craft118.edition4 .portrait116:hover img{
+ transform:scale(1.045);
+}
+
+.craft118.edition4 .portrait116>span{
+ left:0;
+ right:auto;
+ bottom:0;
+ font-family:var(--text116);
+ font-size:12px;
+ background:#f8f5ef;
+ color:#422f23;
+ padding:17px 23px;
+ letter-spacing:.02em;
+}
+
+.craft118.edition4 .primary116{
+ background:#78512f;
+ box-shadow:none;
+}
+
+.craft118.edition4 .modes118{
+ grid-column:1/-1;
+ grid-row:2;
+ margin-top:26px;
+}
+
+.craft118.edition4 .atelier-rule117{
+ display:none;
+}
+
+.craft118.edition4[data-mode118=studio] .atelier116{
+ display:block;
+}
+
+.craft118.edition4[data-mode118=studio] .portrait116{
+ display:none;
+}
+
+.craft118.edition4[data-mode118=studio] .intro116{
+ display:grid;
+ grid-template-columns:1fr .9fr;
+ align-items:center;
+ gap:30px;
+ padding:10px 0 17px;
+}
+
+.craft118.edition4[data-mode118=studio] .eyebrow116{
+ display:none;
+}
+
+.craft118.edition4[data-mode118=studio] .intro116 h1{
+ font-size:calc(clamp(42px,4.3vw,71px)*var(--scale116));
+}
+
+.craft118.edition4[data-mode118=studio] .stage116{
+ width:100%;
+ margin:10px auto;
+}
+
+/* 05 — ARCHITECTURAL UPLIFT */
+
+.craft118.edition5{
+ grid-template-columns:205px minmax(0,1fr);
+ gap:3%;
+ background:
+ radial-gradient(ellipse at 77% 15%,#dfe7fa80,transparent 42%),
+ linear-gradient(140deg,#fff,#f2f5fa);
+}
+
+.craft118.edition5 .nav116{
+ min-width:0;
+ padding:32px 14px 20px 0;
+ gap:45px;
+}
+
+.craft118.edition5 .navcta116{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ justify-content:space-between;
+ padding:13px 14px;
+ width:100%;
+ font-size:12px;
+ white-space:nowrap;
+}
+
+.craft118.edition5 .navcta116 span{
+ margin:0;
+ flex-shrink:0;
+}
+
+.craft118.edition5 .right116{
+ width:100%;
+}
+
+.craft118.edition5 .logo116{
+ font-size:21px!important;
+}
+
+.craft118.edition5 .links116{
+ display:flex;
+ gap:16px;
+ font-size:14px;
+}
+
+.craft118.edition5 .intro116{
+ width:60%;
+ padding:38px 0 26px;
+}
+
+.craft118.edition5 .intro116 h1{
+ font-size:calc(clamp(47px,4.9vw,85px)*var(--scale116));
+ line-height:1.01;
+}
+
+.craft118.edition5 .sculpture116{
+ display:grid;
+ place-items:center;
+ position:absolute;
+ top:0;
+ right:0;
+ width:43%;
+ height:clamp(290px,28vw,460px);
+ opacity:1;
+}
+
+.craft118 .uplift118{
+ width:100%;
+ height:100%;
+ overflow:visible;
+ display:block;
+ filter:drop-shadow(0 24px 26px #26387812);
+}
+
+.craft118.edition5 .halo117{
+ inset:5%;
+ background:radial-gradient(
+ ellipse,#728bd520,transparent 66%);
+}
+
+.craft118.edition5 .modes118{
+ margin:8px auto 13px;
+}
+
+.craft118.edition5 .stage116{
+ padding:0 0 14px;
+}
+
+.craft118.edition5[data-mode118=story] .intro116{
+ padding:100px 0;
+}
+
+.craft118.edition5[data-mode118=story] .sculpture116{
+ height:clamp(390px,39vw,620px);
+}
+
+/* 06 — SIGNATURE LIVING PLATFORM */
+
+.craft118.edition6{
+ background:
+ radial-gradient(ellipse at 45% 65%,
+ #dbe4fb80,transparent 62%),
+ linear-gradient(180deg,#fff 0%,#f6f8fe 100%);
+}
+
+.craft118.edition6 .nav116{
+ min-height:71px;
+}
+
+.craft118.edition6 .living116{
+ max-width:1550px;
+}
+
+.craft118.edition6 .intro116{
+ padding:19px 0 11px;
+}
+
+.craft118.edition6 .intro116 h1{
+ font-size:calc(clamp(51px,5.3vw,92px)*var(--scale116));
+ line-height:1.01;
+ font-weight:600;
+ letter-spacing:-.059em;
+}
+
+.craft118.edition6 .intro116 h1 em{
+ font-family:"Instrument Serif",Georgia,serif;
+ color:#354db0;
+ font-weight:400;
+}
+
+.craft118.edition6 .introfoot116 p{
+ margin:14px auto 18px;
+ max-width:680px;
+}
+
+.craft118.edition6 .audience116{
+ margin-top:9px;
+}
+
+.craft118.edition6 .sculpture116{
+ position:absolute;
+ width:94%;
+ height:68%;
+ left:3%;
+ right:auto;
+ top:27%;
+ opacity:.23;
+ mask-image:linear-gradient(
+ transparent,#000 28%,#000 78%,transparent);
+}
+
+.craft118.edition6 .uplift118{
+ filter:drop-shadow(0 20px 40px #354db02b);
+}
+
+.craft118.edition6 .ambient117{
+ background:
+ radial-gradient(ellipse at 18% 65%,
+ #8da8f72b,transparent 55%),
+ radial-gradient(ellipse at 85% 48%,
+ #a99add30,transparent 55%);
+}
+
+.craft118.edition6 .modes118{
+ max-width:1320px;
+ margin:5px auto 9px;
+ padding:9px 0;
+}
+
+.craft118.edition6 .living116 .stage116{
+ width:96%;
+ padding:0 0 15px;
+}
+
+.craft118.edition6 .workspace116{
+ box-shadow:
+ 0 42px 88px -38px #182f6945,
+ 0 13px 30px -18px #23396429,
+ 0 0 0 1px #19284c0d;
+}
+
+.craft118.edition6 .toolbar116{
+ background:linear-gradient(115deg,#17213b,#293b68);
+}
+
+.craft118.edition6[data-mode118=story] .living116{
+ min-height:650px;
+}
+
+.craft118.edition6[data-mode118=story] .sculpture116{
+ position:relative;
+ top:auto;
+ left:auto;
+ width:min(650px,90%);
+ height:300px;
+ margin:auto;
+ opacity:.9;
+ mask-image:none;
+}
+
+.craft118.edition6[data-mode118=story] .intro116{
+ padding-top:0;
+}
+
+/* Responsive art direction */
+
+@media(max-width:1100px){
+ .craft118.edition5{
+  grid-template-columns:175px minmax(0,1fr);
+ }
+ .craft118.edition5 .navcta116{
+  padding:12px 8px;
+  font-size:11px;
+ }
+ .craft118 .sectorheading117{display:none}
+}
+
+@media(max-width:950px){
+ .craft118.edition5{
+  display:block;
+ }
+ .craft118.edition5 .nav116{
+  flex-direction:row;
+  padding:0;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+ }
+ .craft118.edition5 .right116{
+  width:auto;
+ }
+ .craft118.edition5 .links116{display:none}
+ .craft118.edition5 .links116.open{display:flex}
+ .craft118 .maison116,
+ .craft118.edition4 .atelier116{
+  display:block;
+ }
+ .craft118.edition2 .gallery116{
+  height:390px;
+ }
+ .craft118.edition4 .portrait116{
+  height:360px;
+ }
+ .craft118.edition2 .intro116,
+ .craft118.edition4 .intro116{
+  padding:25px 0;
+ }
+ .craft118.edition2[data-mode118=studio] .intro116,
+ .craft118.edition4[data-mode118=studio] .intro116{
+  display:block;
+ }
+}
+
+@media(max-width:700px){
+ .craft118 .nav116,
+ .craft118.edition5 .nav116,
+ .craft118.edition6 .nav116{
+  min-height:64px;
+ }
+ .craft118.edition5 .navcta116{
+  display:none;
+ }
+ .craft118 .logo116{
+  font-size:21px!important;
+ }
+
+ .craft118 .modes118{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px 15px;
+  padding:12px 0;
+ }
+
+ .craft118 .modeidentity118{
+  order:1;
+  font-size:12px;
+ }
+
+ .craft118 .switch118{
+  order:0;
+  width:100%;
+ }
+
+ .craft118 .switch118 button{
+  flex:1;
+  min-height:43px;
+  padding:9px 13px;
+ }
+
+ .craft118 .preview118{
+  order:2;
+  font-size:12px;
+ }
+
+ .craft118 .intro116 h1,
+ .craft118.edition2 .intro116 h1,
+ .craft118.edition4 .intro116 h1,
+ .craft118.edition5 .intro116 h1,
+ .craft118.edition6 .intro116 h1{
+  font-size:calc(clamp(39px,10vw,61px)*var(--scale116));
+  line-height:1.05;
+ }
+
+ .craft118 .introfoot116 p{
+  font-size:16px;
+  line-height:1.45;
+ }
+
+ .craft118 .actions116{
+  gap:13px;
+ }
+
+ .craft118 .primary116{
+  padding:14px 17px;
+  min-height:47px;
+  font-size:13px;
+ }
+
+ .craft118 .secondary116{
+  font-size:13px;
+ }
+
+ .craft118.edition2 .maison116,
+ .craft118.edition4 .atelier116{
+  padding-top:4px;
+ }
+
+ .craft118.edition2 .gallery116{
+  height:305px;
+  gap:6px;
+  grid-template-columns:1.4fr .8fr .8fr;
+ }
+
+ .craft118.edition2 .gallery116 button span{
+  font-size:9px;
+  padding:20px 5px 7px;
+ }
+
+ .craft118.edition2 .gallery116 button[aria-pressed=true] span{
+  font-size:13px;
+  padding:30px 10px 12px;
+ }
+
+ .craft118.edition3 .pursuit116{
+  min-height:clamp(490px,72svh,680px);
+ }
+
+ .craft118.edition3 .nav116{
+  min-height:65px;
+ }
+
+ .craft118.edition3 .intro116{
+  padding:65px 20px 98px;
+ }
+
+ .craft118.edition3 .intro116 h1{
+  font-size:calc(clamp(39px,10.6vw,67px)*var(--scale116));
+  line-height:.99;
+ }
+
+ .craft118.edition3 .credit117{
+  left:20px;
+  bottom:30px;
+  font-size:10px;
+ }
+
+ .craft118.edition3[data-mode118=studio] .intro116{
+  padding:30px 20px 65px;
+ }
+
+ .craft118.edition3[data-mode118=studio] .intro116 h1{
+  font-size:36px;
+ }
+
+ .craft118.edition3[data-mode118=studio] .credit117{
+  bottom:18px;
+ }
+
+ .craft118.edition3 .links116.open{
+  background:white;
+  color:#18233d;
+ }
+
+ .craft118.edition4 .portrait116{
+  height:280px;
+ }
+
+ .craft118.edition4 .portrait116>span{
+  padding:12px;
+  font-size:11px;
+ }
+
+ .craft118.edition5 .intro116{
+  width:100%;
+  padding:28px 0 10px;
+ }
+
+ .craft118.edition5 .sculpture116{
+  position:relative;
+  width:90%;
+  height:210px;
+  margin:auto;
+ }
+
+ .craft118.edition5[data-mode118=story] .intro116{
+  padding:28px 0 15px;
+ }
+
+ .craft118.edition5[data-mode118=story] .sculpture116{
+  height:265px;
+ }
+
+ .craft118.edition6 .intro116{
+  padding:25px 0 10px;
+ }
+
+ .craft118.edition6 .introfoot116 p{
+  margin:15px auto 18px;
+ }
+
+ .craft118.edition6 .sculpture116{
+  top:37%;
+  height:400px;
+ }
+
+ .craft118 .stage116 .draft117{
+  display:none;
+ }
+
+ .craft118 .sectors116{
+  margin-top:10px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ .craft118 *,
+ .craft118 *:before,
+ .craft118 *:after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+ }
+}

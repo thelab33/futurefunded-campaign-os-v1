@@ -1,0 +1,849 @@
+@font-face{font-family:"FF111 Manrope";src:url("/pursuit111/fonts/manrope.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"FF111 Fraunces";src:url("/pursuit111/fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap;}
+@font-face{font-family:"FF111 Archivo";src:url("/pursuit111/fonts/archivo.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+
+/* FutureFunded R11.11 — The Pursuit */
+
+#flagship.pursuit111{
+ --gutter:clamp(24px,4.5vw,88px);
+ --p111-sans:"FF111 Manrope","Helvetica Neue",Arial,sans-serif;
+ --p111-serif:"FF111 Fraunces",Georgia,serif;
+ --p111-display:"FF111 Archivo","Helvetica Neue",Arial,sans-serif;
+ position:relative;
+ isolation:isolate;
+ overflow:clip;
+ font-family:var(--p111-sans);
+ background:#F7F8FB;
+ color:#16243B;
+}
+
+#flagship.pursuit111 .fa-mast{
+ min-height:84px;
+ margin-inline:var(--gutter);
+ border-bottom:1px solid #FFFFFF26;
+ z-index:12;
+}
+
+#flagship.pursuit111 .fa-brand{
+ font-family:var(--p111-sans);
+ font-size:clamp(21px,1.7vw,30px);
+ font-weight:750;
+ letter-spacing:-.055em;
+ gap:10px;
+ color:white;
+}
+
+#flagship.pursuit111 .fa-brand svg{
+ width:35px;
+ height:31px;
+}
+
+#flagship.pursuit111 .fa-mast nav{
+ gap:clamp(24px,3.4vw,54px);
+}
+
+#flagship.pursuit111 .fa-mast nav button{
+ position:relative;
+ font-family:var(--p111-sans);
+ font-size:14px;
+ font-weight:550;
+ letter-spacing:-.015em;
+ color:white;
+}
+
+#flagship.pursuit111 .fa-mast nav button:after{
+ content:"";
+ position:absolute;
+ inset:auto 0 5px;
+ height:1px;
+ background:white;
+ transform:scaleX(0);
+ transform-origin:left;
+ transition:transform .35s ease;
+}
+
+#flagship.pursuit111 .fa-mast nav button:hover:after{
+ transform:scaleX(1);
+}
+
+#flagship.pursuit111 .fa-talk{
+ background:#FFFFFFED;
+ color:#14243B;
+ font-family:var(--p111-sans);
+ font-size:13px;
+ font-weight:650;
+ border:1px solid #FFFFFF90;
+ padding:14px 23px;
+ box-shadow:0 4px 25px #08132512;
+}
+
+#flagship.pursuit111 .fa-menu{
+ color:#17243B;
+ background:#FFFFFFF7;
+ backdrop-filter:blur(22px);
+}
+
+#flagship.pursuit111.is-story .fa-main{
+ display:flex;
+ position:static;
+ align-items:center;
+ min-height:clamp(520px,70svh,790px);
+ padding:55px 0 90px;
+}
+
+#flagship.pursuit111.is-story .fa-copy{
+ width:52%;
+ max-width:750px;
+ container-type:normal;
+ color:#fff;
+}
+
+#flagship.pursuit111 .p111-kicker{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-family:var(--p111-sans);
+ font-size:10px;
+ line-height:1.4;
+ text-transform:uppercase;
+ font-weight:650;
+ letter-spacing:.19em;
+ margin-bottom:22px;
+ color:#FFFFFFDE;
+ animation:p111Rise .7s .08s both;
+}
+
+#flagship.pursuit111 .p111-kicker>span{
+ width:29px;
+ height:1px;
+ background:#FFFFFFAF;
+}
+
+#flagship.pursuit111 .fa-copy h1,
+#flagship.pursuit111 .fa-copy h1 em{
+ font-family:var(--p111-sans);
+ font-style:normal;
+ color:#fff;
+ text-transform:none;
+ text-shadow:0 2px 25px #07162A16;
+}
+
+#flagship.pursuit111.is-story .fa-copy h1{
+ font-size:clamp(49px,4.95vw,94px);
+ font-weight:600;
+ line-height:1.035;
+ letter-spacing:-.061em;
+ text-wrap:initial;
+ margin:0;
+}
+
+#flagship.pursuit111 .fa-copy h1>span{
+ display:block;
+ animation:p111Rise .9s cubic-bezier(.19,.75,.17,1) both;
+}
+
+#flagship.pursuit111 .fa-copy h1>span:nth-child(2){
+ animation-delay:.15s;
+}
+
+#flagship.pursuit111 .fa-copy h1 em{
+ font-weight:inherit;
+ letter-spacing:inherit;
+}
+
+#flagship.pursuit111 .fa-message p{
+ max-width:40ch;
+ font-family:var(--p111-sans);
+ font-weight:450;
+ font-size:clamp(16px,1.24vw,21px);
+ line-height:1.55;
+ letter-spacing:-.018em;
+ margin-top:23px;
+ color:#FFFFFFED;
+ opacity:1;
+}
+
+#flagship.pursuit111 .fa-actions{
+ margin-top:29px;
+ gap:28px;
+}
+
+#flagship.pursuit111 .fa-primary{
+ background:#fff;
+ color:#142239;
+ font-size:14px;
+ font-weight:700;
+ min-height:53px;
+ padding:16px 24px;
+ gap:31px;
+ border-radius:100px;
+ box-shadow:0 10px 28px #08142E20;
+}
+
+#flagship.pursuit111 .fa-secondary{
+ font-size:14px;
+ color:white;
+ border-color:#FFFFFF95;
+ font-weight:600;
+}
+
+#flagship.pursuit111.is-story .fa-exhibit{
+ position:absolute;
+ inset:0 0 76px;
+ width:100%;
+ height:auto;
+ overflow:hidden;
+ z-index:-1;
+ display:block;
+}
+
+#flagship.pursuit111.is-story .fa-exhibit .fa-photo{
+ width:100%;
+ height:100%;
+ border-radius:0;
+}
+
+#flagship.pursuit111.is-story .fa-photo>img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ animation:p111Camera 9s cubic-bezier(.16,.65,.35,1) both;
+}
+
+#flagship.pursuit111.is-story .fa-photo:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ linear-gradient(90deg,
+ rgba(6,18,35,.79) 0%,
+ rgba(7,22,41,.64) 22%,
+ rgba(9,24,42,.42) 43%,
+ rgba(10,20,36,.11) 71%,
+ rgba(9,21,35,.06) 100%),
+ linear-gradient(180deg,
+ rgba(6,16,30,.42) 0%,
+ transparent 32%,
+ transparent 61%,
+ rgba(6,16,29,.43) 100%);
+}
+
+#flagship.pursuit111.is-story .fa-caption{
+ position:absolute;
+ inset:auto var(--gutter) 37px auto;
+ width:min(41%,520px);
+ text-align:right;
+ z-index:3;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-end;
+ gap:7px;
+ background:none;
+ padding:0;
+ animation:p111Rise .85s .5s both;
+}
+
+#flagship.pursuit111 .p111-story-number{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ color:#FFFFFFE0;
+ font-size:11px;
+ font-weight:600;
+ letter-spacing:.08em;
+ font-variant-numeric:tabular-nums;
+}
+
+#flagship.pursuit111 .p111-story-number i{
+ width:36px;
+ height:1px;
+ background:#FFFFFF90;
+}
+
+#flagship.pursuit111.is-story .fa-caption span{
+ font-size:10px;
+ letter-spacing:.14em;
+ font-weight:650;
+}
+
+#flagship.pursuit111.is-story .fa-caption strong{
+ font-size:clamp(18px,1.55vw,27px);
+ line-height:1.2;
+ letter-spacing:-.035em;
+ font-weight:600;
+}
+
+#flagship.pursuit111.is-story .fa-caption small{
+ font-size:13px;
+ color:white;
+ opacity:.89;
+}
+
+/* 07 — Humanist */
+
+#flagship.pursuit-7 .fa-copy h1{
+ font-family:var(--p111-sans);
+}
+
+#flagship.pursuit-7.is-story .fa-copy h1 em{
+ font-weight:550;
+}
+
+/* 08 — Editorial */
+
+#flagship.pursuit-8{
+ background:#FAF9F6;
+}
+
+#flagship.pursuit-8.is-story .fa-copy h1{
+ font-weight:500;
+ letter-spacing:-.065em;
+ line-height:1.055;
+}
+
+#flagship.pursuit-8 .fa-copy h1 em{
+ font-family:var(--p111-serif);
+ font-weight:400;
+ font-style:italic;
+ letter-spacing:-.055em;
+ color:#F7EAD5;
+}
+
+#flagship.pursuit-8 .fa-primary,
+#flagship.pursuit-8 .fa-talk{
+ border-radius:4px;
+}
+
+#flagship.pursuit-8.is-story .fa-photo:after{
+ background:
+ linear-gradient(90deg,
+ rgba(28,22,17,.81),
+ rgba(36,27,22,.55) 35%,
+ rgba(39,27,20,.12) 75%),
+ linear-gradient(180deg,
+ rgba(21,17,13,.40),
+ transparent 40%,
+ rgba(21,17,13,.38));
+}
+
+#flagship.pursuit-8 .fa-workarea{
+ background:linear-gradient(145deg,#FAF7F2,#EDE7DD);
+}
+
+/* 09 — Institutional */
+
+#flagship.pursuit-9 .fa-copy h1,
+#flagship.pursuit-9 .fa-copy h1 em{
+ font-family:var(--p111-display);
+ font-style:normal;
+ font-weight:600;
+}
+
+#flagship.pursuit-9.is-story .fa-copy h1{
+ font-size:clamp(42px,4.15vw,79px);
+ line-height:1.07;
+ letter-spacing:-.05em;
+}
+
+#flagship.pursuit-9.is-story .fa-copy{
+ width:58%;
+ max-width:870px;
+}
+
+#flagship.pursuit-9 .fa-primary{
+ border-radius:10px;
+}
+
+#flagship.pursuit-9 .fa-talk{
+ border-radius:10px;
+}
+
+/* Settled product presentation */
+
+#flagship.pursuit111.is-studio:before{
+ content:"";
+ position:absolute;
+ inset:0 0 13%;
+ z-index:-1;
+ background:
+ linear-gradient(180deg,
+ rgba(5,17,34,.74) 0%,
+ rgba(7,22,42,.68) 31%,
+ rgba(9,25,45,.55) 53%,
+ rgba(240,244,250,.69) 83%,
+ #F7F8FB 100%),
+ var(--fa-image) center 42%/cover;
+}
+
+#flagship.pursuit111.is-studio .fa-main{
+ padding:24px 0 16px;
+ min-height:0;
+}
+
+#flagship.pursuit111.is-studio .fa-copy{
+ display:grid;
+ grid-template-columns:1fr .9fr;
+ gap:clamp(30px,6vw,110px);
+ width:100%;
+ max-width:none;
+ align-items:center;
+}
+
+#flagship.pursuit111.is-studio .p111-kicker{
+ display:none;
+}
+
+#flagship.pursuit111.is-studio .fa-copy h1{
+ font-size:clamp(38px,3.55vw,68px);
+ font-weight:600;
+ line-height:1.045;
+ color:white;
+ letter-spacing:-.055em;
+}
+
+#flagship.pursuit-9.is-studio .fa-copy h1{
+ font-size:clamp(34px,3.05vw,60px);
+}
+
+#flagship.pursuit111.is-studio .fa-message p{
+ margin:0;
+ max-width:47ch;
+ font-size:16px;
+ color:#FFFFFFF0;
+}
+
+#flagship.pursuit111.is-studio .fa-actions{
+ margin-top:17px;
+}
+
+#flagship.pursuit111.is-studio .fa-primary{
+ min-height:46px;
+ padding:13px 20px;
+}
+
+#flagship.pursuit111 .fa-product-nav{
+ color:white;
+ min-height:56px;
+ margin:0 0 13px;
+}
+
+#flagship.pursuit111 .fa-product-nav>div{
+ background:#FFFFFF25;
+ border:1px solid #FFFFFF2B;
+ backdrop-filter:blur(16px);
+}
+
+#flagship.pursuit111 .fa-product-nav button{
+ color:#fff;
+}
+
+#flagship.pursuit111 .fa-product-nav button[aria-pressed=true]{
+ background:#fff;
+ color:#15233A;
+}
+
+#flagship.pursuit111 .fa-workspace{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) clamp(290px,24%,365px);
+ gap:23px;
+ align-items:stretch;
+}
+
+#flagship.pursuit111 .fa-editor{
+ border:1px solid #FFFFFF80;
+ box-shadow:
+ 0 38px 95px -42px #0A1C3B70,
+ 0 12px 35px -22px #14233F45;
+ overflow:visible;
+}
+
+#flagship.pursuit111 .fa-editor-head{
+ min-height:54px;
+ background:linear-gradient(105deg,#101D33,#213755);
+ justify-content:flex-start;
+ gap:15px;
+ padding:0 22px;
+}
+
+#flagship.pursuit-8 .fa-editor-head{
+ background:linear-gradient(105deg,#25211F,#4B3D33);
+}
+
+#flagship.pursuit111 .fa-editor-head strong{
+ font-size:15px;
+ font-weight:650;
+}
+
+#flagship.pursuit111 .p111-window{
+ display:flex;
+ gap:5px;
+}
+
+#flagship.pursuit111 .p111-window i{
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#FFFFFF50;
+}
+
+#flagship.pursuit111 .p111-draft{
+ margin-left:auto;
+ display:flex;align-items:center;gap:7px;
+ font-size:11px;
+ opacity:.95;
+}
+
+#flagship.pursuit111 .p111-draft i{
+ width:6px;height:6px;
+ border-radius:50%;
+ background:#76C8A3;
+}
+
+#flagship.pursuit111 .fa-inspector{
+ background:#fff;
+ border-radius:0 0 0 16px;
+ gap:16px;
+ padding:20px;
+}
+
+#flagship.pursuit111 .fa-tabs{
+ border-radius:9px;
+ background:#F0F3F8;
+}
+
+#flagship.pursuit111 .fa-tabs button{
+ border-radius:7px;
+}
+
+#flagship.pursuit111 .fa-color-label{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ align-items:center;
+}
+
+#flagship.pursuit111 .fa-color-label code{
+ font-size:11px;
+ color:#566578;
+ font-family:ui-monospace,monospace;
+}
+
+#flagship.pursuit111 .p111-insight{
+ margin-top:3px;
+ padding-top:15px;
+ border-top:1px solid #E6EAF0;
+ display:grid;
+ gap:6px;
+}
+
+#flagship.pursuit111 .p111-insight span{
+ font-size:11px;
+ font-weight:550;
+ color:#617083;
+}
+
+#flagship.pursuit111 .p111-insight strong{
+ font-size:14px;
+ line-height:1.3;
+ letter-spacing:-.025em;
+ overflow-wrap:anywhere;
+}
+
+#flagship.pursuit111 .p111-insight small{
+ font-size:11px;
+ line-height:1.4;
+ color:#617083;
+}
+
+#flagship.pursuit111 .fa-workarea{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:stretch;
+ gap:13px;
+ padding:clamp(16px,2vw,35px);
+}
+
+#flagship.pursuit111 .p111-canvas-label{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ color:#64748A;
+ font-size:11px;
+ font-weight:550;
+}
+
+#flagship.pursuit111 .fa-canvas{
+ width:100%;
+ box-shadow:
+ 0 22px 45px -21px #192A4B3A,
+ 0 2px 5px #14203608;
+}
+
+#flagship.pursuit111 .fa-canvas .fa-photo{
+ height:clamp(270px,34svh,410px);
+}
+
+#flagship.pursuit111 .fa-canvas .p111-story-number{
+ display:none;
+}
+
+#flagship.pursuit111 .fa-support{
+ background:#fff;
+ box-shadow:
+ 0 40px 90px -40px #0D20395A,
+ 0 4px 15px #0D203909;
+}
+
+#flagship.pursuit111 .fa-support h2{
+ font-size:clamp(20px,1.45vw,25px);
+ line-height:1.13;
+ font-weight:650;
+}
+
+#flagship.pursuit111 .p111-impact{
+ margin:12px 0 8px;
+ color:#4B5C6D;
+ font-size:12px;
+ line-height:1.45;
+}
+
+#flagship.pursuit111 .p111-impact strong{
+ color:var(--fa-tenant);
+}
+
+#flagship.pursuit111 .p111-summary{
+ display:grid;
+ gap:9px;
+ padding:15px;
+ margin-top:14px;
+ background:#F4F6FA;
+ border-radius:9px;
+ font-size:13px;
+}
+
+#flagship.pursuit111 .p111-summary b{
+ color:var(--fa-tenant);
+ font-size:20px;
+}
+
+#flagship.pursuit111 .p111-summary button{
+ background:#fff;
+ padding:12px;
+ border-radius:7px;
+ border:1px solid #DDE3ED;
+}
+
+#flagship.pursuit111 .fa-rail{
+ color:#19283C!important;
+ background:transparent!important;
+}
+
+#flagship.pursuit111 .fa-rail button{
+ font-family:var(--p111-sans);
+ font-size:12px;
+}
+
+#flagship.pursuit111 .fa-rail button[aria-pressed=true]{
+ background:#17273E!important;
+ color:#fff!important;
+}
+
+@keyframes p111Rise{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes p111Camera{
+ from{transform:scale(1.035)}
+ to{transform:scale(1)}
+}
+
+@media(max-width:1150px){
+ #flagship.pursuit111 .fa-workspace{
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:15px;
+ }
+
+ #flagship.pursuit111 .fa-inspector{
+  padding:15px;
+ }
+
+ #flagship.pursuit111 .fa-copy{
+  max-width:none;
+ }
+}
+
+@media(max-width:900px){
+ #flagship.pursuit111{
+  --gutter:25px;
+ }
+
+ #flagship.pursuit111 .fa-mast{
+  min-height:70px;
+ }
+
+ #flagship.pursuit111 .fa-menu-toggle{
+  color:white;
+ }
+
+ #flagship.pursuit111.is-story .fa-copy{
+  width:82%;
+ }
+
+ #flagship.pursuit111.is-story .fa-exhibit{
+  bottom:116px;
+ }
+
+ #flagship.pursuit111.is-story .fa-main{
+  min-height:65svh;
+  padding:60px 0 120px;
+ }
+
+ #flagship.pursuit111.is-studio .fa-copy{
+  display:block;
+ }
+
+ #flagship.pursuit111.is-studio .fa-message p{
+  margin-top:15px;
+ }
+
+ #flagship.pursuit111 .fa-workspace{
+  display:block;
+ }
+
+ #flagship.pursuit111 .fa-workspace.show-support .fa-editor,
+ #flagship.pursuit111 .fa-workspace.show-edit .fa-support{
+  display:none;
+ }
+
+ #flagship.pursuit111 .fa-support{
+  max-width:460px;
+  margin:auto;
+ }
+
+ #flagship.pursuit111 .fa-mobile-tabs{
+  background:#FFFFFFEC;
+  color:#13233A;
+ }
+
+ #flagship.pursuit111 .fa-mobile-tabs button[aria-pressed=true]{
+  background:#13233A;
+  color:#fff;
+ }
+}
+
+@media(max-width:580px){
+ #flagship.pursuit111{
+  --gutter:20px;
+ }
+
+ #flagship.pursuit111 .fa-mast{
+  min-height:64px;
+ }
+
+ #flagship.pursuit111 .fa-brand{
+  font-size:21px;
+ }
+
+ #flagship.pursuit111.is-story .fa-main{
+  display:flex;
+  align-items:flex-end;
+  min-height:68svh;
+  padding:110px 0 135px;
+ }
+
+ #flagship.pursuit111.is-story .fa-copy{
+  width:100%;
+ }
+
+ #flagship.pursuit111.is-story .fa-copy h1{
+  font-size:clamp(37px,10.6vw,57px);
+  line-height:1.04;
+ }
+
+ #flagship.pursuit-9.is-story .fa-copy h1{
+  font-size:clamp(30px,8.7vw,46px);
+ }
+
+ #flagship.pursuit111 .fa-message p{
+  font-size:15px;
+  margin-top:15px;
+  max-width:36ch;
+ }
+
+ #flagship.pursuit111 .p111-kicker{
+  font-size:9px;
+  margin-bottom:15px;
+ }
+
+ #flagship.pursuit111 .fa-actions{
+  gap:15px;
+  margin-top:20px;
+ }
+
+ #flagship.pursuit111 .fa-primary{
+  min-height:46px;
+  padding:14px 16px;
+  font-size:13px;
+  gap:13px;
+ }
+
+ #flagship.pursuit111 .fa-secondary{
+  font-size:13px;
+ }
+
+ #flagship.pursuit111.is-story .fa-caption{
+  inset:auto 20px 24px 20px;
+  width:auto;
+  text-align:left;
+  align-items:flex-start;
+  gap:4px;
+ }
+
+ #flagship.pursuit111.is-story .fa-caption strong{
+  font-size:17px;
+ }
+
+ #flagship.pursuit111.is-story .fa-caption small{
+  font-size:11px;
+ }
+
+ #flagship.pursuit111.is-story .fa-photo:after{
+  background:
+  linear-gradient(180deg,
+  #07162965,
+  #07162925 23%,
+  #07162992 52%,
+  #071629DD 100%);
+ }
+
+ #flagship.pursuit111.is-studio .fa-copy h1{
+  font-size:clamp(32px,8vw,43px);
+ }
+
+ #flagship.pursuit111 .fa-canvas .fa-photo{
+  height:220px;
+ }
+
+ #flagship.pursuit111 .fa-inspector{
+  padding:18px;
+ }
+
+ #flagship.pursuit111 .fa-product-nav{
+  font-size:12px;
+ }
+
+ #flagship.pursuit111 .fa-support-photo{
+  height:175px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ #flagship.pursuit111 *,
+ #flagship.pursuit111 *:before,
+ #flagship.pursuit111 *:after{
+  animation:none!important;
+  transition:none!important;
+ }
+}

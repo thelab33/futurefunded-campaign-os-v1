@@ -1,0 +1,45 @@
+/* R11.29 scoped craftsmanship candidate; motion engines unchanged. */
+:is(.edition-shell-10,.edition-shell-11){--r129-line:#263c4b24;--r129-paper:#fdfbf6;--r129-accent:#315b50}
+.edition-shell-11{--r129-paper:#faf5ef;--r129-accent:#754d57}
+:is(.edition-shell-10,.edition-shell-11) #flagship .stage{isolation:isolate}
+:is(.edition-shell-10,.edition-shell-11) #flagship .copy h1{letter-spacing:-.045em;text-wrap:balance}
+.edition-shell-11 #flagship .copy h1{letter-spacing:-.055em}
+:is(.edition-shell-10,.edition-shell-11) #flagship :is(.editor,.donor){box-shadow:0 12px 32px #132b4020;border:1px solid var(--r129-line)}
+:is(.edition-shell-10,.edition-shell-11) #flagship :is(.tabs,.choices) button[aria-pressed=true]{outline:1px solid currentColor;outline-offset:-2px}
+:is(.edition-shell-10,.edition-shell-11) #flagship .money{font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+:is(.edition-shell-10,.edition-shell-11) #flagship .panelBody{line-height:1.45}
+:is(.edition-shell-10,.edition-shell-11) #flagship .panel122{box-shadow:0 16px 44px #14283b30}
+:is(.edition-shell-10,.edition-shell-11) .pan .site[data-center=true]{box-shadow:0 14px 35px #14283b30}
+:is(.edition-shell-10,.edition-shell-11) .pan .site.school .story{font-family:Georgia,serif}
+:is(.edition-shell-10,.edition-shell-11) .pan .site.teams .story strong{font-weight:850;letter-spacing:-.035em}
+:is(.edition-shell-10,.edition-shell-11) .pan .site.arts .story{font-family:Georgia,serif;font-style:italic}
+:is(.edition-shell-10,.edition-shell-11) .pan .site.civic .mast{border-bottom:3px double currentColor}
+:is(.edition-shell-10,.edition-shell-11) .pan .site.nonprofit .story strong{letter-spacing:-.02em}
+:is(.edition-shell-10,.edition-shell-11) .pan .site.community .mast{font-family:Georgia,serif}
+.r129-modes,.r129-feature{display:flex;gap:4px;flex-wrap:wrap;padding:4px;background:#263c4b0a;border-radius:6px}
+.r129-modes button,.r129-feature button{flex:1;min-height:36px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;text-transform:capitalize}
+.r129-modes button[aria-pressed=true],.r129-feature button[aria-pressed=true]{background:var(--r129-paper,#fff);border-color:#263c4b30;font-weight:700}
+.r1-campaign.r129-mobile{max-width:min(420px,94vw)!important}
+.r1-campaign.r129-giving .r1-dialog-hero{display:none!important}
+#main #ff7r2.platform128 .r129-detail{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:8px 7px;font-size:12px;color:var(--p128-ink);border-bottom:1px solid var(--p128-line)}
+#main #ff7r2.platform128 .r129-detail span{color:var(--p128-muted)}
+#main #ff7r2.platform128 .r128-item{min-height:47px}
+#main #ff7r2.platform128 .r128-platform{background:var(--r129-paper);box-shadow:0 10px 30px #14283b0d}
+#main #ff7r2.platform128 .r128-amount{color:var(--r129-accent);font-weight:750}
+#main #ff7r2.platform128 .r129-sub{font-size:12px;font-weight:400;color:var(--p128-muted)}
+#main #ff7r2.platform128 .ff7r2-footerhead{border-bottom:1px solid #ffffff35;padding-bottom:16px}
+:is(.edition-shell-10,.edition-shell-11) :is(.r129-feature,.r129-modes) button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:420px){.r129-feature button{flex-basis:40%}.r129-detail{display:grid!important}}
+
+/* R1 connected capability workspace */
+#main #ff7r2.platform128 .r130-capability{padding:16px 0;display:grid;gap:12px;min-width:0;font-size:13px}
+#main #ff7r2.platform128 .r130-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#main #ff7r2.platform128 .r130-tiers a{display:grid;gap:8px;padding:12px 8px;border:1px solid var(--p128-line);border-radius:6px;text-decoration:none;color:inherit}
+#main #ff7r2.platform128 .r130-tiers strong{font-size:clamp(17px,2vw,25px);font-variant-numeric:tabular-nums}
+#main #ff7r2.platform128 .r130-media{display:flex;gap:12px;align-items:center}
+#main #ff7r2.platform128 .r130-media img{width:100px;height:76px;object-fit:cover;border-radius:4px}
+#main #ff7r2.platform128 .r130-media div{display:grid;gap:8px}
+#main #ff7r2.platform128 .r128-pane{min-height:0!important}
+#main #ff7r2.platform128 .r128-deskfoot{margin-top:12px!important}
+#main #ff7r2.platform128.edition11 .ff7r2-footer{background:#30271e;color:#fff}
+@media(max-width:480px){#main #ff7r2.platform128 .r130-tiers{grid-template-columns:1fr}#main #ff7r2.platform128 .r130-tiers a{grid-template-columns:1fr auto;align-items:center}}

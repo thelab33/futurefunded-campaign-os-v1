@@ -1,0 +1,6 @@
+.mark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:34px;vertical-align:middle;background:#f7f5f0;border-radius:7px;overflow:hidden;line-height:0;box-sizing:border-box}
+.mark .artwork{display:block;width:40px;height:27px;max-width:none;object-fit:contain}
+.mark .mono{display:none}
+.name{font-family:"Manrope Variable",Manrope,Arial,sans-serif;font-weight:750;letter-spacing:-.045em;line-height:1.15}
+@media(forced-colors:active){.mark{background:Canvas;color:CanvasText;border:1px solid CanvasText}.mark .artwork{display:none}.mark .mono{display:block}}
+@media print{.mark{background:transparent;color:#292b2d}.mark .artwork{display:none}.mark .mono{display:block}}

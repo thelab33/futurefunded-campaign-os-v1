@@ -1,0 +1,326 @@
+
+/* FutureFunded R11.20 */
+
+/* Typography */
+
+#flagship .copy h1{
+ text-wrap:balance;
+ letter-spacing:-.052em;
+}
+
+#flagship.v11 .copy h1 em{
+ letter-spacing:-.042em;
+ line-height:1.12;
+}
+
+#flagship.v10 .copy,
+#flagship.v10 header nav{
+ text-shadow:0 1px 6px #0009;
+}
+
+#flagship .copy p{
+ text-wrap:pretty;
+}
+
+#flagship header nav button:hover{
+ text-decoration:underline;
+ text-underline-offset:6px;
+}
+
+#flagship header button:focus-visible{
+ outline:2px solid currentColor;
+ outline-offset:4px;
+}
+
+/* Supporter experience */
+
+#flagship .donor{
+ font-variant-numeric:tabular-nums;
+}
+
+#flagship .donor .choices button[aria-pressed=true]{
+ box-shadow:inset 0 0 0 1px var(--brand);
+ font-weight:700;
+}
+
+#flagship .donor .solid{
+ letter-spacing:-.015em;
+}
+
+/* Community transition */
+
+#main #community-experience.pan.pan{
+ padding-block:6px 0;
+ margin-block:0;
+}
+
+#main #community-experience.pan .site:is(:hover,:focus-visible){
+ box-shadow:0 8px 24px #18263825;
+ outline:2px solid #737b8766;
+ outline-offset:2px;
+}
+
+#main #community-experience.pan .site .meter{
+ font-variant-numeric:tabular-nums;
+}
+
+/* Desktop architecture */
+
+#main .compact119{
+ --pad:max(6%,(100% - 1280px)/2);
+}
+
+.compact119 .bar h2{
+ font-size:clamp(28px,3.05vw,48px);
+ letter-spacing:-.05em;
+}
+
+.compact119 .relay button{
+ display:flex;
+}
+
+.compact119 .end119 b{
+ order:-1;
+}
+
+.compact119 .end119 a:hover{
+ text-decoration:underline;
+ text-underline-offset:4px;
+}
+
+.compact119 .stage119 figure img{
+ object-position:50% 29%;
+}
+
+.compact119 .stage119 .options{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(72px,1fr));
+}
+
+.compact119 .stage119 .options button{
+ padding:5px 3px;
+ font-size:12px;
+ font-variant-numeric:tabular-nums;
+}
+
+.compact119 .stage119 .options:has(button:nth-child(5)){
+ grid-template-columns:1fr 1.4fr 1fr 1fr 1.1fr;
+}
+
+.compact119 .stage119 .text119{
+ padding:22px 5%;
+}
+
+.compact119 .stage119 .text119 p{
+ max-width:44ch;
+ text-wrap:pretty;
+}
+
+.compact119 .r12-tabs button{
+ position:relative;
+}
+
+.compact119 .r12-tabs button[aria-pressed=true]{
+ font-weight:750;
+}
+
+.compact119 .r12-tabs button span{
+ font-variant-numeric:tabular-nums;
+}
+
+/* Organizer Studio */
+
+.compact119 dialog[open]{
+ border-radius:9px;
+ box-shadow:0 24px 80px #0003;
+ overscroll-behavior:contain;
+}
+
+.compact119 dialog::backdrop{
+ background:rgba(12,21,35,.65);
+ backdrop-filter:blur(5px);
+}
+
+html:has(.compact119 dialog[open]){
+ overflow:hidden;
+}
+
+.compact119 dialog>.bar{
+ border-bottom:1px solid #0002;
+}
+
+/* Commercial details */
+
+.compact119 .rail119 details{
+ min-width:0;
+}
+
+.compact119 .rail119 summary{
+ padding:6px 0;
+}
+
+.compact119 .rail119 details[open]{
+ padding-bottom:10px;
+}
+
+.compact119 .rail119 details p{
+ font-size:14px;
+ line-height:1.6;
+}
+
+/* Edition 10 */
+
+#main .compact119.edition10>footer,
+.compact119.edition10>footer{
+ background:#14273b!important;
+ color:#fff!important;
+}
+
+.compact119.edition10 .stage119{
+ background:#eaf0f2;
+}
+
+.compact119.edition10 .desk{
+ border-radius:5px;
+}
+
+/* Edition 11 */
+
+#main .compact119.edition11>footer,
+.compact119.edition11>footer{
+ background:#2d251f!important;
+ color:#fff!important;
+}
+
+.compact119.edition11 .stage119{
+ background:#f3eddf;
+}
+
+.compact119.edition11 .desk{
+ border-radius:2px;
+}
+
+.compact119.edition11 footer h2 em{
+ color:#ead4b7!important;
+}
+
+.compact119.edition11 .stage119 h3{
+ letter-spacing:-.045em;
+}
+
+/* Responsive composition */
+
+@media(max-width:1000px){
+
+ .compact119 .stage119 .options:has(button:nth-child(5)){
+  grid-template-columns:repeat(3,1fr);
+ }
+
+ .compact119 .bar{
+  gap:8px;
+ }
+
+}
+
+@media(max-width:700px){
+
+ .compact119 .r12-tabs{
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+ }
+
+ .compact119 .r12-tabs button{
+  scroll-snap-align:start;
+  white-space:nowrap;
+  padding-inline:13px;
+ }
+
+ .compact119 .stage119 .options{
+  grid-template-columns:1fr 1fr;
+ }
+
+ .compact119 .stage119 .options button{
+  overflow-wrap:anywhere;
+ }
+
+ .compact119 .end119{
+  gap:0 16px;
+ }
+
+ .compact119 .relay{
+  grid-template-columns:1fr;
+ }
+
+ #flagship .donor .choices button{
+  min-height:44px;
+ }
+
+ .compact119 .desk{
+  min-height:46px;
+ }
+
+ .compact119 dialog{
+  max-height:92dvh;
+  width:96vw;
+ }
+
+ .compact119 .rail119 summary{
+  min-height:50px;
+ }
+
+}
+
+/* Restrained motion */
+
+@media(prefers-reduced-motion:no-preference){
+
+ #flagship header button,
+ .compact119 .desk,
+ .compact119 .options button{
+  transition:
+   color .22s ease,
+   background-color .22s ease,
+   box-shadow .22s ease,
+   transform .22s ease;
+ }
+
+ .compact119 .desk:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px #0002;
+ }
+
+ .compact119 .desk:active{
+  transform:translateY(0);
+ }
+
+ .compact119 dialog[open]{
+  animation:ff20dialog .28s ease-out;
+ }
+
+ @keyframes ff20dialog{
+  from{
+   opacity:0;
+   transform:translateY(10px);
+  }
+  to{
+   opacity:1;
+   transform:translateY(0);
+  }
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ .compact119 *,
+ .compact119 *::before,
+ .compact119 *::after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+ }
+
+}
+
